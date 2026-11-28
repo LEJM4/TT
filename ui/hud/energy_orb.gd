@@ -39,13 +39,13 @@ func bind(player: Node) -> void:
 
 
 func _on_supply_changed(current: float, maximum: float) -> void:
-	var ratio := 0.0
+	var fullness := 0.0
 	if maximum > 0.0:
-		ratio = clampf(current / maximum, 0.0, 1.0)
+		fullness = clampf(current / maximum, 0.0, 1.0)
 	var pixels := 1.0
 	if texture_progress != null:
 		pixels = maxf(texture_progress.get_height(), 1.0)
-	var filled := roundf(ratio * pixels)
+	var filled := roundf(fullness * pixels)
 	if current > 0.0:
 		filled = maxf(filled, 1.0)
 	value = filled / pixels

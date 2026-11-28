@@ -110,14 +110,14 @@ func _apply_skin() -> bool:
 		return false
 	_sprite.sprite_frames = frames
 	_sprite.centered = false
-	_sprite.offset = Vector2(skin.offset - skin.frame_size / 2)
+	_sprite.offset = Vector2(skin.offset) - (Vector2(skin.frame_size) / 2.0).floor()
 	if _shadow != null:
 		_shadow.texture = skin.shadow
 		_shadow.centered = false
 		_shadow.visible = skin.shadow != null
 		if skin.shadow != null:
-			var shadow_size := Vector2i(skin.shadow.get_size())
-			_shadow.offset = Vector2(skin.shadow_center - shadow_size / 2)
+			var shadow_size := Vector2(Vector2i(skin.shadow.get_size()))
+			_shadow.offset = Vector2(skin.shadow_center) - (shadow_size / 2.0).floor()
 	return true
 
 

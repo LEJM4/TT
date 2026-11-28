@@ -1,6 +1,6 @@
 # Grafik-Katalog – Ninja Adventure Asset Pack
 
-Stand: 25.11.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16. bis 25.11.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende
+Stand: 28.11.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16. bis 28.11.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende
 
 - Quelle: https://pixel-boy.itch.io/ninja-adventure-asset-pack – Lizenz CC0
 - Ablage im Projekt: `assets/ninja_adventure/` (alle Pfade unten sind relativ dazu)
@@ -203,7 +203,7 @@ Fahrzeuge in `Backgrounds/Vehicles/`: `Boat.png` 80 × 32, `Crane.png` 33 × 36,
 | `Magic/Aura` | `SpriteSheet.png` | 125 × 24 | ⚠ 5 à 25 × 24 |
 | `Elemental/Flam`, `Plant`, `RockSpike`, `Thunder`, `Water`, `WaterPillar` | `SpriteSheet.png` | 200 × 30, 240 × 28 und 210 × 26, 540 × 48, 160 × 28, 440 × 33, 270 × 41 | ⚠ unklar |
 | `Magic/Boost`, `Shield` | `SpriteSheet*.png` | 424 × 35, 144 × 26 | `Boost` am 22.11.2026 angesehen: ein Kraftschub um eine Figur – Funken fliegen heran, die Figur leuchtet weiß auf; die Bilder liegen ungleich breit im Streifen, das Vorschau-GIF hat 11 Bilder à 80 ms, das letzte 200 ms; ungenutzt. `Shield` ⚠ unklar, laut Vorschau-GIF 6 Bilder à 60 ms |
-| `Magic/Spark` | `SpriteSheet.png` | 270 × 35 | 10 à 27 × 35 – goldenes Funkeln, großer Stern im dritten Bild; das Vorschau-GIF hat 10 Bilder à 0,1 s. Geprüft am 17.11.2026, eingebaut mit M10 als Funkeln beim Öffnen einer Truhe; seit M18 auch das Funkeln an der Tür der bereiten Zeitkapsel (`data/effects/capsule_ready.tres`) |
+| `Magic/Spark` | `SpriteSheet.png` | 270 × 35 | 10 à 27 × 35 – goldenes Funkeln, großer Stern im dritten Bild; das Vorschau-GIF hat 10 Bilder à 0,1 s. Geprüft am 17.11.2026, eingebaut mit M10 als Funkeln beim Öffnen einer Truhe; seit M16 auch beim Rasten am Zeitanker und seit M18 an der Tür der bereiten Zeitkapsel (`data/effects/capsule_ready.tres`). Seit G2 am 28.11.2026 funkeln Zeitanker und Zeitkapsel auf Wunsch des Nutzers nicht mehr – nur noch die Truhen |
 | `Smoke/SmokeCircular` | `SpriteSheet.png` | 240 × 14 | 8 à 30 × 14 – geprüft am 22.11.2026: ein brauner Staubring, der aus der Mitte flach auseinanderläuft und verweht; das Vorschau-GIF hat 8 Bilder à 60 ms. Eingebaut mit M18 als Staub bei der Landung der Zeitkapsel (`data/effects/capsule_dust.tres`) |
 | `Slash/` | `SpriteSheetArc.png`, `Circular`, `Multi`, `Slash01`, `Slash02`, `Slash03` | 228 × 34 bis 396 × 50 | ⚠ unklar |
 | `Projectile/Kunai`, `Projectile/Shuriken` | `SpriteSheet.png` | 650 × 59, 690 × 54 | ⚠ unklar |
@@ -266,7 +266,7 @@ Bilder, die der Nutzer selbst ins Projekt legt. Sie gehören nicht zum Paket und
 
 | Datei | Größe | Inhalt | Stand |
 | --- | --- | --- | --- |
-| `objects/time_capsule.jpg` – bis zum Hochladen von M18 `zeitkapsel.jpg` | 2048 × 2048, JPG | die Zeitkapsel des Nutzers als Pixelgrafik: ein silberner Kegel auf vier Beinen, rechts vorn eine Luke, darüber ein türkises Bullauge, Kabel und Lampen | geprüft am 22.11.2026: Die Pixel liegen in einem Raster von 10,24 Bildpunkten, also 200 × 200 Pixel; die Kapsel selbst ist 179 × 173 davon. Das graue Schachbrett im Hintergrund – 40 × 40 Felder – ist Teil des Bildes, nicht durchsichtig; dazu ein paar Funken um die Kapsel. Liegt im Repo als Original; das Spiel benutzt es nicht |
+| `objects/time_capsule.jpg` – bis zum Hochladen von M18 `zeitkapsel.jpg` | 2048 × 2048, JPG | die Zeitkapsel des Nutzers als Pixelgrafik: ein silberner Kegel auf vier Beinen, rechts vorn eine Luke, darüber ein türkises Bullauge, Kabel und Lampen | geprüft am 22.11.2026: Die Pixel liegen in einem Raster von 10,24 Bildpunkten, also 200 × 200 Pixel; die Kapsel selbst ist 179 × 173 davon. Das graue Schachbrett im Hintergrund – 40 × 40 Felder – ist Teil des Bildes, nicht durchsichtig; dazu ein paar Funken um die Kapsel. Liegt im Repo als Original; das Spiel benutzt es nicht. Am 28.11.2026 nachgesehen: Die Funken stecken nur in diesem JPG – `time_capsule.png` ist eine einzige Fläche ohne gelbe Pixel; entfernt der Nutzer sie hier, ändert sich im Spiel nichts |
 | `objects/time_capsule.png` | 66 × 64, PNG mit durchsichtigem Rand | die Zeitkapsel im Spiel, aus dem JPG gewonnen: aufs Raster gebracht, das Schachbrett und die Funken entfernt, auf 64 Pixel Höhe verkleinert, mit dunklem Rand und gespiegelt – die Luke liegt links, damit HUD und Missionsliste die Kapsel nicht verdecken. Die Luke ist rund 13 × 16 Pixel groß, etwa so hoch wie die Spielfigur | gemacht und eingebaut mit M18 am 22.11.2026: `data/skins/time_capsule.tres`, eine Zelle 66 × 64, `offset` (0, −24) – der Ort der Zeitkapsel ist die Mitte ihres Fußes am Boden. Seit M20 auch auf dem Startbildschirm unter dem Titel, in voller Größe |
 | `objects/time_capsule_icon.png` | 16 × 16, PNG mit durchsichtigem Rand | die Zeitkapsel als kleines Bild für die Karte: aus `time_capsule.png` mit Mittelwert verkleinert, die Kanten ohne halbe Durchsicht; Bullauge und Beine bleiben zu sehen | gemacht und eingebaut mit M20b am 25.11.2026: `data/ui/map.tres` bei `capsule_icon`; der Fuß steht auf dem Ort der Zeitkapsel |
 
@@ -296,5 +296,5 @@ Am 16.11.2026 hat Claude die Blätter vergrößert angesehen, die A1 bis A4 des 
 | Fundstück einer Freischaltung (M19) | erledigt am 22.11.2026: die Rollen in `Items/Scroll/`; `Scroll.png` liegt als Fundstück am Boden, mit Schatten und dem Funkeln aus `FX/Particle/Spark.png`; in Godot mit Bild angesehen |
 | Menüs (M20) | erledigt am 22.11.2026: Knöpfe, Schieberegler und Häkchen des Holz-Themas, Tasten- und Mausbilder nachgemessen, das rote und das weiße Kreuz in `TilesetLogic.png`; `button_pressed.png` liegt 1 Pixel tiefer als die anderen Knöpfe; in Godot mit Bild angesehen |
 | Karte und Missionen (M20b) | erledigt am 25.11.2026: Reiter `tab_*` vermessen – `tab_unselected.png` liegt 1 Pixel tiefer; Kartenfläche und Bildlaufleiste aus `nine_path_bg.png` und `slider_progress.png`; `time_capsule_icon.png` 16 × 16; in Godot mit Bild angesehen |
-| Zeitsteuerung, Staub und Funkeln (M18) | erledigt am 22.11.2026: Kristall (7,3) in `TilesetDungeon.png`, `FX/Smoke/SmokeCircular` 8 à 30 × 14, `FX/Magic/Spark` wie bei den Truhen; in Godot mit Bild angesehen |
+| Zeitsteuerung, Staub und Funkeln (M18) | erledigt am 22.11.2026: Kristall (7,3) in `TilesetDungeon.png`, `FX/Smoke/SmokeCircular` 8 à 30 × 14, `FX/Magic/Spark` wie bei den Truhen; in Godot mit Bild angesehen. Das Funkeln an der Zeitkapsel ist seit G2 entfernt |
 | Töne | nur die Namen bekannt; anhören kann nur der Nutzer |

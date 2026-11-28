@@ -15,6 +15,11 @@ extends Node
 ##   Ende     Spiel beenden wie mit dem X am Fenster: Der SaveManager speichert
 ##   Pos1     alles freischalten (M19) - GameState.unlock_all(); seit M20b deckt
 ##            es auch alle Räume des Levels auf der Karte auf (visit_rooms)
+##   Einfg    Freiflug an und aus (G2): durch Wände, Blöcke und Gegner
+##   Entf     Unverwundbarkeit an und aus (G2)
+##            Beide melden debug_power_requested für player_id; umgeschaltet wird
+##            vom Baustein DebugPowers an der Figur. Sie bleiben an bis zum
+##            nächsten Drücken oder bis zum Ende des Spiels.
 ## F3 (Zoom) bleibt in der Testkammer. F5 bis F8 fängt der Godot-Editor ab.
 ## Dazu die Debug-Zeile "Spielstand": seit M20 der Platz, dann Lauf, Rückkehrpunkt
 ## und letzte Speicherung, etwa "Platz 1 · Lauf test_chamber · Landepunkt ·
@@ -24,7 +29,7 @@ extends Node
 ##
 ## Abschalten: Knoten löschen - die Test-Tasten wirken nicht, alles andere läuft.
 
-## Nummer der Spielfigur, für die Bild auf und Bild ab gelten.
+## Nummer der Spielfigur, für die Bild auf, Bild ab, Einfg und Entf gelten.
 @export var player_id := 1
 
 
@@ -61,6 +66,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Wie das X am Fenster: Der SaveManager speichert und beendet.
 		get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 		get_tree().quit()
+	elif event.is_action_pressed("debug_free_flight"):
+		get_viewport().set_input_as_handled()
+		EventBus.debug_power_requested.emit(player_id, &"free_flight")
+	elif event.is_action_pressed("debug_invulnerable"):
+		get_viewport().set_input_as_handled()
+		EventBus.debug_power_requested.emit(player_id, &"invulnerable")
 	elif event.is_action_pressed("debug_unlock_all"):
 		get_viewport().set_input_as_handled()
 		var state := _game_state()

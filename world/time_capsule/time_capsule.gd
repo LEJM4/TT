@@ -21,7 +21,9 @@ extends StaticBody2D
 ## Bereit ist sie, solange ein Schalter auf ihrem Kanal unlock_channel an ist -
 ## wie ein Tor: Der MissionTracker meldet missions_done, sobald alle
 ## Pflichtmissionen erfüllt sind. Die Missionen kennt sie nicht selbst. Solange
-## sie bereit ist, funkelt es an der Tür (Kind ReadyEffect, Signal sparkled).
+## sie bereit ist, sendet sie alle sparkle_interval Sekunden sparkled - für einen
+## Effekt an der Tür. Seit G2 hängt auf Wunsch des Nutzers keiner daran: Sie
+## funkelt nicht. Ein EffectCue-Kind mit signal_name "sparkled" bringt es zurück.
 ## Das Bild zeigt PropView (Kind View) mit data/skins/time_capsule.tres.
 ## Ihr Körper liegt auf "world": Figuren und Geschosse halten an ihr.
 ## Debug-Zeile "Zeitkapsel": "bereit" oder "Pflicht offen".
@@ -33,7 +35,8 @@ extends StaticBody2D
 signal state_changed(is_on: bool)
 ## Die Landung ist vorbei - der Staub wirbelt auf.
 signal landed
-## Solange sie bereit ist, alle sparkle_interval Sekunden einmal - es funkelt.
+## Solange sie bereit ist, alle sparkle_interval Sekunden einmal - für einen
+## Effekt an der Tür; seit G2 hängt keiner daran.
 signal sparkled
 
 ## Aktion der Gesprächszeile "Einsteigen".

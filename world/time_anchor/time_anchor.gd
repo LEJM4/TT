@@ -3,9 +3,10 @@ extends StaticBody2D
 ## TimeAnchor - Zeitanker: Hier rastet die Spielfigur, und hier erwacht sie wieder (M16).
 ##
 ## E rastet (Kind "Interactable"): Leben und Energie der Figur sind wieder voll,
-## der Anker wird zum Rückkehrpunkt (GameState), und das Spiel speichert. Es
-## funkelt (Kind "RestEffect"), und hat der SaveManager die Datei geschrieben,
-## steht kurz "Gespeichert" über dem Anker (Kind "SavedLabel").
+## der Anker wird zum Rückkehrpunkt (GameState), und das Spiel speichert. Hat der
+## SaveManager die Datei geschrieben, steht kurz "Gespeichert" über dem Anker
+## (Kind "SavedLabel"). Seit G2 funkelt es dabei nicht mehr - auf Wunsch des
+## Nutzers; eine neue Animation entsteht später. Ein Effekt hängt sich an rested.
 ## Solange er der Rückkehrpunkt ist, leuchtet seine Kugel blau, sonst ist sie
 ## grau; das Bild zeigt PropView mit data/skins/time_anchor.tres.
 ## Stirbt die Figur oder beginnt das Spiel neu, setzt der PlayerSpawner sie vor

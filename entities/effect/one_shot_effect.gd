@@ -23,7 +23,7 @@ static func spawn(effect: EffectData, at: Vector2, parent: Node, angle := 0.0, l
 	var node := OneShotEffect.new()
 	node.sprite_frames = frames
 	node.centered = false
-	node.offset = -Vector2(effect.frame_size / 2)
+	node.offset = -(Vector2(effect.frame_size) / 2.0).floor()
 	node.z_index = EFFECT_Z_INDEX
 	parent.add_child(node)
 	node.global_position = at + Vector2(effect.offset)

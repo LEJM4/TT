@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="6_talk_action"]
 [ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="7_effect_cue"]
 [ext_resource type="Resource" path="res://data/effects/capsule_dust.tres" id="8_dust"]
-[ext_resource type="Resource" path="res://data/effects/capsule_ready.tres" id="9_sparkle"]
 [ext_resource type="Resource" path="res://data/dialogs/time_capsule_ready.tres" id="10_ready_dialog"]
 [ext_resource type="Resource" path="res://data/dialogs/time_capsule_abort.tres" id="11_abort_dialog"]
 
@@ -62,8 +61,3 @@ position = Vector2(0, 4)
 effect = ExtResource("8_dust")
 signal_name = "landed"
 follow = false
-
-[node name="ReadyEffect" parent="." instance=ExtResource("7_effect_cue")]
-position = Vector2(-12, -17)
-effect = ExtResource("9_sparkle")
-signal_name = "sparkled"

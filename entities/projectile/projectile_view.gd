@@ -41,7 +41,7 @@ func _on_launched(shot: RangedStats) -> void:
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = frames
 	sprite.centered = false
-	sprite.offset = Vector2(-(size / 2))
+	sprite.offset = -(Vector2(size) / 2.0).floor()
 	add_child(sprite)
 	sprite.play(&"default")
 	_explosion = skin.explosion

@@ -45,6 +45,7 @@ extends CharacterBody2D
 ##   Equipment     Ausrüstung   - ohne: Sie kämpft mit ihren Grundwerten (M11).
 ##   PlayerProgress Spielstand  - ohne: Sie beginnt jedes Mal mit dem Startinhalt (M16).
 ##   Unlocks       Freischaltungen - ohne: Dash, Fernkampf, Schleichen und alle Fähigkeiten sind frei (M19).
+##   DebugPowers   Freiflug, Unverwundbarkeit - nur im Debug-Build; ohne: Einfg und Entf bewirken nichts (G2).
 ##
 ## Stirbt die Figur, bleibt sie stehen und meldet es über den EventBus
 ## (player_died); ihr Bild zeigt den Tod, der Platzhalter wird grau.

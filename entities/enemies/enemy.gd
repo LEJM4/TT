@@ -38,9 +38,11 @@ extends CharacterBody2D
 ##
 ## Abschalten: den Knoten aus dem Level löschen.
 
-## Er hat eine Figur bemerkt - für das "!" über dem Kopf.
+## Er hat eine Figur bemerkt - für das "!" über dem Kopf. Gesendet vom Zustand Alert.
+@warning_ignore("unused_signal")
 signal alerted
-## Er sucht eine verlorene Figur - für das "?" über dem Kopf.
+## Er sucht eine verlorene Figur - für das "?" über dem Kopf. Gesendet vom Zustand Search.
+@warning_ignore("unused_signal")
 signal search_started
 
 ## Unter diesem Abstand gilt ein Punkt als erreicht, in Pixeln.

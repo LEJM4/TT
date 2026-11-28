@@ -15,7 +15,7 @@
 | Ordner | Inhalt |
 | --- | --- |
 | `autoload/` | Globale Dienste: EventBus, Tastenbelegung, Spielstand mit drei Plätzen, Szenenwechsel, Ton |
-| `components/` | Bausteine für alle: Bild, Effekte, Splitter, Leben, Lebensleiste, Trefferzonen, Angriffe, Dash, Vorräte, Inventar, Geschoss-Wahl, Interaktion, Beute, Aufsammeln, Ausrüstung, Zustandsautomat, Sehen und Hören, Sprechblase, Blick im Gespräch, Spielstand (`persistent/` für Dinge der Welt, `player_progress/` für die Spielfigur), Ereignisse für Missionen (`mission_cue/`), Gespräch mit Aktion (`talk_action/`), Sperre für Gesperrtes an der Spielfigur (`unlock_gate/`) |
+| `components/` | Bausteine für alle: Bild, Effekte, Splitter, Leben, Lebensleiste, Trefferzonen, Angriffe, Dash, Vorräte, Inventar, Geschoss-Wahl, Interaktion, Beute, Aufsammeln, Ausrüstung, Zustandsautomat, Sehen und Hören, Sprechblase, Blick im Gespräch, Spielstand (`persistent/` für Dinge der Welt, `player_progress/` für die Spielfigur), Ereignisse für Missionen (`mission_cue/`), Gespräch mit Aktion (`talk_action/`), Sperre für Gesperrtes an der Spielfigur (`unlock_gate/`), Freiflug und Unverwundbarkeit zum Testen (`debug_powers/`) |
 | `entities/` | Figuren und Bewegliches: `player/`, `enemies/` – Grundszene, Gegnertypen (Nahkämpfer, Fernkämpfer), fertige Gegner, Angriffs-Module in `attacks/`, Zustände in `states/` –, `npcs/` – Grundszene, fertige NPCs und Auftraggeber –, `dummy/`, `projectile/`, `effect/`, `debris/`, `pickup/` |
 | `abilities/` | Fähigkeiten: Schnelligkeit, Unsichtbarkeit, Stun; der Dash ist ein Baustein in `components/dash/` |
 | `items/` | Baupläne für Gegenstände, Geschosse, Ausrüstung und Beute-Listen; die Gegenstände selbst liegen in `data/items/` – Geschosse, Materialien, Schlüssel, Ausrüstung –, die Listen in `data/loot/` |
@@ -75,8 +75,10 @@ Sie steht in `autoload/input_setup.gd` und lässt sich dort ändern.
 | Bild ab | `debug_leave_level` | nur im Debug-Build: Reise abbrechen ohne Nachfrage – wie „Abbrechen“ an der Zeitkapsel |
 | Ende | `debug_quit_game` | nur im Debug-Build: Spiel beenden wie mit dem X am Fenster, mit Speichern |
 | Pos1 | `debug_unlock_all` | nur im Debug-Build: alles freischalten und alle Räume auf der Karte aufdecken |
+| Einfg | `debug_free_flight` | nur im Debug-Build: Freiflug an und aus – die Figur geht durch Wände, Blöcke und Gegner |
+| Entf | `debug_invulnerable` | nur im Debug-Build: Unverwundbarkeit an und aus |
 
-F2, F4, Bild auf, Bild ab, Ende und Pos1 gelten in jedem Level und in der Zeitkapsel; sie liegen im Knoten `DebugKeys`.
+F2, F4, Bild auf, Bild ab, Ende, Pos1, Einfg und Entf gelten in jedem Level und in der Zeitkapsel; sie liegen im Knoten `DebugKeys`. Freiflug und Unverwundbarkeit setzt der Baustein `DebugPowers` an der Spielfigur um (`components/debug_powers/`); beide bleiben an, bis die Taste noch einmal gedrückt wird oder das Spiel endet, und oben in der Mitte steht kurz „Freiflug an“ oder „Unverwundbar aus“.
 
 F5 bis F8 sind im Godot-Editor belegt (Starten, Szene starten, Pause, Stopp); läuft das Spiel im Editor eingebettet, kämen sie nicht im Spiel an.
 

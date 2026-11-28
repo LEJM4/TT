@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" path="res://components/talk_facing/talk_facing.tscn" id="40_talk_facing"]
 [ext_resource type="PackedScene" path="res://components/player_progress/player_progress.tscn" id="41_player_progress"]
 [ext_resource type="PackedScene" path="res://components/unlock_gate/unlock_gate.tscn" id="42_unlocks"]
+[ext_resource type="PackedScene" path="res://components/debug_powers/debug_powers.tscn" id="43_debug_powers"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(12, 12)
@@ -140,3 +141,5 @@ stats = ExtResource("36_interactor_stats")
 stats = ExtResource("39_equipment_stats")
 
 [node name="PlayerProgress" parent="." instance=ExtResource("41_player_progress")]
+
+[node name="DebugPowers" parent="." instance=ExtResource("43_debug_powers")]

@@ -15,6 +15,8 @@ extends Node
 ## sind im Editor belegt (Starten, Pause, Stopp) und kämen beim eingebetteten
 ## Spiel nicht an.
 ## J klappt die Missionsliste ein und aus (M17).
+## Seit G2, nur im Debug-Build: Einfg schaltet den Freiflug um, Entf die
+## Unverwundbarkeit (DebugKeys, angewandt von DebugPowers an der Figur).
 
 ## Aktion -> Tasten (Position auf der Tastatur, unabhängig vom Layout).
 const KEY_BINDINGS := {
@@ -46,6 +48,8 @@ const KEY_BINDINGS := {
 	"debug_leave_level": [KEY_PAGEDOWN],
 	"debug_quit_game": [KEY_END],
 	"debug_unlock_all": [KEY_HOME],
+	"debug_free_flight": [KEY_INSERT],
+	"debug_invulnerable": [KEY_DELETE],
 }
 
 ## Aktion -> Maustasten; das Mausrad zählt als Taste.

@@ -173,3 +173,10 @@ signal unlocks_changed(unlock_id: StringName, reason: String)
 ## seit M17 die Hinweise oben in der Mitte bringt.
 @warning_ignore("unused_signal")
 signal notice_requested(kind: String, title: String)
+
+## Eine Test-Taste schaltet etwas an einer Spielfigur um (G2), nur im Debug-Build:
+## power "free_flight" (Einfg, Freiflug durch Wände) oder "invulnerable" (Entf,
+## Unverwundbarkeit). Gemeldet von DebugKeys; angewandt vom Baustein DebugPowers
+## an der Figur mit dieser player_id.
+@warning_ignore("unused_signal")
+signal debug_power_requested(player_id: int, power: StringName)

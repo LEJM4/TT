@@ -30,7 +30,7 @@ func _ready() -> void:
 		visible = false
 		return
 	texture = skin.texture
-	offset = Vector2(skin.offset - skin.frame_size / 2)
+	offset = Vector2(skin.offset) - (Vector2(skin.frame_size) / 2.0).floor()
 	var holder := get_parent()
 	_placeholder = holder.get_node_or_null(PLACEHOLDER_NAME) as CanvasItem
 	if _placeholder != null:
