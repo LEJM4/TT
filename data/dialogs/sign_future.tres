@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/sign_post.tres" id="3_speaker"]
+
+[sub_resource type="Resource" id="Resource_title"]
+script = ExtResource("2_line")
+id = &"title"
+text = "Hier entsteht die Zukunft."
+
+[sub_resource type="Resource" id="Resource_text"]
+script = ExtResource("2_line")
+id = &"text"
+text = "Bis dahin: Lerne Unsichtbarkeit und Schnelligkeit und zerschlage die drei Töpfe."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("3_speaker")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_title"), SubResource("Resource_text")])

@@ -19,7 +19,8 @@ extends CharacterBody2D
 ## Inventar und Ausrüstung holt ihr Kind PlayerProgress beim Erscheinen aus dem
 ## Spielstand und schreibt jede Änderung dorthin zurück (M16).
 ## Dash, Fernkampf, Schleichen und Fähigkeiten wirken erst, wenn sie
-## freigeschaltet sind; das fragt sie ihr Kind Unlocks (M19).
+## freigeschaltet sind; das fragt sie ihr Kind Unlocks (M19), seit M21 auch
+## vor jedem Schlag.
 ## Die Zahlen stehen in data/player/: movement.tres, stamina.tres,
 ## health.tres, sword.tres, dash.tres, bow.tres, energy.tres, inventory.tres, interactor.tres und equipment.tres;
 ## die Werte der Fähigkeiten in data/abilities/, die der Geschosse in data/items/.
@@ -44,7 +45,7 @@ extends CharacterBody2D
 ##   TalkFacing    Blick im Gespräch - ohne: Sie behält im Gespräch ihre Blickrichtung (M15).
 ##   Equipment     Ausrüstung   - ohne: Sie kämpft mit ihren Grundwerten (M11).
 ##   PlayerProgress Spielstand  - ohne: Sie beginnt jedes Mal mit dem Startinhalt (M16).
-##   Unlocks       Freischaltungen - ohne: Dash, Fernkampf, Schleichen und alle Fähigkeiten sind frei (M19).
+##   Unlocks       Freischaltungen - ohne: Dash, Nahkampf, Fernkampf, Schleichen und alle Fähigkeiten sind frei (M19, M21).
 ##   DebugPowers   Freiflug, Unverwundbarkeit - nur im Debug-Build; ohne: Einfg und Entf bewirken nichts (G2).
 ##
 ## Stirbt die Figur, bleibt sie stehen und meldet es über den EventBus
@@ -135,6 +136,7 @@ func _physics_process(delta: float) -> void:
 	# Was noch nicht freigeschaltet ist, bleibt ohne Wirkung (M19).
 	if _unlocks != null:
 		wants_dash = wants_dash and _unlocks.can_dash()
+		wants_attack = wants_attack and _unlocks.can_melee()
 		wants_shoot = wants_shoot and _unlocks.can_shoot()
 		wants_sneak = wants_sneak and _unlocks.can_sneak()
 	# Mit Blickziel, etwa dem NPC im Gespräch, blickt die Figur dorthin (M15).

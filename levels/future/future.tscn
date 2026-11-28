@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="2_room"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="3_placeholder_view"]
+[ext_resource type="PackedScene" path="res://world/time_capsule/time_capsule.tscn" id="4_time_capsule"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="5_sign_post"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_future.tres" id="6_sign_future"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="7_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://world/destructible/pot.tscn" id="8_pot"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="9_mission_cue"]
+[ext_resource type="PackedScene" path="res://missions/mission_tracker.tscn" id="10_mission_tracker"]
+[ext_resource type="Resource" path="res://data/missions/future.tres" id="11_future"]
+[ext_resource type="PackedScene" path="res://levels/level_frame/level_frame.tscn" id="12_level_frame"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(384, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(16, 224)
+
+[node name="Future" type="Node2D"]
+script = ExtResource("1_level")
+level_id = "future"
+level_size = Vector2i(384, 256)
+
+[node name="Station" parent="." instance=ExtResource("2_room")]
+room_id = "station"
+title = "Station"
+size = Vector2i(384, 256)
+draw_floor = true
+floor_color = Color(0.16, 0.22, 0.32, 1)
+
+[node name="Walls" type="StaticBody2D" parent="Station"]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Station/Walls"]
+position = Vector2(192, 8)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Station/Walls"]
+position = Vector2(192, 248)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Station/Walls"]
+position = Vector2(8, 128)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Right" type="CollisionShape2D" parent="Station/Walls"]
+position = Vector2(376, 128)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="PlaceholderView" parent="Station/Walls" instance=ExtResource("3_placeholder_view")]
+color = Color(0.4, 0.46, 0.38, 1)
+
+[node name="TimeCapsule" parent="Station" instance=ExtResource("4_time_capsule")]
+position = Vector2(160, 128)
+
+[node name="SignPost" parent="Station" instance=ExtResource("5_sign_post")]
+position = Vector2(104, 80)
+dialog = ExtResource("6_sign_future")
+
+[node name="UnlockInvisibility" parent="Station" instance=ExtResource("7_unlock_pickup")]
+position = Vector2(112, 192)
+unlock_id = &"invisibility"
+
+[node name="UnlockHaste" parent="Station" instance=ExtResource("7_unlock_pickup")]
+position = Vector2(144, 192)
+unlock_id = &"haste"
+
+[node name="PotA" parent="Station" instance=ExtResource("8_pot")]
+position = Vector2(264, 72)
+
+[node name="MissionCue" parent="Station/PotA" instance=ExtResource("9_mission_cue")]
+event = &"future_pot"
+
+[node name="PotB" parent="Station" instance=ExtResource("8_pot")]
+position = Vector2(320, 128)
+
+[node name="MissionCue" parent="Station/PotB" instance=ExtResource("9_mission_cue")]
+event = &"future_pot"
+
+[node name="PotC" parent="Station" instance=ExtResource("8_pot")]
+position = Vector2(264, 184)
+
+[node name="MissionCue" parent="Station/PotC" instance=ExtResource("9_mission_cue")]
+event = &"future_pot"
+
+[node name="MissionTracker" parent="." instance=ExtResource("10_mission_tracker")]
+missions = ExtResource("11_future")
+
+[node name="LevelFrame" parent="." instance=ExtResource("12_level_frame")]

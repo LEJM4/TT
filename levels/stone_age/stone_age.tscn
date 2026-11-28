@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="2_room"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="3_placeholder_view"]
+[ext_resource type="PackedScene" path="res://world/time_capsule/time_capsule.tscn" id="4_time_capsule"]
+[ext_resource type="Resource" path="res://data/dialogs/time_capsule_repaired.tres" id="5_time_capsule_repaired"]
+[ext_resource type="Resource" path="res://data/dialogs/time_capsule_damaged.tres" id="6_time_capsule_damaged"]
+[ext_resource type="PackedScene" path="res://world/deposit/cooling_system.tscn" id="7_cooling_system"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="8_sign_post"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_stone_age.tres" id="9_sign_stone_age"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="10_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://world/harvestable/berry_bush.tscn" id="11_berry_bush"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="12_hitbox"]
+[ext_resource type="PackedScene" path="res://world/harvestable/water_spring.tscn" id="13_water_spring"]
+[ext_resource type="PackedScene" path="res://missions/mission_tracker.tscn" id="14_mission_tracker"]
+[ext_resource type="Resource" path="res://data/missions/stone_age.tres" id="15_stone_age"]
+[ext_resource type="PackedScene" path="res://levels/level_frame/level_frame.tscn" id="16_level_frame"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(16, 256)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_thorns"]
+size = Vector2(24, 256)
+
+[node name="StoneAge" type="Node2D"]
+script = ExtResource("1_level")
+level_id = "stone_age"
+level_size = Vector2i(480, 288)
+
+[node name="Clearing" parent="." instance=ExtResource("2_room")]
+room_id = "clearing"
+title = "Lichtung"
+size = Vector2i(480, 288)
+draw_floor = true
+floor_color = Color(0.678, 0.737, 0.227, 1)
+
+[node name="Walls" type="StaticBody2D" parent="Clearing"]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Clearing/Walls"]
+position = Vector2(240, 8)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Clearing/Walls"]
+position = Vector2(240, 280)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Clearing/Walls"]
+position = Vector2(8, 144)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Right" type="CollisionShape2D" parent="Clearing/Walls"]
+position = Vector2(472, 144)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="PlaceholderView" parent="Clearing/Walls" instance=ExtResource("3_placeholder_view")]
+color = Color(0.4, 0.46, 0.38, 1)
+
+[node name="TimeCapsule" parent="Clearing" instance=ExtResource("4_time_capsule")]
+position = Vector2(88, 150)
+ready_dialog = ExtResource("5_time_capsule_repaired")
+abort_dialog = ExtResource("6_time_capsule_damaged")
+
+[node name="CoolingSystem" parent="Clearing" instance=ExtResource("7_cooling_system")]
+position = Vector2(132, 150)
+
+[node name="SignPost" parent="Clearing" instance=ExtResource("8_sign_post")]
+position = Vector2(148, 104)
+dialog = ExtResource("9_sign_stone_age")
+
+[node name="UnlockDash" parent="Clearing" instance=ExtResource("10_unlock_pickup")]
+position = Vector2(88, 206)
+unlock_id = &"dash"
+
+[node name="BerryBushA" parent="Clearing" instance=ExtResource("11_berry_bush")]
+position = Vector2(184, 56)
+
+[node name="BerryBushB" parent="Clearing" instance=ExtResource("11_berry_bush")]
+position = Vector2(224, 40)
+
+[node name="BerryBushC" parent="Clearing" instance=ExtResource("11_berry_bush")]
+position = Vector2(240, 80)
+
+[node name="Thorns" parent="Clearing" instance=ExtResource("12_hitbox")]
+position = Vector2(304, 144)
+collision_mask = 8
+damage = 10.0
+hit_interval = 0.5
+active_on_start = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Clearing/Thorns"]
+shape = SubResource("RectangleShape2D_thorns")
+
+[node name="PlaceholderView" parent="Clearing/Thorns" instance=ExtResource("3_placeholder_view")]
+color = Color(0.85, 0.12, 0.12, 0.5)
+
+[node name="WaterSpring" parent="Clearing" instance=ExtResource("13_water_spring")]
+position = Vector2(400, 136)
+
+[node name="MissionTracker" parent="." instance=ExtResource("14_mission_tracker")]
+missions = ExtResource("15_stone_age")
+
+[node name="LevelFrame" parent="." instance=ExtResource("16_level_frame")]

@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/debug/debug_keys.gd" id="1_keys"]
+[ext_resource type="Resource" path="res://data/loot/debug_items.tres" id="2_items"]
 
 [node name="DebugKeys" type="Node"]
 script = ExtResource("1_keys")
+test_items = ExtResource("2_items")

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/deposit/deposit.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/items/water.tres" id="2_water"]
+[ext_resource type="Resource" path="res://data/skins/cooling_system.tres" id="3_skin"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="4_mission_cue"]
+
+[node name="CoolingSystem" instance=ExtResource("1_base")]
+item = ExtResource("2_water")
+needed = 1
+
+[node name="PropView" parent="."]
+skin = ExtResource("3_skin")
+
+[node name="MissionCue" parent="." instance=ExtResource("4_mission_cue")]
+event = &"coolant_water"
+source_name = ""
+signal_name = "received"

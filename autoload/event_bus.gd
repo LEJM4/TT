@@ -141,6 +141,12 @@ signal level_leave_requested(player_id: int)
 @warning_ignore("unused_signal")
 signal travel_requested(player_id: int, level_id: String)
 
+## Eine Spielfigur möchte das Zeitreise-Fenster sehen (M21) - am Kristall in der
+## Zeitkapsel. Das Fenster dieser Figur geht auf; gewählt wird dort, gereist über
+## travel_requested. Hört niemand zu, führt der Kristall das Gespräch wie vor M21.
+@warning_ignore("unused_signal")
+signal travel_window_requested(player_id: int)
+
 ## Eine Spielfigur ist in einen anderen Raum gegangen (M18). room_id ist die
 ## Kennung des Raums, bounds seine Fläche in der Welt. Gemeldet vom RoomWatcher;
 ## mit der Kamera-Einstellung ROOM gleitet die Kamera dieser Figur in die Grenzen
@@ -163,7 +169,8 @@ signal room_visited(level_id: String, room_id: String)
 signal unlock_requested(player_id: int, unlock_id: StringName)
 
 ## Die Freischaltungen haben sich geändert (M19): unlock_id ist frei geworden
-## (reason "unlock"), oder alles auf einmal (unlock_id leer, reason "all").
+## (reason "unlock"), oder alles auf einmal (unlock_id leer, reason "all"); seit
+## M21 auch beim Abschluss einer Epoche, leise (reason "epoch").
 ## Gemeldet von GameState; Spielfiguren und HUD fragen dann neu nach.
 @warning_ignore("unused_signal")
 signal unlocks_changed(unlock_id: StringName, reason: String)

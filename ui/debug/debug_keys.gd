@@ -7,14 +7,18 @@ extends Node
 ## Nur im Debug-Build, also nicht im fertigen Spiel:
 ##   F4       Spielstand des offenen Platzes löschen und dort ein neues Spiel im
 ##            Startlevel beginnen (seit M20 gibt es drei Plätze; im fertigen Spiel
-##            löscht nur die Spielstand-Auswahl im Hauptmenü)
+##            löscht nur die Spielstand-Auswahl im Hauptmenü); seit M21 zuerst
+##            mit dem Prolog - Esc überspringt ihn
 ##   Bild auf Level abschließen ohne Nachfrage - derselbe Weg wie "Einsteigen"
 ##            an der Zeitkapsel (level_exit_requested)
 ##   Bild ab  Reise abbrechen ohne Nachfrage - derselbe Weg wie "Abbrechen"
 ##            an der Zeitkapsel (level_leave_requested)
 ##   Ende     Spiel beenden wie mit dem X am Fenster: Der SaveManager speichert
 ##   Pos1     alles freischalten (M19) - GameState.unlock_all(); seit M20b deckt
-##            es auch alle Räume des Levels auf der Karte auf (visit_rooms)
+##            es auch alle Räume des Levels auf der Karte auf (visit_rooms); seit
+##            M21 springen dazu die Test-Gegenstände aus test_items vor die eigene
+##            Figur - Geschosse und Katana, denn ein neues Spiel beginnt mit leeren
+##            Händen. Jedes Drücken legt sie noch einmal hin.
 ##   Einfg    Freiflug an und aus (G2): durch Wände, Blöcke und Gegner
 ##   Entf     Unverwundbarkeit an und aus (G2)
 ##            Beide melden debug_power_requested für player_id; umgeschaltet wird
@@ -29,8 +33,10 @@ extends Node
 ##
 ## Abschalten: Knoten löschen - die Test-Tasten wirken nicht, alles andere läuft.
 
-## Nummer der Spielfigur, für die Bild auf, Bild ab, Einfg und Entf gelten.
+## Nummer der Spielfigur, für die Bild auf, Bild ab, Pos1, Einfg und Entf gelten.
 @export var player_id := 1
+## Test-Gegenstände für Pos1 (M21), etwa data/loot/debug_items.tres. Leer: keine.
+@export var test_items: LootTable
 
 
 func _ready() -> void:
@@ -79,9 +85,29 @@ func _unhandled_input(event: InputEvent) -> void:
 			state.call("unlock_all")
 			# Seit M20b: auch alle Räume auf der Karte.
 			state.call("visit_rooms", state.call("level_id_of", self), _room_ids())
+		_drop_test_items()
 
 
 # Die Kennungen aller Räume im Level (M20b).
+# Pos1 (M21): Die Test-Gegenstände springen vor die eigene Figur - bestellt beim
+# LootSpawner des Levels wie jede Beute.
+func _drop_test_items() -> void:
+	if test_items == null:
+		return
+	var figure := _own_player()
+	if figure == null:
+		return
+	for stack in test_items.roll():
+		EventBus.loot_requested.emit(stack.item, stack.amount, figure.global_position)
+
+
+func _own_player() -> Node2D:
+	for node in get_tree().get_nodes_in_group("players"):
+		if node.get("player_id") == player_id and node is Node2D:
+			return node as Node2D
+	return null
+
+
 func _room_ids() -> PackedStringArray:
 	var ids := PackedStringArray()
 	for node in get_tree().get_nodes_in_group("rooms"):

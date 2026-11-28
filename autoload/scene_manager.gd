@@ -16,18 +16,22 @@ extends Node
 ##                          ist verloren -, dann in die Zeitkapsel; ist noch kein
 ##                          Level abgeschlossen, gibt es sie nicht: Das Level beginnt
 ##                          von vorn
-##   travel_requested       in ein Level reisen, etwa von der Zeitsteuerung aus
+##   travel_requested       in ein Level reisen, etwa aus dem Zeitreise-Fenster; seit
+##                          M21 nur in ein offenes - das sagt GameState.is_level_open()
 ## Levels, Menüs und Test-Tasten rufen direkt: reload_level() nach dem Tod und bei
 ## F2, new_game() bei F4 und für ein neues Spiel aus der Spielstand-Auswahl,
 ## start_game() für einen gewählten Spielstand (M20) - ohne Hauptmenü aus der
 ## Startszene levels/boot/boot.tscn -, go_to_menu() aus dem Pausenmenü (M20).
+## Ein neues Spiel beginnt seit M21 mit dem Prolog, wenn travel.tres einen nennt;
+## am Ende ruft er start_game() - ohne Lauf und ohne Zeitkapsel geht es ins
+## Startlevel, die Steinzeit.
 ## Ob die Figur gerade ankommt - ein neuer Lauf hat mit dieser Szene begonnen -,
 ## sagt is_arrival(); dann landet die Zeitkapsel.
 ## Abschluss, Abbruch und neues Spiel geschehen erst, wenn das Bild schwarz ist:
 ## So ändert sich im alten Level nichts mehr, nachdem der Lauf vorbei ist.
 ## Gespeichert wird vor jeder Reise in ein Level ("Reise") und vor jedem Neuladen
 ## (Anlass wie übergeben); Abschluss und Abbruch speichern über GameState.
-## Debug-Zeile "Ort": wo die Figuren sind, etwa "Zeitkapsel" oder
+## Debug-Zeile "Ort": wo die Figuren sind, etwa "Zeitkapsel", "Prolog" oder
 ## "Testfeld · Ankunft".
 ##
 ## Abschalten: in den Projekteinstellungen unter Autoload den Eintrag SceneManager
@@ -97,6 +101,9 @@ func new_game() -> bool:
 	if info == null:
 		push_warning("SceneManager: Das Startlevel \"%s\" steht nicht in %s." % [travel.start_level, TRAVEL_PATH])
 		return false
+	# Erst der Prolog (M21); er ruft am Ende start_game().
+	if not travel.prologue_scene.is_empty() and ResourceLoader.exists(travel.prologue_scene):
+		return _change(travel.prologue_scene, "", _begin_new_game)
 	return _change(info.scene, "", _begin_new_game)
 
 
@@ -111,6 +118,10 @@ func travel_to_level(level_id: String) -> bool:
 	var state := _game_state()
 	if state != null and state.call("has_run"):
 		push_warning("SceneManager: Gereist wird aus der Zeitkapsel - in %s läuft noch ein Lauf." % state.get("current_level"))
+		return false
+	# Seit M21: nur in ein offenes Level - eine Epoche erst nach der vorigen.
+	if state != null and not state.call("is_level_open", level_id):
+		push_warning("SceneManager: \"%s\" ist noch gesperrt - erst die Epoche davor abschließen." % level_id)
 		return false
 	return _change(info.scene, "", _save_before_travel)
 
@@ -295,6 +306,8 @@ func _report_place(note: String) -> void:
 	var text := ""
 	if travel.is_menu_scene(path):
 		text = "Hauptmenü"
+	elif travel.is_prologue_scene(path):
+		text = "Prolog"
 	elif travel.is_capsule_scene(path):
 		text = travel.capsule_title
 	else:

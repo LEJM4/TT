@@ -3,11 +3,11 @@ extends Node
 ## UnlockGate - sperrt an der Spielfigur, was noch nicht freigeschaltet ist (M19).
 ##
 ## Benutzung: die Szene unlock_gate.tscn als Kind "Unlocks" an die Spielfigur
-## hängen. Die Figur fragt hier vor Dash, Schuss und Schleichen und vor jeder
-## Fähigkeit nach; ist es gesperrt, bewirkt die Taste nichts. Das HUD fragt
-## ebenso und zeigt nur, was frei ist. Welche Freischaltung was braucht:
-## dash_unlock, ranged_unlock und sneak_unlock hier, eine Fähigkeit nennt es
-## selbst (Ability.unlock_id). Die Kennungen stehen in data/unlocks/unlocks.tres.
+## hängen. Die Figur fragt hier vor Dash, Schlag (seit M21), Schuss und
+## Schleichen und vor jeder Fähigkeit nach; ist es gesperrt, bewirkt die Taste
+## nichts. Das HUD fragt ebenso und zeigt nur, was frei ist. Welche Freischaltung
+## was braucht: dash_unlock, melee_unlock, ranged_unlock und sneak_unlock hier,
+## eine Fähigkeit nennt es selbst (Ability.unlock_id). Die Kennungen stehen in data/unlocks/unlocks.tres.
 ## Er entscheidet nichts - was frei ist, weiß GameState. Ändert es sich, sendet
 ## er changed. Ohne GameState ist alles frei, wie vor M19.
 ##
@@ -18,6 +18,8 @@ signal changed
 
 ## Freischaltung, die der Dash braucht. Leer: immer frei.
 @export var dash_unlock: StringName = &"dash"
+## Freischaltung, die der Nahkampf braucht (M21). Leer: immer frei.
+@export var melee_unlock: StringName = &"melee"
 ## Freischaltung, die der Fernkampf braucht. Leer: immer frei.
 @export var ranged_unlock: StringName = &"ranged"
 ## Freischaltung, die das Schleichen braucht. Leer: immer frei.
@@ -43,6 +45,11 @@ func is_unlocked(unlock_id: StringName) -> bool:
 ## Darf die Figur dashen?
 func can_dash() -> bool:
 	return is_unlocked(dash_unlock)
+
+
+## Darf die Figur zuschlagen (M21)?
+func can_melee() -> bool:
+	return is_unlocked(melee_unlock)
 
 
 ## Darf die Figur schießen?

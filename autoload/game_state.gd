@@ -43,6 +43,11 @@ extends Node
 ## mit visit_room() darum, ihn abzulegen; die Karte fragt get_visited_rooms().
 ## Wie alles im Stand behalten Tod und Beenden sie, ein Abbruch verwirft, was im
 ## Lauf dazukam, der Abschluss übernimmt es für die nächste Reise in das Level.
+## Epochen (M21): Die Reihenfolge der Zeitreise steht in EPOCHS_PATH. Offen ist
+## eine Epoche, sobald die vorige abgeschlossen ist - is_level_open() entscheidet
+## das, aus den abgeschlossenen Leveln; im Stand kommt dafür nichts dazu. Der
+## Abschluss einer Epoche schaltet ihre Mechaniken frei, falls das Level sie nicht
+## hergab - leise, ohne Hinweis. Testlevel sind nur im Debug-Build offen.
 ## Spielzeit (M20): play_time zählt die Sekunden im Spiel - nur solange ein Level
 ## oder die Zeitkapsel läuft, nicht im Hauptmenü und nicht, solange das
 ## Pausenmenü die Welt anhält. Sie steht im Spielstand, nicht im Kapsel- oder
@@ -52,10 +57,17 @@ extends Node
 ## Abschalten: in den Projekteinstellungen unter Autoload den Eintrag GameState
 ## entfernen - die Welt läuft wie vor M16 und vergisst alles beim Neustart des Raums.
 
-## Version des Formats; der SaveManager schreibt sie in die Datei.
-const FORMAT_VERSION := 1
+## Version des Formats; der SaveManager schreibt sie in die Datei. Seit M21 die 2:
+## Spielstände mit 1 lädt from_save_data() weiter und hebt sie an.
+const FORMAT_VERSION := 2
+## Freischaltungen, die erst ab einer Version des Formats gesperrt sein können: Wer
+## einen älteren Spielstand lädt, hatte sie damals schon - etwa den Nahkampf,
+## sperrbar seit M21 (Version 2).
+const UNLOCKS_BY_VERSION := {2: ["melee"]}
 ## Werte-Datei mit allen Freischaltungen (M19).
 const UNLOCKS_PATH := "res://data/unlocks/unlocks.tres"
+## Werte-Datei mit den Epochen und dem Freischaltplan (M21).
+const EPOCHS_PATH := "res://data/world/epochs.tres"
 
 ## Portalstand: der Fortschritt, gesichert im Portal, bevor das Level begann.
 var portal := {}
@@ -70,6 +82,8 @@ var play_time := 0.0
 
 var _unlock_settings: UnlockSettings
 var _unlock_settings_loaded := false
+var _epoch_settings: EpochSettings
+var _epoch_settings_loaded := false
 
 
 func _init() -> void:
@@ -141,6 +155,7 @@ func complete_level() -> bool:
 	var finished := _list(level, "completed")
 	if not finished.has(done):
 		finished.append(done)
+	_grant_epoch_unlocks(done)
 	portal = level.duplicate(true)
 	_end_run(done, "complete")
 	EventBus.save_requested.emit("Level abgeschlossen")
@@ -160,6 +175,22 @@ func leave_level() -> bool:
 ## Ist das Level abgeschlossen?
 func is_level_completed(level_id: String) -> bool:
 	return _list(active(), "completed").has(level_id)
+
+
+## Ist das Level offen - lässt es sich bereisen (M21)? Die erste Epoche ist es
+## immer, jede weitere, sobald die vorige abgeschlossen ist. Ein Testlevel aus
+## EPOCHS_PATH ist es nur im Debug-Build, jedes andere Level immer. Ohne die
+## Werte-Datei der Epochen ist alles offen, wie vor M21.
+func is_level_open(level_id: String) -> bool:
+	var settings := _get_epoch_settings()
+	if settings == null or level_id.is_empty():
+		return true
+	if settings.is_test_level(level_id):
+		return OS.is_debug_build()
+	if is_level_completed(level_id):
+		return true
+	var previous := settings.previous_of(level_id)
+	return previous == null or is_level_completed(previous.level_id)
 
 
 ## Setzt den Rückkehrpunkt: Hier erwacht die Figur nach dem Tod und beim nächsten
@@ -276,6 +307,12 @@ func unlock_all() -> int:
 		EventBus.unlocks_changed.emit(&"", "all")
 		EventBus.notice_requested.emit(settings.notice_kind, settings.notice_all)
 	return count
+
+
+## Die Epochen in der Reihenfolge der Reise (M21), aus EPOCHS_PATH - etwa für das
+## Zeitreise-Fenster; null ohne die Datei.
+func get_epochs() -> EpochSettings:
+	return _get_epoch_settings()
 
 
 ## Die Namen der Freischaltungen in der Reihenfolge der Werte-Datei, etwa
@@ -399,7 +436,10 @@ func to_save_data() -> Dictionary:
 ## dann bleibt alles, wie es war.
 func from_save_data(data: Dictionary) -> bool:
 	var version: Variant = data.get("version")
-	if not (version is int or version is float) or int(version) != FORMAT_VERSION:
+	if not (version is int or version is float):
+		return false
+	var saved_version := int(version)
+	if saved_version < 1 or saved_version > FORMAT_VERSION:
 		return false
 	var loaded_portal: Variant = data.get("portal")
 	if not loaded_portal is Dictionary:
@@ -412,6 +452,7 @@ func from_save_data(data: Dictionary) -> bool:
 		level = portal.duplicate(true)
 	if not has_run():
 		level = {}
+	_upgrade(saved_version)
 	respawn = {}
 	# Spielzeit (M20): Spielstände von vorher haben keine, sie beginnen bei 0.
 	var played: Variant = data.get("play_time")
@@ -428,6 +469,39 @@ func from_save_data(data: Dictionary) -> bool:
 
 func _on_unlock_requested(_player_id: int, unlock_id: StringName) -> void:
 	unlock(unlock_id)
+
+
+# Hebt einen Spielstand einer älteren Version an (M21): Was damals nicht sperrbar
+# war, bleibt frei.
+func _upgrade(saved_version: int) -> void:
+	for version in range(saved_version + 1, FORMAT_VERSION + 1):
+		var added: Array = UNLOCKS_BY_VERSION.get(version, [])
+		for stand: Dictionary in [portal, level]:
+			if stand.is_empty():
+				continue
+			var list := _list(stand, "unlocks")
+			for unlock_id: String in added:
+				if not list.has(unlock_id):
+					list.append(unlock_id)
+
+
+# Sicherheitsnetz (M21): Der Abschluss einer Epoche schaltet ihre Mechaniken frei,
+# wenn das Level sie nicht hergab. Leise, ohne Hinweis - die Szene wechselt gleich.
+func _grant_epoch_unlocks(level_id: String) -> void:
+	var settings := _get_epoch_settings()
+	if settings == null:
+		return
+	var epoch := settings.find_by_level(level_id)
+	if epoch == null:
+		return
+	for unlock_id in epoch.unlocks:
+		if unlock_id == &"" or is_unlocked(unlock_id):
+			continue
+		if _find_unlock(unlock_id) == null:
+			push_warning("GameState: Die Epoche \"%s\" nennt \"%s\" - das steht nicht in %s." % [epoch.id, unlock_id, UNLOCKS_PATH])
+			continue
+		_list(level, "unlocks").append(String(unlock_id))
+		EventBus.unlocks_changed.emit(unlock_id, "epoch")
 
 
 # Läuft gerade ein Level oder die Zeitkapsel? Daran erkennt die Spielzeit, dass
@@ -456,6 +530,20 @@ func _get_unlock_settings() -> UnlockSettings:
 			for problem in _unlock_settings.check():
 				push_warning("GameState: %s: %s" % [UNLOCKS_PATH, problem])
 	return _unlock_settings
+
+
+# Liest die Werte-Datei der Epochen beim ersten Bedarf (M21).
+func _get_epoch_settings() -> EpochSettings:
+	if not _epoch_settings_loaded:
+		_epoch_settings_loaded = true
+		if ResourceLoader.exists(EPOCHS_PATH):
+			_epoch_settings = load(EPOCHS_PATH) as EpochSettings
+		if _epoch_settings == null:
+			push_warning("GameState: %s fehlt - jedes Level ist offen." % EPOCHS_PATH)
+		else:
+			for problem in _epoch_settings.check():
+				push_warning("GameState: %s: %s" % [EPOCHS_PATH, problem])
+	return _epoch_settings
 
 
 func _end_run(level_id: String, event: String) -> void:

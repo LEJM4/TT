@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/deposit/deposit.gd" id="1_deposit"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_view"]
+[ext_resource type="PackedScene" path="res://components/prop_view/prop_view.tscn" id="3_prop_view"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="4_interactable"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="5_persistent"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(18, 18)
+
+[node name="Deposit" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_deposit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="PlaceholderView" parent="." instance=ExtResource("2_view")]
+color = Color(0.45, 0.6, 0.75, 1)
+
+[node name="PropView" parent="." instance=ExtResource("3_prop_view")]
+
+[node name="Interactable" parent="." instance=ExtResource("4_interactable")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="NeedHint" type="Sprite2D" parent="."]
+visible = false
+z_index = 100
+position = Vector2(0, -16)
+
+[node name="Persistent" parent="." instance=ExtResource("5_persistent")]
+save_signal = "received"

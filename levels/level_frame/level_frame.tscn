@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://ui/menus/pause_menu/pause_menu.tscn" id="13_pause_menu"]
 [ext_resource type="PackedScene" path="res://world/room/room_explorer.tscn" id="14_room_explorer"]
 [ext_resource type="PackedScene" path="res://ui/menus/map_window/map_window.tscn" id="15_map_window"]
+[ext_resource type="PackedScene" path="res://ui/menus/time_travel/time_travel_window.tscn" id="16_time_travel_window"]
 
 [node name="LevelFrame" type="Node2D"]
 
@@ -47,5 +48,7 @@ hidden_keys = PackedStringArray("Kamera", "Raumzeit", "S1 Tempo", "S1 Ausdauer",
 [node name="DialogWindow" parent="." instance=ExtResource("12_dialog_window")]
 
 [node name="MapWindow" parent="." instance=ExtResource("15_map_window")]
+
+[node name="TimeTravelWindow" parent="." instance=ExtResource("16_time_travel_window")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("13_pause_menu")]

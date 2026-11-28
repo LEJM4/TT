@@ -3,6 +3,36 @@
 [ext_resource type="Script" path="res://levels/travel_settings.gd" id="1_travel"]
 [ext_resource type="Script" path="res://levels/level_info.gd" id="2_info"]
 
+[sub_resource type="Resource" id="Resource_stone_age"]
+script = ExtResource("2_info")
+id = "stone_age"
+title = "Steinzeit"
+scene = "res://levels/stone_age/stone_age.tscn"
+
+[sub_resource type="Resource" id="Resource_antiquity"]
+script = ExtResource("2_info")
+id = "antiquity"
+title = "Antike"
+scene = "res://levels/antiquity/antiquity.tscn"
+
+[sub_resource type="Resource" id="Resource_middle_ages"]
+script = ExtResource("2_info")
+id = "middle_ages"
+title = "Mittelalter"
+scene = "res://levels/middle_ages/middle_ages.tscn"
+
+[sub_resource type="Resource" id="Resource_industrial_age"]
+script = ExtResource("2_info")
+id = "industrial_age"
+title = "Industriezeit"
+scene = "res://levels/industrial_age/industrial_age.tscn"
+
+[sub_resource type="Resource" id="Resource_future"]
+script = ExtResource("2_info")
+id = "future"
+title = "Zukunft"
+scene = "res://levels/future/future.tscn"
+
 [sub_resource type="Resource" id="Resource_test_chamber"]
 script = ExtResource("2_info")
 id = "test_chamber"
@@ -17,9 +47,10 @@ scene = "res://levels/test_field/test_field.tscn"
 
 [resource]
 script = ExtResource("1_travel")
-levels = Array[ExtResource("2_info")]([SubResource("Resource_test_chamber"), SubResource("Resource_test_field")])
-start_level = "test_chamber"
+levels = Array[ExtResource("2_info")]([SubResource("Resource_stone_age"), SubResource("Resource_antiquity"), SubResource("Resource_middle_ages"), SubResource("Resource_industrial_age"), SubResource("Resource_future"), SubResource("Resource_test_chamber"), SubResource("Resource_test_field")])
+start_level = "stone_age"
 capsule_scene = "res://levels/time_capsule/time_capsule.tscn"
 capsule_title = "Zeitkapsel"
 menu_scene = "res://levels/boot/boot.tscn"
+prologue_scene = "res://levels/prologue/prologue.tscn"
 fade_time = 0.25

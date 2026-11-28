@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EpochSettings" format=3]
+
+[ext_resource type="Script" path="res://levels/epoch_settings.gd" id="1_settings"]
+[ext_resource type="Script" path="res://levels/epoch_info.gd" id="2_epoch"]
+
+[sub_resource type="Resource" id="Resource_stone_age"]
+script = ExtResource("2_epoch")
+id = &"stone_age"
+title = "Steinzeit"
+title_after = "der Steinzeit"
+level_id = "stone_age"
+unlocks = Array[StringName]([&"dash"])
+
+[sub_resource type="Resource" id="Resource_antiquity"]
+script = ExtResource("2_epoch")
+id = &"antiquity"
+title = "Antike"
+title_after = "der Antike"
+level_id = "antiquity"
+unlocks = Array[StringName]([&"melee"])
+
+[sub_resource type="Resource" id="Resource_middle_ages"]
+script = ExtResource("2_epoch")
+id = &"middle_ages"
+title = "Mittelalter"
+title_after = "dem Mittelalter"
+level_id = "middle_ages"
+unlocks = Array[StringName]([&"ranged", &"sneak"])
+
+[sub_resource type="Resource" id="Resource_industrial_age"]
+script = ExtResource("2_epoch")
+id = &"industrial_age"
+title = "Industriezeit"
+title_after = "der Industriezeit"
+level_id = "industrial_age"
+unlocks = Array[StringName]([&"stun"])
+
+[sub_resource type="Resource" id="Resource_future"]
+script = ExtResource("2_epoch")
+id = &"future"
+title = "Zukunft"
+title_after = "der Zukunft"
+level_id = "future"
+unlocks = Array[StringName]([&"invisibility", &"haste"])
+
+[resource]
+script = ExtResource("1_settings")
+epochs = Array[ExtResource("2_epoch")]([SubResource("Resource_stone_age"), SubResource("Resource_antiquity"), SubResource("Resource_middle_ages"), SubResource("Resource_industrial_age"), SubResource("Resource_future")])
+test_levels = Array[String](["test_chamber", "test_field"])

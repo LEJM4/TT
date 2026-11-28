@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="MissionList" format=3]
+
+[ext_resource type="Script" path="res://missions/mission_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_mission"]
+[ext_resource type="Script" path="res://missions/mission_objective.gd" id="3_objective"]
+[ext_resource type="Script" path="res://missions/event_objective.gd" id="4_event"]
+[ext_resource type="Script" path="res://missions/item_objective.gd" id="5_item"]
+[ext_resource type="Resource" path="res://data/items/berries.tres" id="6_berries"]
+
+[sub_resource type="Resource" id="Resource_berries_goal"]
+script = ExtResource("5_item")
+item = ExtResource("6_berries")
+take_on_hand_in = false
+text = "Beeren"
+count = 5
+
+[sub_resource type="Resource" id="Resource_berries"]
+script = ExtResource("2_mission")
+id = &"berries"
+title = "Sammle Beeren von den Büschen"
+description = "Die Vorräte sind bei der Landung verloren gegangen. Pflücke Beeren von den Büschen der Lichtung."
+required = true
+starts_with_level = true
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_berries_goal")])
+
+[sub_resource type="Resource" id="Resource_coolant_goal"]
+script = ExtResource("4_event")
+event = &"coolant_water"
+text = "Wasser ins Kühlsystem"
+count = 1
+
+[sub_resource type="Resource" id="Resource_coolant"]
+script = ExtResource("2_mission")
+id = &"coolant"
+title = "Besorge Wasser für das Kühlsystem"
+description = "Das Kühlsystem der Zeitkapsel ist leer. Hol Wasser aus der Quelle hinter den Dornen und füll es neben der Zeitkapsel ein."
+required = true
+starts_with_level = true
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_coolant_goal")])
+
+[resource]
+script = ExtResource("1_list")
+missions = Array[ExtResource("2_mission")]([SubResource("Resource_berries"), SubResource("Resource_coolant")])

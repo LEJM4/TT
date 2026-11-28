@@ -1,7 +1,7 @@
 class_name TravelSettings
 extends Resource
 ## TravelSettings - die Reisedaten: alle Level, das Startlevel, die Zeitkapsel,
-## seit M20 das Hauptmenü, und die Überblendung (M18).
+## seit M20 das Hauptmenü, seit M21 der Prolog, und die Überblendung (M18).
 ##
 ## Die Werte stehen in data/world/travel.tres; der SceneManager lädt die Datei
 ## beim Start über ihren festen Pfad. Ein neues Level kommt als Eintrag in levels
@@ -10,8 +10,12 @@ extends Resource
 
 ## Alle Level, in die gereist werden kann.
 @export var levels: Array[LevelInfo] = []
-## Kennung des Levels, in dem ein neues Spiel beginnt - bis Level 1 die Testkammer.
+## Kennung des Levels, in dem ein neues Spiel beginnt - seit M21 die Steinzeit,
+## davor die Testkammer.
 @export var start_level := "test_chamber"
+## Szene des Prologs (M21): Ein neues Spiel zeigt ihn vor dem Startlevel. Leer:
+## Es geht gleich los.
+@export_file("*.tscn") var prologue_scene := ""
 ## Szene der Zeitkapsel innen, der Lobby.
 @export_file("*.tscn") var capsule_scene := ""
 ## Name der Zeitkapsel für die Debug-Zeile "Ort" und die Spielstand-Auswahl.
@@ -43,6 +47,11 @@ func find_by_scene(scene_path: String) -> LevelInfo:
 ## Ist das die Szene der Zeitkapsel innen?
 func is_capsule_scene(scene_path: String) -> bool:
 	return not capsule_scene.is_empty() and _same_file(capsule_scene, scene_path)
+
+
+## Ist das die Szene des Prologs (M21)?
+func is_prologue_scene(scene_path: String) -> bool:
+	return not prologue_scene.is_empty() and _same_file(prologue_scene, scene_path)
 
 
 ## Ist das die Startszene mit dem Hauptmenü (M20)?

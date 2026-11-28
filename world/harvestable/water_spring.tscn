@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/harvestable/harvestable.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/skins/water_spring.tres" id="2_skin"]
+[ext_resource type="Resource" path="res://data/loot/water_spring.tres" id="3_loot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pond"]
+size = Vector2(38, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pond_reach"]
+size = Vector2(50, 44)
+
+[node name="WaterSpring" instance=ExtResource("1_base")]
+uses = 0
+cooldown = 0.6
+
+[node name="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_pond")
+
+[node name="PlaceholderView" parent="."]
+color = Color(0.3, 0.6, 0.85, 1)
+
+[node name="PropView" parent="."]
+skin = ExtResource("2_skin")
+
+[node name="CollisionShape2D" parent="Interactable"]
+shape = SubResource("RectangleShape2D_pond_reach")
+
+[node name="LootDropper" parent="."]
+position = Vector2(0, 24)
+table = ExtResource("3_loot")

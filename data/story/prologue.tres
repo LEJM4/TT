@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PrologueData" format=3]
+
+[ext_resource type="Script" path="res://levels/prologue/prologue_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+pages = PackedStringArray("Irgendwann, irgendwo: Ein Zeitreisender startet seine Zeitkapsel.", "Doch der Sprung geht schief. Die Kapsel stürzt ab - mitten in die Steinzeit.", "(Platzhalter - den Prolog schreibst du selbst, in data/story/prologue.tres.)")
+hint = "Weiter: E, Leertaste oder Klick   Überspringen: Esc"
+fade_time = 0.6
