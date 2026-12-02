@@ -187,3 +187,28 @@ signal notice_requested(kind: String, title: String)
 ## an der Figur mit dieser player_id.
 @warning_ignore("unused_signal")
 signal debug_power_requested(player_id: int, power: StringName)
+
+## Eine Spielfigur soll an einen anderen Ort im selben Level (A4), etwa durch einen
+## Durchgang in eine Höhle (Passage). target ist der Ort in der Welt. Versetzt wird
+## sie vom PlayerTeleporter des Levels - mit Überblendung, jede Figur für sich.
+@warning_ignore("unused_signal")
+signal teleport_requested(player_id: int, target: Vector2)
+
+## Eine Spielfigur steht jetzt am neuen Ort (A4); gemeldet vom PlayerTeleporter.
+## Ihre Kamera springt mit, statt hinüberzugleiten; seit L1a springt ihr Begleiter mit.
+@warning_ignore("unused_signal")
+signal player_teleported(player_id: int, position: Vector2)
+
+## Etwas möchte, dass sich ein Begleiter anschließt (L1a), etwa die große Eiche,
+## wenn ihr Rätsel gelöst ist. companion_id ist die Kennung aus
+## data/companions/companions.tres, etwa "bear"; position der Ort, an dem er
+## erscheint; player_id die Spielfigur, zu der er zuerst läuft. Ob er sich
+## anschließt, entscheidet GameState; Begleiter gelten für alle Spielfiguren.
+@warning_ignore("unused_signal")
+signal companion_join_requested(player_id: int, companion_id: StringName, position: Vector2)
+
+## Ein Begleiter hat sich angeschlossen (L1a); gemeldet von GameState, nachdem er
+## ihn im Stand abgelegt hat. Der CompanionSpawner des Levels lässt ihn bei
+## position erscheinen; er läuft zur Spielfigur player_id und begrüßt sie.
+@warning_ignore("unused_signal")
+signal companion_joined(player_id: int, companion_id: StringName, position: Vector2)

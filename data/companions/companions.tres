@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CompanionSettings" format=3]
+
+[ext_resource type="Script" path="res://entities/companions/companion_settings.gd" id="1_settings"]
+[ext_resource type="Script" path="res://entities/companions/companion_info.gd" id="2_info"]
+[ext_resource type="PackedScene" path="res://entities/companions/bear.tscn" id="3_bear"]
+
+[sub_resource type="Resource" id="Resource_bear"]
+script = ExtResource("2_info")
+id = &"bear"
+title = "Bär"
+scene = ExtResource("3_bear")
+
+[resource]
+script = ExtResource("1_settings")
+companions = Array[ExtResource("2_info")]([SubResource("Resource_bear")])
+notice_kind = "Neuer Begleiter"

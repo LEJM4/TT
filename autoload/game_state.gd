@@ -23,6 +23,8 @@ extends Node
 ##   rooms      je Level die Räume, die schon betreten wurden (M20b), etwa
 ##              {"test_chamber": ["main", "east"]} - für die Karte; sie gelten
 ##              für alle Spielfiguren
+##   companions die Begleiter, die sich angeschlossen haben (L1a), etwa ["bear"];
+##              sie gelten für alle Spielfiguren
 ## Nicht im Stand:
 ## Gegner, Beute am Boden, Leben und Energie - nach Rasten, Tod und Laden sind
 ## beide voll.
@@ -48,6 +50,12 @@ extends Node
 ## das, aus den abgeschlossenen Leveln; im Stand kommt dafür nichts dazu. Der
 ## Abschluss einer Epoche schaltet ihre Mechaniken frei, falls das Level sie nicht
 ## hergab - leise, ohne Hinweis. Testlevel sind nur im Debug-Build offen.
+## Begleiter (L1a): Wer sich anschließen kann, steht in COMPANIONS_PATH. Wer es
+## getan hat, sagt has_companion(); anschließen tut nur join_companion() - wer
+## einen Begleiter gewinnen will, etwa die große Eiche, bittet darum mit
+## EventBus.companion_join_requested. Wie alles im Stand gilt es im Lauf erst im
+## Levelstand: Tod und Beenden behalten es, ein Abbruch verwirft es, der Abschluss
+## nimmt den Begleiter mit in die Zeitkapsel und in jedes weitere Level.
 ## Spielzeit (M20): play_time zählt die Sekunden im Spiel - nur solange ein Level
 ## oder die Zeitkapsel läuft, nicht im Hauptmenü und nicht, solange das
 ## Pausenmenü die Welt anhält. Sie steht im Spielstand, nicht im Kapsel- oder
@@ -68,6 +76,8 @@ const UNLOCKS_BY_VERSION := {2: ["melee"]}
 const UNLOCKS_PATH := "res://data/unlocks/unlocks.tres"
 ## Werte-Datei mit den Epochen und dem Freischaltplan (M21).
 const EPOCHS_PATH := "res://data/world/epochs.tres"
+## Werte-Datei mit allen Begleitern (L1a).
+const COMPANIONS_PATH := "res://data/companions/companions.tres"
 
 ## Portalstand: der Fortschritt, gesichert im Portal, bevor das Level begann.
 var portal := {}
@@ -84,6 +94,8 @@ var _unlock_settings: UnlockSettings
 var _unlock_settings_loaded := false
 var _epoch_settings: EpochSettings
 var _epoch_settings_loaded := false
+var _companion_settings: CompanionSettings
+var _companion_settings_loaded := false
 
 
 func _init() -> void:
@@ -92,6 +104,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	EventBus.unlock_requested.connect(_on_unlock_requested)
+	EventBus.companion_join_requested.connect(_on_companion_join_requested)
 
 
 func _process(delta: float) -> void:
@@ -309,6 +322,52 @@ func unlock_all() -> int:
 	return count
 
 
+## Hat sich dieser Begleiter angeschlossen (L1a)?
+func has_companion(companion_id: StringName) -> bool:
+	if companion_id == &"":
+		return false
+	return _list(active(), "companions").has(String(companion_id))
+
+
+## Die Begleiter, die sich angeschlossen haben (L1a), in der Reihenfolge, in der
+## sie dazukamen, etwa ["bear"].
+func get_companions() -> PackedStringArray:
+	var result := PackedStringArray()
+	for companion_id: Variant in _list(active(), "companions"):
+		var text := _text(companion_id)
+		if not text.is_empty() and not result.has(text):
+			result.append(text)
+	return result
+
+
+## Ein Begleiter schließt sich an (L1a) und wird gemeldet: companion_joined - er
+## erscheint bei position und läuft zur Figur player_id - und ein Hinweis oben in
+## der Mitte. Gilt im Lauf erst im Levelstand. Liefert false, wenn er schon dabei
+## oder unbekannt ist.
+func join_companion(companion_id: StringName, player_id := 1, position := Vector2.ZERO) -> bool:
+	if companion_id == &"":
+		return false
+	var settings := _get_companion_settings()
+	var info: CompanionInfo = settings.find(companion_id) if settings != null else null
+	if info == null:
+		push_warning("GameState: Den Begleiter \"%s\" gibt es nicht in %s." % [companion_id, COMPANIONS_PATH])
+		return false
+	if has_companion(companion_id):
+		return false
+	_list(active(), "companions").append(String(companion_id))
+	EventBus.companion_joined.emit(player_id, companion_id, position)
+	EventBus.notice_requested.emit(settings.notice_kind, info.title)
+	return true
+
+
+## Der Eintrag eines Begleiters aus COMPANIONS_PATH (L1a); null, wenn es ihn nicht gibt.
+func get_companion_info(companion_id: StringName) -> CompanionInfo:
+	var settings := _get_companion_settings()
+	if settings == null:
+		return null
+	return settings.find(companion_id)
+
+
 ## Die Epochen in der Reihenfolge der Reise (M21), aus EPOCHS_PATH - etwa für das
 ## Zeitreise-Fenster; null ohne die Datei.
 func get_epochs() -> EpochSettings:
@@ -471,6 +530,10 @@ func _on_unlock_requested(_player_id: int, unlock_id: StringName) -> void:
 	unlock(unlock_id)
 
 
+func _on_companion_join_requested(player_id: int, companion_id: StringName, position: Vector2) -> void:
+	join_companion(companion_id, player_id, position)
+
+
 # Hebt einen Spielstand einer älteren Version an (M21): Was damals nicht sperrbar
 # war, bleibt frei.
 func _upgrade(saved_version: int) -> void:
@@ -532,6 +595,20 @@ func _get_unlock_settings() -> UnlockSettings:
 	return _unlock_settings
 
 
+# Liest die Werte-Datei der Begleiter beim ersten Bedarf (L1a).
+func _get_companion_settings() -> CompanionSettings:
+	if not _companion_settings_loaded:
+		_companion_settings_loaded = true
+		if ResourceLoader.exists(COMPANIONS_PATH):
+			_companion_settings = load(COMPANIONS_PATH) as CompanionSettings
+		if _companion_settings == null:
+			push_warning("GameState: %s fehlt - kein Begleiter kann sich anschließen." % COMPANIONS_PATH)
+		else:
+			for problem in _companion_settings.check():
+				push_warning("GameState: %s: %s" % [COMPANIONS_PATH, problem])
+	return _companion_settings
+
+
 # Liest die Werte-Datei der Epochen beim ersten Bedarf (M21).
 func _get_epoch_settings() -> EpochSettings:
 	if not _epoch_settings_loaded:
@@ -555,7 +632,7 @@ func _end_run(level_id: String, event: String) -> void:
 
 
 func _empty_state() -> Dictionary:
-	return {"players": {}, "objects": {}, "missions": {}, "completed": [], "unlocks": [], "rooms": {}}
+	return {"players": {}, "objects": {}, "missions": {}, "completed": [], "unlocks": [], "rooms": {}, "companions": []}
 
 
 # Das Dictionary unter key; legt es an, wenn es fehlt.

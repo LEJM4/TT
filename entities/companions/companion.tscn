@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/companions/companion.gd" id="1_companion"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_view"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="3_talk_action"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 10)
+
+[node name="Companion" type="CharacterBody2D" groups=["companions"]]
+collision_layer = 256
+collision_mask = 129
+motion_mode = 1
+script = ExtResource("1_companion")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="PlaceholderView" parent="." instance=ExtResource("2_view")]
+show_behind_parent = true
+color = Color(0.6, 0.5, 0.35, 1)
+
+[node name="TalkAction" parent="." instance=ExtResource("3_talk_action")]

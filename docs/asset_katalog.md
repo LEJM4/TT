@@ -1,6 +1,6 @@
 # Grafik-Katalog – Ninja Adventure Asset Pack
 
-Stand: 28.11.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16. bis 28.11.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende
+Stand: 02.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 02.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende
 
 - Quelle: https://pixel-boy.itch.io/ninja-adventure-asset-pack – Lizenz CC0
 - Ablage im Projekt: `assets/ninja_adventure/` (alle Pfade unten sind relativ dazu)
@@ -108,6 +108,7 @@ Am 17.11.2026 gemessen und gelesen:
 66 Monster. Blatt mit 64 × 64 = 4 × 4 à 16: Spalten = Blickrichtungen wie bei den Figuren, Zeilen = 4 Laufbilder – geprüft an Slime, am 17.11.2026 auch an BambooYellow; dazu `Faceset.png` mit 38 × 38.
 `BambooYellow` ist eine orange Fassung von `Bamboo` im gleichen Raster; beide füllen das 16er-Bild bis zur Unterkante. Eingebaut mit A1 als Bild der Übungspuppen: `data/skins/bamboo_yellow.tres` und `bamboo.tres`.
 Das Blatt heißt `SpriteSheet.png` oder wie das Monster (`Beast.png`, `Slime.png`, `mushroom.png` …).
+Ausnahme `Bear`, am 02.12.2026 vergrößert angesehen: rotbrauner Bär im Raster 4 × 4 à 16, aber die Spalten stehen in der Reihenfolge unten, links, oben, rechts – `Racoon` und `Slime` halten sich an die übliche. Als Skin bräuchte der Bär eine umgestellte Kopie des Blatts oder eine Erweiterung von `SkinAnimation`. Noch nicht eingebaut: Der Begleiter Bär aus L1a ist ein Platzhalter, bis der Nutzer seine Grafik bringt.
 
 Axolot, AxolotBlue, Bamboo, BambooYellow, Bear, Beast, Beast2, BlueBat, Butterfly, ButterflyBlue, Cyclope, Cyclope2, Dragon, DragonYellow, Eye, Eye2, Fish, FishRed, Flam, Flam2, GoldRacoon, GreenOctopus, Grey Trex, HeartGreen, HeartRed, KappaGreen, KappaRed, LanternGreen, LanternRed, Larva, Larva2, Lizard, Lizard2, Mole, Mole2, Mollusc, Mollusc2, Mouse, MouseBlack, Mushroom, Mushroom2, Octopus, Octopus2, Owl, Owl2, Panda, Racoon, RedOctopus, Reptile, Reptile2, Skull, SkullBlue, Slime, Slime2, Slime3, Slime4, Snake, Snake2, Snake3, Snake4, SpiderRed, SpiderYellow, Spirit, Spirit2, TRex, YellowsBat
 
@@ -225,7 +226,7 @@ Geprüft am 16.11.2026: `Attack/SlashCurved`, `Attack/Cut`, `Smoke/Smoke` und `M
 | `Weapons/<Name>/` | 23 Waffen, je `Sprite.png` und meist `SpriteInHand.png`: Axe, AxeTool, BigSword, Bone, Book, Bow, Bow2, Club, Fishing Rod, Fork, Hammer, Katana, Lance, Lance2, MagicWand, Ninjaku, Pickaxe, Rapier, Sai, Stick, Sword, Sword2, Whip. Am 17.11.2026 vermessen: die `Sprite.png` sind schmal und hochkant, etwa BigSword 7 × 16, Katana 6 × 14, Sword 6 × 17, Ninjaku 7 × 12; Bow liegt quer, 15 × 7. Eingebaut mit M11 als Symbole: Katana, BigSword als Breitschwert, Bow als Bogen |
 | `Projectile/` | Arrow, Bomb, Caltrop, CrateDynamite, Dynamite, Kunai, Shuriken – Symbole fürs Inventar; Arrow, Kunai und Dynamite 16 × 16, Shuriken 15 × 15, geprüft am 17.11.2026. Für Dynamit gibt es kein eigenes Flugbild |
 | `Resource/` | BarCopper, BarGold, BarIron, BarMithril, BarPurple, BarSilver, Branch, feather, GemGreen, GemPurple, GemRed, GemYellow, Grass, Rock, Water – je 16 × 16; Water ist 14 × 14, ein oranger Krug mit blauem Wasser, eingebaut mit M21 als Wasser in `data/items/water.tres`; Branch und Rock eingebaut mit M9 als Ast und Stein, GemRed 15 × 15 mit M11 als Rubin-Anhänger |
-| `Food/` | Beaf, Calamari, Fish, FortuneCookie, Honey, Meat, Noodle, Nut, Nut2, Octopus, Onigiri, Seed1–3, SeedBig1–3, SeedLarge, SeedLargeWhite, Shrimp, Sushi, Sushi2, TeaLeaf, Yakitori. Am 28.11.2026 angesehen: Seed1–3 sind 8 × 8 – runde Früchte orange, weiß, dunkelrot; SeedBig1–3 10 × 13 – dieselben mit grünem Blatt, wie Rüben; Nut und Nut2 15 × 15. Eingebaut mit M21: `SeedBig3.png`, rot mit Blatt, als Beeren in `data/items/berries.tres` |
+| `Food/` | Beaf, Calamari, Fish, FortuneCookie, Honey, Meat, Noodle, Nut, Nut2, Octopus, Onigiri, Seed1–3, SeedBig1–3, SeedLarge, SeedLargeWhite, Shrimp, Sushi, Sushi2, TeaLeaf, Yakitori. Am 28.11.2026 angesehen: Seed1–3 sind 8 × 8 – runde Früchte orange, weiß, dunkelrot; SeedBig1–3 10 × 13 – dieselben mit grünem Blatt, wie Rüben; Nut und Nut2 15 × 15. Eingebaut mit M21: `SeedBig3.png`, rot mit Blatt, als Beeren in `data/items/berries.tres`. `Honey.png` am 02.12.2026 angesehen: 16 × 16, ein bauchiger goldgelber Honigtopf; eingebaut mit L1a als Honig in `data/items/honey.tres` |
 | `Tool/` | Anvil, Axe, Hammer, Hoe, Pickaxe, Shovel, Sickle, WateringCan |
 | `Scroll/` | Scroll, ScrollEmpty, ScrollFire, ScrollIce, ScrollPlant, ScrollRock, ScrollThunder. Am 22.11.2026 vergrößert angesehen: `Scroll.png` ist 14 × 14 – eine eingerollte, hellbraune Rolle, schräg von links unten nach rechts oben; die anderen sind 16 × 16 – eine offene Rolle zwischen zwei Stäben, leer oder mit Feuer, Tropfen, Blatt, Stein oder Blitz. Eingebaut mit M19: `Scroll.png` als Fundstück einer Freischaltung (`world/unlock_pickup/`) |
 | `Object/` | Bag, Book, CrateEmpty, Dice, Gourd, Hourglass, MoneyBag, PanFlute |
@@ -276,7 +277,7 @@ Am 16.11.2026 hat Claude die Blätter vergrößert angesehen, die A1 bis A4 des 
 
 | Prüfung | Stand |
 | --- | --- |
-| Reihenfolge der vier Blickrichtungen bei Figuren und Monstern | erledigt: unten, oben, links, rechts |
+| Reihenfolge der vier Blickrichtungen bei Figuren und Monstern | erledigt: unten, oben, links, rechts – Ausnahme `Actor/Monster/Bear/`: unten, links, oben, rechts (02.12.2026) |
 | Holz-Thema als Fenster | erledigt am 17.11.2026 für M11: Rahmen, Inneres, Zelle und Auswahl als Bild nachgestellt; die Ränder stehen beim Holz-Thema in der Oberfläche |
 | Aufbau der animierten Hauptfigur und der Waffen-Blätter | erledigt für die Figur und `Katana.png`; offen sind die übrigen Waffen und die Lage der Waffe über der Figur |
 | Die beiden Zustände der Truhen | erledigt: zu und offen |
@@ -298,4 +299,5 @@ Am 16.11.2026 hat Claude die Blätter vergrößert angesehen, die A1 bis A4 des 
 | Karte und Missionen (M20b) | erledigt am 25.11.2026: Reiter `tab_*` vermessen – `tab_unselected.png` liegt 1 Pixel tiefer; Kartenfläche und Bildlaufleiste aus `nine_path_bg.png` und `slider_progress.png`; `time_capsule_icon.png` 16 × 16; in Godot mit Bild angesehen |
 | Zeitsteuerung, Staub und Funkeln (M18) | erledigt am 22.11.2026: Kristall (7,3) in `TilesetDungeon.png`, `FX/Smoke/SmokeCircular` 8 à 30 × 14, `FX/Magic/Spark` wie bei den Truhen; in Godot mit Bild angesehen. Das Funkeln an der Zeitkapsel ist seit G2 entfernt |
 | Spielverlauf (M21) | erledigt am 28.11.2026: Beerenbusch (4,14) und abgeerntet (6,14) in `TilesetNature.png`, Teich 48 × 48 bei Pixel (0, 96) in `TilesetWater.png`, Fass leer (4,0) und gefüllt (5,0) und Schild (0,2) in `TilesetElement.png`, `Items/Food/SeedBig3.png` als Beeren, `Items/Resource/Water.png` als Wasser; in Godot unter Xvfb als Bild geprüft – der Teich passt auf den grünen Boden der Steinzeit, die Beeren sind am Busch gut zu sehen |
+| Logik der Steinzeit (L1a) | erledigt am 02.12.2026: `Items/Food/Honey.png` als Honig; `Actor/Monster/Bear/` angesehen, nicht eingebaut – Spalten abweichend, siehe Monster. Bär, Eiche, Bienenstock, Zeichen, Fluss, Furt und See sind Platzhalter, bis der Nutzer seine Grafiken bringt |
 | Töne | nur die Namen bekannt; anhören kann nur der Nutzer |

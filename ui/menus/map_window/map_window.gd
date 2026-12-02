@@ -16,6 +16,10 @@ extends MenuScreen
 ## ganze Fläche (camera_bounds_changed). Oben rechts Level und Raum, etwa
 ## "Testkammer - Halle" - heißt der Raum wie das Level, etwa die Zeitkapsel innen,
 ## nur einmal; den Namen des Levels nennen die Reisedaten.
+## Gebiete (A4): Die Karte zeigt nur die Räume des Gebiets, in dem die eigene Figur
+## ist (Room.map_area) - in einer Höhle nur die Höhle, draußen nur die Oberwelt.
+## Steht die Figur in keinem Raum, gilt das Gebiet, in dem sie zuletzt war.
+## Figuren und Zeitkapseln zeigt sie nur, wenn sie in diesem Gebiet stehen.
 ## Missionen: alle angenommenen Missionen des Levels, wie der MissionTracker sie
 ## meldet (mission_list_changed) - Pflicht zuerst, erfüllte zuletzt und blass, je
 ## Titel, Art und Stand, Beschreibung und Ziele mit Fortschritt wie "Äste 1/2".
@@ -36,6 +40,9 @@ const DONE := "done"
 const TEXT_NO_TRACKER := "Hier gibt es keine Missionen."
 ## Text, wenn noch keine Mission angenommen ist.
 const TEXT_NONE_ACCEPTED := "Noch keine Mission angenommen."
+## So weit dürfen Figuren und Zeitkapseln außerhalb der gezeigten Räume stehen,
+## in Pixeln der Welt, und erscheinen noch auf der Karte (A4).
+const MARKER_MARGIN := 16.0
 
 ## Werte der Karte und der Missionsseite.
 @export var settings: MapSettings
@@ -56,6 +63,8 @@ var _level_bounds := Rect2()
 var _mission_entries: Array = []
 var _has_missions := false
 var _capsules: Array[Vector2] = []
+# Gebiet, dessen Räume die Karte zeigt (A4): das der eigenen Figur, leer das Hauptgebiet.
+var _area := ""
 
 @onready var _map_tab := $Root/Window/Interior/Rows/Top/Tabs/MapTab as Button
 @onready var _missions_tab := $Root/Window/Interior/Rows/Top/Tabs/MissionsTab as Button
@@ -199,9 +208,18 @@ func _refresh_map() -> void:
 	var bounds := Rect2()
 	var has_bounds := false
 	var here := ""
+	var all_rooms: Array[Room] = []
 	for node in get_tree().get_nodes_in_group("rooms"):
 		var room := node as Room
-		if room == null:
+		if room != null:
+			all_rooms.append(room)
+	# Gebiet der Figur (A4): nur dessen Räume - in der Höhle nur die Höhle.
+	for room in all_rooms:
+		if me != null and room.contains(me.global_position):
+			_area = room.map_area
+			break
+	for room in all_rooms:
+		if room.map_area != _area:
 			continue
 		var rect := room.get_bounds()
 		bounds = rect if not has_bounds else bounds.merge(rect)
@@ -220,10 +238,12 @@ func _refresh_map() -> void:
 		# Ein Level ohne Räume: seine ganze Fläche.
 		bounds = _level_bounds
 		rooms.append({"title": level_title, "rect": bounds, "visited": true, "current": true})
+	# Figuren und Zeitkapseln nur in diesem Gebiet (A4).
+	var shown := bounds.grow(MARKER_MARGIN)
 	var markers: Array[Dictionary] = []
 	for node in get_tree().get_nodes_in_group("players"):
 		var body := node as Node2D
-		if body == null:
+		if body == null or (has_bounds and not shown.has_point(body.global_position)):
 			continue
 		var id: Variant = body.get("player_id")
 		var facing: Variant = body.get("facing")
@@ -232,7 +252,11 @@ func _refresh_map() -> void:
 			"position": body.global_position,
 			"facing": facing if facing is Vector2 else Vector2.DOWN,
 		})
-	_map_view.show_map(bounds, rooms, markers, _capsules)
+	var capsules: Array[Vector2] = []
+	for spot in _capsules:
+		if not has_bounds or shown.has_point(spot):
+			capsules.append(spot)
+	_map_view.show_map(bounds, rooms, markers, capsules)
 	var place := level_title if here.is_empty() or here == level_title else "%s - %s" % [level_title, here]
 	if _place.text != place:
 		_place.text = place

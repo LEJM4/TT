@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/great_oak/great_oak.gd" id="1_oak"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_view"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="3_interactable"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="4_talk_action"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="5_condition"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="6_persistent"]
+[ext_resource type="Resource" path="res://data/dialogs/oak_idle.tres" id="7_idle"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trunk"]
+size = Vector2(24, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_front"]
+size = Vector2(14, 16)
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="GreatOak" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_oak")
+idle_dialog = ExtResource("7_idle")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_trunk")
+
+[node name="PlaceholderView" parent="." instance=ExtResource("2_view")]
+color = Color(0.42, 0.29, 0.19, 1)
+
+[node name="Canopy" type="Polygon2D" parent="."]
+z_index = 10
+position = Vector2(0, -40)
+color = Color(0.2, 0.46, 0.2, 0.85)
+polygon = PackedVector2Array(44, 0, 31, 24, 0, 34, -31, 24, -44, 0, -31, -24, 0, -34, 31, -24)
+
+[node name="FrontZone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FrontZone"]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_front")
+
+[node name="Interactable" parent="." instance=ExtResource("3_interactable")]
+position = Vector2(0, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("RectangleShape2D_front")
+
+[node name="TalkAction" parent="." instance=ExtResource("4_talk_action")]
+
+[node name="Condition" parent="." instance=ExtResource("5_condition")]
+mission_id = &"cave_riddle"
+objective = 0
+
+[node name="AppearPoint" type="Marker2D" parent="."]
+position = Vector2(-30, -14)
+
+[node name="LeavesFew" type="CPUParticles2D" parent="."]
+z_index = 11
+position = Vector2(0, -40)
+emitting = false
+amount = 8
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(30, 14)
+direction = Vector2(0, 1)
+spread = 40.0
+gravity = Vector2(0, 50)
+initial_velocity_min = 8.0
+initial_velocity_max = 24.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(0.36, 0.62, 0.26, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="LeavesMany" type="CPUParticles2D" parent="."]
+z_index = 11
+position = Vector2(0, -40)
+emitting = false
+amount = 40
+lifetime = 1.6
+one_shot = true
+explosiveness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(40, 20)
+direction = Vector2(0, 1)
+spread = 50.0
+gravity = Vector2(0, 50)
+initial_velocity_min = 8.0
+initial_velocity_max = 30.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(0.36, 0.62, 0.26, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Persistent" parent="." instance=ExtResource("6_persistent")]
+save_signal = "progress_changed"

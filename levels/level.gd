@@ -16,6 +16,12 @@ extends Node2D
 ## Stirbt eine Figur, lädt es nach death_restart_delay Sekunden über den
 ## SceneManager neu; die Figur erwacht am Rückkehrpunkt.
 ## Die Test-Tasten F2, F4, Bild auf, Bild ab und Ende liegen im LevelFrame (DebugKeys).
+## Zeichnen nach Höhe (A4): Ein Level mit Y-Sort schaltet es an seiner Wurzel und an
+## seinen Räumen an; der LevelFrame sortiert Spielfigur, Beute und Geschosse mit
+## hinein. Wer weiter unten im Bild steht, wird später gezeichnet. Die Ebenen für
+## Kacheln liegen direkt unter der Wurzel - Muster: die Steinzeit mit Ground (-10),
+## Details (-5), Objects und Objects2 (nach Höhe), Overhead (10); die Zeichenebenen
+## erklärt Room. Durchgänge an andere Orte im Level, etwa in eine Höhle: world/passage/.
 ##
 ## Abschalten: Ohne SceneManager lädt es nach dem Tod ohne Überblendung neu.
 

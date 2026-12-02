@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CompanionStats" format=3]
+
+[ext_resource type="Script" path="res://entities/companions/companion_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+walk_speed = 70.0
+run_speed = 125.0
+acceleration = 500.0
+friction = 700.0
+follow_distance = 36.0
+stop_distance = 24.0
+run_distance = 96.0
+warp_distance = 220.0
+stuck_time = 1.5
+greet_distance = 26.0
+greet_timeout = 6.0

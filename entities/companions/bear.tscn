@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/companions/companion.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/companions/bear.tres" id="2_stats"]
+[ext_resource type="Resource" path="res://data/dialogs/bear_greeting.tres" id="3_greeting"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bear"]
+size = Vector2(20, 14)
+
+[node name="Bear" instance=ExtResource("1_base")]
+stats = ExtResource("2_stats")
+greeting = ExtResource("3_greeting")
+title = "Bär"
+
+[node name="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bear")
+
+[node name="PlaceholderView" parent="."]
+color = Color(0.45, 0.28, 0.16, 1)

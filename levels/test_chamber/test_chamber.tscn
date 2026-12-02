@@ -52,6 +52,15 @@
 [ext_resource type="PackedScene" path="res://ui/menus/pause_menu/pause_menu.tscn" id="51_pause_menu"]
 [ext_resource type="PackedScene" path="res://world/room/room_explorer.tscn" id="52_room_explorer"]
 [ext_resource type="PackedScene" path="res://ui/menus/map_window/map_window.tscn" id="53_map_window"]
+[ext_resource type="PackedScene" path="res://world/passage/passage.tscn" id="54_passage"]
+[ext_resource type="PackedScene" path="res://entities/player/player_teleporter.tscn" id="55_teleporter"]
+[ext_resource type="PackedScene" path="res://entities/companions/companion_spawner.tscn" id="56_companion_spawner"]
+[ext_resource type="PackedScene" path="res://world/great_oak/great_oak.tscn" id="57_great_oak"]
+[ext_resource type="PackedScene" path="res://world/harvestable/beehive.tscn" id="58_beehive"]
+[ext_resource type="PackedScene" path="res://world/cave_sign/cave_sign.tscn" id="59_cave_sign"]
+[ext_resource type="Resource" path="res://data/dialogs/cave_sign_1.tres" id="60_cave_sign_dialog"]
+[ext_resource type="PackedScene" path="res://world/mission_area/mission_area.tscn" id="61_mission_area"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="62_mission_condition"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(960, 16)
@@ -119,19 +128,29 @@ size = Vector2(320, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_east_side"]
 size = Vector2(16, 160)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_passage"]
+size = Vector2(32, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_arrival"]
+radius = 56.0
+
 [node name="TestChamber" type="Node2D" unique_id=242313944]
+y_sort_enabled = true
 script = ExtResource("1_chamber")
 room_size = Vector2i(960, 544)
 view = ExtResource("34_view")
 
 [node name="Rooms" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="MainRoom" parent="Rooms" instance=ExtResource("47_room")]
+y_sort_enabled = true
 room_id = "main"
 title = "Halle"
 size = Vector2i(960, 544)
 
 [node name="EastRoom" parent="Rooms" instance=ExtResource("47_room")]
+y_sort_enabled = true
 position = Vector2(960, 176)
 room_id = "east"
 title = "Ostraum"
@@ -177,6 +196,64 @@ unlock_id = &"stun"
 [node name="UnlockInvisibility" parent="Rooms/EastRoom" instance=ExtResource("50_unlock_pickup")]
 position = Vector2(200, 144)
 unlock_id = &"invisibility"
+
+[node name="CaveEntrance" parent="Rooms/EastRoom" instance=ExtResource("54_passage")]
+position = Vector2(280, 24)
+target = NodePath("../../TestCave/CaveExit")
+arrival_offset = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/EastRoom/CaveEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="GreatOak" parent="Rooms/EastRoom" instance=ExtResource("57_great_oak")]
+position = Vector2(64, 56)
+
+[node name="Beehive" parent="Rooms/EastRoom" instance=ExtResource("58_beehive")]
+position = Vector2(184, 80)
+
+[node name="TestCave" parent="Rooms" instance=ExtResource("47_room")]
+y_sort_enabled = true
+position = Vector2(960, 1024)
+room_id = "test_cave"
+title = "Testhöhle"
+map_area = "cave"
+size = Vector2i(320, 192)
+draw_floor = true
+floor_color = Color(0.16, 0.13, 0.12, 1)
+
+[node name="CaveWalls" type="StaticBody2D" parent="Rooms/TestCave"]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Rooms/TestCave/CaveWalls"]
+position = Vector2(160, 8)
+shape = SubResource("RectangleShape2D_east_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Rooms/TestCave/CaveWalls"]
+position = Vector2(160, 184)
+shape = SubResource("RectangleShape2D_east_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Rooms/TestCave/CaveWalls"]
+position = Vector2(8, 96)
+shape = SubResource("RectangleShape2D_east_side")
+
+[node name="Right" type="CollisionShape2D" parent="Rooms/TestCave/CaveWalls"]
+position = Vector2(312, 96)
+shape = SubResource("RectangleShape2D_east_side")
+
+[node name="PlaceholderView" parent="Rooms/TestCave/CaveWalls" instance=ExtResource("2_view")]
+color = Color(0.3, 0.26, 0.24, 1)
+
+[node name="CaveExit" parent="Rooms/TestCave" instance=ExtResource("54_passage")]
+position = Vector2(160, 168)
+target = NodePath("../../EastRoom/CaveEntrance")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/TestCave/CaveExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="TestSign" parent="Rooms/TestCave" instance=ExtResource("59_cave_sign")]
+position = Vector2(64, 14)
+dialog = ExtResource("60_cave_sign_dialog")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=547463599]
 collision_mask = 0
@@ -253,6 +330,19 @@ color = Color(0.62, 0.5, 0.36, 1)
 [node name="TimeCapsule" parent="." instance=ExtResource("46_time_capsule")]
 position = Vector2(240, 152)
 
+[node name="CapsuleArrival" parent="." instance=ExtResource("61_mission_area")]
+position = Vector2(240, 142)
+collision_mask = 256
+event = &"companion_at_capsule"
+group = &"companions"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CapsuleArrival"]
+shape = SubResource("CircleShape2D_arrival")
+
+[node name="Condition" parent="CapsuleArrival" instance=ExtResource("62_mission_condition")]
+mission_id = &"cave_riddle"
+objective = 1
+
 [node name="DummyA" parent="." instance=ExtResource("6_dummy")]
 position = Vector2(440, 72)
 
@@ -279,6 +369,7 @@ paused_node = NodePath("../PatrolMover")
 position = Vector2(240, 240)
 
 [node name="DamageStrip" parent="." instance=ExtResource("9_hitbox")]
+z_index = -5
 position = Vector2(528, 120)
 collision_mask = 8
 hit_interval = 0.5
@@ -294,6 +385,7 @@ color = Color(0.9, 0.2, 0.2, 0.35)
 paused_node = NodePath("..")
 
 [node name="InteractionCorner" type="Node2D" parent="."]
+y_sort_enabled = true
 position = Vector2(752, 448)
 
 [node name="RoomWalls" type="StaticBody2D" parent="InteractionCorner"]
@@ -364,6 +456,7 @@ position = Vector2(40, 56)
 item = ExtResource("26_gold_key")
 
 [node name="DestructibleField" type="Node2D" parent="."]
+y_sort_enabled = true
 position = Vector2(72, 328)
 
 [node name="PotA" parent="DestructibleField" instance=ExtResource("18_pot")]
@@ -398,6 +491,7 @@ source_name = ""
 signal_name = "opened"
 
 [node name="StartItems" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="Broadsword" parent="StartItems" instance=ExtResource("25_pickup")]
 position = Vector2(120, 176)
@@ -445,11 +539,16 @@ position = Vector2(232, 420)
 missions = ExtResource("41_missions")
 
 [node name="LootSpawner" parent="." instance=ExtResource("22_loot_spawner")]
+y_sort_enabled = true
 
 [node name="PlayerSpawner" parent="." unique_id=970808961 instance=ExtResource("4_spawner")]
+y_sort_enabled = true
 position = Vector2(240, 136)
 
+[node name="CompanionSpawner" parent="." instance=ExtResource("56_companion_spawner")]
+
 [node name="ProjectileSpawner" parent="." instance=ExtResource("11_projectiles")]
+y_sort_enabled = true
 
 [node name="PlayerCamera" parent="." instance=ExtResource("5_camera")]
 position = Vector2(240, 135)
@@ -457,6 +556,8 @@ position = Vector2(240, 135)
 [node name="RoomWatcher" parent="." instance=ExtResource("48_room_watcher")]
 
 [node name="RoomExplorer" parent="." instance=ExtResource("52_room_explorer")]
+
+[node name="PlayerTeleporter" parent="." instance=ExtResource("55_teleporter")]
 
 [node name="DebugKeys" parent="." instance=ExtResource("49_debug_keys")]
 

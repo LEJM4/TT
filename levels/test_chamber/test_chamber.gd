@@ -5,7 +5,10 @@ extends Node2D
 ##   Rooms           die Räume der Kammer (M18): MainRoom, die Halle - ihren Boden malt
 ##                   dieses Skript -, und EastRoom, der Ostraum hinter dem Durchgang in
 ##                   der rechten Wand, mit eigenem Boden, eigenen Wänden, einem Topf und
-##                   einer kleinen Truhe; die Kamera bleibt im Raum der Figur
+##                   einer kleinen Truhe; die Kamera bleibt im Raum der Figur. Seit A4
+##                   oben rechts im Ostraum der Durchgang CaveEntrance in die Testhöhle
+##                   TestCave weit unterhalb der Kammer - Gebiet "cave" auf der Karte -,
+##                   zurück über ihren Durchgang CaveExit
 ##   Walls, Blocks   feste Körper auf der Ebene "world"; ihre Flächen malt PlaceholderView.
 ##                   Die rechte Wand hat seit M18 einen Durchgang zum Ostraum (y 256 bis 288)
 ##   TimeCapsule     die Zeitkapsel links vom Jäger (M18): Landepunkt - davor erscheint
@@ -56,6 +59,7 @@ extends Node2D
 ##                   data/world/view.tres (M13)
 ##   RoomWatcher     merkt, in welchem Raum die Figur ist (M18)
 ##   RoomExplorer    legt betretene Räume für die Karte in GameState ab (M20b)
+##   PlayerTeleporter  versetzt die Figur durch die Durchgänge, mit Überblendung (A4)
 ##   DebugKeys       Test-Tasten F2, F4, Bild auf, Bild ab, Ende und die Debug-Zeile
 ##                   "Spielstand" (M18; vorher in diesem Skript)
 ##   Crosshair       Fadenkreuz am Mauszeiger (M4)
@@ -80,6 +84,12 @@ extends Node2D
 ## Boden ist weg. F2 macht dasselbe ohne Tod (DebugKeys).
 ## Zoom ausprobieren: Aktion "debug_cycle_zoom" (F3) schaltet 1 bis 4 durch (M13);
 ## Kamera und Gegner folgen sofort, die Datei view.tres bleibt, wie sie ist.
+##
+## Zeichnen nach Höhe (A4): Die Kammer und ihre Gruppen - Rooms, InteractionCorner,
+## DestructibleField, StartItems, die Spawner - haben Y-Sort an. Wer weiter unten
+## im Bild steht, wird später gezeichnet: Die Figur läuft hinter der Krone des Baums
+## vorbei. Boden, Raster und Kreuze liegen ganz unten (Room.FLOOR_Z_INDEX), Druckplatten,
+## Schadensfeld und Schadensstreifen flach darauf (-5).
 ##
 ## Spielstand (M16): Beim Betreten meldet sich die Kammer bei GameState als Level
 ## level_id - ein laufender Lauf geht weiter, sonst beginnt einer. Abschluss und
@@ -110,6 +120,8 @@ extends Node2D
 
 var _room_time := 0.0
 var _restarting := false
+# Malt Boden, Raster und Kreuze auf der Zeichenebene des Bodens (A4).
+var _floor_view: Node2D
 
 
 func _enter_tree() -> void:
@@ -125,6 +137,11 @@ func _ready() -> void:
 	EventBus.camera_bounds_changed.emit(Room.merge_bounds(get_tree(), Rect2(global_position, Vector2(room_size))))
 	EventBus.player_died.connect(_on_player_died)
 	_report_zoom()
+	_floor_view = Node2D.new()
+	_floor_view.name = "FloorView"
+	_floor_view.z_index = Room.FLOOR_Z_INDEX
+	_floor_view.draw.connect(_draw_floor)
+	add_child(_floor_view, false, Node.INTERNAL_MODE_FRONT)
 
 
 func _process(delta: float) -> void:
@@ -137,21 +154,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		_cycle_zoom()
 
 
-func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, Vector2(room_size)), floor_color)
+# Boden, Raster und Kreuze - seit A4 auf eigener Zeichenebene ganz unten, damit
+# Druckplatten und Schadensfelder (-5) darauf liegen und die Welt nach Höhe sortiert ist.
+func _draw_floor() -> void:
+	_floor_view.draw_rect(Rect2(Vector2.ZERO, Vector2(room_size)), floor_color)
 	if show_grid and cell_size > 0:
 		for x in range(0, room_size.x, cell_size):
-			draw_rect(Rect2(x, 0, 1, room_size.y), grid_color)
+			_floor_view.draw_rect(Rect2(x, 0, 1, room_size.y), grid_color)
 		for y in range(0, room_size.y, cell_size):
-			draw_rect(Rect2(0, y, room_size.x, 1), grid_color)
+			_floor_view.draw_rect(Rect2(0, y, room_size.x, 1), grid_color)
 	# Kreuze an den Startpunkten - seit M18 die der Zeitkapsel.
 	for node in get_tree().get_nodes_in_group("player_spawn"):
 		var marker := node as Node2D
 		if marker == null:
 			continue
 		var center := to_local(marker.global_position)
-		draw_rect(Rect2(center.x - 3.0, center.y, 7.0, 1.0), spawn_color)
-		draw_rect(Rect2(center.x, center.y - 3.0, 1.0, 7.0), spawn_color)
+		_floor_view.draw_rect(Rect2(center.x - 3.0, center.y, 7.0, 1.0), spawn_color)
+		_floor_view.draw_rect(Rect2(center.x, center.y - 3.0, 1.0, 7.0), spawn_color)
 
 
 func _on_player_died(_player_id: int) -> void:

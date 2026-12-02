@@ -12,10 +12,26 @@
 [ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="10_unlock_pickup"]
 [ext_resource type="PackedScene" path="res://world/harvestable/berry_bush.tscn" id="11_berry_bush"]
 [ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="12_hitbox"]
-[ext_resource type="PackedScene" path="res://world/harvestable/water_spring.tscn" id="13_water_spring"]
+[ext_resource type="PackedScene" path="res://world/harvestable/water_source.tscn" id="13_water_source"]
 [ext_resource type="PackedScene" path="res://missions/mission_tracker.tscn" id="14_mission_tracker"]
 [ext_resource type="Resource" path="res://data/missions/stone_age.tres" id="15_stone_age"]
 [ext_resource type="PackedScene" path="res://levels/level_frame/level_frame.tscn" id="16_level_frame"]
+[ext_resource type="TileSet" path="res://data/tiles/stone_age.tres" id="17_tiles"]
+[ext_resource type="PackedScene" path="res://world/passage/passage.tscn" id="18_passage"]
+[ext_resource type="PackedScene" path="res://world/great_oak/great_oak.tscn" id="19_great_oak"]
+[ext_resource type="PackedScene" path="res://world/harvestable/beehive.tscn" id="20_beehive"]
+[ext_resource type="PackedScene" path="res://world/cave_sign/cave_sign.tscn" id="21_cave_sign"]
+[ext_resource type="Resource" path="res://data/dialogs/cave_sign_1.tres" id="22_cave_sign_1"]
+[ext_resource type="Resource" path="res://data/dialogs/cave_sign_2.tres" id="23_cave_sign_2"]
+[ext_resource type="Resource" path="res://data/dialogs/cave_sign_3.tres" id="24_cave_sign_3"]
+[ext_resource type="PackedScene" path="res://world/mission_area/mission_area.tscn" id="25_mission_area"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="26_mission_condition"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outer_horizontal"]
+size = Vector2(960, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outer_vertical"]
+size = Vector2(16, 960)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
 size = Vector2(480, 16)
@@ -24,17 +40,47 @@ size = Vector2(480, 16)
 size = Vector2(16, 256)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_thorns"]
-size = Vector2(24, 256)
+size = Vector2(112, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_passage"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cave_rock"]
+size = Vector2(80, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lake"]
+radius = 136.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_arrival"]
+radius = 56.0
 
 [node name="StoneAge" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_level")
 level_id = "stone_age"
-level_size = Vector2i(480, 288)
+level_size = Vector2i(960, 960)
+
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("17_tiles")
+
+[node name="Details" type="TileMapLayer" parent="."]
+z_index = -5
+tile_set = ExtResource("17_tiles")
+
+[node name="Objects" type="TileMapLayer" parent="."]
+y_sort_enabled = true
+tile_set = ExtResource("17_tiles")
+
+[node name="Objects2" type="TileMapLayer" parent="."]
+y_sort_enabled = true
+tile_set = ExtResource("17_tiles")
 
 [node name="Clearing" parent="." instance=ExtResource("2_room")]
+y_sort_enabled = true
 room_id = "clearing"
 title = "Lichtung"
-size = Vector2i(480, 288)
+size = Vector2i(960, 960)
 draw_floor = true
 floor_color = Color(0.678, 0.737, 0.227, 1)
 
@@ -42,51 +88,110 @@ floor_color = Color(0.678, 0.737, 0.227, 1)
 collision_mask = 0
 
 [node name="Top" type="CollisionShape2D" parent="Clearing/Walls"]
-position = Vector2(240, 8)
-shape = SubResource("RectangleShape2D_horizontal")
+position = Vector2(480, 8)
+shape = SubResource("RectangleShape2D_outer_horizontal")
 
 [node name="Bottom" type="CollisionShape2D" parent="Clearing/Walls"]
-position = Vector2(240, 280)
-shape = SubResource("RectangleShape2D_horizontal")
+position = Vector2(480, 952)
+shape = SubResource("RectangleShape2D_outer_horizontal")
 
 [node name="Left" type="CollisionShape2D" parent="Clearing/Walls"]
-position = Vector2(8, 144)
-shape = SubResource("RectangleShape2D_vertical")
+position = Vector2(8, 480)
+shape = SubResource("RectangleShape2D_outer_vertical")
 
 [node name="Right" type="CollisionShape2D" parent="Clearing/Walls"]
-position = Vector2(472, 144)
-shape = SubResource("RectangleShape2D_vertical")
+position = Vector2(952, 480)
+shape = SubResource("RectangleShape2D_outer_vertical")
 
 [node name="PlaceholderView" parent="Clearing/Walls" instance=ExtResource("3_placeholder_view")]
 color = Color(0.4, 0.46, 0.38, 1)
 
+[node name="Water" type="Node2D" parent="Clearing"]
+z_index = -5
+
+[node name="River" type="StaticBody2D" parent="Clearing/Water"]
+collision_layer = 128
+collision_mask = 0
+
+[node name="Upstream" type="CollisionPolygon2D" parent="Clearing/Water/River"]
+polygon = PackedVector2Array(448, 0, 512, 0, 712, 200, 680, 232)
+
+[node name="Downstream" type="CollisionPolygon2D" parent="Clearing/Water/River"]
+polygon = PackedVector2Array(712, 264, 744, 232, 960, 448, 960, 512)
+
+[node name="UpstreamView" type="Polygon2D" parent="Clearing/Water/River"]
+color = Color(0.27, 0.52, 0.86, 1)
+polygon = PackedVector2Array(448, 0, 512, 0, 712, 200, 680, 232)
+
+[node name="DownstreamView" type="Polygon2D" parent="Clearing/Water/River"]
+color = Color(0.27, 0.52, 0.86, 1)
+polygon = PackedVector2Array(712, 264, 744, 232, 960, 448, 960, 512)
+
+[node name="Ford" type="Node2D" parent="Clearing/Water"]
+
+[node name="Shallows" type="Polygon2D" parent="Clearing/Water/Ford"]
+color = Color(0.56, 0.72, 0.84, 1)
+polygon = PackedVector2Array(680, 232, 712, 200, 744, 232, 712, 264)
+
+[node name="StoneA" type="Polygon2D" parent="Clearing/Water/Ford"]
+color = Color(0.55, 0.55, 0.52, 1)
+polygon = PackedVector2Array(694, 230, 700, 230, 700, 236, 694, 236)
+
+[node name="StoneB" type="Polygon2D" parent="Clearing/Water/Ford"]
+color = Color(0.55, 0.55, 0.52, 1)
+polygon = PackedVector2Array(708, 218, 715, 218, 715, 224, 708, 224)
+
+[node name="StoneC" type="Polygon2D" parent="Clearing/Water/Ford"]
+color = Color(0.55, 0.55, 0.52, 1)
+polygon = PackedVector2Array(724, 230, 730, 230, 730, 237, 724, 237)
+
+[node name="StoneD" type="Polygon2D" parent="Clearing/Water/Ford"]
+color = Color(0.55, 0.55, 0.52, 1)
+polygon = PackedVector2Array(709, 242, 716, 242, 716, 248, 709, 248)
+
+[node name="Lake" type="StaticBody2D" parent="Clearing/Water"]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Clearing/Water/Lake"]
+position = Vector2(800, 800)
+shape = SubResource("CircleShape2D_lake")
+
+[node name="PlaceholderView" parent="Clearing/Water/Lake" instance=ExtResource("3_placeholder_view")]
+color = Color(0.27, 0.52, 0.86, 1)
+
 [node name="TimeCapsule" parent="Clearing" instance=ExtResource("4_time_capsule")]
-position = Vector2(88, 150)
+position = Vector2(480, 480)
 ready_dialog = ExtResource("5_time_capsule_repaired")
 abort_dialog = ExtResource("6_time_capsule_damaged")
 
+[node name="CapsuleArrival" parent="Clearing" instance=ExtResource("25_mission_area")]
+position = Vector2(480, 470)
+collision_mask = 256
+event = &"companion_at_capsule"
+group = &"companions"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Clearing/CapsuleArrival"]
+shape = SubResource("CircleShape2D_arrival")
+
+[node name="Condition" parent="Clearing/CapsuleArrival" instance=ExtResource("26_mission_condition")]
+mission_id = &"cave_riddle"
+objective = 1
+
 [node name="CoolingSystem" parent="Clearing" instance=ExtResource("7_cooling_system")]
-position = Vector2(132, 150)
+position = Vector2(524, 480)
 
 [node name="SignPost" parent="Clearing" instance=ExtResource("8_sign_post")]
-position = Vector2(148, 104)
+position = Vector2(540, 434)
 dialog = ExtResource("9_sign_stone_age")
 
 [node name="UnlockDash" parent="Clearing" instance=ExtResource("10_unlock_pickup")]
-position = Vector2(88, 206)
+position = Vector2(480, 536)
 unlock_id = &"dash"
 
-[node name="BerryBushA" parent="Clearing" instance=ExtResource("11_berry_bush")]
-position = Vector2(184, 56)
-
-[node name="BerryBushB" parent="Clearing" instance=ExtResource("11_berry_bush")]
-position = Vector2(224, 40)
-
-[node name="BerryBushC" parent="Clearing" instance=ExtResource("11_berry_bush")]
-position = Vector2(240, 80)
-
 [node name="Thorns" parent="Clearing" instance=ExtResource("12_hitbox")]
-position = Vector2(304, 144)
+z_index = -5
+position = Vector2(480, 600)
 collision_mask = 8
 damage = 10.0
 hit_interval = 0.5
@@ -98,8 +203,128 @@ shape = SubResource("RectangleShape2D_thorns")
 [node name="PlaceholderView" parent="Clearing/Thorns" instance=ExtResource("3_placeholder_view")]
 color = Color(0.85, 0.12, 0.12, 0.5)
 
-[node name="WaterSpring" parent="Clearing" instance=ExtResource("13_water_spring")]
-position = Vector2(400, 136)
+[node name="BerryBushA" parent="Clearing" instance=ExtResource("11_berry_bush")]
+position = Vector2(360, 330)
+
+[node name="BerryBushB" parent="Clearing" instance=ExtResource("11_berry_bush")]
+position = Vector2(408, 300)
+
+[node name="BerryBushC" parent="Clearing" instance=ExtResource("11_berry_bush")]
+position = Vector2(300, 560)
+
+[node name="BerryBushD" parent="Clearing" instance=ExtResource("11_berry_bush")]
+position = Vector2(264, 604)
+
+[node name="Beehive" parent="Clearing" instance=ExtResource("20_beehive")]
+position = Vector2(344, 760)
+
+[node name="GreatOak" parent="Clearing" instance=ExtResource("19_great_oak")]
+position = Vector2(176, 200)
+
+[node name="Mushrooms" type="Node2D" parent="Clearing"]
+z_index = -5
+position = Vector2(176, 200)
+
+[node name="CapA" type="Polygon2D" parent="Clearing/Mushrooms"]
+color = Color(0.84, 0.2, 0.16, 1)
+polygon = PackedVector2Array(-26, 6, -21, 6, -21, 10, -26, 10)
+
+[node name="CapB" type="Polygon2D" parent="Clearing/Mushrooms"]
+color = Color(0.84, 0.2, 0.16, 1)
+polygon = PackedVector2Array(-18, 12, -13, 12, -13, 16, -18, 16)
+
+[node name="CapC" type="Polygon2D" parent="Clearing/Mushrooms"]
+color = Color(0.84, 0.2, 0.16, 1)
+polygon = PackedVector2Array(16, 8, 21, 8, 21, 12, 16, 12)
+
+[node name="CapD" type="Polygon2D" parent="Clearing/Mushrooms"]
+color = Color(0.84, 0.2, 0.16, 1)
+polygon = PackedVector2Array(23, 14, 28, 14, 28, 18, 23, 18)
+
+[node name="RiverWaterA" parent="Clearing" instance=ExtResource("13_water_source")]
+position = Vector2(596, 150)
+
+[node name="RiverWaterB" parent="Clearing" instance=ExtResource("13_water_source")]
+position = Vector2(840, 394)
+
+[node name="LakeWaterA" parent="Clearing" instance=ExtResource("13_water_source")]
+position = Vector2(704, 704)
+
+[node name="LakeWaterB" parent="Clearing" instance=ExtResource("13_water_source")]
+position = Vector2(664, 800)
+
+[node name="CaveRock" type="StaticBody2D" parent="Clearing"]
+position = Vector2(144, 800)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Clearing/CaveRock"]
+shape = SubResource("RectangleShape2D_cave_rock")
+
+[node name="PlaceholderView" parent="Clearing/CaveRock" instance=ExtResource("3_placeholder_view")]
+color = Color(0.36, 0.33, 0.3, 1)
+
+[node name="CaveEntrance" parent="Clearing" instance=ExtResource("18_passage")]
+position = Vector2(144, 828)
+target = NodePath("../../Cave/CaveExit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Clearing/CaveEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="Cave" parent="." instance=ExtResource("2_room")]
+y_sort_enabled = true
+position = Vector2(0, 2048)
+room_id = "cave"
+title = "Höhle"
+map_area = "cave"
+size = Vector2i(480, 288)
+draw_floor = true
+floor_color = Color(0.2, 0.17, 0.15, 1)
+
+[node name="Walls" type="StaticBody2D" parent="Cave"]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Cave/Walls"]
+position = Vector2(240, 8)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Cave/Walls"]
+position = Vector2(240, 280)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Cave/Walls"]
+position = Vector2(8, 144)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Right" type="CollisionShape2D" parent="Cave/Walls"]
+position = Vector2(472, 144)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="PlaceholderView" parent="Cave/Walls" instance=ExtResource("3_placeholder_view")]
+color = Color(0.33, 0.29, 0.26, 1)
+
+[node name="CaveSign1" parent="Cave" instance=ExtResource("21_cave_sign")]
+position = Vector2(120, 14)
+dialog = ExtResource("22_cave_sign_1")
+
+[node name="CaveSign2" parent="Cave" instance=ExtResource("21_cave_sign")]
+position = Vector2(240, 14)
+dialog = ExtResource("23_cave_sign_2")
+
+[node name="CaveSign3" parent="Cave" instance=ExtResource("21_cave_sign")]
+position = Vector2(360, 14)
+dialog = ExtResource("24_cave_sign_3")
+
+[node name="CaveExit" parent="Cave" instance=ExtResource("18_passage")]
+position = Vector2(240, 264)
+target = NodePath("../../Clearing/CaveEntrance")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cave/CaveExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="Overhead" type="TileMapLayer" parent="."]
+z_index = 10
+tile_set = ExtResource("17_tiles")
 
 [node name="MissionTracker" parent="." instance=ExtResource("14_mission_tracker")]
 missions = ExtResource("15_stone_age")

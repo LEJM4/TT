@@ -12,7 +12,7 @@ text = "Hier entsteht die Steinzeit. Die Zeitkapsel ist bei der Landung beschäd
 [sub_resource type="Resource" id="Resource_text"]
 script = ExtResource("2_line")
 id = &"text"
-text = "Sammle Beeren und besorge Wasser für das Kühlsystem - dann ist sie wieder flott."
+text = "Hol Wasser für das Kühlsystem, besorge Proviant und löse das Rätsel in der Höhle - dann ist sie wieder flott."
 
 [resource]
 script = ExtResource("1_data")

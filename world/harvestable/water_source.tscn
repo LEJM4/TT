@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/harvestable/harvestable.gd" id="1_harvestable"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="2_interactable"]
+[ext_resource type="PackedScene" path="res://components/loot_dropper/loot_dropper.tscn" id="3_loot_dropper"]
+[ext_resource type="Resource" path="res://data/loot/water_spring.tres" id="4_loot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(32, 24)
+
+[node name="WaterSource" type="StaticBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_harvestable")
+uses = 0
+cooldown = 0.6
+
+[node name="Interactable" parent="." instance=ExtResource("2_interactable")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="LootDropper" parent="." instance=ExtResource("3_loot_dropper")]
+source_name = ""
+signal_name = "harvested"
+table = ExtResource("4_loot")

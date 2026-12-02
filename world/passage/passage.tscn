@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/passage/passage.gd" id="1_passage"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_view"]
+
+[node name="Passage" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_passage")
+
+[node name="PlaceholderView" parent="." instance=ExtResource("2_view")]
+z_index = -5
+color = Color(0.07, 0.06, 0.06, 0.85)

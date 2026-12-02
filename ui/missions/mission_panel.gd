@@ -218,7 +218,9 @@ func _show_next_notice() -> void:
 
 # Hinweis oben in die Mitte, auf ganze Pixel.
 func _place_notice() -> void:
-	if not is_instance_valid(_notice):
+	# Wechselt die Szene im selben Bild, ist die Anzeige schon aus dem Baum, wenn der
+	# verschobene Aufruf kommt (L1a).
+	if not is_instance_valid(_notice) or not is_inside_tree():
 		return
 	_notice.reset_size()
 	var width := get_viewport().get_visible_rect().size.x

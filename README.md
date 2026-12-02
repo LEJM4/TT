@@ -16,18 +16,18 @@
 | Ordner | Inhalt |
 | --- | --- |
 | `autoload/` | Globale Dienste: EventBus, Tastenbelegung, Spielstand mit drei Plätzen, Szenenwechsel, Ton |
-| `components/` | Bausteine für alle: Bild, Effekte, Splitter, Leben, Lebensleiste, Trefferzonen, Angriffe, Dash, Vorräte, Inventar, Geschoss-Wahl, Interaktion, Beute, Aufsammeln, Ausrüstung, Zustandsautomat, Sehen und Hören, Sprechblase, Blick im Gespräch, Spielstand (`persistent/` für Dinge der Welt, `player_progress/` für die Spielfigur), Ereignisse für Missionen (`mission_cue/`), Gespräch mit Aktion (`talk_action/`), Sperre für Gesperrtes an der Spielfigur (`unlock_gate/`), Freiflug und Unverwundbarkeit zum Testen (`debug_powers/`) |
-| `entities/` | Figuren und Bewegliches: `player/`, `enemies/` – Grundszene, Gegnertypen (Nahkämpfer, Fernkämpfer), fertige Gegner, Angriffs-Module in `attacks/`, Zustände in `states/` –, `npcs/` – Grundszene, fertige NPCs und Auftraggeber –, `dummy/`, `projectile/`, `effect/`, `debris/`, `pickup/` |
+| `components/` | Bausteine für alle: Bild, Effekte, Splitter, Leben, Lebensleiste, Trefferzonen, Angriffe, Dash, Vorräte, Inventar, Geschoss-Wahl, Interaktion, Beute, Aufsammeln, Ausrüstung, Zustandsautomat, Sehen und Hören, Sprechblase, Blick im Gespräch, Spielstand (`persistent/` für Dinge der Welt, `player_progress/` für die Spielfigur), Ereignisse für Missionen (`mission_cue/`), seit L1a Bedingung aus einem Missionsziel (`mission_condition/`), Gespräch mit Aktion (`talk_action/`), Sperre für Gesperrtes an der Spielfigur (`unlock_gate/`), Freiflug und Unverwundbarkeit zum Testen (`debug_powers/`) |
+| `entities/` | Figuren und Bewegliches: `player/` – seit A4a mit dem `PlayerTeleporter`, der Figuren durch Durchgänge versetzt –, `enemies/` – Grundszene, Gegnertypen (Nahkämpfer, Fernkämpfer), fertige Gegner, Angriffs-Module in `attacks/`, Zustände in `states/` –, `npcs/` – Grundszene, fertige NPCs und Auftraggeber –, seit L1a `companions/` – Begleiter wie der Bär, ihr `CompanionSpawner` und die Baupläne der Liste aller Begleiter –, `dummy/`, `projectile/`, `effect/`, `debris/`, `pickup/` |
 | `abilities/` | Fähigkeiten: Schnelligkeit, Unsichtbarkeit, Stun; der Dash ist ein Baustein in `components/dash/` |
 | `items/` | Baupläne für Gegenstände, Geschosse, Ausrüstung und Beute-Listen; die Gegenstände selbst liegen in `data/items/` – Geschosse, Materialien, Schlüssel, Ausrüstung –, die Listen in `data/loot/` |
 | `dialogs/` | Baupläne für Gespräche: Gespräch, Zeile, Antwort, Sprecher und der DialogRunner, der den Weg durch ein Gespräch kennt; die Gespräche selbst liegen in `data/dialogs/` |
 | `unlocks/` | Baupläne für Freischaltungen – eine Freischaltung und die Liste aller; die Liste selbst steht in `data/unlocks/unlocks.tres` |
 | `options/` | Die Einstellungen des Spielers – `GameOptions`, statisch, ohne globalen Dienst – und der Bauplan ihrer Grundwerte; die Grundwerte stehen in `data/ui/options.tres`, die Einstellungen des Spielers in `user://options.cfg` |
 | `missions/` | Baupläne für Missionen – Missionen-Datei eines Levels, Mission, Ziele – und der `MissionTracker`, die eine Stelle für die Missionen eines Levels; die Missionen selbst liegen je Level in `data/missions/` |
-| `world/` | Dinge der Welt: `view/` die Ansicht – Zoom der Welt und die Kachel als Maß –, Schadensfeld, Türen, Hebel, Druckplatten, Zerstörbares, Truhen, Zeitanker, Ausgang eines Levels, `room/` Räume, der `RoomWatcher` und der `RoomExplorer` für die Karte, `time_capsule/` die Zeitkapsel im Level, `time_console/` die Zeitsteuerung in der Zeitkapsel, `unlock_pickup/` Fundstücke, die eine Mechanik freischalten, seit M21 `harvestable/` Erntbares – Beerenbusch, Quelle –, `deposit/` Abgabestellen – das Kühlsystem der Zeitkapsel –, `sign_post/` Schilder |
+| `world/` | Dinge der Welt: `view/` die Ansicht – Zoom der Welt und die Kachel als Maß –, Schadensfeld, Türen, Hebel, Druckplatten, Zerstörbares, Truhen, Zeitanker, Ausgang eines Levels, `room/` Räume, der `RoomWatcher` und der `RoomExplorer` für die Karte, `time_capsule/` die Zeitkapsel im Level, `time_console/` die Zeitsteuerung in der Zeitkapsel, `unlock_pickup/` Fundstücke, die eine Mechanik freischalten, seit M21 `harvestable/` Erntbares – Beerenbusch, Quelle, seit A4a die Wasserstelle am Ufer –, `deposit/` Abgabestellen – das Kühlsystem der Zeitkapsel –, `sign_post/` Schilder, seit A4a `passage/` Durchgänge an andere Orte im Level, etwa in eine Höhle, seit L1a `great_oak/` die große Eiche aus dem Rätsel, `cave_sign/` Zeichen an der Höhlenwand, `mission_area/` Flächen, die Missionen melden, und in `harvestable/` der Bienenstock |
 | `levels/` | `boot/` die Startszene, `prologue/` der Prolog, `level.gd` die Grundlage der Level, `level_frame/` was jedes Level braucht, die fünf Epochen `stone_age/`, `antiquity/`, `middle_ages/`, `industrial_age/`, `future/` – noch Platzhalter –, `test_chamber/` die Testkammer, `test_field/` das Testfeld, `time_capsule/` die Zeitkapsel innen; dazu die Baupläne der Reisedaten (`level_info.gd`, `travel_settings.gd`) und der Epochen (`epoch_info.gd`, `epoch_settings.gd`) – die Daten selbst stehen in `data/world/travel.tres` und `data/world/epochs.tres` |
 | `ui/` | Oberfläche: `hud/` die Anzeige am Bildrand, `inventory/` das Inventarfenster, `theme/` das Holz-Thema für Fenster, `dialog/` das Dialogfenster mit eigenem Thema, `missions/` die Missionsliste und die Hinweise, `menus/` die Menüs – Hauptmenü, Spielstand-Auswahl, Optionen, Tastenbelegung, Pausenmenü, Nachfrage, das Fenster mit Karte und Missionen, das Zeitreise-Fenster – mit eigenem Holz-Thema, `crosshair/`, `debug/` für Entwickler-Anzeigen |
-| `data/` | Werte-Dateien (`.tres`): Balancing, Gegner, Skins, Gegenstände, Effekte, Beute, Gespräche, Missionen, Freischaltungen, Oberfläche, Reisedaten, Epochen, `story/` der Text des Prologs |
+| `data/` | Werte-Dateien (`.tres`): Balancing, Gegner, Skins, Gegenstände, Effekte, Beute, Gespräche, Missionen, Freischaltungen, Oberfläche, Reisedaten, Epochen, `story/` der Text des Prologs, seit A4a `tiles/` die Kachel-Sets der Level, seit L1a `companions/` die Begleiter |
 | `assets/` | Grafik und Ton – siehe `assets/README.md` |
 | `docs/` | Stand-Datei und Grafik-Katalog; von Godot ignoriert |
 | `tools/` | Hilfsskripte; von Godot ignoriert |
@@ -103,7 +103,8 @@ F5 bis F8 sind im Godot-Editor belegt (Starten, Szene starten, Pause, Stopp); l�
 ## Missionen
 
 - Je Level eine Datei mit allen seinen Missionen, etwa `data/missions/test_chamber.tres`; das Level trägt sie beim Knoten `MissionTracker` ein. Jede Mission hat einen Namen, einen Titel, Ziele – ein Ereignis oder Gegenstände – und auf Wunsch eine Belohnung.
-- Ein Ereignis meldet der Baustein `components/mission_cue/`, etwa am Höhlenmenschen „caveman_defeated“, wenn er fällt.
+- Ein Ereignis meldet der Baustein `components/mission_cue/`, etwa am Höhlenmenschen „caveman_defeated“, wenn er fällt. Seit L1a auch eine `MissionArea` (`world/mission_area/`), wenn jemand ihre Fläche betritt – „Ort erreichen“ –, und Dinge wie die Zeichen an der Höhlenwand.
+- Ein Ding, das erst nach einem Missionsziel reagieren soll, bekommt den Baustein `components/mission_condition/` (seit L1a): Mission und Ziel wählen, das Ding fragt `is_met`.
 - Gesprächszeilen starten oder übergeben eine Mission (`start_mission`, `hand_in_mission`); ein Auftraggeber ist ein NPC mit dem Skript `entities/npcs/quest_giver.gd`.
 - Sind alle Pflichtmissionen erfüllt, meldet der `MissionTracker` den Kanal `missions_done`: Die Zeitkapsel im Level ist dann bereit zur Rückreise.
 
@@ -112,12 +113,47 @@ F5 bis F8 sind im Godot-Editor belegt (Starten, Szene starten, Pause, Stopp); l�
 - Die Zeitkapsel steht am Landepunkt jedes Levels (`world/time_capsule/`). Vor ihr erscheint die Figur bei der Ankunft – die Zeitkapsel landet – und nach dem Tod, solange sie an keinem Zeitanker gerastet hat.
 - E an der Zeitkapsel: Sind alle Pflichtmissionen erfüllt, geht es mit „Einsteigen“ zurück – das Level ist abgeschlossen. Sonst fragt sie, ob die Reise abgebrochen wird; dann ist der Fortschritt im Level verloren.
 - Innen ist die Zeitkapsel die Lobby (`levels/time_capsule/`): ausrüsten mit Tab, am Kristall – der Zeitsteuerung – das Ziel wählen. Es gibt sie, sobald ein Level abgeschlossen ist; vorher beginnt ein Abbruch das Level von vorn.
-- In der Steinzeit ist die Zeitkapsel bei der Landung beschädigt: Ihre Texte sagen das, und erst die Pflichtmissionen – Beeren sammeln, Wasser fürs Kühlsystem – machen sie wieder flott. Erst danach gibt es die Lobby.
+- In der Steinzeit ist die Zeitkapsel bei der Landung beschädigt: Ihre Texte sagen das, und erst die Pflichtmissionen – seit L1a Wasser fürs Kühlsystem, Proviant, das Rätsel an der Höhlenwand – machen sie wieder flott. Erst danach gibt es die Lobby.
 - Zeitreise-Fenster (`ui/menus/time_travel/`, seit M21): E am Kristall zeigt alle Epochen in der Reihenfolge der Reise – abgeschlossen, offen oder grau „erst nach der Antike“ –, darunter im Debug-Build Testkammer und Testfeld. Fehlt das Fenster, führt der Kristall wie früher das Gespräch.
 - Epochen (`data/world/epochs.tres`, seit M21): Steinzeit, Antike, Mittelalter, Industriezeit, Zukunft. Eine Epoche ist offen, sobald die vorige abgeschlossen ist – das entscheidet `GameState`. Dazu der Freischaltplan: welche Mechanik in welcher Epoche frei wird; spätestens der Abschluss der Epoche schaltet sie frei.
 - Szenenwechsel macht nur der `SceneManager`, mit Überblendung. Die Ziele stehen in `data/world/travel.tres`.
 - Ein neues Level: eine Szene mit dem Skript `levels/level.gd` an der Wurzel, Räume aus `world/room/room.tscn`, Wände, die Zeitkapsel, ein `MissionTracker` mit seiner Missionen-Datei und als letztes Kind `levels/level_frame/level_frame.tscn`; dazu ein Eintrag in `data/world/travel.tres` und – als Epoche – in `data/world/epochs.tres`, sonst unter `test_levels`.
 - Räume: Ein Level besteht aus Räumen in seiner Szene. Die Kamera folgt seit M20 immer der Figur, auch über Raum- und Levelränder hinaus; außerhalb ist der dunkle Hintergrund zu sehen. Die Raumkamera aus M18 – im Raum bleiben, beim Wechsel hinübergleiten – lässt sich in `data/player/camera.tres` mit `mode` „ROOM“ zurückholen.
+
+## Level bauen (seit A4)
+
+Die Level malt der Nutzer im Godot-Editor. Muster ist die Steinzeit, `levels/stone_age/stone_age.tscn`.
+
+- Ebenen: direkt unter der Wurzel fünf `TileMapLayer` mit dem Kachel-Set des Levels, für die Steinzeit `data/tiles/stone_age.tres`:
+
+  | Ebene | Zeichenebene | Wofür |
+  | --- | --- | --- |
+  | `Ground` | -10 | Boden: Gras, Erde, Sand, Höhlenboden, Wasser |
+  | `Details` | -5 | flach auf dem Boden: Spuren, Knochen, Fell, kleines Gras, Kiesel |
+  | `Objects` | 0, nach Höhe | was aufragt: Bäume, Stümpfe, Stämme, Felsen, Sträucher, Farne, Schilf, Pilze, großes Gras, Klippen, Mauern |
+  | `Objects2` | 0, nach Höhe | wie `Objects`, für Überlappungen |
+  | `Overhead` | 10 | liegt immer über der Figur: Höhlendecke, Kronendach |
+
+- Nach Höhe (Y-Sort): Wurzel, Räume und die beiden `Objects`-Ebenen haben Y-Sort an; der LevelFrame sortiert Figur, Beute und Geschosse mit hinein. Wer weiter unten im Bild steht, wird später gezeichnet. Ein neuer Knoten, der Dinge gruppiert, braucht ebenfalls Y-Sort. Kacheln, die zu einem hohen Ding gehören, bekommen im Kachel-Set einen Sortierpunkt („Y Sort Origin“) an dessen Fuß.
+- Zeichenebenen von unten: Boden der Räume -20, Bodenkacheln -10, Flaches -5, die Welt 0, darüber 10; Lebensleisten und Sprechblasen 40, Effekte 50, Hinweise 100.
+- Kollision im Kachel-Set: Physik-Ebene 0 liegt auf `world` – Wände, Felsen, Stämme halten Figuren, Gegner, Geschosse und Blicke auf. Physik-Ebene 1 liegt auf `water` (Ebene 8) – Wasser und Gruben halten nur Figuren und Gegner auf; Geschosse und Blicke gehen darüber.
+- Kachel oder Szene: Alles mit Verhalten ist eine Szene, die man in einen Raum zieht – Beerenbusch, Wasserstelle, Truhe, fällbarer Baum, Tür, NPC, Gegner, Zeitanker, ein Ast zum Aufheben (`entities/pickup/pickup.tscn`). Keine Szenen-Kacheln im Kachel-Set: Deren Zustand merkt sich der Spielstand nicht.
+- Räume: `world/room/room.tscn`, Kante an Kante, ohne Überlappung. `map_area` trennt Gebiete auf der Karte, etwa „cave“ für eine Höhle. `draw_floor` malt eine Grundfarbe unter die Kacheln.
+- Höhle und andere Orte im Level: `world/passage/passage.tscn` ins Level ziehen, darunter eine `CollisionShape2D` als Feld legen, `target` auf den Durchgang der anderen Seite stellen, `arrival_offset` als Ankunftspunkt außerhalb des Felds. Betritt die Figur das Feld, blendet das Bild aus und ein, und sie steht auf der anderen Seite. In der Steinzeit: `Clearing/CaveEntrance` und `Cave/CaveExit`; die Höhle liegt in derselben Szene bei (0, 2048), weit weg von der Oberwelt.
+- Wasser schöpfen am Fluss oder See: `world/harvestable/water_source.tscn` ans Ufer stellen, der Punkt liegt an Land; für ein langes Ufer mehrere.
+- Nicht kaputtmachen: Name und Eltern von Dingen mit Zustand – ihr Pfad ist die Kennung im Spielstand –, `level_id`, `room_id`, die Kennungen der Missionen, den Pfad der Level-Szene. `LevelFrame` bleibt das letzte Kind.
+- Kamera: Sie schaut bis zu 64 Pixel voraus. Hinter begehbaren Stellen etwa 11 Kacheln seitlich und 8 oben und unten füllen, sonst ist der dunkle Hintergrund zu sehen.
+
+## Steinzeit und Begleiter (seit L1a)
+
+Die Logik von Level 1 steht, mit Platzhaltern statt Grafik. Die Karte folgt der Skizze des Nutzers: ein Raum `Clearing` mit 60 × 60 Kacheln, die Zeitkapsel in der Mitte, oben links die große Eiche mit Pilzen, unten links die Höhle, unten rechts der See, oben rechts der Fluss als Grenze zur Zone des Wolfes.
+
+- Missionen in `data/missions/stone_age.tres`, alle Pflicht: „Besorge Wasser für das Kühlsystem“ – Wasser am Fluss oder am See, ins Kühlsystem neben der Zeitkapsel –, „Besorge Proviant“ – 5 Beeren und 1 Honig – und „Löse das Rätsel an der Höhlenwand“ – drei Zeichen deuten, das Rätsel lösen, zurück zur Zeitkapsel.
+- Rätsel: In der Höhle hängen drei Zeichen (`world/cave_sign/`); E zeigt, was sie darstellen – bis es Bilder gibt, als Text. Danach reagiert die große Eiche (`world/great_oak/`): zweimal E, nur von vorn – unten vor dem Stamm. Beim ersten Mal rascheln die Blätter, beim zweiten fallen viele, und der Bär tritt hinter der Eiche hervor, stellt sich neben die Figur, beide sehen sich an, er brummt. Dann folgt er; ist er an der Zeitkapsel, ist das Rätsel gelöst.
+- Begleiter (`entities/companions/`): Wer sich anschließt, entscheidet `GameState`; darum bittet etwa die Eiche mit `companion_join_requested`. Der `CompanionSpawner` im LevelFrame setzt jeden Begleiter in jedem Level und in der Zeitkapsel neben die Figur, auch nach Tod und Laden. Er folgt, holt auf, springt mit durch Durchgänge und neben die Figur, wenn er festhängt. Ein Abbruch der Reise verwirft ihn wie alles, was im Level dazukam. Alle Begleiter stehen in `data/companions/companions.tres`, die Werte des Bären in `data/companions/bear.tres`.
+- Platzhalter: Fluss, Furt und See liegen unter `Clearing/Water` – Wasser auf der Kollisions-Ebene 8 „water“, die Furt ohne Kollision. Wer Wasser malt, löscht sie und malt Wasserkacheln mit Physik-Ebene 1. Dazu `Clearing/Walls`, `Clearing/CaveRock` und die Pilze `Clearing/Mushrooms`. Dinge mit Verhalten – Eiche, Büsche, Bienenstock, Wasserstellen, Zeichen, Durchgänge, die Fläche `CapsuleArrival` an der Zeitkapsel – bleiben Szenen und werden nur verschoben.
+- Kollisions-Ebene 9 „companion“: Darauf liegen die Begleiter. Niemand stößt an sie; eine `MissionArea` mit Maske 9 und der Gruppe „companions“ erkennt sie – so `CapsuleArrival` an der Zeitkapsel.
+- Bilder für Bär, Eiche, Bienenstock und Zeichen kommen mit den Grafiken: der Bär als Kind `CharacterView` mit Skin, die anderen über ihre Platzhalter.
 
 ## Freischaltungen
 

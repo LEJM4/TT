@@ -16,6 +16,9 @@ extends Camera2D
 ##          Wechsel (room_changed), und die Kamera gleitet in room_glide_time
 ##          Sekunden in die Grenzen des neuen Raums; den ersten nimmt sie sofort.
 ## Grenzen und Räume merkt sie sich immer; so lässt sich mode auch im Spiel umstellen.
+## Wird ihre Figur versetzt, etwa durch einen Durchgang in eine Höhle
+## (player_teleported, A4), springt sie mit: Auch mit ROOM gleitet sie dann nicht,
+## sondern nimmt den neuen Raum sofort.
 ## Den Zoom nimmt sie aus der Ansicht data/world/view.tres (M13). Er vergrößert
 ## nur das Bild; die Welt rechnet weiter in Pixeln der Grafik. Bei Zoom 2 liegt
 ## das Raster auf halben Pixeln der Grafik. Ändert sich der Zoom im Spiel - F3 in
@@ -55,6 +58,7 @@ func _ready() -> void:
 	RenderingServer.set_default_clear_color(stats.outside_color)
 	EventBus.camera_bounds_changed.connect(_on_camera_bounds_changed)
 	EventBus.room_changed.connect(_on_room_changed)
+	EventBus.player_teleported.connect(_on_player_teleported)
 
 
 func _physics_process(delta: float) -> void:
@@ -155,3 +159,12 @@ func _on_room_changed(player_id: int, _room_id: String, bounds: Rect2) -> void:
 		_glide_left = stats.room_glide_time
 	_room_bounds = bounds
 	_has_room = true
+
+
+# Die Figur dieser Kamera ist versetzt worden (A4), etwa in eine Höhle: kein Gleiten -
+# den nächsten Raum nimmt sie sofort, wie den ersten nach dem Laden.
+func _on_player_teleported(player_id: int, _position: Vector2) -> void:
+	if player_id != follow_player_id:
+		return
+	_glide_left = 0.0
+	_has_room = false
