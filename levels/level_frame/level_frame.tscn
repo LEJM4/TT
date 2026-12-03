@@ -13,8 +13,7 @@
 [ext_resource type="PackedScene" path="res://ui/missions/mission_panel.tscn" id="11_mission_panel"]
 [ext_resource type="PackedScene" path="res://ui/dialog/dialog_window.tscn" id="12_dialog_window"]
 [ext_resource type="PackedScene" path="res://ui/menus/pause_menu/pause_menu.tscn" id="13_pause_menu"]
-[ext_resource type="PackedScene" path="res://world/room/room_explorer.tscn" id="14_room_explorer"]
-[ext_resource type="PackedScene" path="res://ui/menus/map_window/map_window.tscn" id="15_map_window"]
+[ext_resource type="PackedScene" path="res://ui/menus/mission_window/mission_window.tscn" id="15_mission_window"]
 [ext_resource type="PackedScene" path="res://ui/menus/time_travel/time_travel_window.tscn" id="16_time_travel_window"]
 [ext_resource type="PackedScene" path="res://entities/player/player_teleporter.tscn" id="17_teleporter"]
 [ext_resource type="PackedScene" path="res://entities/companions/companion_spawner.tscn" id="18_companion_spawner"]
@@ -37,8 +36,6 @@ y_sort_enabled = true
 
 [node name="RoomWatcher" parent="." instance=ExtResource("5_room_watcher")]
 
-[node name="RoomExplorer" parent="." instance=ExtResource("14_room_explorer")]
-
 [node name="PlayerTeleporter" parent="." instance=ExtResource("17_teleporter")]
 
 [node name="DebugKeys" parent="." instance=ExtResource("6_debug_keys")]
@@ -57,7 +54,7 @@ hidden_keys = PackedStringArray("Kamera", "Raumzeit", "S1 Tempo", "S1 Ausdauer",
 
 [node name="DialogWindow" parent="." instance=ExtResource("12_dialog_window")]
 
-[node name="MapWindow" parent="." instance=ExtResource("15_map_window")]
+[node name="MissionWindow" parent="." instance=ExtResource("15_mission_window")]
 
 [node name="TimeTravelWindow" parent="." instance=ExtResource("16_time_travel_window")]
 

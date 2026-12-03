@@ -14,7 +14,8 @@ extends Node
 ## ab bricht die Reise ab, Ende beendet das Spiel wie das X am Fenster. F5 bis F8
 ## sind im Editor belegt (Starten, Pause, Stopp) und kämen beim eingebetteten
 ## Spiel nicht an.
-## J klappt die Missionsliste ein und aus (M17).
+## J klappt die Missionsliste ein und aus (M17). M öffnet das Missionsfenster
+## (mission_window; bis zur Nachbesserung von L1a "map" - das Fenster mit Karte).
 ## Seit G2, nur im Debug-Build: Einfg schaltet den Freiflug um, Entf die
 ## Unverwundbarkeit (DebugKeys, angewandt von DebugPowers an der Figur).
 
@@ -33,7 +34,7 @@ const KEY_BINDINGS := {
 	"ability_2": [KEY_2],
 	"ability_3": [KEY_3],
 	"inventory": [KEY_TAB],
-	"map": [KEY_M],
+	"mission_window": [KEY_M],
 	"mission_toggle": [KEY_J],
 	"pause": [KEY_ESCAPE],
 	"dialog_next": [KEY_E, KEY_SPACE],

@@ -50,8 +50,7 @@
 [ext_resource type="PackedScene" path="res://ui/debug/debug_keys.tscn" id="49_debug_keys"]
 [ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="50_unlock_pickup"]
 [ext_resource type="PackedScene" path="res://ui/menus/pause_menu/pause_menu.tscn" id="51_pause_menu"]
-[ext_resource type="PackedScene" path="res://world/room/room_explorer.tscn" id="52_room_explorer"]
-[ext_resource type="PackedScene" path="res://ui/menus/map_window/map_window.tscn" id="53_map_window"]
+[ext_resource type="PackedScene" path="res://ui/menus/mission_window/mission_window.tscn" id="53_mission_window"]
 [ext_resource type="PackedScene" path="res://world/passage/passage.tscn" id="54_passage"]
 [ext_resource type="PackedScene" path="res://entities/player/player_teleporter.tscn" id="55_teleporter"]
 [ext_resource type="PackedScene" path="res://entities/companions/companion_spawner.tscn" id="56_companion_spawner"]
@@ -61,6 +60,7 @@
 [ext_resource type="Resource" path="res://data/dialogs/cave_sign_1.tres" id="60_cave_sign_dialog"]
 [ext_resource type="PackedScene" path="res://world/mission_area/mission_area.tscn" id="61_mission_area"]
 [ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="62_mission_condition"]
+[ext_resource type="PackedScene" path="res://world/harvestable/water_shore.tscn" id="63_water_shore"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(960, 16)
@@ -133,6 +133,12 @@ size = Vector2(32, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_arrival"]
 radius = 56.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_test_cave_visit"]
+size = Vector2(288, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_test_pond"]
+size = Vector2(32, 24)
 
 [node name="TestChamber" type="Node2D" unique_id=242313944]
 y_sort_enabled = true
@@ -211,12 +217,23 @@ position = Vector2(64, 56)
 [node name="Beehive" parent="Rooms/EastRoom" instance=ExtResource("58_beehive")]
 position = Vector2(184, 80)
 
+[node name="TestPond" type="StaticBody2D" parent="Rooms/EastRoom"]
+z_index = -5
+position = Vector2(272, 80)
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/EastRoom/TestPond"]
+shape = SubResource("RectangleShape2D_test_pond")
+
+[node name="PlaceholderView" parent="Rooms/EastRoom/TestPond" instance=ExtResource("2_view")]
+color = Color(0.27, 0.52, 0.86, 1)
+
 [node name="TestCave" parent="Rooms" instance=ExtResource("47_room")]
 y_sort_enabled = true
 position = Vector2(960, 1024)
 room_id = "test_cave"
 title = "Testhöhle"
-map_area = "cave"
 size = Vector2i(320, 192)
 draw_floor = true
 floor_color = Color(0.16, 0.13, 0.12, 1)
@@ -254,6 +271,14 @@ shape = SubResource("RectangleShape2D_passage")
 [node name="TestSign" parent="Rooms/TestCave" instance=ExtResource("59_cave_sign")]
 position = Vector2(64, 14)
 dialog = ExtResource("60_cave_sign_dialog")
+
+[node name="CaveVisit" parent="Rooms/TestCave" instance=ExtResource("61_mission_area")]
+position = Vector2(160, 96)
+event = &"cave_entered"
+group = &"players"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/TestCave/CaveVisit"]
+shape = SubResource("RectangleShape2D_test_cave_visit")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=547463599]
 collision_mask = 0
@@ -329,6 +354,8 @@ color = Color(0.62, 0.5, 0.36, 1)
 
 [node name="TimeCapsule" parent="." instance=ExtResource("46_time_capsule")]
 position = Vector2(240, 152)
+
+[node name="WaterShore" parent="." instance=ExtResource("63_water_shore")]
 
 [node name="CapsuleArrival" parent="." instance=ExtResource("61_mission_area")]
 position = Vector2(240, 142)
@@ -555,8 +582,6 @@ position = Vector2(240, 135)
 
 [node name="RoomWatcher" parent="." instance=ExtResource("48_room_watcher")]
 
-[node name="RoomExplorer" parent="." instance=ExtResource("52_room_explorer")]
-
 [node name="PlayerTeleporter" parent="." instance=ExtResource("55_teleporter")]
 
 [node name="DebugKeys" parent="." instance=ExtResource("49_debug_keys")]
@@ -575,6 +600,6 @@ hidden_keys = PackedStringArray("Kamera", "Raumzeit", "S1 Tempo", "S1 Ausdauer",
 
 [node name="DialogWindow" parent="." instance=ExtResource("38_dialog_window")]
 
-[node name="MapWindow" parent="." instance=ExtResource("53_map_window")]
+[node name="MissionWindow" parent="." instance=ExtResource("53_mission_window")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("51_pause_menu")]

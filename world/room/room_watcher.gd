@@ -6,13 +6,12 @@ extends Node
 ## Figur der Gruppe "players", in welchem Raum der Gruppe "rooms" ihre Mitte liegt.
 ## Wechselt sie den Raum, meldet er room_changed(player_id, room_id, bounds) über
 ## den EventBus: Mit der Kamera-Einstellung ROOM gleitet die Kamera dieser Figur
-## dann in die Grenzen des neuen Raums, seit M20b legt der RoomExplorer ihn für
-## die Karte als erkundet ab. Liegt die Mitte in keinem Raum, bleibt der alte. Jede Figur kann in
-## einem anderen Raum sein. Er entscheidet nichts über die Welt.
+## dann in die Grenzen des neuen Raums. Liegt die Mitte in keinem Raum, bleibt der
+## alte. Jede Figur kann in einem anderen Raum sein. Er entscheidet nichts über die Welt.
 ## Debug-Zeile je Figur, etwa "S1 Raum: Ostraum".
 ##
 ## Abschalten: Knoten löschen - mit ROOM nimmt die Kamera die Grenzen, die das
-## Level meldet; die Karte erfährt von keinem neuen Raum.
+## Level meldet; die Debug-Zeile "S1 Raum" bleibt leer.
 
 # Raum je Spielfigur: player_id -> Room.
 var _rooms := {}

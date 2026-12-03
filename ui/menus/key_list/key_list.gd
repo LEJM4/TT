@@ -20,8 +20,8 @@ const ROWS := [
 	["Fähigkeiten", [&"ability_1", &"ability_2", &"ability_3"]],
 	["Bedienen", [&"interact"]],
 	["Inventar", [&"inventory"]],
-	["Missionen", [&"mission_toggle"]],
-	["Karte", [&"map"]],
+	["Missionsliste", [&"mission_toggle"]],
+	["Missionsfenster", [&"mission_window"]],
 	["Pause", [&"pause"]],
 ]
 ## Ordner der Tastenbilder, je Taste Key<Name>.png.

@@ -187,17 +187,6 @@ texture_margin_right = 6.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tab_focus"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_map_panel"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-texture = ExtResource("9_bg")
-texture_margin_left = 3.0
-texture_margin_top = 3.0
-texture_margin_right = 3.0
-texture_margin_bottom = 3.0
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_scroll"]
 content_margin_left = 3.0
 content_margin_top = 3.0
@@ -281,8 +270,6 @@ MenuInfo/base_type = &"Label"
 MenuInfo/colors/font_color = Color(0.85, 0.78, 0.68, 1)
 MenuInterior/base_type = &"PanelContainer"
 MenuInterior/styles/panel = SubResource("StyleBoxTexture_interior")
-MenuMapPanel/base_type = &"PanelContainer"
-MenuMapPanel/styles/panel = SubResource("StyleBoxTexture_map_panel")
 MenuTab/base_type = &"Button"
 MenuTab/colors/font_color = Color(0.95, 0.88, 0.76, 1)
 MenuTab/colors/font_focus_color = Color(0.95, 0.88, 0.76, 1)

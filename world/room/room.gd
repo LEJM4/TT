@@ -7,9 +7,8 @@ extends Node2D
 ## nach rechts und unten. Der RoomWatcher des Levels merkt, in welchem Raum die
 ## Mitte einer Spielfigur liegt. Mit der Kamera-Einstellung ROOM bleibt die
 ## Kamera dieser Figur in seinen Grenzen und gleitet beim Wechsel hinüber; seit
-## M20 folgt sie sonst frei. Seit M20b zeigt die Karte auf M die Räume, die schon
-## betreten wurden (RoomExplorer), mit ihrem Namen title. Seit A4 zeigt sie nur
-## die Räume des Gebiets (map_area), in dem die Figur ist - in einer Höhle nur die Höhle.
+## M20 folgt sie sonst frei. Die Karte auf M aus M20b ist mit der Nachbesserung
+## von L1a entfallen, mit ihr das Gebiet map_area.
 ## Auf Wunsch malt der Raum seinen Boden und ein Raster (draw_floor) - seit A4 ganz
 ## unten (FLOOR_Z_INDEX): Gemalte Bodenkacheln decken ihn zu, wo es sie gibt.
 ## Wände, Blöcke und Dinge eines Raums liegen am besten als seine Kinder: Sie stehen
@@ -21,9 +20,8 @@ extends Node2D
 ## Höhe sortiert, wo das Level Y-Sort nutzt -, was immer darüber liegt 10 - Kronen,
 ## Dächer -, Lebensleisten und Sprechblasen 40, Effekte 50, Hinweise 100.
 ##
-## Abschalten: Knoten löschen - die Fläche gehört dann zu keinem Raum: Die Karte
-## zeigt sie nicht, und mit ROOM nimmt die Kamera dort die Grenzen des Raums, in
-## dem die Figur zuletzt war.
+## Abschalten: Knoten löschen - die Fläche gehört dann zu keinem Raum: Mit ROOM
+## nimmt die Kamera dort die Grenzen des Raums, in dem die Figur zuletzt war.
 
 ## Zeichenebene des Bodens (A4): unter den Bodenkacheln (-10) und allem, was flach
 ## auf dem Boden liegt (-5).
@@ -31,12 +29,8 @@ const FLOOR_Z_INDEX := -20
 
 ## Kennung des Raums, etwa "east". Leer: der Name des Knotens.
 @export var room_id := ""
-## Name im Spiel, etwa "Ostraum" - für die Debug-Zeile "S1 Raum" und seit M20b
-## für die Karte. Leer: die Kennung.
+## Name im Spiel, etwa "Ostraum" - für die Debug-Zeile "S1 Raum". Leer: die Kennung.
 @export var title := ""
-## Gebiet des Raums für die Karte (A4), etwa "cave" für eine Höhle: Die Karte zeigt
-## nur die Räume des Gebiets, in dem die Figur gerade ist. Leer: das Hauptgebiet.
-@export var map_area := ""
 ## Größe des Raums in Pixeln, ab seinem Ort nach rechts und unten.
 @export var size := Vector2i(320, 192)
 

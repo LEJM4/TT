@@ -5,14 +5,17 @@ extends StaticBody2D
 ## Wer vor ihr steht - unten vor dem Stamm, im Kind FrontZone - und E drückt
 ## (Kind Interactable), klopft an. Von der Seite wirkt E nicht, die Taste E zeigt
 ## sich dort auch nicht.
-## Solange ihr Kind Condition (MissionCondition) nicht erfüllt ist - die Zeichen
-## an der Höhlenwand sind noch nicht gedeutet -, zeigt E nur idle_dialog über das
-## Kind TalkAction. Danach zählt jedes E: Beim ersten Mal rascheln die Blätter
-## (Kind LeavesFew). Beim knocks_needed-ten Mal (2) erwacht sie: Viele Blätter
-## fallen (LeavesMany), die Figur steht still, und nach awaken_delay Sekunden
-## meldet sie solved_event (EventBus.mission_event) und bittet GameState, dass sich
-## companion_id anschließt - der Bär erscheint hinter ihr (Kind AppearPoint),
-## läuft zur Figur und begrüßt sie (Companion). Danach wirkt E an ihr nicht mehr.
+## Solange ihr Kind Condition (MissionCondition) nicht erfüllt ist - in der
+## Steinzeit: Die Figur war noch nicht in der Höhle -, reagiert sie nicht: kein E.
+## Mit einem idle_dialog zeigt E solange nur dieses Gespräch über das Kind
+## TalkAction; in der Szene ist keins gesetzt.
+## Danach zählt jedes E. Beim knocks_needed-ten Mal - seit der Nachbesserung von
+## L1a beim ersten - erwacht sie: Viele Blätter fallen (LeavesMany), die Figur
+## steht still, und nach awaken_delay Sekunden meldet sie solved_event
+## (EventBus.mission_event) und bittet GameState, dass sich companion_id
+## anschließt - der Bär erscheint hinter ihr (Kind AppearPoint), läuft zur Figur
+## und begrüßt sie (Companion). Mit knocks_needed über 1 rascheln vorher bei jedem
+## E ein paar Blätter (LeavesFew). Danach wirkt E an ihr nicht mehr.
 ## Ob sie erwacht ist, merkt sich ihr Kind "Persistent" im Spielstand; wie oft
 ## schon geklopft wurde, nicht. Ob sich der Begleiter anschließt, entscheidet nur
 ## GameState.
@@ -28,9 +31,10 @@ signal awakened
 ## Sie ist erwacht - das merkt sich Persistent.
 signal progress_changed
 
-## So oft muss man klopfen, bis sie erwacht.
-@export_range(1, 9) var knocks_needed := 2
-## Das Gespräch, solange die Bedingung nicht erfüllt ist, meist eine Zeile.
+## So oft muss man E drücken, bis sie erwacht - seit der Nachbesserung von L1a einmal.
+@export_range(1, 9) var knocks_needed := 1
+## Das Gespräch, solange die Bedingung nicht erfüllt ist, meist eine Zeile. Leer:
+## Bis dahin reagiert sie gar nicht - kein E.
 @export var idle_dialog: DialogData
 ## Kennung des Begleiters, der erscheint, aus data/companions/companions.tres.
 @export var companion_id: StringName = &"bear"
@@ -76,7 +80,8 @@ func _exit_tree() -> void:
 func _physics_process(_delta: float) -> void:
 	if _interactable == null:
 		return
-	var usable := not is_awake and not _awakening and not _is_talking() and _anyone_in_front()
+	var usable := not is_awake and not _awakening and not _is_talking() and _anyone_in_front() \
+			and (idle_dialog != null or is_listening())
 	if _interactable.enabled != usable:
 		_interactable.enabled = usable
 

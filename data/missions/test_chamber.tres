@@ -54,10 +54,10 @@ hand_in = true
 objectives = Array[ExtResource("3_objective")]([SubResource("Resource_branches_goal")])
 reward = ExtResource("7_reward")
 
-[sub_resource type="Resource" id="Resource_riddle_sign_goal"]
+[sub_resource type="Resource" id="Resource_riddle_cave_goal"]
 script = ExtResource("4_event")
-event = &"cave_sign_read"
-text = "Zeichen gedeutet"
+event = &"cave_entered"
+text = "Testhöhle betreten"
 count = 1
 
 [sub_resource type="Resource" id="Resource_riddle_solved_goal"]
@@ -76,9 +76,9 @@ count = 1
 script = ExtResource("2_mission")
 id = &"cave_riddle"
 title = "Das Rätsel der Eiche"
-description = "Probe für die Steinzeit: Deute das Zeichen in der Testhöhle, klopf zweimal vorn an die Eiche im Ostraum und bring den Bären zur Zeitkapsel."
+description = "Probe für die Steinzeit: Geh in die Testhöhle, klopf dann einmal vorn an die Eiche im Ostraum und bring den Bären zur Zeitkapsel."
 starts_with_level = true
-objectives = Array[ExtResource("3_objective")]([SubResource("Resource_riddle_sign_goal"), SubResource("Resource_riddle_solved_goal"), SubResource("Resource_riddle_return_goal")])
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_riddle_cave_goal"), SubResource("Resource_riddle_solved_goal"), SubResource("Resource_riddle_return_goal")])
 
 [resource]
 script = ExtResource("1_list")

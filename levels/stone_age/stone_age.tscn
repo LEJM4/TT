@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="10_unlock_pickup"]
 [ext_resource type="PackedScene" path="res://world/harvestable/berry_bush.tscn" id="11_berry_bush"]
 [ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="12_hitbox"]
-[ext_resource type="PackedScene" path="res://world/harvestable/water_source.tscn" id="13_water_source"]
+[ext_resource type="PackedScene" path="res://world/harvestable/water_shore.tscn" id="13_water_shore"]
 [ext_resource type="PackedScene" path="res://missions/mission_tracker.tscn" id="14_mission_tracker"]
 [ext_resource type="Resource" path="res://data/missions/stone_age.tres" id="15_stone_age"]
 [ext_resource type="PackedScene" path="res://levels/level_frame/level_frame.tscn" id="16_level_frame"]
@@ -53,6 +53,9 @@ radius = 136.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_arrival"]
 radius = 56.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cave_visit"]
+size = Vector2(448, 256)
 
 [node name="StoneAge" type="Node2D"]
 y_sort_enabled = true
@@ -241,18 +244,6 @@ polygon = PackedVector2Array(16, 8, 21, 8, 21, 12, 16, 12)
 color = Color(0.84, 0.2, 0.16, 1)
 polygon = PackedVector2Array(23, 14, 28, 14, 28, 18, 23, 18)
 
-[node name="RiverWaterA" parent="Clearing" instance=ExtResource("13_water_source")]
-position = Vector2(596, 150)
-
-[node name="RiverWaterB" parent="Clearing" instance=ExtResource("13_water_source")]
-position = Vector2(840, 394)
-
-[node name="LakeWaterA" parent="Clearing" instance=ExtResource("13_water_source")]
-position = Vector2(704, 704)
-
-[node name="LakeWaterB" parent="Clearing" instance=ExtResource("13_water_source")]
-position = Vector2(664, 800)
-
 [node name="CaveRock" type="StaticBody2D" parent="Clearing"]
 position = Vector2(144, 800)
 collision_mask = 0
@@ -275,7 +266,6 @@ y_sort_enabled = true
 position = Vector2(0, 2048)
 room_id = "cave"
 title = "Höhle"
-map_area = "cave"
 size = Vector2i(480, 288)
 draw_floor = true
 floor_color = Color(0.2, 0.17, 0.15, 1)
@@ -321,6 +311,16 @@ arrival_offset = Vector2(0, -32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cave/CaveExit"]
 shape = SubResource("RectangleShape2D_passage")
+
+[node name="CaveVisit" parent="Cave" instance=ExtResource("25_mission_area")]
+position = Vector2(240, 144)
+event = &"cave_entered"
+group = &"players"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cave/CaveVisit"]
+shape = SubResource("RectangleShape2D_cave_visit")
+
+[node name="WaterShore" parent="." instance=ExtResource("13_water_shore")]
 
 [node name="Overhead" type="TileMapLayer" parent="."]
 z_index = 10

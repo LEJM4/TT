@@ -150,16 +150,9 @@ signal travel_window_requested(player_id: int)
 ## Eine Spielfigur ist in einen anderen Raum gegangen (M18). room_id ist die
 ## Kennung des Raums, bounds seine Fläche in der Welt. Gemeldet vom RoomWatcher;
 ## mit der Kamera-Einstellung ROOM gleitet die Kamera dieser Figur in die Grenzen
-## des neuen Raums (seit M20 folgt sie sonst frei). Seit M20b bittet der
-## RoomExplorer GameState, den Raum für die Karte als erkundet abzulegen.
+## des neuen Raums (seit M20 folgt sie sonst frei).
 @warning_ignore("unused_signal")
 signal room_changed(player_id: int, room_id: String, bounds: Rect2)
-
-## Ein Raum ist zum ersten Mal betreten worden (M20b). Gemeldet von GameState,
-## nachdem er ihn im Stand abgelegt hat; erkundete Räume gelten für alle
-## Spielfiguren. Die Karte zeigt ihn dann.
-@warning_ignore("unused_signal")
-signal room_visited(level_id: String, room_id: String)
 
 ## Etwas möchte eine Mechanik freischalten (M19): ein Fundstück, die Belohnung
 ## einer Mission, eine Zeile im Gespräch. unlock_id ist die Kennung aus

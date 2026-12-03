@@ -7,13 +7,21 @@ extends Node2D
 ##                   der rechten Wand, mit eigenem Boden, eigenen Wänden, einem Topf und
 ##                   einer kleinen Truhe; die Kamera bleibt im Raum der Figur. Seit A4
 ##                   oben rechts im Ostraum der Durchgang CaveEntrance in die Testhöhle
-##                   TestCave weit unterhalb der Kammer - Gebiet "cave" auf der Karte -,
-##                   zurück über ihren Durchgang CaveExit
+##                   TestCave weit unterhalb der Kammer, zurück über ihren Durchgang
+##                   CaveExit. Seit L1a im Ostraum die große Eiche GreatOak und der
+##                   Bienenstock Beehive, in der Testhöhle das Zeichen TestSign und die
+##                   Fläche CaveVisit - sie meldet "cave_entered" für die Nebenmission
+##                   "Das Rätsel der Eiche" -, seit der Nachbesserung von L1a im Ostraum
+##                   der Teich TestPond auf der Ebene "water"
 ##   Walls, Blocks   feste Körper auf der Ebene "world"; ihre Flächen malt PlaceholderView.
 ##                   Die rechte Wand hat seit M18 einen Durchgang zum Ostraum (y 256 bis 288)
 ##   TimeCapsule     die Zeitkapsel links vom Jäger (M18): Landepunkt - davor erscheint
 ##                   die Figur -, Rückreise, wenn alle Pflichtmissionen erfüllt sind,
 ##                   sonst Reise abbrechen; ersetzt die Startpunkte und die Nische aus M17
+##   WaterShore      Wasser schöpfen am ganzen Ufer (Nachbesserung von L1a) - hier am
+##                   Teich im Ostraum
+##   CapsuleArrival  Fläche an der Zeitkapsel (L1a): Kommt der Bär nach dem Rätsel
+##                   hierher, zählt "Zurück zur Zeitkapsel"
 ##   DummyA          einzelne Übungspuppe (M4); Bild aus data/skins/bamboo_yellow.tres (A1)
 ##   DummyB, DummyC  Puppenpaar: ein Hieb kann beide treffen (M4)
 ##   DummyD          bewegliches Ziel: pendelt, ist nicht fest und lässt sich durchlaufen (M6);
@@ -52,13 +60,13 @@ extends Node2D
 ##   LootSpawner     legt alle Beute hin (M9)
 ##   PlayerSpawner   erzeugt die Spielfiguren (M2); ohne Zeitkapsel erscheinen sie an
 ##                   seinem Ort (240, 136)
+##   CompanionSpawner  setzt die Begleiter neben die Figur, etwa den Bären (L1a)
 ##   ProjectileSpawner  erzeugt alle Geschosse (M6)
 ##   PlayerCamera    folgt der Spielfigur (M3); die Grenzen meldet dieses Skript, mit
 ##                   Räumen gelten die des Raums (M18) - seit M20 nur mit der
 ##                   Einstellung ROOM, sonst folgt sie frei; den Zoom liest sie aus
 ##                   data/world/view.tres (M13)
 ##   RoomWatcher     merkt, in welchem Raum die Figur ist (M18)
-##   RoomExplorer    legt betretene Räume für die Karte in GameState ab (M20b)
 ##   PlayerTeleporter  versetzt die Figur durch die Durchgänge, mit Überblendung (A4)
 ##   DebugKeys       Test-Tasten F2, F4, Bild auf, Bild ab, Ende und die Debug-Zeile
 ##                   "Spielstand" (M18; vorher in diesem Skript)
@@ -70,7 +78,8 @@ extends Node2D
 ##                   dazu die Hinweise oben in der Mitte (M17)
 ##   DialogWindow    Dialogfenster der Figur 1 (M15); steht hinter dem Inventarfenster,
 ##                   damit es Tasten vor ihm hört
-##   MapWindow       das Fenster auf M mit Karte und Missionen (M20b)
+##   MissionWindow   das Fenster auf M mit allen Missionen (seit der Nachbesserung von
+##                   L1a; vorher das Fenster mit Karte und Missionen aus M20b)
 ##   PauseMenu       das Pausenmenü auf Esc (M20)
 ## Alles außer Walls und Blocks lässt sich einzeln löschen, die Kammer läuft weiter.
 ## Neue Level bauen nicht auf dieser Kammer auf, sondern auf levels/level.gd mit

@@ -14,11 +14,12 @@ extends Node
 ##   Bild ab  Reise abbrechen ohne Nachfrage - derselbe Weg wie "Abbrechen"
 ##            an der Zeitkapsel (level_leave_requested)
 ##   Ende     Spiel beenden wie mit dem X am Fenster: Der SaveManager speichert
-##   Pos1     alles freischalten (M19) - GameState.unlock_all(); seit M20b deckt
-##            es auch alle Räume des Levels auf der Karte auf (visit_rooms); seit
-##            M21 springen dazu die Test-Gegenstände aus test_items vor die eigene
-##            Figur - Geschosse und Katana, denn ein neues Spiel beginnt mit leeren
-##            Händen. Jedes Drücken legt sie noch einmal hin.
+##   Pos1     alles freischalten (M19) - GameState.unlock_all(); seit M21 springen
+##            dazu die Test-Gegenstände aus test_items vor die eigene Figur -
+##            Geschosse und Katana, denn ein neues Spiel beginnt mit leeren Händen.
+##            Jedes Drücken legt sie noch einmal hin. Die Freischaltungen gelten für
+##            den ganzen Spielstand - nach dem Abschluss eines Levels auch in allen
+##            anderen. Zum Testen der Steinzeit deshalb einen leeren Platz nehmen.
 ##   Einfg    Freiflug an und aus (G2): durch Wände, Blöcke und Gegner
 ##   Entf     Unverwundbarkeit an und aus (G2)
 ##            Beide melden debug_power_requested für player_id; umgeschaltet wird
@@ -83,12 +84,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		var state := _game_state()
 		if state != null:
 			state.call("unlock_all")
-			# Seit M20b: auch alle Räume auf der Karte.
-			state.call("visit_rooms", state.call("level_id_of", self), _room_ids())
 		_drop_test_items()
 
 
-# Die Kennungen aller Räume im Level (M20b).
 # Pos1 (M21): Die Test-Gegenstände springen vor die eigene Figur - bestellt beim
 # LootSpawner des Levels wie jede Beute.
 func _drop_test_items() -> void:
@@ -106,15 +104,6 @@ func _own_player() -> Node2D:
 		if node.get("player_id") == player_id and node is Node2D:
 			return node as Node2D
 	return null
-
-
-func _room_ids() -> PackedStringArray:
-	var ids := PackedStringArray()
-	for node in get_tree().get_nodes_in_group("rooms"):
-		var room_id: Variant = node.get("room_id")
-		if room_id is String and not (room_id as String).is_empty():
-			ids.append(room_id)
-	return ids
 
 
 func _restart(reason: String) -> void:

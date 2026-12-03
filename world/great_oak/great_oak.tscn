@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="4_talk_action"]
 [ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="5_condition"]
 [ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="6_persistent"]
-[ext_resource type="Resource" path="res://data/dialogs/oak_idle.tres" id="7_idle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_trunk"]
 size = Vector2(24, 12)
@@ -21,7 +20,6 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [node name="GreatOak" type="StaticBody2D"]
 collision_mask = 0
 script = ExtResource("1_oak")
-idle_dialog = ExtResource("7_idle")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -6)

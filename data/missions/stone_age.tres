@@ -46,11 +46,11 @@ required = true
 starts_with_level = true
 objectives = Array[ExtResource("3_objective")]([SubResource("Resource_berries_goal"), SubResource("Resource_honey_goal")])
 
-[sub_resource type="Resource" id="Resource_signs_goal"]
+[sub_resource type="Resource" id="Resource_cave_goal"]
 script = ExtResource("4_event")
-event = &"cave_sign_read"
-text = "Zeichen gedeutet"
-count = 3
+event = &"cave_entered"
+text = "Höhle betreten"
+count = 1
 
 [sub_resource type="Resource" id="Resource_solved_goal"]
 script = ExtResource("4_event")
@@ -68,10 +68,10 @@ count = 1
 script = ExtResource("2_mission")
 id = &"cave_riddle"
 title = "Löse das Rätsel an der Höhlenwand"
-description = "In der Höhle sind Zeichen an die Wand gemalt. Deute sie und tu, was sie zeigen."
+description = "In der Höhle sind Zeichen an die Wand gemalt. Sieh sie dir an und tu, was sie zeigen."
 required = true
 starts_with_level = true
-objectives = Array[ExtResource("3_objective")]([SubResource("Resource_signs_goal"), SubResource("Resource_solved_goal"), SubResource("Resource_return_goal")])
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_cave_goal"), SubResource("Resource_solved_goal"), SubResource("Resource_return_goal")])
 
 [resource]
 script = ExtResource("1_list")
