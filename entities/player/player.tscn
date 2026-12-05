@@ -42,6 +42,8 @@
 [ext_resource type="PackedScene" path="res://components/player_progress/player_progress.tscn" id="41_player_progress"]
 [ext_resource type="PackedScene" path="res://components/unlock_gate/unlock_gate.tscn" id="42_unlocks"]
 [ext_resource type="PackedScene" path="res://components/debug_powers/debug_powers.tscn" id="43_debug_powers"]
+[ext_resource type="Resource" path="res://data/player/look.tres" id="44_look"]
+[ext_resource type="PackedScene" path="res://components/loot_toast/loot_toast.tscn" id="45_loot_toast"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(12, 12)
@@ -68,6 +70,7 @@ skin = ExtResource("28_skin")
 [node name="PlayerInput" type="Node" parent="."]
 process_physics_priority = -1
 script = ExtResource("4_input")
+look = ExtResource("44_look")
 
 [node name="Stamina" parent="." instance=ExtResource("5_stamina")]
 stats = ExtResource("6_stamina_stats")
@@ -132,6 +135,8 @@ use_direction = true
 stats = ExtResource("36_interactor_stats")
 
 [node name="Collector" parent="." instance=ExtResource("37_collector")]
+
+[node name="LootToast" parent="." instance=ExtResource("45_loot_toast")]
 
 [node name="TalkFacing" parent="." instance=ExtResource("40_talk_facing")]
 

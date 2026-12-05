@@ -11,8 +11,9 @@ extends StaticBody2D
 ## E bittet das Dialogfenster der Spielfigur um das Gespräch (EventBus.dialog_requested).
 ## Solange es läuft, blickt der NPC zur Figur und reagiert nicht auf E.
 ## Was eine Zeile bewirkt, entscheidet er, an genau einer Stelle: Hat sie Beute
-## (reward), bestellt er sie beim LootSpawner - sie springt vor der Figur auf den
-## Boden, je Zeile einmal. Markiert sie ihn als erledigt (marks_done), hat er
+## (reward), bestellt er sie beim LootSpawner - seit dem 05.12.2026 direkt ins
+## Inventar der Figur; was nicht passt, springt vor ihr auf den Boden. Je Zeile
+## einmal. Markiert sie ihn als erledigt (marks_done), hat er
 ## nichts Neues mehr: Die Sprechblase verschwindet, und beim nächsten Mal spricht
 ## er repeat_dialog - ohne das wieder dialog. Ein NPC, der nur Auskunft gibt, hat
 ## ein Gespräch ohne Antworten.
@@ -198,14 +199,20 @@ func apply_saved_state(data: Dictionary) -> void:
 	_report()
 
 
-# Würfelt die Beute und bestellt sie beim LootSpawner; sie springt vor der Figur auf den Boden.
+# Würfelt die Beute und bestellt sie beim LootSpawner: direkt ins Inventar der Figur,
+# was nicht passt, springt vor ihr auf den Boden (05.12.2026). Ohne Figur fällt alles hin.
 func _give(table: LootTable) -> void:
 	var origin := global_position
+	var receiver: Node = null
 	if is_instance_valid(_partner):
 		origin = _partner.global_position
+		receiver = _partner
 	var stacks := table.roll()
 	for stack in stacks:
-		EventBus.loot_requested.emit(stack.item, stack.amount, origin)
+		if receiver != null:
+			EventBus.loot_granted.emit(stack.item, stack.amount, origin, receiver)
+		else:
+			EventBus.loot_requested.emit(stack.item, stack.amount, origin)
 	reward_given.emit(stacks.size())
 
 

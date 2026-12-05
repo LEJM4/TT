@@ -1,10 +1,13 @@
 extends CharacterBody2D
-## Player - die Spielfigur (M2: Bewegung, M4: Zielen und Nahkampf, M5: Dash, M6: Fernkampf, M7: Fähigkeiten, A1: Bild, M11a: Inventar, M8: Interaktion, M9: Aufsammeln, M11: Ausrüstung, M13: Schleichen für Gegner, M15: Blick im Gespräch, M16: Spielstand, M19: Freischaltungen).
+## Player - die Spielfigur (M2: Bewegung, M4: Zielen und Nahkampf, M5: Dash, M6: Fernkampf, M7: Fähigkeiten, A1: Bild, M11a: Inventar, M8: Interaktion, M9: Aufsammeln, M11: Ausrüstung, M13: Schleichen für Gegner, M15: Blick im Gespräch, M16: Spielstand, M19: Freischaltungen, 05.12.2026: Blick in Laufrichtung).
 ##
 ## Die Figur führt nur Absichten aus. Woher sie kommen, bestimmt das Kind
 ## "PlayerInput" (ein IntentSource): Tasten, später Gamepad oder Netz.
-## Sie blickt in die Zielrichtung und schlägt dorthin; laufen kann sie dabei
-## weiter. Hat sie ein Blickziel (look_target), blickt sie stattdessen dorthin -
+## Sie blickt in Laufrichtung; im Stehen bleibt ihr letzter Blick. Führt die
+## Zielrichtung den Blick (aim_active) - kurz nach einer Mausbewegung und bei Hieb
+## und Wurf -, blickt sie in die Zielrichtung: Die Maus geht vor (Wunsch des
+## Nutzers vom 05.12.2026). Geschlagen wird in Blickrichtung, also zur Maus;
+## laufen kann sie dabei weiter. Hat sie ein Blickziel (look_target), blickt sie stattdessen dorthin -
 ## im Gespräch zum NPC, gesetzt vom Kind TalkFacing (M15). Geworfen wird
 ## ebenfalls in Zielrichtung: das gewählte Geschoss aus
 ## dem Inventar, jeder Wurf nimmt eins heraus; das Mausrad wechselt das
@@ -13,7 +16,9 @@ extends CharacterBody2D
 ## Fähigkeiten liegen als Kinder unter "Abilities"; ihr Platz dort bestimmt
 ## die Taste. Sie kosten Energie, die nur durch Schwerttreffer zurückkommt.
 ## Die Taste E bedient das nächste Ding in Reichweite, etwa eine Tür (M8).
-## Beute am Boden sammelt sie beim Drüberlaufen ins Inventar (M9).
+## Beute am Boden sammelt sie beim Drüberlaufen ins Inventar (M9). Was sie mit E
+## holt - Truhe, Ernte, Belohnung -, kommt direkt hinein; über ihrem Kopf steht kurz,
+## was dazukam (05.12.2026, Kinder Collector und LootToast).
 ## Was sie angelegt hat - Waffe, Fernkampf, Rüstung, Anhänger -, verwaltet ihr Kind
 ## Equipment; es ändert die Werte von Schwert, Geschossen und Leben (M11).
 ## Inventar und Ausrüstung holt ihr Kind PlayerProgress beim Erscheinen aus dem
@@ -41,7 +46,8 @@ extends CharacterBody2D
 ##   Abilities     Fähigkeiten  - ohne: Sie hat keine Fähigkeiten.
 ##   Energy        Energie      - ohne: Fähigkeiten kosten nichts.
 ##   Interactor    Interaktion  - ohne: Sie bedient nichts mit E (M8).
-##   Collector     Aufsammeln   - ohne: Sie läuft über Beute hinweg (M9).
+##   Collector     Aufsammeln   - ohne: Sie läuft über Beute hinweg (M9); Beute für sie fällt auf den Boden (05.12.2026).
+##   LootToast     Beute-Einblendung - ohne: Beute kommt ins Inventar, nur ohne Zeile über dem Kopf (05.12.2026).
 ##   TalkFacing    Blick im Gespräch - ohne: Sie behält im Gespräch ihre Blickrichtung (M15).
 ##   Equipment     Ausrüstung   - ohne: Sie kämpft mit ihren Grundwerten (M11).
 ##   PlayerProgress Spielstand  - ohne: Sie beginnt jedes Mal mit dem Startinhalt (M16).
@@ -76,7 +82,7 @@ const FACING_DOT_SIZE := 3.0
 
 ## Aktueller Bewegungszustand.
 var move_state := MoveState.IDLE
-## Blickrichtung: die Zielrichtung aus den Absichten.
+## Blickrichtung: die Laufrichtung, solange die Zielrichtung nicht führt; sonst die Zielrichtung.
 var facing := Vector2.DOWN
 ## Tot: Das Leben ist auf 0 gefallen.
 var is_dead := false
@@ -132,7 +138,11 @@ func _physics_process(delta: float) -> void:
 		wanted_ability = _intent.wants_ability
 		wanted_ammo_cycle = _intent.wants_ammo_cycle
 		wants_interact = _intent.wants_interact
-		look = _intent.aim_direction
+		# Die Maus geht vor, sonst die Laufrichtung; im Stehen bleibt der Blick (05.12.2026).
+		if _intent.aim_active:
+			look = _intent.aim_direction
+		elif direction != Vector2.ZERO:
+			look = direction
 	# Was noch nicht freigeschaltet ist, bleibt ohne Wirkung (M19).
 	if _unlocks != null:
 		wants_dash = wants_dash and _unlocks.can_dash()

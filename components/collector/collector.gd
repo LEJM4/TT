@@ -8,8 +8,12 @@ extends Area2D
 ## genommen, sobald wieder Platz ist. Über den Inhalt entscheidet allein das
 ## Inventar (add); hier wird nur übergeben.
 ## Was zuletzt aufgesammelt wurde, steht in der Debug-Anzeige (F1) unter "Beute".
+## Seit dem 05.12.2026 nimmt er auch Beute ohne Pickup an - receive(), gerufen vom
+## LootSpawner, etwa für eine Truhe, die die Figur mit E geöffnet hat. Gemeldet
+## wird beides gleich: collected, und rejected, wenn etwas nicht mehr passt.
 ##
-## Abschalten: Knoten löschen - die Figur läuft über Beute hinweg.
+## Abschalten: Knoten löschen - die Figur läuft über Beute hinweg, und Beute für
+## sie fällt auf den Boden.
 
 ## Gegenstände sind ins Inventar gekommen.
 signal collected(item: ItemData, amount: int)
@@ -51,6 +55,22 @@ func _physics_process(_delta: float) -> void:
 		if text != _last_report:
 			rejected.emit(item)
 		_report(text)
+
+
+## Nimmt Beute direkt ins Inventar, ohne Pickup (05.12.2026). Liefert, wie viele
+## keinen Platz mehr fanden; die legt der Aufrufer - der LootSpawner - auf den Boden.
+func receive(item: ItemData, amount: int) -> int:
+	if _inventory == null or item == null or amount <= 0:
+		return maxi(amount, 0)
+	var left := _inventory.add(item, amount)
+	var taken := amount - left
+	if taken > 0:
+		collected.emit(item, taken)
+		_report("+%d × %s (jetzt %d)" % [taken, item.display_name, _inventory.count(item)])
+	if left > 0:
+		rejected.emit(item)
+		_report("%s: Inventar voll" % item.display_name)
+	return left
 
 
 # Schreibt den Text in die Debug-Anzeige, wenn er neu ist.

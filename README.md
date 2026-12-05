@@ -16,7 +16,7 @@
 | Ordner | Inhalt |
 | --- | --- |
 | `autoload/` | Globale Dienste: EventBus, Tastenbelegung, Spielstand mit drei Plätzen, Szenenwechsel, Ton |
-| `components/` | Bausteine für alle: Bild, Effekte, Splitter, Leben, Lebensleiste, Trefferzonen, Angriffe, Dash, Vorräte, Inventar, Geschoss-Wahl, Interaktion, Beute, Aufsammeln, Ausrüstung, Zustandsautomat, Sehen und Hören, Sprechblase, Blick im Gespräch, Spielstand (`persistent/` für Dinge der Welt, `player_progress/` für die Spielfigur), Ereignisse für Missionen (`mission_cue/`), seit L1a Bedingung aus einem Missionsziel (`mission_condition/`), Gespräch mit Aktion (`talk_action/`), Sperre für Gesperrtes an der Spielfigur (`unlock_gate/`), Freiflug und Unverwundbarkeit zum Testen (`debug_powers/`) |
+| `components/` | Bausteine für alle: Bild, Effekte, Splitter, Leben, Lebensleiste, Trefferzonen, Angriffe, Dash, Vorräte, Inventar, Geschoss-Wahl, Interaktion, Beute, Aufsammeln, Beute-Einblendung, Ausrüstung, Zustandsautomat, Sehen und Hören, Sprechblase, Blick im Gespräch, Spielstand (`persistent/` für Dinge der Welt, `player_progress/` für die Spielfigur), Ereignisse für Missionen (`mission_cue/`), seit L1a Bedingung aus einem Missionsziel (`mission_condition/`), Gespräch mit Aktion (`talk_action/`), Sperre für Gesperrtes an der Spielfigur (`unlock_gate/`), Freiflug und Unverwundbarkeit zum Testen (`debug_powers/`) |
 | `entities/` | Figuren und Bewegliches: `player/` – seit A4a mit dem `PlayerTeleporter`, der Figuren durch Durchgänge versetzt –, `enemies/` – Grundszene, Gegnertypen (Nahkämpfer, Fernkämpfer), fertige Gegner, Angriffs-Module in `attacks/`, Zustände in `states/` –, `npcs/` – Grundszene, fertige NPCs und Auftraggeber –, seit L1a `companions/` – Begleiter wie der Bär, ihr `CompanionSpawner` und die Baupläne der Liste aller Begleiter –, `dummy/`, `projectile/`, `effect/`, `debris/`, `pickup/` |
 | `abilities/` | Fähigkeiten: Schnelligkeit, Unsichtbarkeit, Stun; der Dash ist ein Baustein in `components/dash/` |
 | `items/` | Baupläne für Gegenstände, Geschosse, Ausrüstung und Beute-Listen; die Gegenstände selbst liegen in `data/items/` – Geschosse, Materialien, Schlüssel, Ausrüstung –, die Listen in `data/loot/` |
@@ -39,7 +39,7 @@ Sie steht in `autoload/input_setup.gd` und lässt sich dort ändern.
 | Eingabe | Aktion im Code |
 | --- | --- |
 | W A S D | `move_up`, `move_left`, `move_down`, `move_right` |
-| Maus bewegen | Fadenkreuz |
+| Maus bewegen | Fadenkreuz; die Figur blickt dann zur Maus, sonst in Laufrichtung – Werte in `data/player/look.tres` |
 | Linksklick | `attack_primary` |
 | Rechtsklick | `attack_secondary` |
 | Mausrad runter / hoch | `ammo_next`, `ammo_previous` – nächstes oder voriges Geschoss |
@@ -99,6 +99,13 @@ F5 bis F8 sind im Godot-Editor belegt (Starten, Szene starten, Pause, Stopp); l�
 - Vollbild lässt Godot nicht umschalten, solange das Spiel im Editor eingebettet läuft; die Optionen zeigen dann einen Hinweis.
 - Missionsfenster auf M, in jedem Level und in der Zeitkapsel (`ui/menus/mission_window/`): alle angenommenen Missionen mit Beschreibung und Zielen, oben der Name des Levels. Die Welt läuft dabei weiter, nur die Figur bleibt stehen. Werte in `data/ui/mission_window.tres`. Die Karte aus M20b ist mit der Nachbesserung von L1a auf Wunsch ganz entfallen.
 - Ein neues Menü: eine Szene mit einem `CanvasLayer` und einem Skript, das von `ui/menus/menu_screen.gd` erbt, darin `Root` mit dem Thema `ui/menus/menu_theme.tres` und `Window`; Muster sind die Menüs in `ui/menus/`.
+
+## Beute
+
+- Was die Figur mit E holt – Truhen, Beerenbüsche, Bienenstock, Wasser – und Belohnungen von NPCs und Missionen kommen seit dem 05.12.2026 direkt in ihr Inventar. Passt etwas nicht mehr hinein, springt der Rest heraus und liegt am Boden.
+- Was beim Kämpfen und Zerschlagen herausfällt – Gegner, Töpfe, Kisten, Bäume, Steine –, liegt am Boden; die Figur sammelt es beim Drüberlaufen ein.
+- Über dem Kopf der Figur steht kurz, was dazukam: Symbol, Name und Menge, etwa „Wasser 1x“; Gleiches zählt hoch. Passt nichts mehr hinein, steht dort rot „Inventar voll“ (`components/loot_toast/`, Werte in `data/ui/loot_toast.tres`).
+- Gewürfelt wird im `LootDropper`, verteilt im `LootSpawner` des Levels – die eine Stelle für Beute. Beute für eine bestimmte Figur bestellt man mit `EventBus.loot_granted`; ein Ding, dessen Beute direkt kommen soll, bekommt am `LootDropper` `give_to_actor` – sein Signal schickt die Figur als ersten Wert mit, etwa `opened(actor)`.
 
 ## Missionen
 

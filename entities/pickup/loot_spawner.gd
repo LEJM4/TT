@@ -8,6 +8,8 @@ extends Node2D
 ## eine Wand, einen Block oder ein anderes Ding. Mehrere Gegenstände vom selben
 ## Ort verteilen sich.
 ## Bestellungen sammelt er und erledigt sie im nächsten Physik-Schritt.
+## Beute für eine bestimmte Figur (loot_granted, seit dem 05.12.2026) gibt er sofort
+## ihrem Kind "Collector"; nur was nicht mehr ins Inventar passt, legt er wie oben hin.
 ## Im Online-Spiel entscheidet später allein der Gastgeber hier über Beute.
 ##
 ## Abschalten: Knoten aus dem Level löschen - dann fällt keine Beute mehr.
@@ -39,6 +41,7 @@ func _ready() -> void:
 	if pickup_scene == null:
 		push_warning("LootSpawner: keine Pickup-Szene gesetzt; es fällt keine Beute.")
 	EventBus.loot_requested.connect(_on_loot_requested)
+	EventBus.loot_granted.connect(_on_loot_granted)
 
 
 func _physics_process(_delta: float) -> void:
@@ -62,6 +65,20 @@ func _on_loot_requested(item: Resource, amount: int, origin: Vector2) -> void:
 	if data == null or amount <= 0 or pickup_scene == null:
 		return
 	_pending.append({"item": data, "amount": amount, "origin": origin})
+
+
+# Beute für eine Figur: direkt ins Inventar, der Rest auf den Boden (05.12.2026).
+func _on_loot_granted(item: Resource, amount: int, origin: Vector2, receiver: Node) -> void:
+	var data := item as ItemData
+	if data == null or amount <= 0:
+		return
+	var left := amount
+	if is_instance_valid(receiver):
+		var collector := receiver.get_node_or_null("Collector") as Collector
+		if collector != null:
+			left = collector.receive(data, amount)
+	if left > 0:
+		_on_loot_requested(data, left, origin)
 
 
 func _spawn(item: ItemData, amount: int, origin: Vector2, start: float, index: int) -> void:

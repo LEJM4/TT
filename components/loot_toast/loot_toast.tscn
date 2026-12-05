@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/loot_toast/loot_toast.gd" id="1_toast"]
+[ext_resource type="Resource" path="res://data/ui/loot_toast.tres" id="2_settings"]
+[ext_resource type="FontVariation" path="res://components/loot_toast/loot_toast_font.tres" id="3_font"]
+
+[node name="LootToast" type="Node2D"]
+z_index = 100
+script = ExtResource("1_toast")
+settings = ExtResource("2_settings")
+font = ExtResource("3_font")

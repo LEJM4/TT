@@ -1,6 +1,6 @@
 class_name Chest
 extends StaticBody2D
-## Chest - Truhe: E öffnet sie genau einmal, dann springt die Beute heraus (M10).
+## Chest - Truhe: E öffnet sie genau einmal, dann gibt sie ihre Beute (M10).
 ##
 ## Die Taste E kommt über das Kind "Interactable". Ist die Truhe verschlossen
 ## (required_key), geht sie nur auf, wenn die Figur, die E drückt, den Schlüssel
@@ -8,8 +8,9 @@ extends StaticBody2D
 ## und über ihr erscheint das Symbol des Schlüssels (Kind "LockHint").
 ## Ob sie aufgeht, entscheidet nur open() - die eine Stelle für den Mehrspieler.
 ## Geöffnet zeigt PropView das Bild "an", E wirkt nicht mehr, und sie meldet
-## opened. Darauf hören eigene Bausteine: LootDropper (Beute aus data/loot/)
-## und OpenEffect (Funkeln). Sie liegt als fester Körper auf "world":
+## opened. Darauf hören eigene Bausteine: LootDropper (Beute aus data/loot/ -
+## seit dem 05.12.2026 direkt ins Inventar der Figur, die geöffnet hat; was nicht
+## passt, springt heraus) und OpenEffect (Funkeln). Sie liegt als fester Körper auf "world":
 ## Figuren und Geschosse halten an ihr.
 ## Ob sie offen ist, merkt sich ihr Kind "Persistent" im Spielstand (M16): Nach
 ## Tod, Neustart und Laden steht sie offen da, ohne Beute und ohne Funkeln.

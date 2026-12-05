@@ -43,6 +43,13 @@ signal switch_changed(channel: StringName, switch_id: int, is_on: bool)
 @warning_ignore("unused_signal")
 signal loot_requested(item: Resource, amount: int, origin: Vector2)
 
+## Beute für eine bestimmte Figur (05.12.2026): Der LootSpawner des Levels legt sie
+## direkt in ihr Inventar - etwa aus der Truhe, die sie mit E geöffnet hat. Was
+## nicht mehr hineinpasst, springt wie bei loot_requested vom Ort origin weg.
+## receiver ist die Figur; ohne Kind "Collector" fällt alles auf den Boden.
+@warning_ignore("unused_signal")
+signal loot_granted(item: Resource, amount: int, origin: Vector2, receiver: Node)
+
 ## Ein Menü einer Spielfigur ist auf- oder zugegangen, etwa das Inventar (M11).
 ## Solange es offen ist, nimmt die Figur keine Eingaben an; die Welt läuft weiter.
 @warning_ignore("unused_signal")

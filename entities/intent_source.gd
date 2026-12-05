@@ -14,6 +14,11 @@ var wants_sprint := false
 var wants_sneak := false
 ## Zielrichtung als Vektor der Länge 1 (M4).
 var aim_direction := Vector2.DOWN
+## Führt gerade die Zielrichtung den Blick? Dann blickt die Figur dorthin, sonst
+## in Laufrichtung - Wunsch des Nutzers vom 05.12.2026. PlayerInput setzt es kurz
+## nach jeder Mausbewegung und bei Hieb und Wurf; eine Quelle, die es nie setzt,
+## lässt die Figur immer in Laufrichtung blicken.
+var aim_active := false
 ## Will die Figur angreifen? Bleibt wahr, solange die Taste gehalten wird (M4).
 var wants_attack := false
 ## Will die Figur dashen? Nur in dem Physik-Schritt wahr, in dem der Wunsch kam (M5).

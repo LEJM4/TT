@@ -3,9 +3,9 @@ extends StaticBody2D
 ## Harvestable - etwas, das E erntet: ein Beerenbusch, eine Quelle (M21).
 ##
 ## E (Kind Interactable) erntet: Das Ding meldet harvested, und sein Kind
-## LootDropper lässt die Beute aus data/loot/ springen - etwa zwei Beeren. Sie
-## landet wie jede Beute am Boden, der LootSpawner des Levels legt sie hin, und
-## die Figur sammelt sie im Vorbeigehen auf.
+## LootDropper gibt die Beute aus data/loot/ - etwa zwei Beeren. Seit dem
+## 05.12.2026 kommt sie direkt ins Inventar der Figur, die E gedrückt hat
+## (give_to_actor); was nicht passt, springt wie jede Beute heraus.
 ## uses sagt, wie oft das geht; danach ist es leer: PropView zeigt das Bild "aus" -
 ## am Busch fehlen die Beeren -, und E wirkt nicht mehr. Mit uses 0 geht es immer
 ## wieder, etwa an einer Quelle. Zwischen zwei Ernten liegt cooldown; die Zeit

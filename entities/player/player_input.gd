@@ -15,12 +15,21 @@ extends IntentSource
 ## Liegt die Maus auf einem Bedienelement, das Klicks annimmt - etwa der
 ## Überschrift der Missionsliste (M17) -, greift sie nicht an und schießt nicht,
 ## bis die Taste wieder los ist.
+## Blick (Wunsch des Nutzers vom 05.12.2026): Bewegt sich die Maus spürbar, führt
+## die Zielrichtung den Blick (aim_active) - noch eine Weile danach, ebenso beim
+## Hieb und beim Wurf. Sonst blickt die Figur in Laufrichtung. Wie lange und ab
+## welcher Bewegung, steht in der Werte-Datei look (data/player/look.tres).
 
 ## Näher als so viele Pixel an der Figur ändert die Maus die Zielrichtung nicht.
 const AIM_DEAD_ZONE := 1.0
 ## Aktionen der Fähigkeiten in der Reihenfolge ihrer Plätze.
 const ABILITY_ACTIONS: Array[String] = ["ability_1", "ability_2", "ability_3"]
 
+## Werte-Datei: wie lange die Maus den Blick führt und welche Bewegung zählt.
+@export var look: LookStats
+
+var _aim_hold_left := 0.0
+var _mouse_motion := 0.0
 var _dash_pressed := false
 var _ability_pressed := -1
 var _ammo_cycle := 0
@@ -31,7 +40,23 @@ var _wait_for_release := false
 
 
 func _ready() -> void:
+	if look == null:
+		push_warning("PlayerInput: keine Werte-Datei für den Blick gesetzt, nutze Standardwerte.")
+		look = LookStats.new()
 	EventBus.menu_changed.connect(_on_menu_changed)
+
+
+func _input(event: InputEvent) -> void:
+	# Mausbewegungen zählen hier, auch über durchlässigen Teilen des HUD.
+	if _blocked:
+		return
+	var motion := event as InputEventMouseMotion
+	if motion == null:
+		return
+	_mouse_motion += motion.screen_relative.length()
+	if _mouse_motion >= look.mouse_min_motion:
+		_mouse_motion = 0.0
+		_aim_hold_left = maxf(look.mouse_hold_time, 0.001)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -50,7 +75,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_interact_pressed = true
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if _blocked:
 		_clear()
 		return
@@ -68,6 +93,7 @@ func _physics_process(_delta: float) -> void:
 			wants_shoot = false
 		else:
 			_wait_for_release = false
+	_update_aim_active(delta)
 	wants_dash = _dash_pressed
 	_dash_pressed = false
 	wants_ability = _ability_pressed
@@ -82,6 +108,17 @@ func _physics_process(_delta: float) -> void:
 	var to_mouse := body.get_global_mouse_position() - body.global_position
 	if to_mouse.length() > AIM_DEAD_ZONE:
 		aim_direction = to_mouse.normalized()
+
+
+# Führt die Zielrichtung den Blick? Kurz nach einer Mausbewegung und bei Hieb oder Wurf.
+func _update_aim_active(delta: float) -> void:
+	if wants_attack or wants_shoot:
+		_aim_hold_left = maxf(look.mouse_hold_time, 0.001)
+	aim_active = _aim_hold_left > 0.0
+	_aim_hold_left = maxf(_aim_hold_left - delta, 0.0)
+	# Langsames Schieben verfällt nach und nach, Zittern sammelt sich so nicht an.
+	var leak := look.mouse_min_motion / maxf(look.mouse_motion_window, 0.01)
+	_mouse_motion = move_toward(_mouse_motion, 0.0, leak * delta)
 
 
 # Ein Menü der eigenen Figur ist auf- oder zugegangen.
@@ -106,8 +143,12 @@ func _pointer_on_control() -> bool:
 	return hovered != null and hovered.mouse_filter == Control.MOUSE_FILTER_STOP
 
 
-# Keine Absichten: stehen, nicht angreifen, nichts drücken. Die Zielrichtung bleibt.
+# Keine Absichten: stehen, nicht angreifen, nichts drücken. Die Zielrichtung bleibt,
+# führt aber den Blick nicht mehr.
 func _clear() -> void:
+	aim_active = false
+	_aim_hold_left = 0.0
+	_mouse_motion = 0.0
 	move_direction = Vector2.ZERO
 	wants_sprint = false
 	wants_sneak = false

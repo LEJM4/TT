@@ -33,6 +33,7 @@ shape = SubResource("RectangleShape2D_reach")
 [node name="LootDropper" parent="." instance=ExtResource("4_loot_dropper")]
 source_name = ""
 signal_name = "harvested"
+give_to_actor = true
 table = ExtResource("6_loot")
 
 [node name="Persistent" parent="." instance=ExtResource("5_persistent")]

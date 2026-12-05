@@ -8,8 +8,9 @@ extends Node
 ## läuft oder erfüllt ist, kommt still aus dem Spielstand (GameState).
 ## Er zählt Ereignisse (EventBus.mission_event) und die Gegenstände in den
 ## Inventaren der Spielfiguren, entscheidet, wann eine Mission bereit oder
-## erfüllt ist, und gibt die Belohnung: Sie springt über den LootSpawner vor die
-## Spielfigur; um Freischaltungen bittet er GameState (unlock_requested, M19).
+## erfüllt ist, und gibt die Belohnung: Sie kommt über den LootSpawner direkt ins
+## Inventar der Spielfigur - seit dem 05.12.2026; was nicht passt, springt vor sie.
+## Um Freischaltungen bittet er GameState (unlock_requested, M19).
 ## Gesprächszeilen bitten über den EventBus, eine Mission zu starten
 ## oder abzugeben. Jeden Wechsel meldet er (mission_changed), die ganze Liste für
 ## die Anzeige ebenso (mission_list_changed) - seit M20b mit der Beschreibung
@@ -19,7 +20,7 @@ extends Node
 ## seit M18 wird die Zeitkapsel im Level damit bereit zur Rückreise.
 ## Ohne Pflichtmissionen ist der Weg von Anfang an frei.
 ## Gegenstand-Ziele zählen, was die Figur mit den meisten davon trägt; abgeben
-## kann nur, wer alles trägt. Die Belohnung einer Mission ohne Abgabe springt vor
+## kann nur, wer alles trägt. Die Belohnung einer Mission ohne Abgabe bekommt
 ## die Figur mit der kleinsten Nummer. Im Online-Spiel entscheidet hier später
 ## der Gastgeber.
 ## Ohne GameState merkt er sich den Stand nur, bis der Raum neu startet.
@@ -111,7 +112,7 @@ func start(mission_id: StringName) -> bool:
 
 
 ## Gibt eine bereite Mission für die Spielfigur player_id ab: Die verlangten
-## Gegenstände gehen aus ihrem Inventar, die Belohnung springt vor sie.
+## Gegenstände gehen aus ihrem Inventar, die Belohnung kommt hinein.
 ## Liefert, ob es ging.
 func hand_in(mission_id: StringName, player_id: int) -> bool:
 	if not _begun:
@@ -233,8 +234,9 @@ func _give_reward(mission: MissionData, player: Node2D) -> void:
 	if player == null:
 		push_warning("MissionTracker: keine Spielfigur für die Belohnung von \"%s\"." % mission.id)
 		return
+	# Seit dem 05.12.2026 direkt ins Inventar der Figur; was nicht passt, fällt vor ihr hin.
 	for stack in mission.reward.roll():
-		EventBus.loot_requested.emit(stack.item, stack.amount, player.global_position)
+		EventBus.loot_granted.emit(stack.item, stack.amount, player.global_position, player)
 
 
 # Legt den Stand in GameState ab; bei offenen Missionen vorher die Gegenstände neu gezählt.

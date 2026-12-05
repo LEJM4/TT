@@ -13,9 +13,10 @@ extends Harvestable
 ## (16 Pixel) reicht über ihren Körper hinaus ins Wasser. Liegt ein anderes Ding mit
 ## E näher, gilt das Ding - der Interactor nimmt das nächste, und der Ort dieses
 ## Knotens zählt dafür, nicht das Ufer.
-## E schöpft: Das Kind LootDropper lässt 1 Wasser springen (data/loot/water_spring.tres),
-## und zwar dort, wo die Figur steht, die E gedrückt hat; der LootSpawner legt es an
-## Land. Mit uses 0 geht das immer wieder, mit cooldown Pause dazwischen. Ob
+## E schöpft: Das Kind LootDropper gibt 1 Wasser (data/loot/water_spring.tres) -
+## seit dem 05.12.2026 direkt ins Inventar der Figur, die E gedrückt hat. Passt es
+## nicht mehr hinein, springt es dort heraus, wo die Figur steht; der LootSpawner
+## legt es an Land. Mit uses 0 geht das immer wieder, mit cooldown Pause dazwischen. Ob
 ## geschöpft wird, entscheidet nur harvest() - die eine Stelle für den Mehrspieler.
 ## Wasser, das erst nach dem Start dazukommt, zählt nicht: Es ändert sich im Spiel nicht.
 ## Gruben auf "water" zählen mit, sobald es welche gibt - dann bekommen sie eine

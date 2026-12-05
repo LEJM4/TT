@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LootToastSettings" format=3]
+
+[ext_resource type="Script" path="res://components/loot_toast/loot_toast_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+line_format = "{name} {count}x"
+full_text = "Inventar voll"
+font_size = 9
+text_color = Color(1, 1, 1, 1)
+full_color = Color(1, 0.35, 0.3, 1)
+outline_color = Color(0, 0, 0, 1)
+outline_size = 1
+duration = 1.6
+fade_time = 0.4
+fade_in_time = 0.1
+offset = Vector2(0, -27)
+world_scale = 0.5
+max_rows = 4
+row_height = 17.0
+icon_size = 16.0
+icon_gap = 2.0
+slide_speed = 120.0

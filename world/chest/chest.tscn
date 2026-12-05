@@ -41,6 +41,7 @@ position = Vector2(0, -16)
 [node name="LootDropper" parent="." instance=ExtResource("5_loot_dropper")]
 source_name = ""
 signal_name = "opened"
+give_to_actor = true
 
 [node name="OpenEffect" parent="." instance=ExtResource("6_effect_cue")]
 effect = ExtResource("7_sparkle")

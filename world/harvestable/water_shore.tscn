@@ -17,4 +17,5 @@ cooldown = 0.6
 [node name="LootDropper" parent="." instance=ExtResource("3_loot_dropper")]
 source_name = ""
 signal_name = "harvested"
+give_to_actor = true
 table = ExtResource("4_loot")
