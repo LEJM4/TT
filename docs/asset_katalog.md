@@ -1,6 +1,6 @@
 # Grafik-Katalog – Ninja Adventure Asset Pack
 
-Stand: 02.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 02.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende
+Stand: 10.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 02.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende · eigene Grafik des Nutzers unter „Eigene Testgrafik“ und „Eigene Grafik – Natur der Steinzeit“
 
 - Quelle: https://pixel-boy.itch.io/ninja-adventure-asset-pack – Lizenz CC0
 - Ablage im Projekt: `assets/ninja_adventure/` (alle Pfade unten sind relativ dazu)
@@ -270,6 +270,45 @@ Bilder, die der Nutzer selbst ins Projekt legt. Sie gehören nicht zum Paket und
 | `objects/time_capsule.jpg` – bis zum Hochladen von M18 `zeitkapsel.jpg` | 2048 × 2048, JPG | die Zeitkapsel des Nutzers als Pixelgrafik: ein silberner Kegel auf vier Beinen, rechts vorn eine Luke, darüber ein türkises Bullauge, Kabel und Lampen | geprüft am 22.11.2026: Die Pixel liegen in einem Raster von 10,24 Bildpunkten, also 200 × 200 Pixel; die Kapsel selbst ist 179 × 173 davon. Das graue Schachbrett im Hintergrund – 40 × 40 Felder – ist Teil des Bildes, nicht durchsichtig; dazu ein paar Funken um die Kapsel. Liegt im Repo als Original; das Spiel benutzt es nicht. Am 28.11.2026 nachgesehen: Die Funken stecken nur in diesem JPG – `time_capsule.png` ist eine einzige Fläche ohne gelbe Pixel; entfernt der Nutzer sie hier, ändert sich im Spiel nichts |
 | `objects/time_capsule.png` | 66 × 64, PNG mit durchsichtigem Rand | die Zeitkapsel im Spiel, aus dem JPG gewonnen: aufs Raster gebracht, das Schachbrett und die Funken entfernt, auf 64 Pixel Höhe verkleinert, mit dunklem Rand und gespiegelt – die Luke liegt links, damit HUD und Missionsliste die Kapsel nicht verdecken. Die Luke ist rund 13 × 16 Pixel groß, etwa so hoch wie die Spielfigur | gemacht und eingebaut mit M18 am 22.11.2026: `data/skins/time_capsule.tres`, eine Zelle 66 × 64, `offset` (0, −24) – der Ort der Zeitkapsel ist die Mitte ihres Fußes am Boden. Seit M20 auch auf dem Startbildschirm unter dem Titel, in voller Größe |
 
+## Eigene Grafik – Natur der Steinzeit – `assets/nature/`
+
+Bilder des Nutzers, hochgeladen am 10.12.2026 mit Commit `98a3204` – „erstmal nur sprites“, noch keine Kacheln. Quelle und Lizenz nennt er noch. Pfade relativ zu `assets/nature/`, aufgeteilt in `trees/`, `medium/` und `small/`.
+
+Alle sehen aus wie Pixelgrafik, sind es aber nicht im Maßstab 1:1: Ein „Pixel“ ist mehrere Bildpunkte groß – die Spalte „Raster“ nennt, wie viele. Die großen Bilder stammen aus Bildern mit 100 Pixeln Kantenlänge, die auf 1024, 768, 384 oder 256 Bildpunkte gebracht sind; die kleinen haben eigene, teils unregelmäßige Raster. Im Original hatten sie weiche Kanten und bis zu 34.457 Farbtöne. „Ding“ ist die Größe des Dings in Pixeln des Rasters – so groß wäre es bei 1 Pixel = 1 Spielpixel.
+
+Am 10.12.2026 hat Claude die 22 nicht leeren Bilder mit `tools/clean_pixel_art.py` bereinigt: gleiche Maße und Form, eine Farbe je Rasterzelle, wo das Raster sauber ist, sonst je Bildpunkt; eigene Palette je Bild – Bäume höchstens 32 Farben, `medium/` 24, `small/` 16 –; durchsichtig ganz oder gar nicht. Die Originale liegen im Git-Verlauf (`98a3204`). Welche Größe die Bilder im Spiel bekommen, ist auf Wunsch des Nutzers offen, bis die Spielfigur feststeht; eingebaut ist noch keins.
+
+| Datei | Bildpunkte | Raster | Ding | Farben vorher → nachher | Inhalt |
+| --- | --- | --- | --- | --- | --- |
+| `trees/oak_big.png` | 1024 × 1024 | 10,8 | 94 × 72 | 33.319 → 29 | große Eiche: breite Krone, dicker Stamm mit Wurzeln; ohne dunklen Rand |
+| `trees/tree_normal_1.png` | 1024 × 1024 | 10,24 | 78 × 86 | 34.457 → 31 | runder Laubbaum |
+| `trees/tree_skinny.png` | 768 × 768 | 7,67 | 38 × 88 | 21.620 → 32 | schmaler, hoher Laubbaum |
+| `trees/tree_small.png` | 384 × 384 | 3,84 | 74 × 86 | 12.103 → 31 | Laubbaum mit krummem Stamm |
+| `medium/bush.png` | 256 × 256 | 2,56 | 66 × 61 | 6.892 → 24 | runder Busch mit Grasfuß – derselbe wie `bush_berries_red.png`, ohne Beeren |
+| `medium/bush_berries_red.png` | 256 × 256 | 2,56 | 66 × 61 | 8.332 → 24 | derselbe Busch mit roten Beeren |
+| `medium/bush_2.png` | 256 × 256 | 5,11 | 28 × 22 | 1.663 → 5 | flacher, hellgrüner Busch mit braunem Rand |
+| `medium/bush_3.png` | 256 × 256 | 2,56 | 66 × 56 | 4.738 → 20 | runder Busch ohne Grasfuß |
+| `medium/fern.png` | 256 × 256 | unregelmäßig, etwa 3,1 | – | 5.798 → 24 | Farn |
+| `medium/stone_big.png` | 256 × 256 | 2,56 | 78 × 72 | 7.195 → 24 | großer bemooster Felsen aus mehreren Steinen |
+| `medium/tree_stump.png` | 256 × 256 | 2,56 | 68 × 51 | 4.170 → 24 | Baumstumpf mit Wurzeln |
+| `small/bush_small.png` | 128 × 128 | 2,56 | 34 × 22 | 921 → 7 | kleiner, flacher Busch |
+| `small/flower_blue_single.png` | 64 × 64 | – | – | 292 → 13 | blaue Blume mit Stiel |
+| `small/flower_purple_single.png`, `flower_red_single.png`, `flower_yellow_single.png` | 64 × 64 | – | – | leer | ganz durchsichtig – der Nutzer exportiert sie neu |
+| `small/flowers.png` | 128 × 128 | – | – | leer | ganz durchsichtig – der Nutzer exportiert sie neu |
+| `small/gras.png` | 64 × 64 | – | – | 269 → 10 | Grasbüschel |
+| `small/gras_big.png` | 128 × 128 | waagerecht 2,56 | – | 946 → 12 | hohes Gras |
+| `small/mushroom_group.png` | 64 × 64 | 2 | 28 × 27 | 336 → 15 | braune Pilze, Gruppe |
+| `small/mushroom_group_red.png` | 128 × 128 | – | – | 1.387 → 15 | Fliegenpilze, Gruppe |
+| `small/mushroom_red_single.png` | 64 × 64 | – | – | 369 → 11 | ein Fliegenpilz |
+| `small/stone_1.png` | 128 × 128 | unregelmäßig, etwa 4,5 | – | 1.558 → 16 | bemooster grauer Stein |
+| `small/stone_2.png` | 64 × 64 | – | – | 884 → 15 | runder brauner Stein |
+| `small/stone_3.png` | 64 × 64 | – | – | 672 → 13 | flacher blaugrauer Stein |
+| `small/stone_4.png` | 64 × 64 | etwa 2 | – | 760 → 16 | spitzer grauer Stein |
+
+Bis auf die Bäume und die Eiche haben alle einen dunklen Rand. Ohne sauberes Raster – „–“ oder „unregelmäßig“ – bleibt beim Bereinigen jeder Bildpunkt für sich; bei `stone_1.png` bekommen einzelne Ausreißer die Farbe ihrer Nachbarn.
+
+Vorschlag vom 10.12.2026 für die jetzige Spielfigur, zurückgestellt: Eiche 96 × 74 Spielpixel, Bäume 32 bis 46 Pixel hoch, Büsche, Farn, Stumpf und großer Stein gut 1,5 Kacheln, Kleines bis eine Kachel – jeweils mit dunklem Rand. Es fehlen noch Bilder für Boden, Wasser, Felsen, Höhle, Bär, Bienenstock, Höhlenzeichen, Baumstamm, Äste, Schilf, Knochen, Fell und Spuren.
+
 ## Prüfstand am Bild
 
 Am 16.11.2026 hat Claude die Blätter vergrößert angesehen, die A1 bis A4 des Grafik-Plans brauchen; am 17.11.2026 dazu die Blätter für M8 – Interaktion; was M8 davon nutzt, steht bei den Kacheln und der Oberfläche. Ebenfalls am 17.11.2026 für M9 – Zerstörbares: Kiste, Topf, Baum, Stumpf, Felsen, die Splitter in `FX/Particle/` und die Symbole aus `Items/Resource/`; was M9 davon nutzt, steht bei den Kacheln, den Effekten und den Gegenständen. Für M10 – Truhen & Beute: die beiden Truhen, die Schlüssel und das Funkeln in `FX/Magic/Spark/`. Für M11 – Inventar & Ausrüstung: das Holz-Thema in `Ui/Theme/Theme Wood/`, die Symbole in `Ui/Skill Icon/Items & Weapon/` und die Waffen-Bilder in `Items/Weapons/`; was M11 davon nutzt, steht bei der Oberfläche und den Gegenständen. Für M12 – HUD: die Behälter in `Ui/Receptacle/`, alle Fähigkeits-Symbole samt grauer Fassung und die Maus in `Ui/Input/`; das HUD hat Claude als Bild nachgestellt, was es nutzt, steht bei der Oberfläche. Am 18.11.2026 für den Vorschlag zu M13 – Erster Gegner: die Höhlenmenschen in `Actor/Character/`, die Emotes in `Ui/Emote/` und die Angriffs-Effekte in `FX/Attack/`. Für den Vorschlag zu M15 – NPCs & Dialog: die Dialog-Bilder in `Ui/Dialog/` und die Porträts möglicher NPCs. Ebenfalls am 18.11.2026 für M14 – Gegnertypen: `Cavegirl` als Steinwerferin und die Steine in `FX/Projectile/SpriteSheetRock.png` und `FX/Particle/Rock.png`; was M14 davon nutzt, steht bei den Figuren und den Effekten. Am 21.11.2026 für M15 – NPCs & Dialog: die Dialog-Bilder in `Ui/Dialog/` Pixel für Pixel, `Ui/Arrow.png`, die Tasten 1 bis 3 und die Blätter von `Shaman` und `CaveLion`; das Fenster hat Claude mit Schrift und Antworten als Bild nachgestellt. Was M15 nutzt, steht bei den Figuren und der Oberfläche. Ebenfalls am 21.11.2026 für M16 – Speichern & Laden: die Kugeln auf Sockeln in `TilesetDungeon.png`; was M16 nutzt, steht bei den Kacheln. Am 22.11.2026 für M17 – Missionen: die Kästchen und dunklen Gründe im Holz-Thema, `Ui/Arrow.png`, `KeyJ.png`, `Cavegirl2` und die Luken in `TilesetElement.png`; was M17 nutzt, steht bei den Figuren, den Kacheln und der Oberfläche. Die Missionsanzeige hat Claude dabei zum ersten Mal in Godot gezeichnet gesehen – mit einem virtuellen Bildschirm. Ebenfalls am 22.11.2026 für M18 – Räume & Levelwechsel: das Bild der Zeitkapsel, der Kristall in `TilesetDungeon.png`, Staub und Funken in `FX/` und als Vergleich `FX/Magic/Boost`; was M18 nutzt, steht bei den Kacheln, den Effekten und unter „Eigene Testgrafik“. Zeitkapsel, Landung, Gespräche, Zeitkapsel innen, Testfeld und Ostraum hat Claude in Godot mit virtuellem Bildschirm angesehen. Für M19 – Freischaltungen: die Rollen in `Items/Scroll/`; eingebaut ist `Scroll.png` als Fundstück, als Symbole der Freischaltungen dienen die Fähigkeits-Symbole aus M12 und `Ui/Skill Icon/Items & Weapon/Arrow.png` für den Fernkampf. Für M20a – Menüs: Knöpfe, Schieberegler und Häkchen im Holz-Thema, alle Tasten in `Ui/Input/Keyboard/` und `Ui/Input/Mouse/` und die Kreuze in `TilesetLogic.png`; was M20a nutzt, steht bei den Kacheln, der Oberfläche und unter „Eigene Testgrafik“. Alle Menüs hat Claude in Godot mit virtuellem Bildschirm angesehen. Am 25.11.2026 für M20b – Karte & Missionsfenster: Reiter, Griffe und Pfeile im Holz-Thema und `Ui/Arrow.png` als möglicher Pfeil für die Figur – er ist mit 13 × 13 und seinem Schatten unten rechts zu groß und lässt sich nicht drehen; die Figur ist deshalb ein eigener Pfeil aus Pixeln. Dazu das kleine Bild der Zeitkapsel, in Godot mit virtuellem Bildschirm angesehen.
@@ -299,4 +338,5 @@ Am 16.11.2026 hat Claude die Blätter vergrößert angesehen, die A1 bis A4 des 
 | Zeitsteuerung, Staub und Funkeln (M18) | erledigt am 22.11.2026: Kristall (7,3) in `TilesetDungeon.png`, `FX/Smoke/SmokeCircular` 8 à 30 × 14, `FX/Magic/Spark` wie bei den Truhen; in Godot mit Bild angesehen. Das Funkeln an der Zeitkapsel ist seit G2 entfernt |
 | Spielverlauf (M21) | erledigt am 28.11.2026: Beerenbusch (4,14) und abgeerntet (6,14) in `TilesetNature.png`, Teich 48 × 48 bei Pixel (0, 96) in `TilesetWater.png`, Fass leer (4,0) und gefüllt (5,0) und Schild (0,2) in `TilesetElement.png`, `Items/Food/SeedBig3.png` als Beeren, `Items/Resource/Water.png` als Wasser; in Godot unter Xvfb als Bild geprüft – der Teich passt auf den grünen Boden der Steinzeit, die Beeren sind am Busch gut zu sehen |
 | Logik der Steinzeit (L1a) | erledigt am 02.12.2026: `Items/Food/Honey.png` als Honig; `Actor/Monster/Bear/` angesehen, nicht eingebaut – Spalten abweichend, siehe Monster. Bär, Eiche, Bienenstock, Zeichen, Fluss, Furt und See sind Platzhalter, bis der Nutzer seine Grafiken bringt. Mit der Nachbesserung am selben Tag kein neues Bild; der Teich `TestPond` der Testkammer ist eine blaue Fläche |
+| Eigene Natur-Grafiken (A4b) | erledigt am 10.12.2026: alle 26 Bilder unter `assets/nature/` vergrößert angesehen und ihr Raster gemessen, 4 leer; die 22 übrigen bereinigt – gleiche Maße, 5 bis 32 Farben –, vorher und nachher als Bild verglichen; in Godot geladen. Größe im Spiel offen |
 | Töne | nur die Namen bekannt; anhören kann nur der Nutzer |
