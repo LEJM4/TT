@@ -5,6 +5,8 @@ extends Resource
 ## Abgespielt wird er mit OneShotEffect.spawn(). Die Bilder liegen
 ## nebeneinander in einem Blatt. Beispiel: data/effects/explosion.tres.
 ## Ab A2 nutzen auch die Effekte für Hieb, Treffer, Tod und Stun diese Werte-Datei.
+## Seit T1 kann ein Effekt nachts hell bleiben (unshaded) - etwa die Emotes über den
+## Gegnern, die wie eine Anzeige gelesen werden.
 
 ## Blatt mit den Bildern, nebeneinander.
 @export var texture: Texture2D
@@ -16,3 +18,6 @@ extends Resource
 @export var fps := 12.0
 ## Lage der Bildmitte zum Ort des Effekts, in Pixeln.
 @export var offset := Vector2i.ZERO
+## Bleibt der Effekt hell, auch nachts und unter Lichtern (T1)? An für Anzeigen wie
+## die Emotes "!" und "?"; aus für alles, was zur Welt gehört.
+@export var unshaded := false

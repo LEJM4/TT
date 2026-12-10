@@ -13,11 +13,15 @@ extends Node
 ## der Zeitkapsel (DebugKeys): F4 löscht ihn, Bild auf schließt das Level ab, Bild
 ## ab bricht die Reise ab, Ende beendet das Spiel wie das X am Fenster. F5 bis F8
 ## sind im Editor belegt (Starten, Pause, Stopp) und kämen beim eingebetteten
-## Spiel nicht an.
+## Spiel nicht an. Ebenso F9 und F10: Im eingebetteten Spiel hält F9 das Spiel an
+## und lässt es weiterlaufen, F10 rückt das angehaltene Spiel ein Bild weiter -
+## Pause und Bildvorschub der Spielleiste des Editors. Test-Tasten also nie auf F5
+## bis F10.
 ## J klappt die Missionsliste ein und aus (M17). M öffnet das Missionsfenster
 ## (mission_window; bis zur Nachbesserung von L1a "map" - das Fenster mit Karte).
 ## Seit G2, nur im Debug-Build: Einfg schaltet den Freiflug um, Entf die
 ## Unverwundbarkeit (DebugKeys, angewandt von DebugPowers an der Figur).
+## Seit T1, nur im Debug-Build: N springt zur nächsten Tageszeit (DayNightClock).
 
 ## Aktion -> Tasten (Position auf der Tastatur, unabhängig vom Layout).
 const KEY_BINDINGS := {
@@ -51,6 +55,7 @@ const KEY_BINDINGS := {
 	"debug_unlock_all": [KEY_HOME],
 	"debug_free_flight": [KEY_INSERT],
 	"debug_invulnerable": [KEY_DELETE],
+	"debug_next_daytime": [KEY_N],
 }
 
 ## Aktion -> Maustasten; das Mausrad zählt als Taste.

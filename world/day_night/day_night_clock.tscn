@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/day_night/day_night_clock.gd" id="1_clock"]
+[ext_resource type="Resource" path="res://data/world/day_night.tres" id="2_settings"]
+
+[node name="DayNightClock" type="Node"]
+script = ExtResource("1_clock")
+settings = ExtResource("2_settings")

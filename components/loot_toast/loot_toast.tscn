@@ -4,7 +4,11 @@
 [ext_resource type="Resource" path="res://data/ui/loot_toast.tres" id="2_settings"]
 [ext_resource type="FontVariation" path="res://components/loot_toast/loot_toast_font.tres" id="3_font"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
 [node name="LootToast" type="Node2D"]
+material = SubResource("CanvasItemMaterial_unshaded")
 z_index = 100
 script = ExtResource("1_toast")
 settings = ExtResource("2_settings")

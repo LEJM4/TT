@@ -44,6 +44,7 @@
 [ext_resource type="PackedScene" path="res://components/debug_powers/debug_powers.tscn" id="43_debug_powers"]
 [ext_resource type="Resource" path="res://data/player/look.tres" id="44_look"]
 [ext_resource type="PackedScene" path="res://components/loot_toast/loot_toast.tscn" id="45_loot_toast"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="46_night_light"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(12, 12)
@@ -148,3 +149,8 @@ stats = ExtResource("39_equipment_stats")
 [node name="PlayerProgress" parent="." instance=ExtResource("41_player_progress")]
 
 [node name="DebugPowers" parent="." instance=ExtResource("43_debug_powers")]
+
+[node name="NightLight" parent="." instance=ExtResource("46_night_light")]
+color = Color(1, 0.92, 0.78, 1)
+texture_scale = 0.9
+full_energy = 0.7

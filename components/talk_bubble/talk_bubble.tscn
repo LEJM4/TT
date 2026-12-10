@@ -3,7 +3,11 @@
 [ext_resource type="Script" path="res://components/talk_bubble/talk_bubble.gd" id="1_bubble"]
 [ext_resource type="Texture2D" path="res://assets/ninja_adventure/Ui/Dialog/DialogInfo.png" id="2_texture"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
 [node name="TalkBubble" type="Sprite2D"]
+material = SubResource("CanvasItemMaterial_unshaded")
 z_index = 40
 texture = ExtResource("2_texture")
 hframes = 4

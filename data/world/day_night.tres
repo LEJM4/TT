@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DayNightSettings" format=3]
+
+[ext_resource type="Script" path="res://world/day_night/day_night_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+dawn_seconds = 30.0
+day_seconds = 420.0
+dusk_seconds = 30.0
+night_seconds = 240.0
+start_seconds = 10.0
+dawn_color = Color(1, 0.84, 0.86, 1)
+day_color = Color(1, 1, 1, 1)
+dusk_color = Color(1, 0.76, 0.58, 1)
+night_color = Color(0.42, 0.5, 0.8, 1)
+notice_kind = "Tageszeit"
+dawn_notice = "Ein neuer Tag beginnt"
+dusk_notice = "Die Nacht bricht herein"
+dawn_title = "Morgen"
+day_title = "Tag"
+dusk_title = "Abend"
+night_title = "Nacht"
+excluded_levels = PackedStringArray("time_capsule")

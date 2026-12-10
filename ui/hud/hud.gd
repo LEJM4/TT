@@ -9,8 +9,9 @@ extends CanvasLayer
 ## die Teile bind(null) und blenden sich aus; eine neue Figur mit derselben
 ## Nummer übernehmen sie wieder.
 ##
-## Teile in hud.tscn: EnergyOrb, Hearts, StaminaBar und unten BottomBar mit
-## AbilityBar und AmmoSlot. Jedes Teil lässt sich einzeln löschen.
+## Teile in hud.tscn: EnergyOrb, Hearts, StaminaBar, unten BottomBar mit AbilityBar
+## und AmmoSlot und seit T1 unten rechts DayClock - Sonne oder Mond. Jedes Teil lässt
+## sich einzeln löschen.
 ## Das HUD liegt auf Bildebene 90: unter der Debug-Anzeige (100), dem
 ## Inventarfenster (105) und dem Fadenkreuz (110).
 ##

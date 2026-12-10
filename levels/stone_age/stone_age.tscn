@@ -26,6 +26,7 @@
 [ext_resource type="Resource" path="res://data/dialogs/cave_sign_3.tres" id="24_cave_sign_3"]
 [ext_resource type="PackedScene" path="res://world/mission_area/mission_area.tscn" id="25_mission_area"]
 [ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="26_mission_condition"]
+[ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="27_room_ambient"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_outer_horizontal"]
 size = Vector2(960, 16)
@@ -269,6 +270,8 @@ title = "Höhle"
 size = Vector2i(480, 288)
 draw_floor = true
 floor_color = Color(0.2, 0.17, 0.15, 1)
+
+[node name="RoomAmbient" parent="Cave" instance=ExtResource("27_room_ambient")]
 
 [node name="Walls" type="StaticBody2D" parent="Cave"]
 collision_mask = 0

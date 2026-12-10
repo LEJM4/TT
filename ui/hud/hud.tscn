@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" path="res://assets/ninja_adventure/Ui/Input/Keyboard/Key3.png" id="15_key_3"]
 [ext_resource type="Script" path="res://ui/hud/ammo_slot.gd" id="16_ammo_slot"]
 [ext_resource type="Theme" path="res://ui/theme/wood_theme.tres" id="17_theme"]
+[ext_resource type="Script" path="res://ui/hud/day_clock.gd" id="18_day_clock"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Ui/Skill Icon/Meteo/Sun.png" id="19_sun"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Ui/Skill Icon/Meteo/Moon.png" id="20_moon"]
 
 [node name="Hud" type="CanvasLayer"]
 layer = 90
@@ -84,6 +87,27 @@ offset_right = 63.0
 offset_bottom = 3.0
 mouse_filter = 2
 color = Color(0.678, 0.737, 0.227, 1)
+
+[node name="DayClock" type="TextureRect" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_top = -28.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("19_sun")
+stretch_mode = 3
+script = ExtResource("18_day_clock")
+sun_icon = ExtResource("19_sun")
+moon_icon = ExtResource("20_moon")
 
 [node name="BottomBar" type="HBoxContainer" parent="."]
 layout_mode = 3

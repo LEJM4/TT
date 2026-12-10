@@ -212,3 +212,23 @@ signal companion_join_requested(player_id: int, companion_id: StringName, positi
 ## position erscheinen; er läuft zur Spielfigur player_id und begrüßt sie.
 @warning_ignore("unused_signal")
 signal companion_joined(player_id: int, companion_id: StringName, position: Vector2)
+
+## Der Stand der Uhr für Tag & Nacht (T1): seconds ab dem Beginn des Morgens; phase
+## die Tageszeit - "dawn" (Morgen), "day" (Tag), "dusk" (Abend) oder "night" (Nacht);
+## darkness von 0 am Tag bis 1 in der Nacht. Gemeldet von der DayNightClock des
+## Levels in jedem Bild und sofort als Antwort auf day_time_requested. Ohne Uhr - etwa
+## in der Zeitkapsel - kommt nichts: Dann ist Tag.
+@warning_ignore("unused_signal")
+signal day_time_changed(seconds: float, phase: StringName, darkness: float)
+
+## Eine neue Tageszeit beginnt (T1), etwa phase "night" nach previous "dusk".
+## Gemeldet von der DayNightClock - nicht schon beim Betreten eines Levels: Wer den
+## Stand dann braucht, fragt mit day_time_requested.
+@warning_ignore("unused_signal")
+signal day_phase_changed(phase: StringName, previous: StringName)
+
+## Wer den Stand der Uhr gleich braucht, etwa beim Erscheinen, fragt hiermit (T1);
+## die DayNightClock antwortet sofort mit day_time_changed. Ohne Uhr antwortet
+## niemand - dann ist Tag.
+@warning_ignore("unused_signal")
+signal day_time_requested()

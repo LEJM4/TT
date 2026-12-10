@@ -4,7 +4,8 @@ extends Node2D
 ##
 ## Benutzung: die Wurzel einer neuen Level-Szene bekommt dieses Skript, dazu
 ## als letztes Kind levels/level_frame/level_frame.tscn - alles, was jedes Level
-## braucht: Spielfigur, Kamera, Beute, Geschosse, Anzeigen und Fenster. Den
+## braucht: Spielfigur, Kamera, Beute, Geschosse, Anzeigen und Fenster, seit T1
+## auch Uhr und Tönung für Tag & Nacht (world/day_night/). Den
 ## MissionTracker mit der Missionen-Datei bringt jedes Level selbst mit, ebenso
 ## Räume (world/room/room.tscn), Wände und die Zeitkapsel (world/time_capsule/).
 ## Damit man hinreisen kann, kommt das Level in die Reisedaten data/world/travel.tres.

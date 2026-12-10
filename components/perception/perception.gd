@@ -13,6 +13,9 @@ extends Node2D
 ## Hören: im Umkreis, wenn sich eine Figur bewegt und nicht schleicht.
 ## Schleichen: kürzere Sicht, nicht zu hören. Unsichtbar (Gruppe "invisible")
 ## oder tot: gar nicht zu bemerken.
+## Nacht (T1): Nachts sieht die Figur nur night_sight_factor so weit - 60 % mit den
+## Werten des Spiels -, gleitend mit der Dunkelheit aus EventBus.day_time_changed;
+## Hören bleibt. Ohne Uhr ist Tag.
 ## Abstände in Kacheln (PerceptionStats). Fair (ViewSettings): Bemerkt wird nur,
 ## wer ihn auf dem eigenen Bild hat - mit Abstand zum Rand. Der Bereich wächst und
 ## schrumpft mit dem Zoom; nah dran bleibt alles, wie es ist.
@@ -41,6 +44,8 @@ const DEBUG_ACTION := "debug_toggle_overlay"
 
 var _show_debug := false
 var _body: Node2D
+# Dunkelheit der Uhr (T1): 0 am Tag, 1 in der Nacht.
+var _darkness := 0.0
 
 
 func _ready() -> void:
@@ -52,6 +57,7 @@ func _ready() -> void:
 		view = ViewSettings.new()
 	_body = get_parent() as Node2D
 	_show_debug = debug_draw
+	EventBus.day_time_changed.connect(_on_day_time_changed)
 
 
 func _physics_process(_delta: float) -> void:
@@ -99,6 +105,7 @@ func can_perceive(target: Node2D, facing: Vector2, aware := false) -> bool:
 		reach = ViewSettings.tiles(stats.track_tiles)
 	if sneaking:
 		reach *= stats.sneak_factor
+	reach *= night_factor()
 	if distance > reach:
 		return false
 	if not aware and distance > 0.5 and facing != Vector2.ZERO:
@@ -119,6 +126,11 @@ func fair_half_extent() -> Vector2:
 	return view.fair_half_extent(get_viewport_rect().size)
 
 
+## Anteil der Sichtweite, der gerade bleibt (T1): 1 am Tag, nachts night_sight_factor.
+func night_factor() -> float:
+	return lerpf(1.0, stats.night_sight_factor, _darkness)
+
+
 ## Ist der Weg von hier bis zum Punkt frei von Wänden und Blöcken?
 func has_line_of_sight(point: Vector2) -> bool:
 	var space := get_world_2d().direct_space_state
@@ -137,6 +149,10 @@ func _is_moving(target: Node) -> bool:
 	return body.velocity.length() > stats.silent_speed
 
 
+func _on_day_time_changed(_seconds: float, _phase: StringName, darkness: float) -> void:
+	_darkness = clampf(darkness, 0.0, 1.0)
+
+
 func _draw() -> void:
 	if not _show_debug or _body == null:
 		return
@@ -148,7 +164,7 @@ func _draw() -> void:
 	if _body.get("is_aware") == true:
 		color = debug_aware_color
 	var half_angle := deg_to_rad(stats.sight_angle * 0.5)
-	var reach := ViewSettings.tiles(stats.sight_tiles)
+	var reach := ViewSettings.tiles(stats.sight_tiles) * night_factor()
 	var steps := 16
 	var points := PackedVector2Array([Vector2.ZERO])
 	for index in steps + 1:

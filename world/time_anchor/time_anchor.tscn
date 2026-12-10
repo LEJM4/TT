@@ -13,6 +13,9 @@ size = Vector2(14, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
 size = Vector2(16, 16)
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
 [node name="TimeAnchor" type="StaticBody2D" groups=["time_anchors"]]
 collision_mask = 0
 script = ExtResource("1_anchor")
@@ -33,6 +36,7 @@ skin = ExtResource("4_skin")
 shape = SubResource("RectangleShape2D_reach")
 
 [node name="SavedLabel" type="Label" parent="."]
+material = SubResource("CanvasItemMaterial_unshaded")
 visible = false
 z_index = 100
 offset_left = -40.0

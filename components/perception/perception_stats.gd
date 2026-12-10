@@ -29,3 +29,9 @@ extends Resource
 ## Schleicht die Figur, sieht er sie nur auf diesen Anteil der Entfernung;
 ## hören kann er sie dann nicht.
 @export_range(0.0, 1.0, 0.05) var sneak_factor := 0.5
+
+@export_group("Nacht")
+## Nachts sieht er nur auf diesen Anteil der Entfernung - beim Bemerken wie beim
+## Verfolgen; hören kann er wie am Tag (T1). Am Abend sinkt die Sicht, am Morgen
+## steigt sie, mit der Dunkelheit der Uhr. 1: nachts wie am Tag, etwa der Werwolf.
+@export_range(0.0, 1.0, 0.05) var night_sight_factor := 0.6

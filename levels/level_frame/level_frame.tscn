@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://ui/menus/time_travel/time_travel_window.tscn" id="16_time_travel_window"]
 [ext_resource type="PackedScene" path="res://entities/player/player_teleporter.tscn" id="17_teleporter"]
 [ext_resource type="PackedScene" path="res://entities/companions/companion_spawner.tscn" id="18_companion_spawner"]
+[ext_resource type="PackedScene" path="res://world/day_night/day_night_clock.tscn" id="19_day_night_clock"]
+[ext_resource type="PackedScene" path="res://world/day_night/day_night_view.tscn" id="20_day_night_view"]
 
 [node name="LevelFrame" type="Node2D"]
 y_sort_enabled = true
@@ -37,6 +39,10 @@ y_sort_enabled = true
 [node name="RoomWatcher" parent="." instance=ExtResource("5_room_watcher")]
 
 [node name="PlayerTeleporter" parent="." instance=ExtResource("17_teleporter")]
+
+[node name="DayNightClock" parent="." instance=ExtResource("19_day_night_clock")]
+
+[node name="DayNightView" parent="." instance=ExtResource("20_day_night_view")]
 
 [node name="DebugKeys" parent="." instance=ExtResource("6_debug_keys")]
 

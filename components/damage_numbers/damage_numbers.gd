@@ -7,6 +7,8 @@ extends Node2D
 ##
 ## Seit A2 in der Pixel-Schrift des Pakets (NormalFont): Sie ist für 9 Pixel
 ## gebaut und bleibt scharf bei Schriftgröße 9 oder einem Vielfachen davon.
+## Seit T1 bleibt die Zahl auch nachts hell: Ihr Material ist "Unshaded" - die
+## Tönung der Tageszeit und Lichter wirken nicht auf sie.
 ##
 ## Abschalten: Knoten löschen - Schaden wirkt weiter, nur ohne Zahl.
 
@@ -25,6 +27,9 @@ extends Node2D
 ## Startpunkt der Zahl, vom Elternknoten aus gesehen.
 @export var start_offset := Vector2(0.0, -22.0)
 
+# Material für alle Zahlen (T1): Tönung und Lichter wirken nicht auf sie.
+static var _unshaded: CanvasItemMaterial
+
 
 func _ready() -> void:
 	var health := get_parent().get_node_or_null("Health") as Health
@@ -39,6 +44,7 @@ func _on_damaged(amount: float) -> void:
 	var label := Label.new()
 	label.text = "%d" % roundi(amount)
 	label.z_index = 100
+	label.material = _unshaded_material()
 	if font != null:
 		label.add_theme_font_override("font", font)
 	label.add_theme_font_size_override("font_size", font_size)
@@ -53,3 +59,10 @@ func _on_damaged(amount: float) -> void:
 	tween.tween_property(label, "position:y", label.position.y - rise_distance, duration)
 	tween.tween_property(label, "modulate:a", 0.0, duration)
 	tween.chain().tween_callback(label.queue_free)
+
+
+static func _unshaded_material() -> CanvasItemMaterial:
+	if _unshaded == null:
+		_unshaded = CanvasItemMaterial.new()
+		_unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	return _unshaded

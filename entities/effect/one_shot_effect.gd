@@ -8,9 +8,13 @@ extends AnimatedSprite2D
 ## Ende einer Betäubung. Hängt er nicht an der Figur, läuft er zu Ende, auch
 ## wenn das Geschoss oder die Figur schon weg ist. Gedreht wird um die Bildmitte;
 ## die Verschiebung aus der Werte-Datei dreht nicht mit. Rein fürs Auge - er entscheidet nichts.
+## Mit unshaded in der Werte-Datei bleibt er nachts hell (T1): Material "Unshaded".
 
 ## Zeichenebene der Effekte: über den Figuren, unter den Schadenszahlen.
 const EFFECT_Z_INDEX := 50
+
+# Material für Effekte, die hell bleiben (T1).
+static var _unshaded: CanvasItemMaterial
 
 
 ## Spielt den Effekt am Ort ab, gedreht um angle (Bogenmaß). Liefert den neuen Knoten oder null.
@@ -25,6 +29,8 @@ static func spawn(effect: EffectData, at: Vector2, parent: Node, angle := 0.0, l
 	node.centered = false
 	node.offset = -(Vector2(effect.frame_size) / 2.0).floor()
 	node.z_index = EFFECT_Z_INDEX
+	if effect.unshaded:
+		node.material = _unshaded_material()
 	parent.add_child(node)
 	node.global_position = at + Vector2(effect.offset)
 	node.global_rotation = angle
@@ -49,3 +55,10 @@ static func _build_frames(effect: EffectData, looping: bool) -> SpriteFrames:
 		image.region = Rect2(region)
 		frames.add_frame(&"default", image)
 	return frames
+
+
+static func _unshaded_material() -> CanvasItemMaterial:
+	if _unshaded == null:
+		_unshaded = CanvasItemMaterial.new()
+		_unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	return _unshaded

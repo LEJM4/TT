@@ -11,3 +11,4 @@ occluder_mask = 1
 hearing_tiles = 2.5
 silent_speed = 10.0
 sneak_factor = 0.5
+night_sight_factor = 0.6

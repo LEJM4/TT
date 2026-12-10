@@ -22,6 +22,10 @@ extends Node
 ##              sie gelten für alle Spielfiguren
 ##   companions die Begleiter, die sich angeschlossen haben (L1a), etwa ["bear"];
 ##              sie gelten für alle Spielfiguren
+##   day_time   nur im Levelstand (T1): die Uhrzeit des Laufs in Sekunden ab dem
+##              Morgen, abgelegt von der DayNightClock; fehlt sie, beginnt der Lauf
+##              am Morgen. Der Abschluss nimmt sie nicht in den Portalstand mit -
+##              jede Reise beginnt am Morgen
 ## Nicht im Stand:
 ## Gegner, Beute am Boden, Leben und Energie - nach Rasten, Tod und Laden sind
 ## beide voll.
@@ -166,6 +170,8 @@ func complete_level() -> bool:
 		finished.append(done)
 	_grant_epoch_unlocks(done)
 	portal = level.duplicate(true)
+	# Die Uhrzeit gehört nur zum Lauf (T1): Die nächste Reise beginnt am Morgen.
+	portal.erase("day_time")
 	_end_run(done, "complete")
 	EventBus.save_requested.emit("Level abgeschlossen")
 	return true
@@ -400,6 +406,24 @@ func get_player_data(player_id: int) -> Dictionary:
 ## Merkt sich Inventar und Ausrüstung einer Spielfigur.
 func set_player_data(player_id: int, data: Dictionary) -> void:
 	_dict(active(), "players")[str(player_id)] = data.duplicate(true)
+
+
+## Die Uhrzeit des laufenden Levels in Sekunden ab dem Morgen (T1); -1: noch keine -
+## dann beginnt der Lauf am Morgen.
+func get_day_time() -> float:
+	if not has_run():
+		return -1.0
+	var value: Variant = level.get("day_time")
+	if value is float or value is int:
+		return maxf(float(value), 0.0)
+	return -1.0
+
+
+## Merkt sich die Uhrzeit des laufenden Levels (T1) - die DayNightClock tut das in
+## jedem Bild. Ohne Lauf geschieht nichts.
+func set_day_time(seconds: float) -> void:
+	if has_run():
+		level["day_time"] = maxf(seconds, 0.0)
 
 
 ## Die Level-Szene, zu der ein Knoten gehört: sein oberster Besitzer.

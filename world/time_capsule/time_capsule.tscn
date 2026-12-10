@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://data/effects/capsule_dust.tres" id="8_dust"]
 [ext_resource type="Resource" path="res://data/dialogs/time_capsule_ready.tres" id="10_ready_dialog"]
 [ext_resource type="Resource" path="res://data/dialogs/time_capsule_abort.tres" id="11_abort_dialog"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="12_night_light"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(48, 24)
@@ -61,3 +62,8 @@ position = Vector2(0, 4)
 effect = ExtResource("8_dust")
 signal_name = "landed"
 follow = false
+
+[node name="NightLight" parent="View" instance=ExtResource("12_night_light")]
+position = Vector2(-9, -34)
+color = Color(0.62, 0.9, 1, 1)
+full_energy = 0.6

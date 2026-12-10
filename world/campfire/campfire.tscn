@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Backgrounds/Tilesets/tileset_camp.png" id="1_camp"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure/FX/Particle/Fire.png" id="2_fire"]
+[ext_resource type="PackedScene" path="res://components/day_phase_gate/day_phase_gate.tscn" id="3_gate"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="4_light"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ring"]
+size = Vector2(26, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_1"]
+atlas = ExtResource("2_fire")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_2"]
+atlas = ExtResource("2_fire")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_3"]
+atlas = ExtResource("2_fire")
+region = Rect2(48, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_4"]
+atlas = ExtResource("2_fire")
+region = Rect2(60, 0, 12, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fire"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="Campfire" type="StaticBody2D"]
+editor_description = "Lagerfeuer (T1): Steinring mit Holz aus tileset_camp.png. Die Flammen brennen am Abend, in der Nacht und am Morgen (DayPhaseGate) und bleiben dabei hell (Unshaded); das Licht (NightLight) geht mit der Dunkelheit an und flackert. Der Steinring ist fest (Ebene world). Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_ring")
+
+[node name="Pit" type="Sprite2D" parent="."]
+texture = ExtResource("1_camp")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(192, 80, 32, 32)
+
+[node name="Flames" type="Node2D" parent="."]
+
+[node name="DayPhaseGate" parent="Flames" instance=ExtResource("3_gate")]
+phases = Array[StringName]([&"dawn", &"dusk", &"night"])
+
+[node name="Left" type="AnimatedSprite2D" parent="Flames"]
+material = SubResource("CanvasItemMaterial_unshaded")
+position = Vector2(-5, -13)
+sprite_frames = SubResource("SpriteFrames_fire")
+autoplay = "default"
+frame = 2
+flip_h = true
+
+[node name="Right" type="AnimatedSprite2D" parent="Flames"]
+material = SubResource("CanvasItemMaterial_unshaded")
+position = Vector2(5, -14)
+sprite_frames = SubResource("SpriteFrames_fire")
+autoplay = "default"
+frame = 4
+
+[node name="Top" type="AnimatedSprite2D" parent="Flames"]
+material = SubResource("CanvasItemMaterial_unshaded")
+position = Vector2(0, -19)
+sprite_frames = SubResource("SpriteFrames_fire")
+autoplay = "default"
+
+[node name="NightLight" parent="." instance=ExtResource("4_light")]
+position = Vector2(0, -16)
+color = Color(1, 0.68, 0.38, 1)
+texture_scale = 1.25
+full_energy = 0.75
+flicker = 0.12
