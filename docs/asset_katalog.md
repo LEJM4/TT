@@ -138,7 +138,7 @@ Hinweis: Bei `GiantFrog` heißt die Datei `Idle40x40.png`, bei `GiantFrog2` `Idl
 
 Cat, CatBlack, CatCyclop, CatOrange, CatWhite, Chicken, Cow, Dog, Dog2, DogBlack, DogOrange, DogYellow, Donkey, Fish, Frog, Hamster, Horse, Hyena, Lion, LionCub, Lioness, Monkey, Parrot, Pig, Racoon, WildBoar
 
-Abweichende Maße (⚠ jeweils 2 Bilder nebeneinander): CatOrange 44 × 17, CatWhite 34 × 15, DogBlack 36 × 17, DogOrange 36 × 16, DogYellow 42 × 17, Hamster 30 × 13 bis 15, Hyena 28 × 13, WildBoar 34 × 16, Lion und Lioness 32 × 23.
+Abweichende Maße (⚠ jeweils 2 Bilder nebeneinander): CatOrange 44 × 17, CatWhite 34 × 15, DogBlack 36 × 17 (am 10.12.2026 geprüft: 2 à 18 × 17, Blick nach rechts), DogOrange 36 × 16, DogYellow 42 × 17, Hamster 30 × 13 bis 15, Hyena 28 × 13, WildBoar 34 × 16, Lion und Lioness 32 × 23.
 Seitenansichten: Cow 48 × 16, Donkey und Horse 46 × 16, Lion und Lioness 60 × 16.
 
 ## Kacheln – `Backgrounds/Tilesets/`
@@ -340,4 +340,5 @@ Am 16.11.2026 hat Claude die Blätter vergrößert angesehen, die A1 bis A4 des 
 | Logik der Steinzeit (L1a) | erledigt am 02.12.2026: `Items/Food/Honey.png` als Honig; `Actor/Monster/Bear/` angesehen, nicht eingebaut – Spalten abweichend, siehe Monster. Bär, Eiche, Bienenstock, Zeichen, Fluss, Furt und See sind Platzhalter, bis der Nutzer seine Grafiken bringt. Mit der Nachbesserung am selben Tag kein neues Bild; der Teich `TestPond` der Testkammer ist eine blaue Fläche |
 | Eigene Natur-Grafiken (A4b) | erledigt am 10.12.2026: alle 26 Bilder unter `assets/nature/` vergrößert angesehen und ihr Raster gemessen, 4 leer; die 22 übrigen bereinigt – gleiche Maße, 5 bis 32 Farben –, vorher und nachher als Bild verglichen; in Godot geladen. Größe im Spiel offen |
 | Tag & Nacht (T1) | erledigt am 10.12.2026: `Ui/Skill Icon/Meteo/` Sonne und Mond; die Feuerstellen in `tileset_camp.png`; `FX/Particle/Fire.png` und `FX/Elemental/Flam/`; Emotes noch einmal. In Godot unter Xvfb als Bild geprüft: Tönung in Testkammer und Steinzeit zu allen Tageszeiten, Höhle, Lichter an Zeitkapsel, Figur und Lagerfeuer, Sonne und Mond im HUD |
+| Platzhalter für Wolf & Werwolf (Vorschlag T2) | angesehen am 10.12.2026, vergrößert: `Actor/Animal/DogBlack/SpriteSheet.png` 36 × 17 – zwei Bilder à 18 × 17, Stehen und Laufen, ein graugrüner Hund mit spitzen Ohren von der Seite, Blick nach rechts; `SpriteSheetWhite.png` derselbe Hund in Weiß mit Halsband. `Actor/Monster/Beast2/Beast2.png` 64 × 64 – graugrünes Ungeheuer mit hellen Stacheln und weißen Augen, 4 × 4 à 16, Spalten unten, oben, links, rechts wie üblich; `Beast` gleich aufgebaut, in Rot. Noch nicht in Godot; eingebaut wird mit T2 |
 | Töne | nur die Namen bekannt; anhören kann nur der Nutzer |
