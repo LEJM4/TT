@@ -70,6 +70,7 @@
 [ext_resource type="PackedScene" path="res://world/flower/flower.tscn" id="70_flower"]
 [ext_resource type="PackedScene" path="res://world/flower/flower_white.tscn" id="71_flower_white"]
 [ext_resource type="PackedScene" path="res://entities/enemies/enemy_spawner.tscn" id="72_enemy_spawner"]
+[ext_resource type="PackedScene" path="res://entities/npcs/extras/ant_hill/ant_hill.tscn" id="73_ant_hill"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(960, 16)
@@ -350,6 +351,11 @@ territory = NodePath("../WolfTerritory")
 curse_flag = &"test_werewolf_curse_broken"
 
 [node name="Perception" parent="Rooms/WolfMeadow/Wolf"]
+debug_draw = true
+
+[node name="AntHill" parent="Rooms/WolfMeadow" instance=ExtResource("73_ant_hill")]
+position = Vector2(56, 64)
+points = PackedVector2Array(0, -6, 28, 4, 64, 12, 100, 30, 136, 40)
 debug_draw = true
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=547463599]

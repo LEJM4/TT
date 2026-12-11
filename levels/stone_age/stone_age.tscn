@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" path="res://entities/enemies/wolf/wolf.tscn" id="29_wolf"]
 [ext_resource type="PackedScene" path="res://world/flower/flower.tscn" id="30_flower"]
 [ext_resource type="PackedScene" path="res://world/flower/flower_white.tscn" id="31_flower_white"]
+[ext_resource type="PackedScene" path="res://entities/npcs/extras/ant_hill/ant_hill.tscn" id="32_ant_hill"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_outer_horizontal"]
 size = Vector2(960, 16)
@@ -287,6 +288,10 @@ polygon = PackedVector2Array(528, 16, 944, 16, 944, 432, 744, 232, 712, 264, 680
 [node name="Wolf" parent="Clearing" node_paths=PackedStringArray("territory") instance=ExtResource("29_wolf")]
 position = Vector2(808, 152)
 territory = NodePath("../WolfTerritory")
+
+[node name="AntHill" parent="Clearing" instance=ExtResource("32_ant_hill")]
+position = Vector2(228, 232)
+points = PackedVector2Array(0, -6, 36, 14, 80, 40, 120, 66, 156, 90)
 
 [node name="Cave" parent="." instance=ExtResource("2_room")]
 y_sort_enabled = true

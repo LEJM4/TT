@@ -20,7 +20,10 @@ extends Node2D
 ##                   (test_werewolf_curse_broken), damit Tests die Steinzeit nicht ändern.
 ##                   Seit T3 ist Beehive der Stock aus world/beehive/ - Honig mit E,
 ##                   Bienen am Tag, mit jeder Waffe zu zerstören, dann der Schwarm -,
-##                   um ihn die Blumen FlowerA bis FlowerD
+##                   um ihn die Blumen FlowerA bis FlowerD. Seit T4 links auf der
+##                   Wolfswiese der Ameisenhaufen AntHill mit kurzer Ameisenstraße nach
+##                   rechts unten - die Linie ist im Spiel eingeblendet, F1 blendet sie aus;
+##                   seine Ameisen sind Statisten, wer hindurchläuft, stört sie nicht
 ##   Walls, Blocks   feste Körper auf der Ebene "world"; ihre Flächen malt PlaceholderView.
 ##                   Die rechte Wand hat seit M18 einen Durchgang zum Ostraum (y 256 bis 288),
 ##                   die untere seit T2 eine Lücke zur Wolfswiese (x 400 bis 448)
