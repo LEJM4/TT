@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/flower/flower.gd" id="1_flower"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Backgrounds/Tilesets/TilesetFloorDetail.png" id="2_tiles"]
+
+[node name="Flower" type="Node2D"]
+z_index = -5
+script = ExtResource("1_flower")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+texture = ExtResource("2_tiles")
+region_enabled = true
+region_rect = Rect2(80, 32, 16, 16)

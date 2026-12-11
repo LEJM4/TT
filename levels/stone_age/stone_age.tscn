@@ -19,7 +19,7 @@
 [ext_resource type="TileSet" path="res://data/tiles/stone_age.tres" id="17_tiles"]
 [ext_resource type="PackedScene" path="res://world/passage/passage.tscn" id="18_passage"]
 [ext_resource type="PackedScene" path="res://world/great_oak/great_oak.tscn" id="19_great_oak"]
-[ext_resource type="PackedScene" path="res://world/harvestable/beehive.tscn" id="20_beehive"]
+[ext_resource type="PackedScene" path="res://world/beehive/beehive.tscn" id="20_beehive"]
 [ext_resource type="PackedScene" path="res://world/cave_sign/cave_sign.tscn" id="21_cave_sign"]
 [ext_resource type="Resource" path="res://data/dialogs/cave_sign_1.tres" id="22_cave_sign_1"]
 [ext_resource type="Resource" path="res://data/dialogs/cave_sign_2.tres" id="23_cave_sign_2"]
@@ -29,6 +29,8 @@
 [ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="27_room_ambient"]
 [ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="28_territory"]
 [ext_resource type="PackedScene" path="res://entities/enemies/wolf/wolf.tscn" id="29_wolf"]
+[ext_resource type="PackedScene" path="res://world/flower/flower.tscn" id="30_flower"]
+[ext_resource type="PackedScene" path="res://world/flower/flower_white.tscn" id="31_flower_white"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_outer_horizontal"]
 size = Vector2(960, 16)
@@ -223,6 +225,21 @@ position = Vector2(264, 604)
 
 [node name="Beehive" parent="Clearing" instance=ExtResource("20_beehive")]
 position = Vector2(344, 760)
+
+[node name="FlowerA" parent="Clearing" instance=ExtResource("30_flower")]
+position = Vector2(300, 716)
+
+[node name="FlowerB" parent="Clearing" instance=ExtResource("31_flower_white")]
+position = Vector2(388, 712)
+
+[node name="FlowerC" parent="Clearing" instance=ExtResource("30_flower")]
+position = Vector2(410, 788)
+
+[node name="FlowerD" parent="Clearing" instance=ExtResource("31_flower_white")]
+position = Vector2(316, 812)
+
+[node name="FlowerE" parent="Clearing" instance=ExtResource("30_flower")]
+position = Vector2(256, 760)
 
 [node name="GreatOak" parent="Clearing" instance=ExtResource("19_great_oak")]
 position = Vector2(176, 200)

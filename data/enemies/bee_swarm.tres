@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BeeSwarmStats" format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/bee_swarm/bee_swarm_stats.gd" id="1_stats"]
+[ext_resource type="Resource" path="res://data/animals/bees.tres" id="2_look"]
+
+[resource]
+script = ExtResource("1_stats")
+start_delay = 0.5
+approach_speed = 110.0
+speed = 90.0
+acceleration = 320.0
+chase_time = 15.0
+lose_tiles = 8.0
+lose_time = 1.0
+sting_damage = 5.0
+sting_interval = 1.0
+bee_count = 10
+spread = 7.0
+hover_height = 8.0
+disperse_time = 1.5
+look = ExtResource("2_look")
+debug_name = "Schwarm"

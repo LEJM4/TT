@@ -55,7 +55,7 @@
 [ext_resource type="PackedScene" path="res://entities/player/player_teleporter.tscn" id="55_teleporter"]
 [ext_resource type="PackedScene" path="res://entities/companions/companion_spawner.tscn" id="56_companion_spawner"]
 [ext_resource type="PackedScene" path="res://world/great_oak/great_oak.tscn" id="57_great_oak"]
-[ext_resource type="PackedScene" path="res://world/harvestable/beehive.tscn" id="58_beehive"]
+[ext_resource type="PackedScene" path="res://world/beehive/beehive.tscn" id="58_beehive"]
 [ext_resource type="PackedScene" path="res://world/cave_sign/cave_sign.tscn" id="59_cave_sign"]
 [ext_resource type="Resource" path="res://data/dialogs/cave_sign_1.tres" id="60_cave_sign_dialog"]
 [ext_resource type="PackedScene" path="res://world/mission_area/mission_area.tscn" id="61_mission_area"]
@@ -67,6 +67,9 @@
 [ext_resource type="PackedScene" path="res://world/campfire/campfire.tscn" id="67_campfire"]
 [ext_resource type="PackedScene" path="res://entities/enemies/wolf/wolf.tscn" id="68_wolf"]
 [ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="69_territory"]
+[ext_resource type="PackedScene" path="res://world/flower/flower.tscn" id="70_flower"]
+[ext_resource type="PackedScene" path="res://world/flower/flower_white.tscn" id="71_flower_white"]
+[ext_resource type="PackedScene" path="res://entities/enemies/enemy_spawner.tscn" id="72_enemy_spawner"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(960, 16)
@@ -231,6 +234,18 @@ position = Vector2(64, 56)
 
 [node name="Beehive" parent="Rooms/EastRoom" instance=ExtResource("58_beehive")]
 position = Vector2(184, 80)
+
+[node name="FlowerA" parent="Rooms/EastRoom" instance=ExtResource("70_flower")]
+position = Vector2(144, 100)
+
+[node name="FlowerB" parent="Rooms/EastRoom" instance=ExtResource("71_flower_white")]
+position = Vector2(216, 48)
+
+[node name="FlowerC" parent="Rooms/EastRoom" instance=ExtResource("70_flower")]
+position = Vector2(244, 104)
+
+[node name="FlowerD" parent="Rooms/EastRoom" instance=ExtResource("71_flower_white")]
+position = Vector2(176, 120)
 
 [node name="TestPond" type="StaticBody2D" parent="Rooms/EastRoom"]
 z_index = -5
@@ -639,6 +654,9 @@ position = Vector2(240, 136)
 [node name="CompanionSpawner" parent="." instance=ExtResource("56_companion_spawner")]
 
 [node name="ProjectileSpawner" parent="." instance=ExtResource("11_projectiles")]
+y_sort_enabled = true
+
+[node name="EnemySpawner" parent="." instance=ExtResource("72_enemy_spawner")]
 y_sort_enabled = true
 
 [node name="PlayerCamera" parent="." instance=ExtResource("5_camera")]

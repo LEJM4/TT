@@ -243,3 +243,11 @@ signal flag_requested(flag_id: StringName)
 ## abgelegt hat - etwa für den Wolf, der danach friedlich bleibt.
 @warning_ignore("unused_signal")
 signal flag_changed(flag_id: StringName)
+
+## Etwas möchte einen Gegner erscheinen lassen (T3), etwa der zerstörte Bienenstock
+## seinen Schwarm: scene ist die Szene des Gegners, origin der Ort in der Welt, setup
+## sind Angaben für ihn - beim Schwarm "attack_direction", die Richtung des letzten
+## Treffers am Stock. Bauen tut ihn allein der EnemySpawner des Levels - die eine
+## Stelle für Gegner im Mehrspieler; ohne ihn erscheint keiner.
+@warning_ignore("unused_signal")
+signal enemy_requested(scene: PackedScene, origin: Vector2, setup: Dictionary)

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/flower/flower.tscn" id="1_flower"]
+
+[node name="FlowerWhite" instance=ExtResource("1_flower")]
+nectar_height = 4.0
+
+[node name="Sprite2D" parent="."]
+region_rect = Rect2(32, 0, 16, 16)

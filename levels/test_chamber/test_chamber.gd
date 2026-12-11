@@ -17,7 +17,10 @@ extends Node2D
 ##                   der unteren Wand: rechts das Revier WolfTerritory - im Spiel
 ##                   eingeblendet, F1 blendet es aus -, darin der Wolf, nachts der
 ##                   Werwolf; er hat einen eigenen Merker für den Fluch
-##                   (test_werewolf_curse_broken), damit Tests die Steinzeit nicht ändern
+##                   (test_werewolf_curse_broken), damit Tests die Steinzeit nicht ändern.
+##                   Seit T3 ist Beehive der Stock aus world/beehive/ - Honig mit E,
+##                   Bienen am Tag, mit jeder Waffe zu zerstören, dann der Schwarm -,
+##                   um ihn die Blumen FlowerA bis FlowerD
 ##   Walls, Blocks   feste Körper auf der Ebene "world"; ihre Flächen malt PlaceholderView.
 ##                   Die rechte Wand hat seit M18 einen Durchgang zum Ostraum (y 256 bis 288),
 ##                   die untere seit T2 eine Lücke zur Wolfswiese (x 400 bis 448)
@@ -68,6 +71,8 @@ extends Node2D
 ##                   seinem Ort (240, 136)
 ##   CompanionSpawner  setzt die Begleiter neben die Figur, etwa den Bären (L1a)
 ##   ProjectileSpawner  erzeugt alle Geschosse (M6)
+##   EnemySpawner   lässt gerufene Gegner erscheinen (T3), etwa den Schwarm aus dem
+##                  zerstörten Bienenstock; in den Leveln steckt er im LevelFrame
 ##   PlayerCamera    folgt der Spielfigur (M3); die Grenzen meldet dieses Skript, mit
 ##                   Räumen gelten die des Raums (M18) - seit M20 nur mit der
 ##                   Einstellung ROOM, sonst folgt sie frei; den Zoom liest sie aus

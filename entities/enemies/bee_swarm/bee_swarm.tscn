@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/bee_swarm/bee_swarm.gd" id="1_swarm"]
+[ext_resource type="Resource" path="res://data/enemies/bee_swarm.tres" id="2_stats"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="3_hitbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sting"]
+radius = 7.0
+
+[node name="BeeSwarm" type="Node2D"]
+z_index = -4
+z_as_relative = false
+script = ExtResource("1_swarm")
+stats = ExtResource("2_stats")
+
+[node name="Hitbox" parent="." instance=ExtResource("3_hitbox")]
+collision_mask = 8
+damage = 5.0
+hit_interval = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_sting")
+
+[node name="BeeLayer" type="Node2D" parent="."]
+z_index = 20
+z_as_relative = false
