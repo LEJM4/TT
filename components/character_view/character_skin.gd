@@ -5,7 +5,8 @@ extends Resource
 ##
 ## Werte-Datei für den Baustein CharacterView. Ein anderer Skin ist eine andere
 ## Datei, kein Code. Beispiele in data/skins/: ninja_green.tres (Spielfigur),
-## bamboo_yellow.tres und bamboo.tres (Übungspuppen), caveman.tres (Probe).
+## bamboo_yellow.tres und bamboo.tres (Übungspuppen), caveman.tres (Probe), seit T2
+## wolf.tres - nur von der Seite (side_view) - und werewolf.tres.
 ##
 ## Pflicht ist nur "idle". Fehlt eine andere Animation, nimmt CharacterView
 ## Ersatz: beim Dash Laufen, beim Laufen Stehen, beim Tod Stehen mit
@@ -22,6 +23,11 @@ extends Resource
 ## schneller oder langsamer wird die Animation entsprechend schneller oder
 ## langsamer. In Pixeln pro Sekunde; 0 schaltet das aus.
 @export var walk_reference_speed := 80.0
+## Seitenansicht (T2): Das Blatt zeigt die Figur nur von der Seite, mit Blick nach
+## rechts - so die Tiere im Paket, etwa der Wolf. Blickt sie nach links, zeigt
+## CharacterView das Bild gespiegelt; nach oben oder unten bleibt die Seite, in die
+## sie zuletzt sah. Die Animationen brauchen dann nur eine Richtung: direction_step (0, 0).
+@export var side_view := false
 
 @export_group("Schatten")
 ## Bild des Schattens unter der Figur. Leer: kein Schatten.

@@ -232,3 +232,14 @@ signal day_phase_changed(phase: StringName, previous: StringName)
 ## niemand - dann ist Tag.
 @warning_ignore("unused_signal")
 signal day_time_requested()
+
+## Etwas möchte einen Merker für das ganze Spiel setzen (T2), etwa
+## "werewolf_curse_broken": Der Werwolf ist besiegt, sein Fluch gebrochen. Ob er
+## gesetzt wird, entscheidet GameState; Merker gelten für alle Spielfiguren.
+@warning_ignore("unused_signal")
+signal flag_requested(flag_id: StringName)
+
+## Ein Merker ist gesetzt (T2); gemeldet von GameState, nachdem er ihn im Stand
+## abgelegt hat - etwa für den Wolf, der danach friedlich bleibt.
+@warning_ignore("unused_signal")
+signal flag_changed(flag_id: StringName)

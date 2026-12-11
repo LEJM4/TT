@@ -12,9 +12,12 @@ extends Node2D
 ## Einen Wurf zeigt er nur, wenn der Skin ein Bild dafür hat ("shoot"); sonst
 ## läuft das Bild weiter wie bisher - so bei der Spielfigur.
 ## Gezeigt wird die nächstliegende der vier Blickrichtungen; gezielt und
-## getroffen wird weiter in jeden Winkel.
+## getroffen wird weiter in jeden Winkel. Ein Skin nur von der Seite (side_view, T2)
+## kennt nur links und rechts: Links ist das gespiegelte Bild von rechts.
 ## Hat der Baustein ein brauchbares Bild, blendet er das Geschwister
 ## "PlaceholderView" aus. Ohne Skin bleibt der Platzhalter sichtbar.
+## set_skin() wechselt den Skin im laufenden Spiel (T2) - etwa beim Wolf, der zum
+## Werwolf wird; Richtung und Signale bleiben.
 ##
 ## Abschalten: Knoten löschen oder im Editor ausblenden - die Figur zeigt
 ## wieder ihren Platzhalter.
@@ -63,6 +66,12 @@ var _attack_direction := Vector2.ZERO
 var _is_dashing := false
 var _dash_direction := Vector2.ZERO
 var _is_dead := false
+# Sind die Signale der Geschwister verbunden? Einmal reicht, auch bei neuem Skin (T2).
+var _parts_connected := false
+# Die gebauten Bilder je Skin (T2): Ein Wechsel hin und zurück baut nichts neu.
+var _frames_cache := {}
+# Im Editor ausgeblendet - abgeschaltet: Er bleibt aus, auch bei neuem Skin (T2).
+var _switched_off := false
 
 
 func _ready() -> void:
@@ -70,7 +79,8 @@ func _ready() -> void:
 	_shadow = get_node_or_null("Shadow") as Sprite2D
 	_body = get_parent() as Node2D
 	# Im Editor ausgeblendet oder ohne brauchbaren Skin: Der Platzhalter bleibt.
-	if not visible or get_parent() == null or not _apply_skin():
+	_switched_off = not visible or get_parent() == null
+	if _switched_off or not _apply_skin():
 		visible = false
 		set_physics_process(false)
 		return
@@ -97,6 +107,31 @@ func has_skin_animation(animation_name: String) -> bool:
 	return _sprite.sprite_frames.has_animation(_full_name(animation_name, Direction.DOWN))
 
 
+## Wechselt den Skin im laufenden Spiel (T2), etwa beim Wolf, der zum Werwolf wird.
+## Die Blickrichtung bleibt, die Animation beginnt von vorn. Ist der neue Skin nicht
+## brauchbar, bleibt der alte.
+func set_skin(new_skin: CharacterSkin) -> void:
+	if new_skin == null or new_skin == skin:
+		return
+	var old_skin := skin
+	skin = new_skin
+	if not is_node_ready() or _sprite == null or _switched_off:
+		# Vor dem Start nimmt ihn _ready(); abgeschaltet bleibt der Platzhalter.
+		return
+	if not _apply_skin():
+		skin = old_skin
+		if old_skin != null:
+			_apply_skin()
+		return
+	if not _parts_connected:
+		# Ohne brauchbaren Skin beim Start war der Baustein aus; jetzt geht er an.
+		visible = true
+		_hide_placeholder()
+		_connect_parts()
+		set_physics_process(true)
+	_refresh(true)
+
+
 func _apply_skin() -> bool:
 	if skin == null:
 		push_warning("CharacterView: kein Skin gesetzt, die Figur behält ihren Platzhalter.")
@@ -104,21 +139,43 @@ func _apply_skin() -> bool:
 	if _sprite == null:
 		push_warning("CharacterView: Das Kind \"Sprite\" fehlt, die Figur behält ihren Platzhalter.")
 		return false
-	var frames := _build_frames()
+	var frames := _frames_cache.get(skin) as SpriteFrames
+	if frames == null:
+		frames = _build_frames()
+		_frames_cache[skin] = frames
 	if not frames.has_animation(_full_name("idle", Direction.DOWN)):
 		push_warning("CharacterView: Der Skin %s hat kein Bild zum Stehen, die Figur behält ihren Platzhalter." % skin.resource_path)
 		return false
 	_sprite.sprite_frames = frames
 	_sprite.centered = false
-	_sprite.offset = Vector2(skin.offset) - (Vector2(skin.frame_size) / 2.0).floor()
 	if _shadow != null:
 		_shadow.texture = skin.shadow
 		_shadow.centered = false
 		_shadow.visible = skin.shadow != null
-		if skin.shadow != null:
-			var shadow_size := Vector2(Vector2i(skin.shadow.get_size()))
-			_shadow.offset = Vector2(skin.shadow_center) - (shadow_size / 2.0).floor()
+	_apply_flip()
 	return true
+
+
+# Lage von Bild und Schatten; bei einem Skin von der Seite (T2) mit Blick nach links
+# gespiegelt - um die Mitte der Figur, nicht um die Mitte des Bildes.
+func _apply_flip() -> void:
+	if skin == null or _sprite == null:
+		return
+	var flip := skin.side_view and direction == Direction.LEFT
+	var frame := Vector2(skin.frame_size)
+	var sprite_offset := Vector2(skin.offset) - (frame / 2.0).floor()
+	if flip:
+		sprite_offset.x = -(sprite_offset.x + frame.x)
+	_sprite.flip_h = flip
+	_sprite.offset = sprite_offset
+	if _shadow == null or skin.shadow == null:
+		return
+	var shadow_size := Vector2(Vector2i(skin.shadow.get_size()))
+	var shadow_offset := Vector2(skin.shadow_center) - (shadow_size / 2.0).floor()
+	if flip:
+		shadow_offset.x = -(shadow_offset.x + shadow_size.x)
+	_shadow.flip_h = flip
+	_shadow.offset = shadow_offset
 
 
 func _build_frames() -> SpriteFrames:
@@ -179,6 +236,7 @@ func _connect_parts() -> void:
 	_sprite.animation_finished.connect(_on_animation_finished)
 	# Hat ein Hieb- oder Treffer-Bild im Skin versehentlich "loop", endet es nach einem Durchlauf.
 	_sprite.animation_looped.connect(_on_animation_finished)
+	_parts_connected = true
 
 
 func _measure_motion(delta: float) -> void:
@@ -224,6 +282,8 @@ func _refresh(restart := false) -> void:
 	# Im Tod bleibt die Richtung stehen.
 	if not _is_dead:
 		direction = _pick_direction(look)
+	if skin.side_view:
+		_apply_flip()
 	_sprite.self_modulate = Color.WHITE
 	if _is_dead and not has_skin_animation("dead"):
 		_sprite.self_modulate = skin.defeated_tint
@@ -262,6 +322,8 @@ func _pick_direction(look: Vector2) -> Direction:
 	if look.length_squared() < 0.0001:
 		return direction
 	var unit := look.normalized()
+	if skin != null and skin.side_view:
+		return _pick_side(unit)
 	# Die alte Richtung bleibt, solange das Ziel nicht deutlich über die Diagonale hinaus liegt.
 	var keep_limit := cos(deg_to_rad(45.0 + direction_hysteresis))
 	if unit.dot(DIRECTION_VECTORS[direction]) >= keep_limit:
@@ -273,6 +335,19 @@ func _pick_direction(look: Vector2) -> Direction:
 	if unit.y > 0.0:
 		return Direction.DOWN
 	return Direction.UP
+
+
+# Seitenansicht (T2): nur links oder rechts. Blickt die Figur fast senkrecht nach oben
+# oder unten, bleibt die Seite, in die sie zuletzt sah.
+func _pick_side(unit: Vector2) -> Direction:
+	var limit := sin(deg_to_rad(direction_hysteresis))
+	if unit.x > limit:
+		return Direction.RIGHT
+	if unit.x < -limit:
+		return Direction.LEFT
+	if direction == Direction.LEFT:
+		return Direction.LEFT
+	return Direction.RIGHT
 
 
 func _walk_rate() -> float:

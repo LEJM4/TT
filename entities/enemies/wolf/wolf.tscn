@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/melee_enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/enemies/wolf/wolf.gd" id="2_wolf"]
+[ext_resource type="Resource" path="res://data/enemies/werewolf.tres" id="3_stats"]
+[ext_resource type="Resource" path="res://data/enemies/wolf.tres" id="4_settings"]
+[ext_resource type="Resource" path="res://data/enemies/werewolf_perception.tres" id="5_perception"]
+[ext_resource type="Resource" path="res://data/skins/wolf.tres" id="6_skin"]
+[ext_resource type="Resource" path="res://data/enemies/werewolf_health.tres" id="7_health"]
+[ext_resource type="Resource" path="res://data/loot/werewolf.tres" id="8_loot"]
+[ext_resource type="Resource" path="res://data/enemies/werewolf_attack.tres" id="9_attack"]
+[ext_resource type="Resource" path="res://data/enemies/werewolf_bite.tres" id="10_bite"]
+[ext_resource type="Script" path="res://entities/enemies/states/roam_state.gd" id="11_roam"]
+[ext_resource type="Script" path="res://entities/enemies/wolf/calm_state.gd" id="12_calm"]
+[ext_resource type="Script" path="res://entities/enemies/wolf/transform_state.gd" id="13_transform"]
+[ext_resource type="PackedScene" path="res://components/day_phase_gate/day_phase_gate.tscn" id="14_gate"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="15_effect_cue"]
+[ext_resource type="Resource" path="res://data/effects/wolf_transform.tres" id="16_dust"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="17_mission_cue"]
+
+[node name="Wolf" instance=ExtResource("1_base")]
+editor_description = "Wolf (T2): am Tag ein friedlicher Wolf, nachts ein Werwolf in seinem Revier. Ins Level: instanzieren und bei territory die Fläche wählen (components/territory/territory.tscn); ohne Eintrag nimmt er das Revier, in dem er steht. Werte in data/enemies/wolf.tres und den werewolf_*.tres daneben. Abschalten: Knoten löschen."
+script = ExtResource("2_wolf")
+stats = ExtResource("3_stats")
+settings = ExtResource("4_settings")
+
+[node name="Perception" parent="."]
+stats = ExtResource("5_perception")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("6_skin")
+
+[node name="Health" parent="."]
+stats = ExtResource("7_health")
+
+[node name="LootDropper" parent="."]
+table = ExtResource("8_loot")
+source_name = ""
+signal_name = "curse_broken"
+
+[node name="Melee" parent="Attacks"]
+stats = ExtResource("9_attack")
+
+[node name="Brain" parent="."]
+initial_state = &"Calm"
+
+[node name="Patrol" parent="Brain"]
+script = ExtResource("11_roam")
+display_name = "Streifen"
+
+[node name="Calm" type="Node" parent="Brain"]
+script = ExtResource("12_calm")
+display_name = "Friedlich"
+
+[node name="Transform" type="Node" parent="Brain"]
+script = ExtResource("13_transform")
+display_name = "Verwandlung"
+
+[node name="MeleeAttack" parent="."]
+stats = ExtResource("10_bite")
+
+[node name="NightGate" parent="." instance=ExtResource("14_gate")]
+phases = Array[StringName]([&"dusk", &"night"])
+stop_when_away = false
+hide_when_away = false
+
+[node name="TransformDust" parent="." instance=ExtResource("15_effect_cue")]
+effect = ExtResource("16_dust")
+signal_name = "transformed"
+follow = false
+
+[node name="MissionCue" parent="." instance=ExtResource("17_mission_cue")]
+event = &"werewolf_cured"
+source_name = ""
+signal_name = "curse_broken"

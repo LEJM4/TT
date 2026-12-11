@@ -16,6 +16,7 @@ extends Node2D
 ## Nacht (T1): Nachts sieht die Figur nur night_sight_factor so weit - 60 % mit den
 ## Werten des Spiels -, gleitend mit der Dunkelheit aus EventBus.day_time_changed;
 ## Hören bleibt. Ohne Uhr ist Tag.
+## Revier (T2): find_target() nimmt auf Wunsch nur Spieler in einem Revier (Territory).
 ## Abstände in Kacheln (PerceptionStats). Fair (ViewSettings): Bemerkt wird nur,
 ## wer ihn auf dem eigenen Bild hat - mit Abstand zum Rand. Der Bereich wächst und
 ## schrumpft mit dem Zoom; nah dran bleibt alles, wie es ist.
@@ -73,12 +74,15 @@ func _input(event: InputEvent) -> void:
 
 ## Der nächste Spieler, den die Figur gerade bemerkt; null: keiner.
 ## aware: Sie kennt ihr Ziel schon - dann sieht sie rundum und bis track_tiles.
-func find_target(facing: Vector2, aware := false) -> Node2D:
+## inside (T2): nur Spieler in diesem Revier, etwa beim Werwolf; null: überall.
+func find_target(facing: Vector2, aware := false, inside: Territory = null) -> Node2D:
 	var best: Node2D = null
 	var best_distance := INF
 	for node in get_tree().get_nodes_in_group(PLAYER_GROUP):
 		var player := node as Node2D
 		if player == null or not can_perceive(player, facing, aware):
+			continue
+		if inside != null and not inside.contains(player.global_position):
 			continue
 		var distance := global_position.distance_to(player.global_position)
 		if distance < best_distance:

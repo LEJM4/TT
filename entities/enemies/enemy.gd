@@ -18,6 +18,11 @@ extends CharacterBody2D
 ## Einen bestimmten Gegner beschreibt eine geerbte Szene eines Gegnertyps, etwa
 ## caveman.tscn oder stone_thrower.tscn: Skin, Werte-Dateien, Beute.
 ##
+## Revier (T2): Mit territory bemerkt und verfolgt er nur Figuren in dieser Fläche
+## (Territory). Verlässt die verfolgte Figur sie, verliert er sie - er sucht an der
+## Stelle, an der er sie zuletzt im Revier sah, und kehrt dann um. Ohne Revier gilt
+## das überall, wie bisher.
+##
 ## Über Schaden entscheidet Health. Solange er die Figur nicht bemerkt hat,
 ## setzt er dort nur den Faktor surprise_factor: Überraschungstreffer zählen mehr.
 ## Wird er dabei getroffen, dreht er sich zum Angreifer und sucht. Stun hält ihn
@@ -54,6 +59,8 @@ const ATTACKS_NAME := "Attacks"
 @export var stats: EnemyStats
 ## Strecke der Patrouille vom Startpunkt aus, in Kacheln. Null: Er steht und wacht.
 @export var patrol_tiles := Vector2.ZERO
+## Revier (T2): Nur Figuren in dieser Fläche bemerkt und verfolgt er. Leer: überall.
+@export var territory: Territory
 
 ## Blickrichtung; Perception sieht dorthin, CharacterView zeigt sie.
 var facing := Vector2.DOWN
@@ -188,18 +195,27 @@ func face_point(point: Vector2) -> void:
 
 
 ## Die Figur, die er gerade bemerkt; null: keine. aware: Er kennt sie schon -
-## dann sieht er rundum und weiter.
+## dann sieht er rundum und weiter. Mit Revier nur Figuren darin (T2).
 func look_for_target(aware := false) -> Node2D:
 	if perception == null:
 		return null
-	return perception.find_target(facing, aware)
+	return perception.find_target(facing, aware, territory)
 
 
-## Bemerkt er diese Figur gerade noch - als Verfolger, also rundum?
+## Bemerkt er diese Figur gerade noch - als Verfolger, also rundum? Mit Revier
+## nur, solange sie darin ist (T2).
 func can_track(node: Variant) -> bool:
 	if not is_valid_target(node) or perception == null:
 		return false
-	return perception.can_perceive(node as Node2D, facing, true)
+	var other := node as Node2D
+	if not is_in_territory(other.global_position):
+		return false
+	return perception.can_perceive(other, facing, true)
+
+
+## Liegt der Punkt in seinem Revier (T2)? Ohne Revier: ja.
+func is_in_territory(point: Vector2) -> bool:
+	return territory == null or territory.contains(point)
 
 
 ## Ist das noch ein Ziel - da, nicht tot und nicht unsichtbar?

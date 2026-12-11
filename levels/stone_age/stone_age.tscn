@@ -27,6 +27,8 @@
 [ext_resource type="PackedScene" path="res://world/mission_area/mission_area.tscn" id="25_mission_area"]
 [ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="26_mission_condition"]
 [ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="27_room_ambient"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="28_territory"]
+[ext_resource type="PackedScene" path="res://entities/enemies/wolf/wolf.tscn" id="29_wolf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_outer_horizontal"]
 size = Vector2(960, 16)
@@ -261,6 +263,13 @@ target = NodePath("../../Cave/CaveExit")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Clearing/CaveEntrance"]
 shape = SubResource("RectangleShape2D_passage")
+
+[node name="WolfTerritory" parent="Clearing" instance=ExtResource("28_territory")]
+polygon = PackedVector2Array(528, 16, 944, 16, 944, 432, 744, 232, 712, 264, 680, 232, 712, 200)
+
+[node name="Wolf" parent="Clearing" node_paths=PackedStringArray("territory") instance=ExtResource("29_wolf")]
+position = Vector2(808, 152)
+territory = NodePath("../WolfTerritory")
 
 [node name="Cave" parent="." instance=ExtResource("2_room")]
 y_sort_enabled = true

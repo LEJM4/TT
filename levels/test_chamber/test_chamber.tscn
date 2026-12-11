@@ -65,12 +65,17 @@
 [ext_resource type="PackedScene" path="res://world/day_night/day_night_view.tscn" id="65_day_night_view"]
 [ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="66_room_ambient"]
 [ext_resource type="PackedScene" path="res://world/campfire/campfire.tscn" id="67_campfire"]
+[ext_resource type="PackedScene" path="res://entities/enemies/wolf/wolf.tscn" id="68_wolf"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="69_territory"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(960, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
-size = Vector2(960, 16)
+size = Vector2(400, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_right"]
+size = Vector2(512, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
 size = Vector2(16, 512)
@@ -143,6 +148,12 @@ size = Vector2(288, 160)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_test_pond"]
 size = Vector2(32, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_meadow_side"]
+size = Vector2(16, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_meadow_bottom"]
+size = Vector2(480, 16)
 
 [node name="TestChamber" type="Node2D" unique_id=242313944]
 y_sort_enabled = true
@@ -286,6 +297,46 @@ group = &"players"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/TestCave/CaveVisit"]
 shape = SubResource("RectangleShape2D_test_cave_visit")
 
+[node name="WolfMeadow" parent="Rooms" instance=ExtResource("47_room")]
+y_sort_enabled = true
+position = Vector2(256, 544)
+room_id = "wolf_meadow"
+title = "Wolfswiese"
+size = Vector2i(480, 240)
+draw_floor = true
+floor_color = Color(0.678, 0.737, 0.227, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="MeadowWalls" type="StaticBody2D" parent="Rooms/WolfMeadow"]
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Rooms/WolfMeadow/MeadowWalls"]
+position = Vector2(8, 120)
+shape = SubResource("RectangleShape2D_meadow_side")
+
+[node name="Right" type="CollisionShape2D" parent="Rooms/WolfMeadow/MeadowWalls"]
+position = Vector2(472, 120)
+shape = SubResource("RectangleShape2D_meadow_side")
+
+[node name="Bottom" type="CollisionShape2D" parent="Rooms/WolfMeadow/MeadowWalls"]
+position = Vector2(240, 232)
+shape = SubResource("RectangleShape2D_meadow_bottom")
+
+[node name="PlaceholderView" parent="Rooms/WolfMeadow/MeadowWalls" instance=ExtResource("2_view")]
+color = Color(0.36, 0.4, 0.5, 1)
+
+[node name="WolfTerritory" parent="Rooms/WolfMeadow" instance=ExtResource("69_territory")]
+polygon = PackedVector2Array(248, 0, 464, 0, 464, 224, 296, 224, 264, 112)
+debug_draw = true
+
+[node name="Wolf" parent="Rooms/WolfMeadow" node_paths=PackedStringArray("territory") instance=ExtResource("68_wolf")]
+position = Vector2(368, 112)
+territory = NodePath("../WolfTerritory")
+curse_flag = &"test_werewolf_curse_broken"
+
+[node name="Perception" parent="Rooms/WolfMeadow/Wolf"]
+debug_draw = true
+
 [node name="Walls" type="StaticBody2D" parent="." unique_id=547463599]
 collision_mask = 0
 
@@ -294,7 +345,7 @@ position = Vector2(480, 8)
 shape = SubResource("RectangleShape2D_top")
 
 [node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=221423068]
-position = Vector2(480, 536)
+position = Vector2(200, 536)
 shape = SubResource("RectangleShape2D_bottom")
 
 [node name="Left" type="CollisionShape2D" parent="Walls" unique_id=872308923]
@@ -308,6 +359,10 @@ shape = SubResource("RectangleShape2D_right")
 [node name="RightLower" type="CollisionShape2D" parent="Walls"]
 position = Vector2(952, 408)
 shape = SubResource("RectangleShape2D_right_lower")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(704, 536)
+shape = SubResource("RectangleShape2D_bottom_right")
 
 [node name="PlaceholderView" parent="Walls" unique_id=105046374 instance=ExtResource("2_view")]
 color = Color(0.36, 0.4, 0.5, 1)

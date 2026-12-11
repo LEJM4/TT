@@ -22,6 +22,9 @@ extends Node
 ##              sie gelten für alle Spielfiguren
 ##   companions die Begleiter, die sich angeschlossen haben (L1a), etwa ["bear"];
 ##              sie gelten für alle Spielfiguren
+##   flags      Merker für das ganze Spiel (T2), etwa ["werewolf_curse_broken"]:
+##              Was einmal geschehen ist, gilt in jedem Level - der Fluch des
+##              Werwolfs ist gebrochen
 ##   day_time   nur im Levelstand (T1): die Uhrzeit des Laufs in Sekunden ab dem
 ##              Morgen, abgelegt von der DayNightClock; fehlt sie, beginnt der Lauf
 ##              am Morgen. Der Abschluss nimmt sie nicht in den Portalstand mit -
@@ -56,6 +59,11 @@ extends Node
 ## EventBus.companion_join_requested. Wie alles im Stand gilt es im Lauf erst im
 ## Levelstand: Tod und Beenden behalten es, ein Abbruch verwirft es, der Abschluss
 ## nimmt den Begleiter mit in die Zeitkapsel und in jedes weitere Level.
+## Merker (T2): Ob etwas geschehen ist, sagt has_flag(); setzen tut nur set_flag() -
+## wer einen Merker setzen will, etwa der besiegte Werwolf, bittet darum mit
+## EventBus.flag_requested. Wie alles im Stand gilt er im Lauf erst im Levelstand:
+## Tod und Beenden behalten ihn, ein Abbruch verwirft ihn, der Abschluss nimmt ihn
+## mit. Die Version des Formats bleibt 2 - ältere Spielstände haben keine Merker.
 ## Spielzeit (M20): play_time zählt die Sekunden im Spiel - nur solange ein Level
 ## oder die Zeitkapsel läuft, nicht im Hauptmenü und nicht, solange das
 ## Pausenmenü die Welt anhält. Sie steht im Spielstand, nicht im Kapsel- oder
@@ -105,6 +113,7 @@ func _init() -> void:
 func _ready() -> void:
 	EventBus.unlock_requested.connect(_on_unlock_requested)
 	EventBus.companion_join_requested.connect(_on_companion_join_requested)
+	EventBus.flag_requested.connect(_on_flag_requested)
 
 
 func _process(delta: float) -> void:
@@ -362,6 +371,23 @@ func join_companion(companion_id: StringName, player_id := 1, position := Vector
 	return true
 
 
+## Ist dieser Merker gesetzt (T2), etwa "werewolf_curse_broken"?
+func has_flag(flag_id: StringName) -> bool:
+	if flag_id == &"":
+		return false
+	return _list(active(), "flags").has(String(flag_id))
+
+
+## Setzt einen Merker (T2) und meldet ihn mit flag_changed. Gilt im Lauf erst im
+## Levelstand. Liefert false, wenn er schon gesetzt oder die Kennung leer ist.
+func set_flag(flag_id: StringName) -> bool:
+	if flag_id == &"" or has_flag(flag_id):
+		return false
+	_list(active(), "flags").append(String(flag_id))
+	EventBus.flag_changed.emit(flag_id)
+	return true
+
+
 ## Der Eintrag eines Begleiters aus COMPANIONS_PATH (L1a); null, wenn es ihn nicht gibt.
 func get_companion_info(companion_id: StringName) -> CompanionInfo:
 	var settings := _get_companion_settings()
@@ -515,6 +541,10 @@ func _on_companion_join_requested(player_id: int, companion_id: StringName, posi
 	join_companion(companion_id, player_id, position)
 
 
+func _on_flag_requested(flag_id: StringName) -> void:
+	set_flag(flag_id)
+
+
 # Hebt einen Spielstand einer älteren Version an (M21): Was damals nicht sperrbar
 # war, bleibt frei.
 func _upgrade(saved_version: int) -> void:
@@ -613,7 +643,7 @@ func _end_run(level_id: String, event: String) -> void:
 
 
 func _empty_state() -> Dictionary:
-	return {"players": {}, "objects": {}, "missions": {}, "completed": [], "unlocks": [], "companions": []}
+	return {"players": {}, "objects": {}, "missions": {}, "completed": [], "unlocks": [], "companions": [], "flags": []}
 
 
 # Das Dictionary unter key; legt es an, wenn es fehlt.

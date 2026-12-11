@@ -12,9 +12,15 @@ extends Node2D
 ##                   Bienenstock Beehive, in der Testhöhle das Zeichen TestSign und die
 ##                   Fläche CaveVisit - sie meldet "cave_entered" für die Nebenmission
 ##                   "Das Rätsel der Eiche" -, seit der Nachbesserung von L1a im Ostraum
-##                   der Teich TestPond auf der Ebene "water"
+##                   der Teich TestPond auf der Ebene "water". Seit T2 unter der Halle die
+##                   Wolfswiese WolfMeadow mit grünem Boden, erreichbar durch die Lücke in
+##                   der unteren Wand: rechts das Revier WolfTerritory - im Spiel
+##                   eingeblendet, F1 blendet es aus -, darin der Wolf, nachts der
+##                   Werwolf; er hat einen eigenen Merker für den Fluch
+##                   (test_werewolf_curse_broken), damit Tests die Steinzeit nicht ändern
 ##   Walls, Blocks   feste Körper auf der Ebene "world"; ihre Flächen malt PlaceholderView.
-##                   Die rechte Wand hat seit M18 einen Durchgang zum Ostraum (y 256 bis 288)
+##                   Die rechte Wand hat seit M18 einen Durchgang zum Ostraum (y 256 bis 288),
+##                   die untere seit T2 eine Lücke zur Wolfswiese (x 400 bis 448)
 ##   TimeCapsule     die Zeitkapsel links vom Jäger (M18): Landepunkt - davor erscheint
 ##                   die Figur -, Rückreise, wenn alle Pflichtmissionen erfüllt sind,
 ##                   sonst Reise abbrechen; ersetzt die Startpunkte und die Nische aus M17

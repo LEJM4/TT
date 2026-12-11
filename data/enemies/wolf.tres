@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WolfSettings" format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/wolf/wolf_settings.gd" id="1_settings"]
+[ext_resource type="Resource" path="res://data/skins/wolf.tres" id="2_wolf_skin"]
+[ext_resource type="Resource" path="res://data/skins/werewolf.tres" id="3_werewolf_skin"]
+
+[resource]
+script = ExtResource("1_settings")
+wolf_skin = ExtResource("2_wolf_skin")
+werewolf_skin = ExtResource("3_werewolf_skin")
+wander_speed = 25.0
+wander_tiles = 4.0
+wander_wait_min = 1.0
+wander_wait_max = 3.0
+keep_away_tiles = 3.0
+calm_tiles = 4.0
+evade_speed = 70.0
+transform_time = 1.5
+transform_flickers = 9
+transform_shake = 1.0
+cure_notice_kind = "Werwolf"
+cure_notice_title = "Der Fluch ist gebrochen"

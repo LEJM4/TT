@@ -10,6 +10,9 @@ extends Node
 ## mit stop_when_away, angehalten: Es bewegt sich nicht, Kollisionen und Bereiche sind
 ## aus (process_mode DISABLED). Wer mehr tun will, hört auf active_changed(is_active);
 ## beim Erscheinen sagt is_active() den Stand.
+## Nur Bescheid sagen (T2): hide_when_away und stop_when_away aus - das Ding bleibt
+## sichtbar und läuft weiter, es hört nur active_changed. So weiß der Wolf, wann er
+## zum Werwolf wird: phases "dusk" und "night".
 ## Hört auf EventBus.day_time_changed und fragt beim Erscheinen mit
 ## day_time_requested. Ohne Uhr ist Tag. Im Online-Spiel kommt die Tageszeit vom
 ## Gastgeber über die Uhr - jeder Rechner schaltet seine Dinge selbst.
@@ -24,6 +27,9 @@ signal active_changed(is_active: bool)
 ## Außerhalb dieser Tageszeiten auch anhalten - keine Bewegung, keine Kollision.
 ## Aus: nur unsichtbar.
 @export var stop_when_away := true
+## Außerhalb dieser Tageszeiten unsichtbar (T2). Aus, zusammen mit stop_when_away:
+## Das Ding bleibt, wie es ist, und erfährt den Wechsel nur über active_changed.
+@export var hide_when_away := true
 
 var _active := true
 var _phase := &"day"
@@ -59,7 +65,7 @@ func _apply(active: bool, initial := false) -> void:
 	_active = active
 	if _holder == null:
 		return
-	if _holder is CanvasItem:
+	if hide_when_away and _holder is CanvasItem:
 		(_holder as CanvasItem).visible = active
 	if stop_when_away:
 		_holder.process_mode = _holder_mode if active else Node.PROCESS_MODE_DISABLED

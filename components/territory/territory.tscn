@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/territory/territory.gd" id="1_territory"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="Territory" type="Polygon2D"]
+editor_description = "Revier (T2): eine Fläche, in der ein Tier oder Gegner lebt. Im 2D-Editor die Ecken setzen oder verschieben; wer darin lebt, bekommt sie im Inspektor bei territory. Im Spiel unsichtbar, außer mit debug_draw. Abschalten: Knoten löschen."
+z_index = -5
+material = SubResource("CanvasItemMaterial_unshaded")
+color = Color(1, 0.45, 0.2, 0.18)
+polygon = PackedVector2Array(0, 0, 96, 0, 96, 96, 0, 96)
+script = ExtResource("1_territory")
