@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="2_hitbox"]
+[ext_resource type="Script" path="res://entities/enemies/attacks/enemy_charge_attack.gd" id="3_charge"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="4_effect_cue"]
+[ext_resource type="Resource" path="res://data/effects/charge_windup.tres" id="5_windup"]
+[ext_resource type="Resource" path="res://data/effects/charge_crash.tres" id="6_crash"]
+[ext_resource type="Script" path="res://entities/enemies/states/wary_state.gd" id="7_wary"]
+[ext_resource type="Script" path="res://entities/enemies/states/settle_state.gd" id="8_settle"]
+[ext_resource type="Resource" path="res://data/effects/emote_search.tres" id="9_question"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_charge"]
+size = Vector2(20, 12)
+
+[node name="ChargeEnemy" instance=ExtResource("1_base")]
+editor_description = "Gegnertyp Stürmer (L1c): verfolgt nicht, sondern wird wachsam (\"?\"), wenn er eine Figur bemerkt, und stürmt los (\"!\"), sobald sie ihm zu nahe kommt - nach Anlauf, mit leichtem Nachlenken; verliert er sie dabei aus dem Sichtfeld, rennt er ins Leere. Danach kehrt er zu seinem gewohnten Ablauf zurück. Ein fertiger Gegner erbt diese Szene und bringt Skin, Werte und bei Attacks/Charge die Werte-Dateien mit - so das Wildschwein."
+
+[node name="Charge" type="Node" parent="Attacks"]
+script = ExtResource("3_charge")
+weapon_name = "ChargeHitbox"
+
+[node name="ChargeHitbox" parent="." instance=ExtResource("2_hitbox")]
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChargeHitbox"]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_charge")
+
+[node name="WindupDust" parent="." instance=ExtResource("4_effect_cue")]
+effect = ExtResource("5_windup")
+source_name = "Attacks/Charge"
+signal_name = "windup_started"
+follow = false
+distance = -6.0
+
+[node name="CrashDust" parent="." instance=ExtResource("4_effect_cue")]
+effect = ExtResource("6_crash")
+source_name = "Attacks/Charge"
+signal_name = "crashed"
+follow = false
+distance = 8.0
+
+[node name="WaryEmote" parent="." instance=ExtResource("4_effect_cue")]
+effect = ExtResource("9_question")
+source_name = "Brain/Alert"
+signal_name = "noticed"
+stop_signal_name = "calmed"
+
+[node name="Alert" parent="Brain"]
+script = ExtResource("7_wary")
+display_name = "Wachsam"
+
+[node name="Chase" parent="Brain"]
+script = ExtResource("8_settle")
+display_name = "Beruhigen"

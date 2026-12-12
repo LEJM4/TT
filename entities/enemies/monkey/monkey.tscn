@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/ranged_enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/enemies/sleepy_enemy.gd" id="2_sleepy"]
+[ext_resource type="Resource" path="res://data/enemies/monkey.tres" id="3_stats"]
+[ext_resource type="Resource" path="res://data/enemies/monkey_perception.tres" id="4_perception"]
+[ext_resource type="Resource" path="res://data/skins/monkey.tres" id="5_skin"]
+[ext_resource type="Resource" path="res://data/enemies/monkey_health.tres" id="6_health"]
+[ext_resource type="Resource" path="res://data/enemies/monkey_attack.tres" id="7_attack"]
+[ext_resource type="Resource" path="res://data/enemies/monkey_throw.tres" id="8_throw"]
+[ext_resource type="Resource" path="res://data/loot/monkey.tres" id="9_loot"]
+[ext_resource type="Script" path="res://entities/enemies/states/sleep_state.gd" id="10_sleep"]
+[ext_resource type="PackedScene" path="res://components/day_phase_gate/day_phase_gate.tscn" id="11_gate"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="12_effect_cue"]
+[ext_resource type="Resource" path="res://data/effects/emote_sleep.tres" id="13_sleep_emote"]
+
+[node name="Monkey" instance=ExtResource("1_base")]
+editor_description = "Affe (C3): sitzt an seinem Baum und bleibt dort - er geht nie weg. Sieht er die Figur, wirft er mit Früchten, solange nichts dazwischen ist; hinter Felsen und Bäumen ist man sicher. Nachts schläft er. Ins Level: neben einen Baum mit Kollision setzen. Werte in data/enemies/monkey*.tres, die Frucht in monkey_throw.tres. Abschalten: Knoten löschen."
+script = ExtResource("2_sleepy")
+stats = ExtResource("3_stats")
+
+[node name="Perception" parent="."]
+stats = ExtResource("4_perception")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("5_skin")
+
+[node name="Health" parent="."]
+stats = ExtResource("6_health")
+
+[node name="LootDropper" parent="."]
+table = ExtResource("9_loot")
+
+[node name="Ranged" parent="Attacks"]
+stats = ExtResource("7_attack")
+
+[node name="RangedAttack" parent="."]
+stats = ExtResource("8_throw")
+
+[node name="Patrol" parent="Brain"]
+display_name = "Wachen"
+
+[node name="Sleep" type="Node" parent="Brain"]
+script = ExtResource("10_sleep")
+display_name = "Schlafen"
+
+[node name="SleepGate" parent="." instance=ExtResource("11_gate")]
+phases = Array[StringName]([&"dusk", &"night"])
+stop_when_away = false
+hide_when_away = false
+
+[node name="SleepEmote" parent="." instance=ExtResource("12_effect_cue")]
+effect = ExtResource("13_sleep_emote")
+signal_name = "fell_asleep"
+stop_signal_name = "woke_up"

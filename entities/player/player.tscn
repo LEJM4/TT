@@ -45,6 +45,7 @@
 [ext_resource type="Resource" path="res://data/player/look.tres" id="44_look"]
 [ext_resource type="PackedScene" path="res://components/loot_toast/loot_toast.tscn" id="45_loot_toast"]
 [ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="46_night_light"]
+[ext_resource type="PackedScene" path="res://components/knockback/knockback.tscn" id="47_knockback"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(12, 12)
@@ -94,6 +95,8 @@ swing_color = Color(1, 0.95, 0.6, 0)
 
 [node name="Dash" parent="." instance=ExtResource("13_dash")]
 stats = ExtResource("14_dash_stats")
+
+[node name="Knockback" parent="." instance=ExtResource("47_knockback")]
 
 [node name="Inventory" parent="." instance=ExtResource("29_inventory")]
 stats = ExtResource("30_inventory_stats")

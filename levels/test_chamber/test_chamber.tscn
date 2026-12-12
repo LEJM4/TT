@@ -71,6 +71,8 @@
 [ext_resource type="PackedScene" path="res://world/flower/flower_white.tscn" id="71_flower_white"]
 [ext_resource type="PackedScene" path="res://entities/enemies/enemy_spawner.tscn" id="72_enemy_spawner"]
 [ext_resource type="PackedScene" path="res://entities/npcs/extras/ant_hill/ant_hill.tscn" id="73_ant_hill"]
+[ext_resource type="PackedScene" path="res://entities/enemies/wild_boar/wild_boar.tscn" id="74_wild_boar"]
+[ext_resource type="PackedScene" path="res://entities/enemies/monkey/monkey.tscn" id="75_monkey"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(960, 16)
@@ -158,6 +160,15 @@ size = Vector2(16, 240)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_meadow_bottom"]
 size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boar_rock"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grove_side"]
+size = Vector2(16, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_monkey_trunk"]
+size = Vector2(12, 10)
 
 [node name="TestChamber" type="Node2D" unique_id=242313944]
 y_sort_enabled = true
@@ -260,6 +271,14 @@ shape = SubResource("RectangleShape2D_test_pond")
 [node name="PlaceholderView" parent="Rooms/EastRoom/TestPond" instance=ExtResource("2_view")]
 color = Color(0.27, 0.52, 0.86, 1)
 
+[node name="GroveEntrance" parent="Rooms/EastRoom" instance=ExtResource("54_passage")]
+position = Vector2(280, 168)
+target = NodePath("../../MonkeyGrove/GroveExit")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/EastRoom/GroveEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
 [node name="TestCave" parent="Rooms" instance=ExtResource("47_room")]
 y_sort_enabled = true
 position = Vector2(960, 1024)
@@ -356,6 +375,122 @@ debug_draw = true
 [node name="AntHill" parent="Rooms/WolfMeadow" instance=ExtResource("73_ant_hill")]
 position = Vector2(56, 64)
 points = PackedVector2Array(0, -6, 28, 4, 64, 12, 100, 30, 136, 40)
+debug_draw = true
+
+[node name="BoarTerritory" parent="Rooms/WolfMeadow" instance=ExtResource("69_territory")]
+color = Color(0.95, 0.8, 0.3, 0.25)
+polygon = PackedVector2Array(16, 8, 240, 8, 240, 216, 16, 216)
+debug_draw = true
+debug_line_color = Color(0.95, 0.75, 0.25, 0.7)
+
+[node name="BoarRockA" type="StaticBody2D" parent="Rooms/WolfMeadow"]
+position = Vector2(72, 184)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/WolfMeadow/BoarRockA"]
+shape = SubResource("RectangleShape2D_boar_rock")
+
+[node name="PlaceholderView" parent="Rooms/WolfMeadow/BoarRockA" instance=ExtResource("2_view")]
+color = Color(0.45, 0.42, 0.38, 1)
+
+[node name="BoarRockB" type="StaticBody2D" parent="Rooms/WolfMeadow"]
+position = Vector2(200, 128)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/WolfMeadow/BoarRockB"]
+shape = SubResource("RectangleShape2D_boar_rock")
+
+[node name="PlaceholderView" parent="Rooms/WolfMeadow/BoarRockB" instance=ExtResource("2_view")]
+color = Color(0.45, 0.42, 0.38, 1)
+
+[node name="WildBoar" parent="Rooms/WolfMeadow" node_paths=PackedStringArray("territory") instance=ExtResource("74_wild_boar")]
+position = Vector2(104, 152)
+territory = NodePath("../BoarTerritory")
+
+[node name="Perception" parent="Rooms/WolfMeadow/WildBoar"]
+debug_draw = true
+
+[node name="MonkeyGrove" parent="Rooms" instance=ExtResource("47_room")]
+y_sort_enabled = true
+position = Vector2(1408, 176)
+room_id = "monkey_grove"
+title = "Affenhain"
+size = Vector2i(320, 240)
+draw_floor = true
+floor_color = Color(0.678, 0.737, 0.227, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="GroveWalls" type="StaticBody2D" parent="Rooms/MonkeyGrove"]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Rooms/MonkeyGrove/GroveWalls"]
+position = Vector2(160, 8)
+shape = SubResource("RectangleShape2D_east_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Rooms/MonkeyGrove/GroveWalls"]
+position = Vector2(160, 232)
+shape = SubResource("RectangleShape2D_east_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Rooms/MonkeyGrove/GroveWalls"]
+position = Vector2(8, 120)
+shape = SubResource("RectangleShape2D_grove_side")
+
+[node name="Right" type="CollisionShape2D" parent="Rooms/MonkeyGrove/GroveWalls"]
+position = Vector2(312, 120)
+shape = SubResource("RectangleShape2D_grove_side")
+
+[node name="PlaceholderView" parent="Rooms/MonkeyGrove/GroveWalls" instance=ExtResource("2_view")]
+color = Color(0.4, 0.46, 0.38, 1)
+
+[node name="GroveExit" parent="Rooms/MonkeyGrove" instance=ExtResource("54_passage")]
+position = Vector2(160, 216)
+target = NodePath("../../EastRoom/GroveEntrance")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MonkeyGrove/GroveExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="MonkeyTree" type="StaticBody2D" parent="Rooms/MonkeyGrove"]
+position = Vector2(160, 100)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MonkeyGrove/MonkeyTree"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_monkey_trunk")
+
+[node name="PlaceholderView" parent="Rooms/MonkeyGrove/MonkeyTree" instance=ExtResource("2_view")]
+color = Color(0.42, 0.29, 0.19, 1)
+
+[node name="Canopy" type="Polygon2D" parent="Rooms/MonkeyGrove/MonkeyTree"]
+z_index = 10
+position = Vector2(0, -30)
+color = Color(0.2, 0.46, 0.2, 0.85)
+polygon = PackedVector2Array(24, 0, 17, 13, 0, 18, -17, 13, -24, 0, -17, -13, 0, -18, 17, -13)
+
+[node name="GroveRockA" type="StaticBody2D" parent="Rooms/MonkeyGrove"]
+position = Vector2(100, 112)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MonkeyGrove/GroveRockA"]
+shape = SubResource("RectangleShape2D_boar_rock")
+
+[node name="PlaceholderView" parent="Rooms/MonkeyGrove/GroveRockA" instance=ExtResource("2_view")]
+color = Color(0.45, 0.42, 0.38, 1)
+
+[node name="GroveRockB" type="StaticBody2D" parent="Rooms/MonkeyGrove"]
+position = Vector2(224, 120)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MonkeyGrove/GroveRockB"]
+shape = SubResource("RectangleShape2D_boar_rock")
+
+[node name="PlaceholderView" parent="Rooms/MonkeyGrove/GroveRockB" instance=ExtResource("2_view")]
+color = Color(0.45, 0.42, 0.38, 1)
+
+[node name="Monkey" parent="Rooms/MonkeyGrove" instance=ExtResource("75_monkey")]
+position = Vector2(160, 112)
+
+[node name="Perception" parent="Rooms/MonkeyGrove/Monkey"]
 debug_draw = true
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=547463599]

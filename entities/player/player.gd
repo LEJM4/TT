@@ -1,5 +1,5 @@
 extends CharacterBody2D
-## Player - die Spielfigur (M2: Bewegung, M4: Zielen und Nahkampf, M5: Dash, M6: Fernkampf, M7: Fähigkeiten, A1: Bild, M11a: Inventar, M8: Interaktion, M9: Aufsammeln, M11: Ausrüstung, M13: Schleichen für Gegner, M15: Blick im Gespräch, M16: Spielstand, M19: Freischaltungen, 05.12.2026: Blick in Laufrichtung).
+## Player - die Spielfigur (M2: Bewegung, M4: Zielen und Nahkampf, M5: Dash, M6: Fernkampf, M7: Fähigkeiten, A1: Bild, M11a: Inventar, M8: Interaktion, M9: Aufsammeln, M11: Ausrüstung, M13: Schleichen für Gegner, M15: Blick im Gespräch, M16: Spielstand, M19: Freischaltungen, 05.12.2026: Blick in Laufrichtung, 12.12.2026: Rückstoß).
 ##
 ## Die Figur führt nur Absichten aus. Woher sie kommen, bestimmt das Kind
 ## "PlayerInput" (ein IntentSource): Tasten, später Gamepad oder Netz.
@@ -12,7 +12,9 @@ extends CharacterBody2D
 ## ebenfalls in Zielrichtung: das gewählte Geschoss aus
 ## dem Inventar, jeder Wurf nimmt eins heraus; das Mausrad wechselt das
 ## Geschoss (M11a). Der Dash geht in Laufrichtung, im Stehen in Blickrichtung; solange
-## er läuft, lenkt die Figur nicht und beginnt weder Hieb noch Schuss.
+## er läuft, lenkt die Figur nicht und beginnt weder Hieb noch Schuss. Ebenso, solange
+## ein Treffer sie zurückstößt - etwa der Ansturm des Wildschweins (Kind Knockback,
+## Nachbesserung C1 vom 12.12.2026).
 ## Fähigkeiten liegen als Kinder unter "Abilities"; ihr Platz dort bestimmt
 ## die Taste. Sie kosten Energie, die nur durch Schwerttreffer zurückkommt.
 ## Die Taste E bedient das nächste Ding in Reichweite, etwa eine Tür (M8).
@@ -39,6 +41,7 @@ extends CharacterBody2D
 ##   HitFlash      Aufblitzen   - ohne: Schaden wirkt, nur ohne Blinken.
 ##   MeleeAttack   Schwerthieb  - ohne: Sie kann nicht zuschlagen.
 ##   Dash          Ausweichen   - ohne: Sie kann nicht dashen.
+##   Knockback     Rückstoß     - ohne: Treffer stoßen sie nicht zurück (12.12.2026).
 ##   RangedAttack  Fernkampf    - ohne: Sie kann nicht schießen.
 ##   Inventory     Inventar     - ohne: Sie trägt nichts und hat nichts zu werfen (M11a).
 ##   AmmoSelector  Geschoss-Wahl - ohne: Sie schießt wie vor M11a mit bow.tres (M11a).
@@ -58,7 +61,7 @@ extends CharacterBody2D
 ## (player_died); ihr Bild zeigt den Tod, der Platzhalter wird grau.
 ## Was dann geschieht, entscheidet das Level.
 
-enum MoveState { IDLE, WALK, SPRINT, SNEAK, DASH }
+enum MoveState { IDLE, WALK, SPRINT, SNEAK, DASH, KNOCKBACK }
 
 ## Namen der Zustände für die Debug-Anzeige.
 const STATE_NAMES := {
@@ -67,6 +70,7 @@ const STATE_NAMES := {
 	MoveState.SPRINT: "Sprinten",
 	MoveState.SNEAK: "Schleichen",
 	MoveState.DASH: "Dash",
+	MoveState.KNOCKBACK: "Rückstoß",
 }
 ## Abstand des Richtungspunkts von der Mitte der Figur, in Pixeln.
 const FACING_DOT_DISTANCE := 9.0
@@ -97,6 +101,7 @@ var look_target: Node2D
 @onready var _health := get_node_or_null("Health") as Health
 @onready var _melee := get_node_or_null("MeleeAttack") as MeleeAttack
 @onready var _dash := get_node_or_null("Dash") as Dash
+@onready var _knockback := get_node_or_null("Knockback") as Knockback
 @onready var _ranged := get_node_or_null("RangedAttack") as RangedAttack
 @onready var _ammo := get_node_or_null("Ammo") as Supply
 @onready var _inventory := get_node_or_null("Inventory") as Inventory
@@ -115,6 +120,8 @@ func _ready() -> void:
 		_health.died.connect(_on_died)
 	if _dash != null:
 		_dash.dash_finished.connect(_on_dash_finished)
+	if _knockback != null:
+		_knockback.push_finished.connect(_on_knockback_finished)
 
 
 func _physics_process(delta: float) -> void:
@@ -154,8 +161,14 @@ func _physics_process(delta: float) -> void:
 		look = look_target.global_position - global_position
 	_face(look)
 
-	_handle_dash_wish(direction, wants_dash)
-	if _dash != null and _dash.is_dashing:
+	# Ein Rückstoß schiebt die Figur; so lange lenkt sie nicht und dasht nicht (12.12.2026).
+	var pushed := _knockback != null and _knockback.is_pushing
+	if not pushed:
+		_handle_dash_wish(direction, wants_dash)
+	if pushed:
+		move_state = MoveState.KNOCKBACK
+		velocity = _knockback.get_velocity()
+	elif _dash != null and _dash.is_dashing:
 		move_state = MoveState.DASH
 		velocity = _dash.get_velocity()
 	else:
@@ -167,7 +180,7 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.move_toward(target_velocity, rate * delta)
 	move_and_slide()
 
-	if move_state != MoveState.DASH:
+	if move_state != MoveState.DASH and move_state != MoveState.KNOCKBACK:
 		if wants_attack and _melee != null:
 			_melee.try_attack(facing)
 		if wants_shoot and _ranged != null:
@@ -184,7 +197,9 @@ func _physics_process(delta: float) -> void:
 ## Schleicht die Figur gerade - die Taste gehalten, ob sie läuft oder steht?
 ## Gegner hören sie dann nicht und sehen sie nur auf kürzere Entfernung (M13).
 func is_sneaking() -> bool:
-	if _intent == null or not _intent.wants_sneak or move_state == MoveState.DASH:
+	if _intent == null or not _intent.wants_sneak:
+		return false
+	if move_state == MoveState.DASH or move_state == MoveState.KNOCKBACK:
 		return false
 	return _unlocks == null or _unlocks.can_sneak()
 
@@ -264,6 +279,11 @@ func _speed_for(state: MoveState) -> float:
 func _on_dash_finished() -> void:
 	# Nach dem Dash nicht nachrutschen: höchstens mit Lauftempo weiter.
 	velocity = velocity.limit_length(stats.walk_speed)
+
+
+func _on_knockback_finished() -> void:
+	# Nach dem Rückstoß nicht nachrutschen: Sie steht und läuft von vorn an (12.12.2026).
+	velocity = Vector2.ZERO
 
 
 func _on_died() -> void:

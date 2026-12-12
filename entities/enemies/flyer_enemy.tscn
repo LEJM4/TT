@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="2_hitbox"]
+[ext_resource type="Script" path="res://entities/enemies/attacks/enemy_charge_attack.gd" id="3_charge"]
+[ext_resource type="Script" path="res://entities/enemies/states/hover_state.gd" id="4_hover"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flyer_body"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dive"]
+size = Vector2(14, 12)
+
+[node name="FlyerEnemy" instance=ExtResource("1_base")]
+editor_description = "Gegnertyp Flieger (C3): fliegt über der Figur - niemand stößt an ihn, er selbst nur an Wände -, hängt an seinem Platz, fliegt nach dem \"!\" auf die Figur zu, stößt im Sturzflug auf sie herab, sobald sie nah genug ist, und fliegt danach zurück an seinen Platz, bis der nächste Sturzflug bereit ist (Brain/Chase mit hover_state.gd). Verliert er sie, hängt er wieder. Der Sturzflug ist ein Ansturm ohne Anlauf und ohne Lenken (EnemyChargeAttack) als Attacks/Dive mit der Trefferzone DiveHitbox. Ein fertiger Flieger erbt diese Szene und bringt Skin und Werte mit - so die Fledermaus."
+z_index = 1
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_flyer_body")
+
+[node name="LifeBar" parent="."]
+position = Vector2(0, -24)
+
+[node name="Dive" type="Node" parent="Attacks"]
+script = ExtResource("3_charge")
+weapon_name = "DiveHitbox"
+
+[node name="DiveHitbox" parent="." instance=ExtResource("2_hitbox")]
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DiveHitbox"]
+shape = SubResource("RectangleShape2D_dive")
+
+[node name="Patrol" parent="Brain"]
+display_name = "Hängen"
+
+[node name="Chase" parent="Brain"]
+script = ExtResource("4_hover")
+display_name = "Lauern"

@@ -10,6 +10,10 @@ extends Area2D
 ## Jeder Treffer hat eine Art - Klinge, Geschoss oder Explosion (M9). Nimmt eine
 ## Hurtbox diese Art nicht an, prallt er ab: kein Schaden, dafür hit_blocked -
 ## je Ziel einmal je Aktivierung, wie ein Treffer.
+## Rückstoß (Nachbesserung C1, 12.12.2026): Mit knockback über 0 schiebt ein Treffer,
+## der Schaden macht, das Ziel so weit weg - vom Treffer weg oder in push_direction,
+## wenn der Angreifer sie setzt, etwa der Ansturm in seine Laufrichtung. Ob sich das
+## Ziel schieben lässt, entscheidet es selbst (Baustein Knockback neben seiner Hurtbox).
 ##
 ## Abschalten: Knoten löschen - es wird kein Schaden mehr ausgeteilt.
 
@@ -29,6 +33,14 @@ signal hit_blocked(hurtbox: Hurtbox)
 @export var hit_interval := 0.0
 ## Von Anfang an scharf?
 @export var active_on_start := false
+## Rückstoß: so weit schiebt ein Treffer das Ziel weg, in Pixeln. 0: kein Rückstoß.
+@export var knockback := 0.0
+## So lange dauert der Rückstoß, in Sekunden.
+@export var knockback_time := 0.2
+
+## Richtung des Rückstoßes, gesetzt vom Angreifer - etwa die Laufrichtung des
+## Ansturms. Vector2.ZERO: vom Treffer weg zum Ziel.
+var push_direction := Vector2.ZERO
 
 ## Ist die Hitbox gerade scharf?
 var is_active := false
@@ -84,9 +96,17 @@ func _physics_process(delta: float) -> void:
 			if not is_active:
 				return
 			continue
-		if hurtbox.receive_hit(damage, direction):
+		if hurtbox.receive_hit(damage, direction, _push_for(direction), knockback_time):
 			_last_hit[target_id] = _clock
 			hit_landed.emit(hurtbox)
 			# Ein Zuhörer kann die Hitbox entschärft haben, etwa ein Geschoss nach seinem Treffer.
 			if not is_active:
 				return
+
+
+# Rückstoß für diesen Treffer: Strecke und Richtung; ohne knockback keiner.
+func _push_for(direction: Vector2) -> Vector2:
+	if knockback <= 0.0:
+		return Vector2.ZERO
+	var push := push_direction if push_direction != Vector2.ZERO else direction
+	return push.normalized() * knockback

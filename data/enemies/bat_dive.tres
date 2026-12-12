@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ChargeStats" format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/attacks/charge_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+reach_tiles = 3.0
+run_tiles = 4.0
+windup_time = 0.4
+windup_shake = 1.0
+speed = 150.0
+cooldown = 2.0
+damage = 5.0
+daze_time = 0.0

@@ -23,7 +23,20 @@ extends Node2D
 ##                   um ihn die Blumen FlowerA bis FlowerD. Seit T4 links auf der
 ##                   Wolfswiese der Ameisenhaufen AntHill mit kurzer Ameisenstraße nach
 ##                   rechts unten - die Linie ist im Spiel eingeblendet, F1 blendet sie aus;
-##                   seine Ameisen sind Statisten, wer hindurchläuft, stört sie nicht
+##                   seine Ameisen sind Statisten, wer hindurchläuft, stört sie nicht.
+##                   Seit C1 links auf der Wolfswiese das gelbe Revier BoarTerritory -
+##                   im Spiel eingeblendet, F1 blendet es aus - mit den Felsen BoarRockA
+##                   und BoarRockB und dem Wildschwein WildBoar: Es grast am Tag, wird
+##                   wachsam ("?"), wenn es die Figur bemerkt, stürmt los ("!"), wenn sie
+##                   ihm zu nahe kommt - mit Anlauf und leichtem Nachlenken, eine feste
+##                   Strecke bis zu seinem Endpunkt -, stößt die Figur bei einem Treffer
+##                   zurück, prallt an den Felsen ab und schläft am Abend und in der
+##                   Nacht. Seit C3 im Ostraum unten
+##                   rechts der Durchgang GroveEntrance in den Affenhain MonkeyGrove: der
+##                   Baum MonkeyTree, davor der Affe Monkey, links und rechts die Felsen
+##                   GroveRockA und GroveRockB als Deckung; sein Sichtkreis ist im Spiel
+##                   eingeblendet, F1 blendet ihn aus. Die Fledermäuse aus C3 sind seit
+##                   dem 12.12.2026 aus der Testhöhle genommen - zurückgestellt
 ##   Walls, Blocks   feste Körper auf der Ebene "world"; ihre Flächen malt PlaceholderView.
 ##                   Die rechte Wand hat seit M18 einen Durchgang zum Ostraum (y 256 bis 288),
 ##                   die untere seit T2 eine Lücke zur Wolfswiese (x 400 bis 448)

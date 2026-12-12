@@ -167,21 +167,34 @@ func _draw() -> void:
 	var color := debug_color
 	if _body.get("is_aware") == true:
 		color = debug_aware_color
-	var half_angle := deg_to_rad(stats.sight_angle * 0.5)
-	var reach := ViewSettings.tiles(stats.sight_tiles) * night_factor()
-	var steps := 16
-	var points := PackedVector2Array([Vector2.ZERO])
-	for index in steps + 1:
-		var angle := facing.angle() - half_angle + 2.0 * half_angle * index / steps
-		points.append(Vector2.from_angle(angle) * reach)
-	# Der Kegel zählt nur, soweit er im fairen Bereich liegt (M13).
 	var fair := fair_half_extent()
-	var box := PackedVector2Array([
-		Vector2(-fair.x, -fair.y), Vector2(fair.x, -fair.y),
-		Vector2(fair.x, fair.y), Vector2(-fair.x, fair.y),
-	])
-	for part in Geometry2D.intersect_polygons(points, box):
-		draw_colored_polygon(part, color)
+	var reach := ViewSettings.tiles(stats.sight_tiles) * night_factor()
+	# Ohne Sichtweite gibt es keinen Kegel zu zeichnen.
+	if reach >= 1.0:
+		# Der Kegel zählt nur, soweit er im fairen Bereich liegt (M13).
+		var box := PackedVector2Array([
+			Vector2(-fair.x, -fair.y), Vector2(fair.x, -fair.y),
+			Vector2(fair.x, fair.y), Vector2(-fair.x, fair.y),
+		])
+		for part in Geometry2D.intersect_polygons(_cone_points(facing, reach), box):
+			draw_colored_polygon(part, color)
 	var line := Color(color, minf(color.a * 3.0, 1.0))
 	draw_arc(Vector2.ZERO, ViewSettings.tiles(stats.hearing_tiles), 0.0, TAU, 32, line, 1.0)
 	draw_rect(Rect2(-fair, fair * 2.0), line, false, 1.0)
+
+
+# Umriss des Sichtkegels. Rundum (C3, nach dem Test) ein Kreis ohne Mittelpunkt - ein
+# Kegel über 360° berührt sich selbst, und Godot kann ihn nicht zeichnen.
+func _cone_points(facing: Vector2, reach: float) -> PackedVector2Array:
+	var steps := 16
+	var points := PackedVector2Array()
+	if stats.sight_angle >= 360.0:
+		for index in steps * 2:
+			points.append(Vector2.from_angle(TAU * index / (steps * 2.0)) * reach)
+		return points
+	var half_angle := deg_to_rad(stats.sight_angle * 0.5)
+	points.append(Vector2.ZERO)
+	for index in steps + 1:
+		var angle := facing.angle() - half_angle + 2.0 * half_angle * index / steps
+		points.append(Vector2.from_angle(angle) * reach)
+	return points

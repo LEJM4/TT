@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/flyer_enemy.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/enemies/bat.tres" id="2_stats"]
+[ext_resource type="Resource" path="res://data/enemies/bat_perception.tres" id="3_perception"]
+[ext_resource type="Resource" path="res://data/skins/bat.tres" id="4_skin"]
+[ext_resource type="Resource" path="res://data/enemies/bat_health.tres" id="5_health"]
+[ext_resource type="Resource" path="res://data/enemies/bat_attack.tres" id="6_attack"]
+[ext_resource type="Resource" path="res://data/enemies/bat_dive.tres" id="7_dive"]
+[ext_resource type="Resource" path="res://data/loot/bat.tres" id="8_loot"]
+
+[node name="Bat" instance=ExtResource("1_base")]
+editor_description = "Fledermaus (C3): hängt an ihrem Platz in der Höhle. Bemerkt sie die Figur, fliegt sie nach dem \"!\" auf sie zu, stößt nach kurzem Zittern im Sturzflug herab, sobald sie nah genug ist, und fliegt zurück an ihren Platz - immer wieder, solange sie die Figur von dort aus sieht. Ein Viertel Herz je Treffer. Ausweichen, durchdashen oder weggehen - sie ist langsamer als die Figur. Ins Level: an die Stelle setzen, an der sie hängen soll. Werte in data/enemies/bat*.tres, der Sturzflug in bat_dive.tres. Abschalten: Knoten löschen."
+stats = ExtResource("2_stats")
+
+[node name="Perception" parent="."]
+stats = ExtResource("3_perception")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("4_skin")
+
+[node name="Health" parent="."]
+stats = ExtResource("5_health")
+
+[node name="LootDropper" parent="."]
+table = ExtResource("8_loot")
+
+[node name="Dive" parent="Attacks"]
+stats = ExtResource("6_attack")
+charge = ExtResource("7_dive")
