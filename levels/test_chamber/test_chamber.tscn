@@ -73,6 +73,14 @@
 [ext_resource type="PackedScene" path="res://entities/npcs/extras/ant_hill/ant_hill.tscn" id="73_ant_hill"]
 [ext_resource type="PackedScene" path="res://entities/enemies/wild_boar/wild_boar.tscn" id="74_wild_boar"]
 [ext_resource type="PackedScene" path="res://entities/enemies/monkey/monkey.tscn" id="75_monkey"]
+[ext_resource type="PackedScene" path="res://entities/npcs/clan/clan_gatherer.tscn" id="76_clan_gatherer"]
+[ext_resource type="PackedScene" path="res://entities/npcs/clan/clan_shaman.tscn" id="77_clan_shaman"]
+[ext_resource type="PackedScene" path="res://entities/npcs/clan/clan_hunter.tscn" id="78_clan_hunter"]
+[ext_resource type="PackedScene" path="res://world/branch/branch.tscn" id="79_branch"]
+[ext_resource type="PackedScene" path="res://components/flag_cue/flag_cue.tscn" id="80_flag_cue"]
+[ext_resource type="PackedScene" path="res://components/level_navigation/level_navigation.tscn" id="81_level_navigation"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="82_sign_post"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_parcours.tres" id="83_sign_parcours"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(960, 16)
@@ -169,6 +177,22 @@ size = Vector2(16, 208)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_monkey_trunk"]
 size = Vector2(12, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parcours_horizontal"]
+size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parcours_side"]
+size = Vector2(16, 304)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parcours_bar"]
+size = Vector2(16, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parcours_leg"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parcours_divider"]
+size = Vector2(384, 16)
+
 
 [node name="TestChamber" type="Node2D" unique_id=242313944]
 y_sort_enabled = true
@@ -410,6 +434,14 @@ territory = NodePath("../BoarTerritory")
 [node name="Perception" parent="Rooms/WolfMeadow/WildBoar"]
 debug_draw = true
 
+[node name="CampEntrance" parent="Rooms/WolfMeadow" instance=ExtResource("54_passage")]
+position = Vector2(266, 216)
+target = NodePath("../../ClanCamp/CampExit")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/WolfMeadow/CampEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
 [node name="MonkeyGrove" parent="Rooms" instance=ExtResource("47_room")]
 y_sort_enabled = true
 position = Vector2(1408, 176)
@@ -493,6 +525,85 @@ position = Vector2(160, 112)
 [node name="Perception" parent="Rooms/MonkeyGrove/Monkey"]
 debug_draw = true
 
+[node name="ClanCamp" parent="Rooms" instance=ExtResource("47_room")]
+y_sort_enabled = true
+position = Vector2(256, 1024)
+room_id = "clan_camp"
+title = "Lager der Sippe"
+size = Vector2i(320, 192)
+draw_floor = true
+floor_color = Color(0.678, 0.737, 0.227, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="CampWalls" type="StaticBody2D" parent="Rooms/ClanCamp"]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Rooms/ClanCamp/CampWalls"]
+position = Vector2(160, 8)
+shape = SubResource("RectangleShape2D_east_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Rooms/ClanCamp/CampWalls"]
+position = Vector2(160, 184)
+shape = SubResource("RectangleShape2D_east_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Rooms/ClanCamp/CampWalls"]
+position = Vector2(8, 96)
+shape = SubResource("RectangleShape2D_east_side")
+
+[node name="Right" type="CollisionShape2D" parent="Rooms/ClanCamp/CampWalls"]
+position = Vector2(312, 96)
+shape = SubResource("RectangleShape2D_east_side")
+
+[node name="PlaceholderView" parent="Rooms/ClanCamp/CampWalls" instance=ExtResource("2_view")]
+color = Color(0.4, 0.46, 0.38, 1)
+
+[node name="CampExit" parent="Rooms/ClanCamp" instance=ExtResource("54_passage")]
+position = Vector2(160, 168)
+target = NodePath("../../WolfMeadow/CampEntrance")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/ClanCamp/CampExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="Camp" type="Node2D" parent="Rooms/ClanCamp"]
+y_sort_enabled = true
+position = Vector2(160, 88)
+
+[node name="Campfire" parent="Rooms/ClanCamp/Camp" instance=ExtResource("67_campfire")]
+
+[node name="ClanGatherer" parent="Rooms/ClanCamp/Camp" instance=ExtResource("76_clan_gatherer")]
+position = Vector2(-26, -4)
+start_facing = Vector2(1, 0)
+
+[node name="ClanShaman" parent="Rooms/ClanCamp/Camp" instance=ExtResource("77_clan_shaman")]
+position = Vector2(26, -4)
+start_facing = Vector2(-1, 0)
+
+[node name="ClanHunter" parent="Rooms/ClanCamp" instance=ExtResource("78_clan_hunter")]
+position = Vector2(264, 136)
+
+[node name="CurseCue" parent="Rooms/ClanCamp" instance=ExtResource("80_flag_cue")]
+flag = &"test_werewolf_curse_broken"
+event = &"werewolf_cured"
+
+[node name="Branches" type="Node2D" parent="Rooms/ClanCamp"]
+y_sort_enabled = true
+
+[node name="BranchA" parent="Rooms/ClanCamp/Branches" instance=ExtResource("79_branch")]
+position = Vector2(40, 40)
+
+[node name="BranchB" parent="Rooms/ClanCamp/Branches" instance=ExtResource("79_branch")]
+position = Vector2(72, 144)
+
+[node name="BranchC" parent="Rooms/ClanCamp/Branches" instance=ExtResource("79_branch")]
+position = Vector2(128, 40)
+
+[node name="BranchD" parent="Rooms/ClanCamp/Branches" instance=ExtResource("79_branch")]
+position = Vector2(232, 40)
+
+[node name="BranchE" parent="Rooms/ClanCamp/Branches" instance=ExtResource("79_branch")]
+position = Vector2(280, 64)
+
 [node name="Walls" type="StaticBody2D" parent="." unique_id=547463599]
 collision_mask = 0
 
@@ -568,6 +679,118 @@ shape = SubResource("RectangleShape2D_square_c")
 
 [node name="PlaceholderView" parent="Blocks" unique_id=657745153 instance=ExtResource("2_view")]
 color = Color(0.62, 0.5, 0.36, 1)
+
+[node name="Parcours" parent="Rooms" instance=ExtResource("47_room")]
+y_sort_enabled = true
+position = Vector2(1408, 608)
+editor_description = "Parcours für die Wegfindung (N1): oben ein Höhlenmensch mit Wegfindung, unten einer ohne (Navigator aus) - zum Vergleich. Vor beiden ein niedriger Felsbogen, offen zum Höhlenmenschen hin, auf der Ebene enemy wie die Steine der Halle: Gegner sehen darüber hinweg. Wer geradewegs läuft, bleibt darin hängen. Eingang unten rechts im Affenhain. Abschalten: Raum und ParcoursEntrance im Affenhain löschen."
+room_id = "parcours"
+title = "Parcours"
+size = Vector2i(480, 304)
+draw_floor = true
+floor_color = Color(0.56, 0.6, 0.45, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="ParcoursWalls" type="StaticBody2D" parent="Rooms/Parcours"]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Rooms/Parcours/ParcoursWalls"]
+position = Vector2(240, 8)
+shape = SubResource("RectangleShape2D_parcours_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Rooms/Parcours/ParcoursWalls"]
+position = Vector2(240, 296)
+shape = SubResource("RectangleShape2D_parcours_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Rooms/Parcours/ParcoursWalls"]
+position = Vector2(8, 152)
+shape = SubResource("RectangleShape2D_parcours_side")
+
+[node name="Right" type="CollisionShape2D" parent="Rooms/Parcours/ParcoursWalls"]
+position = Vector2(472, 152)
+shape = SubResource("RectangleShape2D_parcours_side")
+
+[node name="Divider" type="CollisionShape2D" parent="Rooms/Parcours/ParcoursWalls"]
+position = Vector2(208, 152)
+shape = SubResource("RectangleShape2D_parcours_divider")
+
+[node name="PlaceholderView" parent="Rooms/Parcours/ParcoursWalls" instance=ExtResource("2_view")]
+color = Color(0.4, 0.46, 0.38, 1)
+
+[node name="ParcoursExit" parent="Rooms/Parcours" instance=ExtResource("54_passage")]
+position = Vector2(432, 24)
+target = NodePath("../../MonkeyGrove/ParcoursEntrance")
+arrival_offset = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Parcours/ParcoursExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="ParcoursSign" parent="Rooms/Parcours" instance=ExtResource("82_sign_post")]
+position = Vector2(376, 48)
+dialog = ExtResource("83_sign_parcours")
+
+[node name="ArchA" type="StaticBody2D" parent="Rooms/Parcours"]
+position = Vector2(168, 80)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Bar" type="CollisionShape2D" parent="Rooms/Parcours/ArchA"]
+shape = SubResource("RectangleShape2D_parcours_bar")
+
+[node name="LegTop" type="CollisionShape2D" parent="Rooms/Parcours/ArchA"]
+position = Vector2(-20, -24)
+shape = SubResource("RectangleShape2D_parcours_leg")
+
+[node name="LegBottom" type="CollisionShape2D" parent="Rooms/Parcours/ArchA"]
+position = Vector2(-20, 24)
+shape = SubResource("RectangleShape2D_parcours_leg")
+
+[node name="PlaceholderView" parent="Rooms/Parcours/ArchA" instance=ExtResource("2_view")]
+color = Color(0.42, 0.4, 0.37, 1)
+
+[node name="ArchB" type="StaticBody2D" parent="Rooms/Parcours"]
+position = Vector2(168, 224)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Bar" type="CollisionShape2D" parent="Rooms/Parcours/ArchB"]
+shape = SubResource("RectangleShape2D_parcours_bar")
+
+[node name="LegTop" type="CollisionShape2D" parent="Rooms/Parcours/ArchB"]
+position = Vector2(-20, -24)
+shape = SubResource("RectangleShape2D_parcours_leg")
+
+[node name="LegBottom" type="CollisionShape2D" parent="Rooms/Parcours/ArchB"]
+position = Vector2(-20, 24)
+shape = SubResource("RectangleShape2D_parcours_leg")
+
+[node name="PlaceholderView" parent="Rooms/Parcours/ArchB" instance=ExtResource("2_view")]
+color = Color(0.42, 0.4, 0.37, 1)
+
+[node name="ParcoursCavemanA" parent="Rooms/Parcours" instance=ExtResource("33_caveman")]
+position = Vector2(80, 80)
+patrol_tiles = Vector2(2, 0)
+
+[node name="Perception" parent="Rooms/Parcours/ParcoursCavemanA"]
+debug_draw = true
+
+[node name="ParcoursCavemanB" parent="Rooms/Parcours" instance=ExtResource("33_caveman")]
+position = Vector2(80, 224)
+patrol_tiles = Vector2(2, 0)
+
+[node name="Perception" parent="Rooms/Parcours/ParcoursCavemanB"]
+debug_draw = true
+
+[node name="Navigator" parent="Rooms/Parcours/ParcoursCavemanB"]
+enabled = false
+
+[node name="ParcoursEntrance" parent="Rooms/MonkeyGrove" instance=ExtResource("54_passage")]
+position = Vector2(280, 216)
+target = NodePath("../../Parcours/ParcoursExit")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MonkeyGrove/ParcoursEntrance"]
+shape = SubResource("RectangleShape2D_passage")
 
 [node name="TimeCapsule" parent="." instance=ExtResource("46_time_capsule")]
 position = Vector2(240, 152)
@@ -800,6 +1023,9 @@ y_sort_enabled = true
 [node name="EnemySpawner" parent="." instance=ExtResource("72_enemy_spawner")]
 y_sort_enabled = true
 
+[node name="LevelNavigation" parent="." instance=ExtResource("81_level_navigation")]
+
+
 [node name="PlayerCamera" parent="." instance=ExtResource("5_camera")]
 position = Vector2(240, 135)
 
@@ -817,7 +1043,7 @@ position = Vector2(240, 135)
 
 [node name="DebugOverlay" parent="." unique_id=2130183334 instance=ExtResource("3_overlay")]
 show_mouse = false
-hidden_keys = PackedStringArray("Kamera", "Raumzeit", "S1 Tempo", "S1 Ausdauer", "S1 Leben", "S1 Dash", "S1 Energie", "S1 Fähigkeiten", "S1 Geschoss", "Shaman", "Hunter", "Gatherer")
+hidden_keys = PackedStringArray("Kamera", "Raumzeit", "S1 Tempo", "S1 Ausdauer", "S1 Leben", "S1 Dash", "S1 Energie", "S1 Fähigkeiten", "S1 Geschoss", "Shaman", "Hunter", "Gatherer", "ClanShaman", "ClanHunter", "ClanGatherer", "ParcoursCavemanA", "ParcoursCavemanB")
 
 [node name="InventoryWindow" parent="." instance=ExtResource("27_inventory_window")]
 

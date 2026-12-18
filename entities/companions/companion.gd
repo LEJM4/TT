@@ -10,6 +10,9 @@ extends CharacterBody2D
 ## voraus, holt er im Laufschritt auf. Hängt er fest oder ist sie weiter als
 ## warp_distance weg, springt er neben sie - ebenso, wenn sie durch einen
 ## Durchgang geht (EventBus.player_teleported).
+## Wegfindung (N1): Mit dem Kind Navigator geht er den Weg um Wände, Felsen und
+## Wasser herum, zu ihr und zum Platz der Begrüßung. Springen muss er dann nur
+## noch, wenn sie sehr weit weg ist oder kein Weg zu ihr führt.
 ## Beim ersten Erscheinen begrüßt er sie (greet): Er stellt sich greet_distance
 ## neben sie, auf ihre Höhe, und beide stehen sich gegenüber; dann zeigt das
 ## Dialogfenster das Gespräch greeting über das Kind TalkAction - die Figur blickt
@@ -25,6 +28,8 @@ extends CharacterBody2D
 ## Kinder und was ohne sie passiert:
 ##   PlaceholderView  Bild       - ohne: Er ist unsichtbar.
 ##   TalkAction       Begrüßung  - ohne: Er begrüßt nicht und folgt gleich.
+##   Navigator        Wegfindung - ohne: Er geht geradewegs und springt, wenn er
+##                    hängen bleibt, wie vor N1.
 ## Ein Bild aus einem Skin bekommt er später mit dem Baustein CharacterView als
 ## Kind (components/character_view/) - der liest facing und das Tempo.
 ##
@@ -79,6 +84,7 @@ var _locked_id := 0
 var _last_report := ""
 
 @onready var _talk := get_node_or_null("TalkAction") as TalkAction
+@onready var _navigator := get_node_or_null("Navigator") as Navigator
 
 
 func _ready() -> void:
@@ -137,6 +143,8 @@ func place_near(center: Vector2) -> void:
 	global_position = find_free_spot(center)
 	velocity = Vector2.ZERO
 	_stuck_time = 0.0
+	if _navigator != null:
+		_navigator.reset()
 
 
 ## Der erste freie Platz neben center, an dem sein Körper nicht an "world" oder
@@ -185,7 +193,8 @@ func _follow_step(leader: Node2D, to_leader: Vector2, distance: float, delta: fl
 		_brake(delta)
 		return
 	var speed := stats.run_speed if distance > stats.run_distance else stats.walk_speed
-	velocity = velocity.move_toward(to_leader.normalized() * speed, stats.acceleration * delta)
+	var way := _way_to(leader.global_position, to_leader)
+	velocity = velocity.move_toward(way.normalized() * speed, stats.acceleration * delta)
 
 
 func _greet_step(leader: Node2D, _to_leader: Vector2, distance: float, delta: float) -> void:
@@ -208,7 +217,8 @@ func _greet_step(leader: Node2D, _to_leader: Vector2, distance: float, delta: fl
 		_begin_talk(leader)
 		return
 	var speed := minf(stats.walk_speed, to_spot.length() / maxf(delta, 0.001))
-	velocity = velocity.move_toward(to_spot.normalized() * speed, stats.acceleration * delta)
+	var way := _way_to(_greet_spot(leader), to_spot)
+	velocity = velocity.move_toward(way.normalized() * speed, stats.acceleration * delta)
 
 
 # Der Platz für die Begrüßung: greet_distance links oder rechts neben der Figur -
@@ -271,6 +281,16 @@ func _check_stuck(leader: Node2D, delta: float) -> void:
 	if _stuck_time > stats.stuck_time:
 		place_near(leader.global_position)
 		_walking = false
+
+
+# Richtung zum Ziel: mit Navigator der nächste Punkt des Weges, sonst geradewegs.
+func _way_to(goal: Vector2, straight: Vector2) -> Vector2:
+	if _navigator == null:
+		return straight
+	var way := _navigator.next_point(goal) - global_position
+	if way.length() < 0.5:
+		return straight
+	return way
 
 
 func _brake(delta: float) -> void:

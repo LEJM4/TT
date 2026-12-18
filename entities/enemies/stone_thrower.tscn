@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://data/enemies/stone_thrower_throw.tres" id="6_throw"]
 [ext_resource type="Resource" path="res://data/loot/stone_thrower.tres" id="7_loot"]
 [ext_resource type="Resource" path="res://data/enemies/stone_thrower_attack.tres" id="8_attack"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="9_navigator"]
 
 [node name="StoneThrower" instance=ExtResource("1_base")]
 stats = ExtResource("2_stats")
@@ -29,3 +30,5 @@ stats = ExtResource("8_attack")
 
 [node name="RangedAttack" parent="."]
 stats = ExtResource("6_throw")
+
+[node name="Navigator" parent="." instance=ExtResource("9_navigator")]

@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="15_effect_cue"]
 [ext_resource type="Resource" path="res://data/effects/wolf_transform.tres" id="16_dust"]
 [ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="17_mission_cue"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="18_navigator"]
 
 [node name="Wolf" instance=ExtResource("1_base")]
 editor_description = "Wolf (T2): am Tag ein friedlicher Wolf, nachts ein Werwolf in seinem Revier. Ins Level: instanzieren und bei territory die Fläche wählen (components/territory/territory.tscn); ohne Eintrag nimmt er das Revier, in dem er steht. Werte in data/enemies/wolf.tres und den werewolf_*.tres daneben. Abschalten: Knoten löschen."
@@ -73,3 +74,5 @@ follow = false
 event = &"werewolf_cured"
 source_name = ""
 signal_name = "curse_broken"
+
+[node name="Navigator" parent="." instance=ExtResource("18_navigator")]

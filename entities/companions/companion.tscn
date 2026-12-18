@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://entities/companions/companion.gd" id="1_companion"]
 [ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_view"]
 [ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="3_talk_action"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="4_navigator"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(14, 10)
@@ -21,3 +22,6 @@ show_behind_parent = true
 color = Color(0.6, 0.5, 0.35, 1)
 
 [node name="TalkAction" parent="." instance=ExtResource("3_talk_action")]
+
+[node name="Navigator" parent="." instance=ExtResource("4_navigator")]
+exact = false

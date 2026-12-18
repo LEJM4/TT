@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/pickup/pickup.tscn" id="1_pickup"]
+[ext_resource type="Resource" path="res://data/items/branch.tres" id="2_branch"]
+
+[node name="Branch" instance=ExtResource("1_pickup")]
+editor_description = "Ast zum Aufheben (C4): ein Pickup mit dem Gegenstand Ast. Drüberlaufen sammelt ihn ins Inventar; was aufgesammelt ist, merkt sich der Spielstand. Ins Level: instanzieren und verschieben - für die Nebenmission \"Feuerholz\" der Sammlerin. Abschalten: Knoten löschen."
+item = ExtResource("2_branch")

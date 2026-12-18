@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/hunter.tres" id="3_speaker"]
+
+[sub_resource type="Resource" id="Resource_praise"]
+script = ExtResource("2_line")
+id = &"praise"
+text = "Du hast es geschafft! Der Werwolf ist fort, und der Wolf ist frei."
+
+[sub_resource type="Resource" id="Resource_thanks"]
+script = ExtResource("2_line")
+id = &"thanks"
+text = "Nimm diesen Wolfszahn als Dank. Wer ihn trägt, hält mehr aus."
+next = &"end"
+hand_in_mission = &"wolf_curse"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("3_speaker")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_praise"), SubResource("Resource_thanks")])

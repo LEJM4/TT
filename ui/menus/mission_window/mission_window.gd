@@ -8,8 +8,9 @@ extends MenuScreen
 ## Oben rechts der Name des Levels, den die Reisedaten nennen. Darunter alle
 ## angenommenen Missionen, wie der MissionTracker sie meldet (mission_list_changed):
 ## Pflicht zuerst, erfüllte zuletzt und blass, je Titel, Art und Stand, Beschreibung
-## und Ziele mit Fortschritt wie "Äste 1/2". W, S, die Pfeiltasten hoch und runter
-## und das Mausrad blättern.
+## und Ziele mit Fortschritt wie "Äste 1/2". Geheime Nebenmissionen (seit dem
+## 19.12.2026) stehen erst darin, wenn sie erfüllt sind, als Art "Geheim". W, S,
+## die Pfeiltasten hoch und runter und das Mausrad blättern.
 ## Wie beim Inventar läuft die Welt weiter, nur die eigene Figur bleibt stehen
 ## (menu_changed); im Mehrspieler hat jeder Spieler sein Fenster (player_id).
 ## Das Fenster entscheidet nichts. Werte in data/ui/mission_window.tres
@@ -157,8 +158,13 @@ func _rebuild_missions() -> void:
 	var accepted: Array = []
 	for index in _mission_entries.size():
 		var entry: Variant = _mission_entries[index]
-		if entry is Dictionary and not String((entry as Dictionary).get("state", "")).is_empty():
-			accepted.append([entry, index])
+		if not entry is Dictionary:
+			continue
+		var state := String((entry as Dictionary).get("state", ""))
+		# Eine geheime Mission erst, wenn sie erfüllt ist.
+		if state.is_empty() or ((entry as Dictionary).get("hidden") == true and state != DONE):
+			continue
+		accepted.append([entry, index])
 	if accepted.is_empty():
 		_add_info(TEXT_NONE_ACCEPTED)
 		return
@@ -206,7 +212,8 @@ func _add_mission(entry: Dictionary) -> void:
 		title.theme_type_variation = &"MenuHeading"
 	head.add_child(title)
 	var kind := Label.new()
-	kind.text = "%s - %s" % ["Pflicht" if required else "Neben", STATE_TEXTS.get(state, state)]
+	var kind_name := "Pflicht" if required else ("Geheim" if entry.get("hidden") == true else "Neben")
+	kind.text = "%s - %s" % [kind_name, STATE_TEXTS.get(state, state)]
 	kind.theme_type_variation = &"MenuInfo"
 	head.add_child(kind)
 	block.add_child(head)

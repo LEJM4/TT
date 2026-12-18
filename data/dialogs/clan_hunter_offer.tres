@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/hunter.tres" id="4_speaker"]
+
+[sub_resource type="Resource" id="Resource_choice_accept"]
+script = ExtResource("3_choice")
+text = "Ich versuche es."
+next = &"accept"
+
+[sub_resource type="Resource" id="Resource_choice_decline"]
+script = ExtResource("3_choice")
+text = "Lieber nicht."
+next = &"decline"
+
+[sub_resource type="Resource" id="Resource_greet"]
+script = ExtResource("2_line")
+id = &"greet"
+text = "Halt, Fremder! Geh nachts nicht über die Furt - drüben jagt ein Werwolf."
+
+[sub_resource type="Resource" id="Resource_curse"]
+script = ExtResource("2_line")
+id = &"curse"
+text = "Am Tag ist er ein Wolf wie jeder andere. Ein Fluch macht ihn jede Nacht zur Bestie."
+
+[sub_resource type="Resource" id="Resource_ask"]
+script = ExtResource("2_line")
+id = &"ask"
+text = "Kannst du den Fluch brechen? Dann wäre der Wald wieder sicher."
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_choice_accept"), SubResource("Resource_choice_decline")])
+
+[sub_resource type="Resource" id="Resource_accept"]
+script = ExtResource("2_line")
+id = &"accept"
+text = "Ohne Waffe hast du keine Chance. Vielleicht findest du auf deiner Reise eine - dann komm wieder und besiege ihn."
+next = &"end"
+start_mission = &"wolf_curse"
+
+[sub_resource type="Resource" id="Resource_decline"]
+script = ExtResource("2_line")
+id = &"decline"
+text = "Dann bleib wenigstens nachts auf dieser Seite des Flusses."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_speaker")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_greet"), SubResource("Resource_curse"), SubResource("Resource_ask"), SubResource("Resource_accept"), SubResource("Resource_decline")])

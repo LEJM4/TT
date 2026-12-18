@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/shaman.tres" id="4_speaker"]
+
+[sub_resource type="Resource" id="Resource_choice_songs"]
+script = ExtResource("3_choice")
+text = "Erzähl von den Liedern."
+next = &"songs"
+
+[sub_resource type="Resource" id="Resource_choice_cave"]
+script = ExtResource("3_choice")
+text = "Wohin soll ich gehen?"
+next = &"cave"
+
+[sub_resource type="Resource" id="Resource_choice_bye"]
+script = ExtResource("3_choice")
+text = "Ich muss weiter."
+next = &"bye"
+
+[sub_resource type="Resource" id="Resource_greet"]
+script = ExtResource("2_line")
+id = &"greet"
+text = "Ein Reisender aus einer anderen Zeit! Die alten Lieder haben dich angekündigt."
+
+[sub_resource type="Resource" id="Resource_question"]
+script = ExtResource("2_line")
+id = &"question"
+text = "Was willst du wissen?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_choice_songs"), SubResource("Resource_choice_cave"), SubResource("Resource_choice_bye")])
+
+[sub_resource type="Resource" id="Resource_songs"]
+script = ExtResource("2_line")
+id = &"songs"
+text = "Sie erzählen von einem Fremden, der in einem Ei aus Metall vom Himmel fiel."
+
+[sub_resource type="Resource" id="Resource_songs_more"]
+script = ExtResource("2_line")
+id = &"songs_more"
+text = "Den Weg nach Hause fand er erst, als er die Zeichen der Ahnen verstand."
+next = &"question"
+
+[sub_resource type="Resource" id="Resource_cave"]
+script = ExtResource("2_line")
+id = &"cave"
+text = "In der Höhle der Ahnen sind Zeichen an die Wand gemalt. Sie liegt im Westen, am grossen Felsen."
+marks_done = true
+
+[sub_resource type="Resource" id="Resource_cave_more"]
+script = ExtResource("2_line")
+id = &"cave_more"
+text = "Sieh dir die Zeichen gut an. Sie zeigen dir, was zu tun ist."
+next = &"question"
+
+[sub_resource type="Resource" id="Resource_bye"]
+script = ExtResource("2_line")
+id = &"bye"
+text = "Geh nur. Die Geister sehen dich, wohin du auch gehst."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_speaker")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_greet"), SubResource("Resource_question"), SubResource("Resource_songs"), SubResource("Resource_songs_more"), SubResource("Resource_cave"), SubResource("Resource_cave_more"), SubResource("Resource_bye")])

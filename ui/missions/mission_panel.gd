@@ -5,13 +5,16 @@ extends CanvasLayer
 ## (EventBus.mission_list_changed): je Mission den Titel - Pflicht orange,
 ## Neben weiß - und darunter ihre Ziele mit Kästchen und Stand, etwa "Äste 1/2".
 ## Pflichtmissionen stehen oben. Mehr als max_missions passen nicht hinein, dann
-## steht darunter etwa "+1 weitere". Erfüllte und nicht angenommene Missionen fehlen.
+## steht darunter etwa "+1 weitere". Erfüllte und nicht angenommene Missionen fehlen,
+## ebenso geheime (seit dem 19.12.2026), von denen man nur im Gespräch erfährt.
 ## J (Aktion mission_toggle) oder ein Klick auf die Überschrift klappt die Liste
 ## ein und aus; eingeklappt steht nur "Missionen 3". Das gilt für jede Anzeige,
 ## auch nach Tod und Neustart des Raums, und seit M20 über das Ende des Spiels
 ## hinaus: gemerkt in den Optionen (GameOptions, user://options.cfg).
 ## Beginnt eine Mission oder ist sie erfüllt, steht oben in der Mitte kurz
 ## "Neue Mission" oder "Mission erfüllt" mit ihrem Titel, mehrere nacheinander.
+## Eine geheime Mission bringt keinen Hinweis, wenn sie beginnt; ist sie erfüllt,
+## steht dort secret_done_text aus den Werten - "Geheimnis gelüftet" - mit ihrem Titel.
 ## Die erste Meldung nach dem Betreten des Levels gibt nur den Stand: Was aus dem
 ## Spielstand kommt, bringt keinen Hinweis.
 ## Andere Module bringen ihre Hinweise mit EventBus.notice_requested hierher, etwa
@@ -88,13 +91,15 @@ func toggle() -> void:
 	_rebuild()
 
 
-## Die offenen Missionen - laufend oder bereit -, Pflicht zuerst.
+## Die offenen Missionen - laufend oder bereit -, Pflicht zuerst; ohne geheime.
 func get_open_entries() -> Array:
 	var required: Array = []
 	var others: Array = []
 	for entry: Dictionary in _entries:
 		var state := String(entry.get("state", ""))
 		if state != ACTIVE and state != READY:
+			continue
+		if entry.get("hidden") == true:
 			continue
 		if entry.get("required") == true:
 			required.append(entry)
@@ -180,15 +185,21 @@ func _fit_list() -> void:
 
 
 # Vergleicht die neue Meldung mit der letzten: Was neu begann oder erfüllt ist, bekommt einen Hinweis.
+# Eine geheime Mission nur, wenn sie erfüllt ist - mit eigenem Text.
 func _queue_notices(entries: Array) -> void:
 	for entry: Dictionary in entries:
 		var state := String(entry.get("state", ""))
 		var before := String(_known.get(String(entry.get("id", "")), ""))
 		var title := String(entry.get("title", ""))
+		var secret: bool = entry.get("hidden") == true
 		if before.is_empty() and (state == ACTIVE or state == READY):
-			_add_notice("Neue Mission", title)
+			if not secret:
+				_add_notice("Neue Mission", title)
 		elif before != DONE and state == DONE:
-			_add_notice("Mission erfüllt", title)
+			if not secret:
+				_add_notice("Mission erfüllt", title)
+			elif not settings.secret_done_text.is_empty():
+				_add_notice(settings.secret_done_text, title)
 
 
 func _add_notice(kind: String, title: String) -> void:

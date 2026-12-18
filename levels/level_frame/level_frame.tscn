@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://world/day_night/day_night_clock.tscn" id="19_day_night_clock"]
 [ext_resource type="PackedScene" path="res://world/day_night/day_night_view.tscn" id="20_day_night_view"]
 [ext_resource type="PackedScene" path="res://entities/enemies/enemy_spawner.tscn" id="21_enemy_spawner"]
+[ext_resource type="PackedScene" path="res://components/level_navigation/level_navigation.tscn" id="22_level_navigation"]
 
 [node name="LevelFrame" type="Node2D"]
 y_sort_enabled = true
@@ -38,6 +39,8 @@ y_sort_enabled = true
 [node name="EnemySpawner" parent="." instance=ExtResource("21_enemy_spawner")]
 y_sort_enabled = true
 
+[node name="LevelNavigation" parent="." instance=ExtResource("22_level_navigation")]
+
 [node name="PlayerCamera" parent="." instance=ExtResource("4_camera")]
 
 [node name="RoomWatcher" parent="." instance=ExtResource("5_room_watcher")]
@@ -54,7 +57,7 @@ y_sort_enabled = true
 
 [node name="DebugOverlay" parent="." instance=ExtResource("8_overlay")]
 show_mouse = false
-hidden_keys = PackedStringArray("Kamera", "Raumzeit", "S1 Tempo", "S1 Ausdauer", "S1 Leben", "S1 Dash", "S1 Energie", "S1 Fähigkeiten", "S1 Geschoss")
+hidden_keys = PackedStringArray("Kamera", "Raumzeit", "S1 Tempo", "S1 Ausdauer", "S1 Leben", "S1 Dash", "S1 Energie", "S1 Fähigkeiten", "S1 Geschoss", "Gatherer", "Shaman", "Hunter")
 
 [node name="InventoryWindow" parent="." instance=ExtResource("9_inventory_window")]
 

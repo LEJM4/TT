@@ -14,7 +14,8 @@ extends Node
 ## Gesprächszeilen bitten über den EventBus, eine Mission zu starten
 ## oder abzugeben. Jeden Wechsel meldet er (mission_changed), die ganze Liste für
 ## die Anzeige ebenso (mission_list_changed) - seit M20b mit der Beschreibung
-## jeder Mission für das Missionsfenster.
+## jeder Mission für das Missionsfenster, seit dem 19.12.2026 mit "hidden" für
+## geheime Nebenmissionen: Die Anzeigen lassen sie weg, bis sie erfüllt sind.
 ## Sind alle Pflichtmissionen erfüllt, meldet er seinen Kanal unlock_channel als
 ## an, wie ein Hebel: Ein Tor auf diesem Kanal öffnet sich, auch nach dem Laden;
 ## seit M18 wird die Zeitkapsel im Level damit bereit zur Rückreise.
@@ -324,6 +325,8 @@ func _entries() -> Array:
 			# Seit M20b für das Missionsfenster auf M.
 			"description": mission.description,
 			"required": mission.required,
+			# Seit dem 19.12.2026: geheime Nebenmission - die Anzeigen zeigen sie erst erfüllt.
+			"hidden": mission.is_hidden(),
 			"hand_in": mission.hand_in,
 			"state": state,
 			"objectives": objectives,
@@ -343,21 +346,28 @@ func _announce(force := false) -> void:
 	_report()
 
 
-# Debug-Zeile, etwa "Pflicht 1/2 · Neben 0/1 · Weg zu".
+# Debug-Zeile, etwa "Pflicht 1/2 · Neben 0/1 · Geheim 0/1 · Weg zu".
 func _report() -> void:
 	var required_done := 0
 	var required_all := 0
 	var side_done := 0
 	var side_all := 0
+	var secret_done := 0
+	var secret_all := 0
 	for mission in _all():
 		var done := get_state(mission.id) == DONE
 		if mission.required:
 			required_all += 1
 			required_done += int(done)
+		elif mission.is_hidden():
+			secret_all += 1
+			secret_done += int(done)
 		else:
 			side_all += 1
 			side_done += int(done)
 	var text := "Pflicht %d/%d · Neben %d/%d" % [required_done, required_all, side_done, side_all]
+	if secret_all > 0:
+		text += " · Geheim %d/%d" % [secret_done, secret_all]
 	if unlock_channel != &"":
 		text += " · Weg frei" if _unlocked else " · Weg zu"
 	if text != _last_report:

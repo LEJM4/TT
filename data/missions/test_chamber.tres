@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://missions/item_objective.gd" id="5_item"]
 [ext_resource type="Resource" path="res://data/items/branch.tres" id="6_branch"]
 [ext_resource type="Resource" path="res://data/loot/mission_branches.tres" id="7_reward"]
+[ext_resource type="Resource" path="res://data/loot/mission_firewood.tres" id="8_firewood_reward"]
+[ext_resource type="Resource" path="res://data/loot/mission_wolf_curse.tres" id="9_wolf_curse_reward"]
 
 [sub_resource type="Resource" id="Resource_caveman_goal"]
 script = ExtResource("4_event")
@@ -80,6 +82,38 @@ description = "Probe für die Steinzeit: Geh in die Testhöhle, klopf dann einma
 starts_with_level = true
 objectives = Array[ExtResource("3_objective")]([SubResource("Resource_riddle_cave_goal"), SubResource("Resource_riddle_solved_goal"), SubResource("Resource_riddle_return_goal")])
 
+[sub_resource type="Resource" id="Resource_firewood_goal"]
+script = ExtResource("5_item")
+item = ExtResource("6_branch")
+take_on_hand_in = true
+text = "Äste"
+count = 5
+
+[sub_resource type="Resource" id="Resource_firewood"]
+script = ExtResource("2_mission")
+id = &"firewood"
+title = "Feuerholz"
+description = "Probe für die Steinzeit: Die Sammlerin im Lager der Sippe braucht fünf Äste. Sie liegen im Lager verstreut."
+hand_in = true
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_firewood_goal")])
+reward = ExtResource("8_firewood_reward")
+
+[sub_resource type="Resource" id="Resource_wolf_curse_goal"]
+script = ExtResource("4_event")
+event = &"werewolf_cured"
+text = "Besiege den Werwolf"
+count = 1
+
+[sub_resource type="Resource" id="Resource_wolf_curse"]
+script = ExtResource("2_mission")
+id = &"wolf_curse"
+title = "Der Fluch des Wolfes"
+description = "Geheime Probe für die Steinzeit: Der Jäger im Lager erzählt davon. Besiege nachts den Werwolf auf der Wolfswiese - vorher Pos1 und eine Waffe anlegen - und sag es dann dem Jäger im Lager der Sippe."
+hidden = true
+hand_in = true
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_wolf_curse_goal")])
+reward = ExtResource("9_wolf_curse_reward")
+
 [resource]
 script = ExtResource("1_list")
-missions = Array[ExtResource("2_mission")]([SubResource("Resource_caveman"), SubResource("Resource_big_chest"), SubResource("Resource_branches"), SubResource("Resource_cave_riddle")])
+missions = Array[ExtResource("2_mission")]([SubResource("Resource_caveman"), SubResource("Resource_big_chest"), SubResource("Resource_branches"), SubResource("Resource_cave_riddle"), SubResource("Resource_firewood"), SubResource("Resource_wolf_curse")])

@@ -7,3 +7,4 @@ script = ExtResource("1_settings")
 max_missions = 3
 notice_time = 2.5
 notice_fade = 0.2
+secret_done_text = "Geheimnis gelüftet"

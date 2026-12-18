@@ -34,6 +34,12 @@
 [ext_resource type="PackedScene" path="res://entities/npcs/extras/ant_hill/ant_hill.tscn" id="32_ant_hill"]
 [ext_resource type="PackedScene" path="res://entities/enemies/wild_boar/wild_boar.tscn" id="33_wild_boar"]
 [ext_resource type="PackedScene" path="res://entities/enemies/monkey/monkey.tscn" id="34_monkey"]
+[ext_resource type="PackedScene" path="res://world/campfire/campfire.tscn" id="35_campfire"]
+[ext_resource type="PackedScene" path="res://entities/npcs/clan/clan_gatherer.tscn" id="36_clan_gatherer"]
+[ext_resource type="PackedScene" path="res://entities/npcs/clan/clan_shaman.tscn" id="37_clan_shaman"]
+[ext_resource type="PackedScene" path="res://entities/npcs/clan/clan_hunter.tscn" id="38_clan_hunter"]
+[ext_resource type="PackedScene" path="res://world/branch/branch.tscn" id="39_branch"]
+[ext_resource type="PackedScene" path="res://components/flag_cue/flag_cue.tscn" id="40_flag_cue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_outer_horizontal"]
 size = Vector2(960, 16)
@@ -297,6 +303,10 @@ polygon = PackedVector2Array(528, 16, 944, 16, 944, 432, 744, 232, 712, 264, 680
 position = Vector2(808, 152)
 territory = NodePath("../WolfTerritory")
 
+[node name="CurseCue" parent="Clearing" instance=ExtResource("40_flag_cue")]
+flag = &"werewolf_curse_broken"
+event = &"werewolf_cured"
+
 [node name="AntHill" parent="Clearing" instance=ExtResource("32_ant_hill")]
 position = Vector2(228, 232)
 points = PackedVector2Array(0, -6, 36, 14, 80, 40, 120, 66, 156, 90)
@@ -369,6 +379,42 @@ color = Color(0.45, 0.42, 0.38, 1)
 
 [node name="Monkey" parent="Clearing" instance=ExtResource("34_monkey")]
 position = Vector2(648, 564)
+
+[node name="Camp" type="Node2D" parent="Clearing"]
+y_sort_enabled = true
+position = Vector2(544, 720)
+
+[node name="Campfire" parent="Clearing/Camp" instance=ExtResource("35_campfire")]
+
+[node name="Gatherer" parent="Clearing/Camp" instance=ExtResource("36_clan_gatherer")]
+position = Vector2(-26, -4)
+start_facing = Vector2(1, 0)
+
+[node name="Shaman" parent="Clearing/Camp" instance=ExtResource("37_clan_shaman")]
+position = Vector2(26, -4)
+start_facing = Vector2(-1, 0)
+
+[node name="Hunter" parent="Clearing" instance=ExtResource("38_clan_hunter")]
+position = Vector2(664, 288)
+start_facing = Vector2(0, -1)
+
+[node name="Branches" type="Node2D" parent="Clearing"]
+y_sort_enabled = true
+
+[node name="BranchA" parent="Clearing/Branches" instance=ExtResource("39_branch")]
+position = Vector2(120, 330)
+
+[node name="BranchB" parent="Clearing/Branches" instance=ExtResource("39_branch")]
+position = Vector2(420, 170)
+
+[node name="BranchC" parent="Clearing/Branches" instance=ExtResource("39_branch")]
+position = Vector2(900, 600)
+
+[node name="BranchD" parent="Clearing/Branches" instance=ExtResource("39_branch")]
+position = Vector2(560, 856)
+
+[node name="BranchE" parent="Clearing/Branches" instance=ExtResource("39_branch")]
+position = Vector2(366, 912)
 
 [node name="Cave" parent="." instance=ExtResource("2_room")]
 y_sort_enabled = true

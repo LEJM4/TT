@@ -38,6 +38,9 @@ extends CharacterBody2D
 ##   Hurtbox       Trefferzone     - ohne: Er ist nicht zu treffen.
 ##   Stunnable     Betäubung       - ohne: Stun wirkt nicht auf ihn.
 ##   LootDropper   Beute           - ohne: Er lässt nichts fallen.
+##   Navigator     Wegfindung (N1) - ohne: Er geht geradewegs auf sein Ziel zu und
+##                 bleibt an Hindernissen hängen. Mit ihm geht move_to() den Weg
+##                 um Wände, Felsen und Wasser herum - in jedem Zustand.
 ##   CharacterView, LifeBar, HitFlash, DamageNumbers und die Effekte sind nur
 ##   fürs Auge. Aufblitzen zeigt nur Schaden, den er nimmt, nie seinen Angriff.
 ##
@@ -84,6 +87,7 @@ var _life_text := ""
 @onready var _attacks := get_node_or_null(ATTACKS_NAME)
 @onready var _hurtbox := get_node_or_null("Hurtbox") as Hurtbox
 @onready var _stunnable := get_node_or_null("Stunnable") as Stunnable
+@onready var _navigator := get_node_or_null("Navigator") as Navigator
 
 
 func _ready() -> void:
@@ -112,16 +116,27 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-## Geht auf den Punkt zu; liefert true, sobald er dort ist.
+## Geht auf den Punkt zu; liefert true, sobald er dort ist. Mit Navigator (N1)
+## geht er den Weg um Hindernisse herum, sonst geradewegs.
 func move_to(point: Vector2, speed: float) -> bool:
 	var to := point - global_position
 	var distance := to.length()
 	if distance <= ARRIVE_DISTANCE:
 		velocity = Vector2.ZERO
 		return true
+	var step := maxf(get_physics_process_delta_time(), 0.0001)
+	if _navigator != null:
+		var waypoint := _navigator.next_point(point)
+		var to_waypoint := waypoint - global_position
+		var gap := to_waypoint.length()
+		if waypoint != point and gap > 0.5:
+			face(to_waypoint)
+			# Genau auf den Wegpunkt, nicht darüber hinaus: So erreicht er jede Ecke
+			# ganz, bevor er abbiegt, und streift keine Kante.
+			velocity = to_waypoint / gap * minf(speed, gap / step)
+			return false
 	face(to)
 	# Nicht über den Punkt hinausschießen.
-	var step := maxf(get_physics_process_delta_time(), 0.0001)
 	velocity = to / distance * minf(speed, distance / step)
 	return false
 

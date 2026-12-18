@@ -36,7 +36,23 @@ extends Node2D
 ##                   Baum MonkeyTree, davor der Affe Monkey, links und rechts die Felsen
 ##                   GroveRockA und GroveRockB als Deckung; sein Sichtkreis ist im Spiel
 ##                   eingeblendet, F1 blendet ihn aus. Die Fledermäuse aus C3 sind seit
-##                   dem 12.12.2026 aus der Testhöhle genommen - zurückgestellt
+##                   dem 12.12.2026 aus der Testhöhle genommen - zurückgestellt.
+##                   Seit C4 auf der Wolfswiese unten in der Mitte, zwischen den beiden
+##                   Revieren, der Durchgang CampEntrance ins Lager der Sippe ClanCamp
+##                   weit unter der Kammer, zurück über CampExit: am Lagerfeuer die
+##                   Sammlerin ClanGatherer - Nebenmission "Feuerholz", die fünf Äste
+##                   liegen unter Branches - und der Schamane ClanShaman, dazu der Jäger
+##                   ClanHunter - Nebenmission "Der Fluch des Wolfes", bereit, sobald der
+##                   Werwolf der Wolfswiese besiegt ist. CurseCue meldet den Merker
+##                   test_werewolf_curse_broken als Ereignis "werewolf_cured".
+##                   Seit N1 im Affenhain unten rechts der Durchgang ParcoursEntrance in
+##                   den Parcours für die Wegfindung, zurück über ParcoursExit: zwei
+##                   Bahnen, oben der Höhlenmensch ParcoursCavemanA mit Wegfindung, unten
+##                   ParcoursCavemanB ohne (Navigator aus) - zum Vergleich. Vor beiden der
+##                   Felsbogen ArchA und ArchB, offen zum Höhlenmenschen hin, auf der
+##                   Ebene "enemy" wie die Steine der Halle: Gegner sehen darüber hinweg.
+##                   Wer geradewegs läuft, bleibt darin hängen. Das Schild ParcoursSign
+##                   erklärt es
 ##   Walls, Blocks   feste Körper auf der Ebene "world"; ihre Flächen malt PlaceholderView.
 ##                   Die rechte Wand hat seit M18 einen Durchgang zum Ostraum (y 256 bis 288),
 ##                   die untere seit T2 eine Lücke zur Wolfswiese (x 400 bis 448)
@@ -89,6 +105,8 @@ extends Node2D
 ##   ProjectileSpawner  erzeugt alle Geschosse (M6)
 ##   EnemySpawner   lässt gerufene Gegner erscheinen (T3), etwa den Schwarm aus dem
 ##                  zerstörten Bienenstock; in den Leveln steckt er im LevelFrame
+##   LevelNavigation  die begehbare Fläche für die Wegfindung (N1), je Raum beim Start
+##                   gerechnet; in den Leveln steckt sie im LevelFrame
 ##   PlayerCamera    folgt der Spielfigur (M3); die Grenzen meldet dieses Skript, mit
 ##                   Räumen gelten die des Raums (M18) - seit M20 nur mit der
 ##                   Einstellung ROOM, sonst folgt sie frei; den Zoom liest sie aus

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NavigationSettings" format=3]
+
+[ext_resource type="Script" path="res://components/level_navigation/navigation_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+agent_radii = PackedFloat32Array(7, 12)
+margin = 1.0
+obstacle_layers = 133
+rebuild_delay = 0.15
+point_distance = 2.0
+exact_point_distance = 0.5
+repath_distance = 8.0

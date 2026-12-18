@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/loot/caveman.tres" id="7_loot"]
 [ext_resource type="Resource" path="res://data/enemies/caveman_attack.tres" id="8_attack"]
 [ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="9_mission_cue"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="10_navigator"]
 
 [node name="Caveman" instance=ExtResource("1_base")]
 stats = ExtResource("2_stats")
@@ -33,3 +34,5 @@ stats = ExtResource("6_punch")
 
 [node name="MissionCue" parent="." instance=ExtResource("9_mission_cue")]
 event = &"caveman_defeated"
+
+[node name="Navigator" parent="." instance=ExtResource("10_navigator")]

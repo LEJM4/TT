@@ -12,6 +12,11 @@ extends Resource
 ## hand_in erst, wenn eine Gesprächszeile sie abgibt (DialogLine.hand_in_mission),
 ## meist bei einem Auftraggeber (QuestGiver). Bis dahin ist sie bereit.
 ## Ob sie läuft, bereit oder erfüllt ist, entscheidet der MissionTracker.
+## Geheim (hidden, seit dem 19.12.2026): eine Nebenmission, von der man nur im
+## Gespräch erfährt, etwa ein kleines Easter Egg. Solange sie läuft, steht sie in
+## keiner Liste und in keinem Fenster, und es kommt kein Hinweis "Neue Mission".
+## Ist sie erfüllt, steht kurz "Geheimnis gelüftet" oben in der Mitte; danach
+## steht sie im Missionsfenster bei den erfüllten.
 
 ## Zeichen, die die Schrift im Spiel nicht kennt.
 const UNKNOWN_CHARACTERS: Array[String] = ["ß", "„", "–", "…"]
@@ -24,6 +29,9 @@ const UNKNOWN_CHARACTERS: Array[String] = ["ß", "„", "–", "…"]
 @export_multiline var description := ""
 ## Pflichtmission? Erst wenn alle erfüllt sind, öffnet sich der Weg aus dem Level.
 @export var required := false
+## Geheime Nebenmission? Man erfährt nur im Gespräch von ihr; sichtbar wird sie
+## erst, wenn sie erfüllt ist. Eine Pflichtmission bleibt immer sichtbar.
+@export var hidden := false
 ## Beginnt sie mit dem Level? Sonst startet sie eine Gesprächszeile.
 @export var starts_with_level := false
 ## Muss sie abgegeben werden, etwa bei einem Auftraggeber? Sonst ist sie
@@ -36,6 +44,11 @@ const UNKNOWN_CHARACTERS: Array[String] = ["ß", "„", "–", "…"]
 ## Freischaltungen als Belohnung (M19), etwa "haste" - die Kennungen stehen in
 ## data/unlocks/unlocks.tres. Ob sie frei werden, entscheidet GameState. Leer: keine.
 @export var reward_unlocks: Array[StringName] = []
+
+
+## Ist sie geheim? Nur Nebenmissionen können es sein.
+func is_hidden() -> bool:
+	return hidden and not required
 
 
 ## Hat die Mission ein Ziel, das Gegenstände zählt?
@@ -56,6 +69,8 @@ func check() -> PackedStringArray:
 	problems.append_array(_check_text(title, "%s: Der Titel" % label))
 	if objectives.is_empty():
 		problems.append("%s hat keine Ziele." % label)
+	if hidden and required:
+		problems.append("%s ist Pflicht und geheim - eine Pflichtmission bleibt sichtbar, sonst wüsste niemand, warum der Weg zu ist." % label)
 	for index in objectives.size():
 		var objective := objectives[index]
 		if objective == null:

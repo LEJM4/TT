@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/skins/shaman.tres" id="2_skin"]
+[ext_resource type="Resource" path="res://data/dialogs/clan_shaman_story.tres" id="3_dialog"]
+[ext_resource type="Resource" path="res://data/dialogs/shaman_repeat.tres" id="4_repeat"]
+
+[node name="ClanShaman" instance=ExtResource("1_base")]
+editor_description = "Schamane der Sippe (C4): erzählt am Lagerfeuer vom Reisenden aus den alten Liedern und deutet auf die Höhle. Danach ist er erledigt und spricht nur noch seinen kurzen Satz. Ins Level: instanzieren, neben das Lagerfeuer. Abschalten: Knoten löschen."
+dialog = ExtResource("3_dialog")
+repeat_dialog = ExtResource("4_repeat")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("2_skin")
