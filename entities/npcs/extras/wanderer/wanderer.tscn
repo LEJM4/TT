@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/npcs/extras/wanderer/wanderer.gd" id="1_wanderer"]
+[ext_resource type="PackedScene" path="res://components/character_view/character_view.tscn" id="2_view"]
+[ext_resource type="Resource" path="res://data/skins/caveman.tres" id="3_skin"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="4_navigator"]
+[ext_resource type="PackedScene" path="res://components/day_phase_gate/day_phase_gate.tscn" id="5_gate"]
+[ext_resource type="PackedScene" path="res://components/wander/wander.tscn" id="6_wander"]
+
+[node name="Wanderer" type="Node2D"]
+editor_description = "Statist, der geht und steht (N2): von Wegpunkt zu Wegpunkt (route, Marker2D als Kinder) oder im Umkreis (area oder roam_radius), mit Pausen; abends und nachts am Schlafplatz (sleep_spot). Nicht ansprechbar, nicht angreifbar, ohne Kollision; steht die Figur im Weg, wartet er. Einstellen hier am Statisten, nicht am Kind Wander. Abschalten: Knoten löschen."
+script = ExtResource("1_wanderer")
+
+[node name="CharacterView" parent="." instance=ExtResource("2_view")]
+skin = ExtResource("3_skin")
+
+[node name="Navigator" parent="." instance=ExtResource("4_navigator")]
+
+[node name="DayGate" parent="." instance=ExtResource("5_gate")]
+phases = Array[StringName]([&"dawn", &"day"])
+stop_when_away = false
+hide_when_away = false
+
+[node name="Wander" parent="." instance=ExtResource("6_wander")]

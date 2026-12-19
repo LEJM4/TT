@@ -45,6 +45,10 @@ extends Node2D
 ##                   ClanHunter - Nebenmission "Der Fluch des Wolfes", bereit, sobald der
 ##                   Werwolf der Wolfswiese besiegt ist. CurseCue meldet den Merker
 ##                   test_werewolf_curse_broken als Ereignis "werewolf_cured".
+##                   Seit N2 gehen dort unter Walkers zwei Statisten der Sippe:
+##                   WalkerA zwischen den Wegpunkten von RouteA hin und her, WalkerB
+##                   im Umkreis von 40 Pixeln; abends und nachts stehen beide an
+##                   Camp/SleepSpotA und SleepSpotB am Lagerfeuer.
 ##                   Seit N1 im Affenhain unten rechts der Durchgang ParcoursEntrance in
 ##                   den Parcours für die Wegfindung, zurück über ParcoursExit: zwei
 ##                   Bahnen, oben der Höhlenmensch ParcoursCavemanA mit Wegfindung, unten

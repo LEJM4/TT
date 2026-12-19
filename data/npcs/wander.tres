@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WanderSettings" format=3]
+
+[ext_resource type="Script" path="res://components/wander/wander_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+speed = 24.0
+pause_min = 2.0
+pause_max = 5.0
+look_interval = 1.3
+roam_min_share = 0.35
+block_distance = 18.0
+block_width = 10.0
+block_wait = 1.5

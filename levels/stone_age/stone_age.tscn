@@ -40,6 +40,9 @@
 [ext_resource type="PackedScene" path="res://entities/npcs/clan/clan_hunter.tscn" id="38_clan_hunter"]
 [ext_resource type="PackedScene" path="res://world/branch/branch.tscn" id="39_branch"]
 [ext_resource type="PackedScene" path="res://components/flag_cue/flag_cue.tscn" id="40_flag_cue"]
+[ext_resource type="PackedScene" path="res://entities/npcs/extras/wanderer/wanderer.tscn" id="41_wanderer"]
+[ext_resource type="Resource" path="res://data/skins/caveman.tres" id="42_skin_caveman"]
+[ext_resource type="Resource" path="res://data/skins/cave_lion2.tres" id="43_skin_cave_lion2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_outer_horizontal"]
 size = Vector2(960, 16)
@@ -394,9 +397,49 @@ start_facing = Vector2(1, 0)
 position = Vector2(26, -4)
 start_facing = Vector2(-1, 0)
 
+[node name="SleepSpotA" type="Marker2D" parent="Clearing/Camp"]
+position = Vector2(-12, 16)
+
+[node name="SleepSpotB" type="Marker2D" parent="Clearing/Camp"]
+position = Vector2(12, 16)
+
 [node name="Hunter" parent="Clearing" instance=ExtResource("38_clan_hunter")]
 position = Vector2(664, 288)
 start_facing = Vector2(0, -1)
+
+[node name="ClanWalkers" type="Node2D" parent="Clearing"]
+editor_description = "Statisten der Sippe (N2): WalkerRiver geht zwischen Lager und Fluss (Wegpunkte unter RouteRiver), WalkerBerries zwischen Lager und Beerenbüschen (RouteBerries). Abends und nachts stehen beide am Lagerfeuer, an Camp/SleepSpotA und SleepSpotB. Wegpunkte (Marker2D) im Editor verschieben. Abschalten: einen Statisten oder diesen Knoten löschen."
+y_sort_enabled = true
+
+[node name="RouteRiver" type="Node2D" parent="Clearing/ClanWalkers"]
+
+[node name="Camp" type="Marker2D" parent="Clearing/ClanWalkers/RouteRiver"]
+position = Vector2(590, 736)
+
+[node name="River" type="Marker2D" parent="Clearing/ClanWalkers/RouteRiver"]
+position = Vector2(800, 376)
+
+[node name="RouteBerries" type="Node2D" parent="Clearing/ClanWalkers"]
+
+[node name="Camp" type="Marker2D" parent="Clearing/ClanWalkers/RouteBerries"]
+position = Vector2(498, 744)
+
+[node name="Bushes" type="Marker2D" parent="Clearing/ClanWalkers/RouteBerries"]
+position = Vector2(326, 574)
+
+[node name="WalkerRiver" parent="Clearing/ClanWalkers" node_paths=PackedStringArray("route", "sleep_spot", "sleep_look_at") instance=ExtResource("41_wanderer")]
+position = Vector2(590, 736)
+skin = ExtResource("42_skin_caveman")
+route = NodePath("../RouteRiver")
+sleep_spot = NodePath("../../Camp/SleepSpotA")
+sleep_look_at = NodePath("../../Camp/Campfire")
+
+[node name="WalkerBerries" parent="Clearing/ClanWalkers" node_paths=PackedStringArray("route", "sleep_spot", "sleep_look_at") instance=ExtResource("41_wanderer")]
+position = Vector2(498, 744)
+skin = ExtResource("43_skin_cave_lion2")
+route = NodePath("../RouteBerries")
+sleep_spot = NodePath("../../Camp/SleepSpotB")
+sleep_look_at = NodePath("../../Camp/Campfire")
 
 [node name="Branches" type="Node2D" parent="Clearing"]
 y_sort_enabled = true

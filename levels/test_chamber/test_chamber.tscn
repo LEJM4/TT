@@ -81,6 +81,9 @@
 [ext_resource type="PackedScene" path="res://components/level_navigation/level_navigation.tscn" id="81_level_navigation"]
 [ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="82_sign_post"]
 [ext_resource type="Resource" path="res://data/dialogs/sign_parcours.tres" id="83_sign_parcours"]
+[ext_resource type="PackedScene" path="res://entities/npcs/extras/wanderer/wanderer.tscn" id="84_wanderer"]
+[ext_resource type="Resource" path="res://data/skins/caveman.tres" id="85_skin_caveman"]
+[ext_resource type="Resource" path="res://data/skins/cave_lion2.tres" id="86_skin_cave_lion2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(960, 16)
@@ -579,6 +582,12 @@ start_facing = Vector2(1, 0)
 position = Vector2(26, -4)
 start_facing = Vector2(-1, 0)
 
+[node name="SleepSpotA" type="Marker2D" parent="Rooms/ClanCamp/Camp"]
+position = Vector2(-12, 16)
+
+[node name="SleepSpotB" type="Marker2D" parent="Rooms/ClanCamp/Camp"]
+position = Vector2(12, 16)
+
 [node name="ClanHunter" parent="Rooms/ClanCamp" instance=ExtResource("78_clan_hunter")]
 position = Vector2(264, 136)
 
@@ -603,6 +612,32 @@ position = Vector2(232, 40)
 
 [node name="BranchE" parent="Rooms/ClanCamp/Branches" instance=ExtResource("79_branch")]
 position = Vector2(280, 64)
+
+[node name="Walkers" type="Node2D" parent="Rooms/ClanCamp"]
+editor_description = "Statisten der Sippe (N2): WalkerA geht zwischen den Wegpunkten West und East von RouteA hin und her, WalkerB streift im Umkreis von 40 Pixeln (roam_radius). Abends und nachts stehen beide am Lagerfeuer, an Camp/SleepSpotA und SleepSpotB. Wegpunkte (Marker2D) im Editor verschieben. Abschalten: einen Statisten oder diesen Knoten löschen."
+y_sort_enabled = true
+
+[node name="RouteA" type="Node2D" parent="Rooms/ClanCamp/Walkers"]
+
+[node name="West" type="Marker2D" parent="Rooms/ClanCamp/Walkers/RouteA"]
+position = Vector2(48, 104)
+
+[node name="East" type="Marker2D" parent="Rooms/ClanCamp/Walkers/RouteA"]
+position = Vector2(272, 104)
+
+[node name="WalkerA" parent="Rooms/ClanCamp/Walkers" node_paths=PackedStringArray("route", "sleep_spot", "sleep_look_at") instance=ExtResource("84_wanderer")]
+position = Vector2(48, 104)
+skin = ExtResource("85_skin_caveman")
+route = NodePath("../RouteA")
+sleep_spot = NodePath("../../Camp/SleepSpotA")
+sleep_look_at = NodePath("../../Camp/Campfire")
+
+[node name="WalkerB" parent="Rooms/ClanCamp/Walkers" node_paths=PackedStringArray("sleep_spot", "sleep_look_at") instance=ExtResource("84_wanderer")]
+position = Vector2(88, 144)
+skin = ExtResource("86_skin_cave_lion2")
+roam_radius = 40.0
+sleep_spot = NodePath("../../Camp/SleepSpotB")
+sleep_look_at = NodePath("../../Camp/Campfire")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=547463599]
 collision_mask = 0

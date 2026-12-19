@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/wander/wander.gd" id="1_wander"]
+[ext_resource type="Resource" path="res://data/npcs/wander.tres" id="2_settings"]
+
+[node name="Wander" type="Node"]
+script = ExtResource("1_wander")
+settings = ExtResource("2_settings")

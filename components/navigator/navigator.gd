@@ -20,6 +20,8 @@ extends NavigationAgent2D
 ## Ohne Fläche im Level - kein LevelNavigation, keine Räume oder noch nicht
 ## gerechnet - oder mit enabled aus liefert er das Ziel selbst: Die Figur geht
 ## geradewegs, wie vor N1.
+## closest_point() nennt den nächsten Punkt auf seiner Fläche - so wählt der
+## Baustein Wander (N2) nur Ziele, die man erreichen kann.
 ## Er entscheidet nichts: Wohin es geht, sagt die Figur.
 ## Ansehen: In Godot zeigt "Debuggen → Sichtbare Navigation" auch seinen Weg.
 ## Werte: data/world/navigation.tres (agent_radii, margin, point_distance,
@@ -75,6 +77,17 @@ func next_point(target: Vector2) -> Vector2:
 	if is_navigation_finished() or get_current_navigation_path().is_empty():
 		return target
 	return point
+
+
+## Der nächste Punkt auf seiner Fläche, etwa für ein Ziel im Wasser (N2). Ohne
+## Fläche der Punkt selbst.
+func closest_point(point: Vector2) -> Vector2:
+	if not enabled:
+		return point
+	_use_class_map()
+	if not has_area():
+		return point
+	return NavigationServer2D.map_get_closest_point(get_navigation_map(), point)
 
 
 ## Gibt es im Level eine berechnete Fläche, auf der er Wege suchen kann?
