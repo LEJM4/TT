@@ -1,6 +1,6 @@
 # Grafik-Katalog – Ninja Adventure Asset Pack
 
-Stand: 19.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 19.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende · eigene Grafik des Nutzers unter „Eigene Testgrafik“ und „Eigene Grafik – Natur der Steinzeit“, seit C4 dort auch zwei Symbole von Claude
+Stand: 22.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 22.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende · eigene Grafik des Nutzers unter „Eigene Testgrafik“ und „Eigene Grafik – Natur der Steinzeit“, seit C4 dort auch zwei Symbole von Claude
 
 - Quelle: https://pixel-boy.itch.io/ninja-adventure-asset-pack – Lizenz CC0
 - Ablage im Projekt: `assets/ninja_adventure/` (alle Pfade unten sind relativ dazu)
@@ -77,7 +77,7 @@ Am 19.12.2026 für N2 geprüft: `CaveLion2` hat dieselben Blätter wie `CaveLion
 
 ## Animierte Hauptfigur – `Actor/CharacterAnimated/NinjaGreen/`
 
-Die einzige Figur mit vollem Bewegungsumfang – Kandidat für die Spielfigur.
+Die einzige Figur mit vollem Bewegungsumfang – seit A1 die Spielfigur. Am 22.12.2026 gemessen: In `Idle.png` und `Walk.png` ist die Figur sichtbar höchstens 15 × 16 Pixel groß, in Bildern von 32 × 32.
 Gesamtblatt `SpriteSheet.png` mit 256 × 544; einzeln unter `Separate/`:
 
 | Datei | Größe | Aufteilung à 32 | Nutzen im Spiel |
@@ -315,7 +315,7 @@ Am 10.12.2026 hat Claude die 22 nicht leeren Bilder mit `tools/clean_pixel_art.p
 
 Bis auf die Bäume und die Eiche haben alle einen dunklen Rand. Ohne sauberes Raster – „–“ oder „unregelmäßig“ – bleibt beim Bereinigen jeder Bildpunkt für sich; bei `stone_1.png` bekommen einzelne Ausreißer die Farbe ihrer Nachbarn.
 
-Vorschlag vom 10.12.2026 für die jetzige Spielfigur, zurückgestellt: Eiche 96 × 74 Spielpixel, Bäume 32 bis 46 Pixel hoch, Büsche, Farn, Stumpf und großer Stein gut 1,5 Kacheln, Kleines bis eine Kachel – jeweils mit dunklem Rand. Es fehlen noch Bilder für Boden, Wasser, Felsen, Höhle, Bär, Bienenstock, Ameise und Ameisenhaufen, Höhlenzeichen, Baumstamm, Äste, Schilf, Knochen, Fell und Spuren.
+Vorschlag vom 10.12.2026 für die jetzige Spielfigur, zurückgestellt: Eiche 96 × 74 Spielpixel, Bäume 32 bis 46 Pixel hoch, Büsche, Farn, Stumpf und großer Stein gut 1,5 Kacheln, Kleines bis eine Kachel – jeweils mit dunklem Rand. Entscheid vom 22.12.2026: Die Bilder behalten ihre Größe, angepasst wird die Spielfigur – Einzelheiten in der Stand-Datei unter A4b. Es fehlen noch Bilder für Boden, Wasser, Felsen, Höhle, Bär, Bienenstock, Ameise und Ameisenhaufen, Höhlenzeichen, Baumstamm, Äste, Schilf, Knochen, Fell und Spuren.
 
 ## Prüfstand am Bild
 
@@ -346,7 +346,7 @@ Am 16.11.2026 hat Claude die Blätter vergrößert angesehen, die A1 bis A4 des 
 | Zeitsteuerung, Staub und Funkeln (M18) | erledigt am 22.11.2026: Kristall (7,3) in `TilesetDungeon.png`, `FX/Smoke/SmokeCircular` 8 à 30 × 14, `FX/Magic/Spark` wie bei den Truhen; in Godot mit Bild angesehen. Das Funkeln an der Zeitkapsel ist seit G2 entfernt |
 | Spielverlauf (M21) | erledigt am 28.11.2026: Beerenbusch (4,14) und abgeerntet (6,14) in `TilesetNature.png`, Teich 48 × 48 bei Pixel (0, 96) in `TilesetWater.png`, Fass leer (4,0) und gefüllt (5,0) und Schild (0,2) in `TilesetElement.png`, `Items/Food/SeedBig3.png` als Beeren, `Items/Resource/Water.png` als Wasser; in Godot unter Xvfb als Bild geprüft – der Teich passt auf den grünen Boden der Steinzeit, die Beeren sind am Busch gut zu sehen |
 | Logik der Steinzeit (L1a) | erledigt am 02.12.2026: `Items/Food/Honey.png` als Honig; `Actor/Monster/Bear/` angesehen, nicht eingebaut – Spalten abweichend, siehe Monster. Bär, Eiche, Bienenstock, Zeichen, Fluss, Furt und See sind Platzhalter, bis der Nutzer seine Grafiken bringt. Mit der Nachbesserung am selben Tag kein neues Bild; der Teich `TestPond` der Testkammer ist eine blaue Fläche |
-| Eigene Natur-Grafiken (A4b) | erledigt am 10.12.2026: alle 26 Bilder unter `assets/nature/` vergrößert angesehen und ihr Raster gemessen, 4 leer; die 22 übrigen bereinigt – gleiche Maße, 5 bis 32 Farben –, vorher und nachher als Bild verglichen; in Godot geladen. Größe im Spiel offen |
+| Eigene Natur-Grafiken (A4b) | erledigt am 10.12.2026: alle 26 Bilder unter `assets/nature/` vergrößert angesehen und ihr Raster gemessen, 4 leer; die 22 übrigen bereinigt – gleiche Maße, 5 bis 32 Farben –, vorher und nachher als Bild verglichen; in Godot geladen. Größe im Spiel: am 22.12.2026 entschieden – die Bilder bleiben, angepasst wird die Spielfigur |
 | Tag & Nacht (T1) | erledigt am 10.12.2026: `Ui/Skill Icon/Meteo/` Sonne und Mond; die Feuerstellen in `tileset_camp.png`; `FX/Particle/Fire.png` und `FX/Elemental/Flam/`; Emotes noch einmal. In Godot unter Xvfb als Bild geprüft: Tönung in Testkammer und Steinzeit zu allen Tageszeiten, Höhle, Lichter an Zeitkapsel, Figur und Lagerfeuer, Sonne und Mond im HUD |
 | Platzhalter für Wolf & Werwolf (T2) | erledigt am 10.12.2026, vergrößert: `Actor/Animal/DogBlack/SpriteSheet.png` 36 × 17 – zwei Bilder à 18 × 17, Stehen und Laufen, ein graugrüner Hund mit spitzen Ohren von der Seite, Blick nach rechts; `SpriteSheetWhite.png` derselbe Hund in Weiß mit Halsband. `Actor/Monster/Beast2/Beast2.png` 64 × 64 – graugrünes Ungeheuer mit hellen Stacheln und weißen Augen, 4 × 4 à 16, Spalten unten, oben, links, rechts wie üblich; `Beast` gleich aufgebaut, in Rot. Eingebaut mit T2 und in Godot unter Xvfb als Bild geprüft: der Hund am Tag und beim Ausweichen, nach links gespiegelt; die Verwandlung in zehn Bildern – Wechsel der beiden Bilder, Werwolf, Staubwolke aus `FX/Smoke/SmokeCircular` –; der Werwolf nachts mit „!“ und beim Biss, in der Testkammer und an der Furt der Steinzeit |
 | Platzhalter für Bienen (T3) | erledigt am 11.12.2026, vergrößert: Im Paket gibt es keine Biene – `Butterfly` ist ein 16 × 16 großer Falter, viel zu groß; die Bienen malt deshalb der Code, drei mal zwei Pixel mit Flügeln. Blumen aus `TilesetFloorDetail.png`: rote Blumen (5, 2), weiße Blume (2, 0); die Blume aus `Backgrounds/Animated/Flower/` ist ein blasses Bodendetail 2 à 10 × 8, ohne Kontrast. Bienenwabe: `Items/Resource/GemYellow.png`, sechseckig und gelb – näher an einer Wabe als `BarGold` oder `Honey`. Mit Bild im Spiel angesehen, in der Testkammer und auf der Wiese der Steinzeit |
