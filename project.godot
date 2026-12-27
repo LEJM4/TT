@@ -12,7 +12,7 @@ config_version=5
 
 config/name="TimeTraveller"
 config/description="2D-Action-RPG ueber einen Zeitreisenden."
-run/main_scene="res://levels/test_chamber/test_chamber.tscn"
+run/main_scene="res://levels/boot/boot.tscn"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 
@@ -43,9 +43,12 @@ window/stretch/scale_mode="integer"
 2d_physics/layer_5="enemy_hurtbox"
 2d_physics/layer_6="interactable"
 2d_physics/layer_7="pickup"
+2d_physics/layer_8="water"
+2d_physics/layer_9="companion"
 
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+2d/snap/snap_2d_transforms_to_pixel=true
