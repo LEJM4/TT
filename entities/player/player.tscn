@@ -42,10 +42,16 @@
 [ext_resource type="PackedScene" path="res://components/player_progress/player_progress.tscn" id="41_player_progress"]
 [ext_resource type="PackedScene" path="res://components/unlock_gate/unlock_gate.tscn" id="42_unlocks"]
 [ext_resource type="PackedScene" path="res://components/debug_powers/debug_powers.tscn" id="43_debug_powers"]
+[ext_resource type="PackedScene" path="res://components/admin_mode/admin_mode.tscn" id="53_admin_mode"]
 [ext_resource type="Resource" path="res://data/player/look.tres" id="44_look"]
 [ext_resource type="PackedScene" path="res://components/loot_toast/loot_toast.tscn" id="45_loot_toast"]
 [ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="46_night_light"]
 [ext_resource type="PackedScene" path="res://components/knockback/knockback.tscn" id="47_knockback"]
+[ext_resource type="PackedScene" path="res://components/hideable/hideable.tscn" id="48_hideable"]
+[ext_resource type="PackedScene" path="res://components/disguise/disguise.tscn" id="49_disguise"]
+[ext_resource type="PackedScene" path="res://components/bounce_preview/bounce_preview.tscn" id="50_bounce_preview"]
+[ext_resource type="PackedScene" path="res://components/upgrades/upgrades.tscn" id="51_upgrades"]
+[ext_resource type="PackedScene" path="res://components/potion_belt/potion_belt.tscn" id="52_potion_belt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(12, 12)
@@ -146,14 +152,26 @@ stats = ExtResource("36_interactor_stats")
 
 [node name="Unlocks" parent="." instance=ExtResource("42_unlocks")]
 
+[node name="Upgrades" parent="." instance=ExtResource("51_upgrades")]
+
 [node name="Equipment" parent="." instance=ExtResource("38_equipment")]
 stats = ExtResource("39_equipment_stats")
+
+[node name="PotionBelt" parent="." instance=ExtResource("52_potion_belt")]
 
 [node name="PlayerProgress" parent="." instance=ExtResource("41_player_progress")]
 
 [node name="DebugPowers" parent="." instance=ExtResource("43_debug_powers")]
 
+[node name="AdminMode" parent="." instance=ExtResource("53_admin_mode")]
+
 [node name="NightLight" parent="." instance=ExtResource("46_night_light")]
 color = Color(1, 0.92, 0.78, 1)
 texture_scale = 0.9
 full_energy = 0.7
+
+[node name="Hideable" parent="." instance=ExtResource("48_hideable")]
+
+[node name="Disguise" parent="." instance=ExtResource("49_disguise")]
+
+[node name="BouncePreview" parent="." instance=ExtResource("50_bounce_preview")]

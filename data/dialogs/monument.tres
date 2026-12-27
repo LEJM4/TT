@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/monument.tres" id="4_monument"]
+
+[sub_resource type="Resource" id="Resource_plaque"]
+script = ExtResource("2_line")
+id = &"plaque"
+text = "Dem Retter, seinem Bären und dem befreiten Drachen. In Dankbarkeit, die Leute vom Burgdorf."
+
+[sub_resource type="Resource" id="Resource_bear"]
+script = ExtResource("2_line")
+id = &"bear"
+text = "Der Bär schaut sehr lange hinauf. So dick bin ich nicht, sagt sein Blick."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_monument")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_plaque"), SubResource("Resource_bear")])

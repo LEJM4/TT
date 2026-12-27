@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/town/lighthouse.tscn" id="1_lighthouse"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="2_light"]
+
+[node name="LighthouseLit" instance=ExtResource("1_lighthouse")]
+editor_description = "Leuchtturm mit Licht (L2a): Abends und nachts leuchtet er weit über die Mole. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+
+[node name="NightLight" parent="." instance=ExtResource("2_light")]
+position = Vector2(0, -42)
+color = Color(1, 0.9, 0.62, 1)
+texture_scale = 2.8
+full_energy = 1.1
+flicker = 0.03

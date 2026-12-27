@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/priestess.tres" id="4_priestess"]
+
+[sub_resource type="Resource" id="Resource_welcome"]
+script = ExtResource("2_line")
+id = &"welcome"
+text = "Willkommen am Tempel der Eule! Hinein kann leider niemand."
+
+[sub_resource type="Resource" id="Resource_guards"]
+script = ExtResource("2_line")
+id = &"guards"
+text = "Die Bronzewächter halten jeden auf, sogar mich. Und ich bin hier die Priesterin!"
+
+[sub_resource type="Resource" id="Resource_candle"]
+script = ExtResource("2_line")
+id = &"candle"
+text = "Dabei brennt drinnen noch eine Kerze, glaube ich. Komm bald wieder, mir fällt schon etwas ein."
+marks_done = true
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_priestess")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_welcome"), SubResource("Resource_guards"), SubResource("Resource_candle")])

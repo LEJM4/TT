@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/bronze_shield/bronze_shield.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/test_art/temple/shield_back_left.png" id="2_image"]
+
+[node name="ShieldUpLeft" instance=ExtResource("1_base")]
+editor_description = "Bronzeschild auf einem Dreibein (L2b), die blanke Seite zeigt nach oben links. Alles Weitere steht an world/bronze_shield/bronze_shield.tscn. Abschalten: Knoten löschen."
+
+[node name="Image" parent="."]
+texture = ExtResource("2_image")
+
+[node name="Reflector" parent="."]
+rotation = -2.3562

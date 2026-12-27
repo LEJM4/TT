@@ -5,9 +5,11 @@ extends Area2D
 ## Benutzung: die Szene interactor.tscn als Kind an eine Figur hängen und im
 ## Inspektor die Werte-Datei wählen (InteractorStats, etwa data/player/interactor.tres).
 ## Ein Kreis um die Figur sucht auf der Ebene "interactable". Von allem, was er
-## berührt und gerade bedienbar ist, gilt das Nächste - das ist focus.
+## berührt und gerade bedienbar ist, gilt das Nächste - das ist focus. Hat ein Ding
+## eine höhere focus_priority als die anderen, geht es vor, auch wenn es weiter weg ist.
 ## Solange es eins gibt, zeigt das Kind "Prompt" die Taste E über dem Kopf der
-## Figur - oder mit prompt_above_target über dem Ding. try_interact() bedient
+## Figur - oder mit prompt_above_target über dem Ding. Ist für die Figur ein Fenster offen,
+## etwa ein Gespräch, zeigt er die Taste nicht (L2c). try_interact() bedient
 ## focus; was dann geschieht, entscheidet das Ding selbst.
 ##
 ## Abschalten: Knoten löschen - die Figur bedient nichts mehr mit E.
@@ -31,6 +33,8 @@ var focus: Interactable
 
 var _prompt: Node2D
 var _focus_id := 0
+# So viele Fenster sind für diese Figur offen (EventBus.menu_changed).
+var _open_windows := 0
 
 
 func _ready() -> void:
@@ -46,6 +50,7 @@ func _ready() -> void:
 	_prompt = get_node_or_null(PROMPT_NAME) as Node2D
 	if _prompt != null:
 		_prompt.visible = false
+	EventBus.menu_changed.connect(_on_menu_changed)
 
 
 func _physics_process(_delta: float) -> void:
@@ -56,7 +61,7 @@ func _physics_process(_delta: float) -> void:
 		if target == null or not target.can_interact():
 			continue
 		var distance := global_position.distance_squared_to(target.global_position)
-		if distance < best_distance:
+		if best == null or target.focus_priority > best.focus_priority or (target.focus_priority == best.focus_priority and distance < best_distance):
 			best_distance = distance
 			best = target
 	# Jeden Schritt neu setzen: So hält focus nie ein Ding, das es nicht mehr gibt.
@@ -80,7 +85,7 @@ func try_interact() -> bool:
 func _place_prompt() -> void:
 	if _prompt == null:
 		return
-	if focus == null:
+	if focus == null or _open_windows > 0:
 		_prompt.visible = false
 		return
 	if prompt_above_target:
@@ -88,3 +93,8 @@ func _place_prompt() -> void:
 	else:
 		_prompt.global_position = global_position + prompt_offset
 	_prompt.visible = true
+
+
+func _on_menu_changed(player_id: int, is_open: bool) -> void:
+	if get_parent().get("player_id") == player_id:
+		_open_windows = maxi(_open_windows + (1 if is_open else -1), 0)

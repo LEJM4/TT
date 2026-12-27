@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/hoard/hoard.gd" id="1_hoard"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/village/nest.png" id="2_image"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="3_persistent"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nest"]
+radius = 12.0
+
+[node name="DragonNest" type="Area2D"]
+editor_description = "Nest des Babydrachen (L3a): Hierher bringt er seine Beute. Wer hineinläuft, bekommt alles, was darin liegt. start_loot liegt von Anfang an darin. Ort: Mitte des Nests. Abschalten: Knoten löschen."
+z_index = -5
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_hoard")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_nest")
+
+[node name="Image" type="Sprite2D" parent="."]
+show_behind_parent = true
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_image")
+
+[node name="Persistent" parent="." instance=ExtResource("3_persistent")]
+save_signal = "changed"

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/hide_spot/hide_spot.gd" id="1_spot"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="2_interactable"]
+[ext_resource type="Texture2D" path="res://assets/test_art/objects/hiding_eyes.png" id="3_eyes"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Ui/Input/Keyboard/KeyE.png" id="4_key"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
+radius = 10.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="HideSpot" type="Node2D"]
+editor_description = "Versteck (L3a): E davor versteckt die Figur, E, Dash oder Loslaufen holt sie heraus. An ein Ding hängen, unter Interactable die Reichweite einstellen, picture auf sein Bild zeigen lassen. Eyes und LeavePrompt sind nur zu sehen, solange jemand drin sitzt. Abschalten: Knoten löschen."
+script = ExtResource("1_spot")
+
+[node name="Interactable" parent="." instance=ExtResource("2_interactable")]
+prompt_offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("CircleShape2D_reach")
+
+[node name="Eyes" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -9)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_eyes")
+
+[node name="LeavePrompt" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_unshaded")
+visible = false
+z_index = 100
+position = Vector2(0, -24)
+texture = ExtResource("4_key")
+centered = false
+offset = Vector2(-6, -13)

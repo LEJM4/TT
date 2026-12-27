@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1"]
+[ext_resource type="Script" path="res://entities/npcs/gatekeeper/gatekeeper.gd" id="2"]
+[ext_resource type="Resource" path="res://data/skins/castle_guard.tres" id="3"]
+[ext_resource type="Resource" path="res://data/dialogs/palace_guard_left.tres" id="4"]
+[ext_resource type="Resource" path="res://data/dialogs/palace_guard_costume.tres" id="5"]
+[ext_resource type="Resource" path="res://data/dialogs/palace_guard_item.tres" id="6"]
+[ext_resource type="Resource" path="res://data/dialogs/palace_guard_pass.tres" id="7"]
+[ext_resource type="Resource" path="res://data/dialogs/palace_guard_open.tres" id="8"]
+[ext_resource type="Resource" path="res://data/items/royal_soup.tres" id="9"]
+
+[node name="PalaceGuardLeft" instance=ExtResource("1")]
+editor_description = "Wache links vor dem Thronsaal (L3b, seit L3c mit Gatekeeper): Sie lässt nur einen Diener mit der Königssuppe hinein und öffnet dann das Tor auf dem Kanal throne_gate für immer. Abschalten: Knoten löschen."
+script = ExtResource("2")
+channel = &"throne_gate"
+costume_id = &"servant"
+item = ExtResource("9")
+pass_dialog = ExtResource("7")
+costume_dialog = ExtResource("5")
+item_dialog = ExtResource("6")
+open_dialog = ExtResource("8")
+dialog = ExtResource("4")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("3")

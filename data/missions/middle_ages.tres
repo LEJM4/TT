@@ -4,22 +4,186 @@
 [ext_resource type="Script" path="res://missions/mission_data.gd" id="2_mission"]
 [ext_resource type="Script" path="res://missions/mission_objective.gd" id="3_objective"]
 [ext_resource type="Script" path="res://missions/event_objective.gd" id="4_event"]
+[ext_resource type="Script" path="res://missions/item_objective.gd" id="5_item"]
+[ext_resource type="Resource" path="res://data/items/fish.tres" id="6_fish"]
+[ext_resource type="Resource" path="res://data/items/wheat.tres" id="7_wheat"]
+[ext_resource type="Resource" path="res://data/items/scythe.tres" id="8_scythe"]
+[ext_resource type="Resource" path="res://data/loot/mission_errand.tres" id="9_errand_reward"]
+[ext_resource type="Resource" path="res://data/loot/mission_scythe.tres" id="10_scythe_reward"]
+[ext_resource type="Resource" path="res://data/items/jester_hat.tres" id="11_jester_hat"]
+[ext_resource type="Resource" path="res://data/loot/mission_jester_hat.tres" id="12_hat_reward"]
+[ext_resource type="Resource" path="res://data/items/spice.tres" id="13_spice"]
+[ext_resource type="Resource" path="res://data/loot/mission_royal_dish.tres" id="14_dish_reward"]
+[ext_resource type="Resource" path="res://data/loot/mission_free_dragon.tres" id="15_dragon_reward"]
 
-[sub_resource type="Resource" id="Resource_pots_goal"]
+[sub_resource type="Resource" id="Resource_maid_found"]
 script = ExtResource("4_event")
-event = &"middle_ages_pot"
-text = "Zerschlage die Töpfe"
-count = 3
+event = &"maid_found"
+text = "Dorfmagd am Brunnen"
+count = 1
 
-[sub_resource type="Resource" id="Resource_pots"]
+[sub_resource type="Resource" id="Resource_find_maid"]
 script = ExtResource("2_mission")
-id = &"pots"
-title = "Die drei Töpfe"
-description = "Platzhalter, bis das Mittelalter gebaut wird: Zerschlage die drei Töpfe, dann ist die Zeitkapsel bereit."
+id = &"find_maid"
+title = "Finde die Dorfmagd"
+description = "Mitten im Dorf schimpft jemand, dass man es bis zur Zeitkapsel hört. Geh den Weg entlang zum Brunnen und sieh nach."
 required = true
 starts_with_level = true
-objectives = Array[ExtResource("3_objective")]([SubResource("Resource_pots_goal")])
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_maid_found")])
+
+[sub_resource type="Resource" id="Resource_errand_fish"]
+script = ExtResource("5_item")
+item = ExtResource("6_fish")
+text = "Fisch vom Markt"
+count = 1
+
+[sub_resource type="Resource" id="Resource_errand_wheat"]
+script = ExtResource("5_item")
+item = ExtResource("7_wheat")
+text = "Getreide vom Bauern"
+count = 8
+
+[sub_resource type="Resource" id="Resource_errand"]
+script = ExtResource("2_mission")
+id = &"errand"
+title = "Hilf der Dorfmagd"
+description = "Die Dorfmagd steht am Brunnen und hat kein Geld. Sie braucht einen Fisch vom Markt und acht Bündel Getreide für den Koch in der Burg."
+required = true
+hand_in = true
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_errand_fish"), SubResource("Resource_errand_wheat")])
+reward = ExtResource("9_errand_reward")
+
+[sub_resource type="Resource" id="Resource_castle_arrived"]
+script = ExtResource("4_event")
+event = &"castle_arrived"
+text = "Im Wagen in die Burg"
+count = 1
+
+[sub_resource type="Resource" id="Resource_jester_found"]
+script = ExtResource("4_event")
+event = &"jester_found"
+text = "Dorfnarr neben der Bühne"
+count = 1
+
+[sub_resource type="Resource" id="Resource_castle"]
+script = ExtResource("2_mission")
+id = &"castle"
+title = "In die Burg"
+description = "Die Wachen lassen keine Fremden hinein. Versteck dich im Wagen der Dorfmagd, er steht oben an der Strasse zur Burg. Drinnen wartet der Dorfnarr."
+required = true
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_castle_arrived"), SubResource("Resource_jester_found")])
+
+[sub_resource type="Resource" id="Resource_hat_found"]
+script = ExtResource("5_item")
+item = ExtResource("11_jester_hat")
+text = "Narrenmütze vom Kind"
+count = 1
+
+[sub_resource type="Resource" id="Resource_jester_hat"]
+script = ExtResource("2_mission")
+id = &"jester_hat"
+title = "Die Mütze des Narren"
+description = "Ein Kind am Brunnen hat dem Dorfnarren die Mütze stibitzt. Es spielt Fangen, aber nur mit Kindern. Ob irgendwo Kinderkleider hängen?"
+required = true
+hand_in = true
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_hat_found")])
+reward = ExtResource("12_hat_reward")
+
+[sub_resource type="Resource" id="Resource_plan_taken"]
+script = ExtResource("4_event")
+event = &"castle_plan_taken"
+text = "Plan aus der Wachstube"
+count = 1
+
+[sub_resource type="Resource" id="Resource_castle_plan"]
+script = ExtResource("2_mission")
+id = &"castle_plan"
+title = "Der Plan der Burg"
+description = "Alle Wachen schauen dem Narren zu. In der Wachstube, dem Steinhaus mit dem roten Schild, liegt der Burgplan. Er zeigt den Weg zur Schatzkammer."
+required = true
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_plan_taken")])
+
+[sub_resource type="Resource" id="Resource_spice_found"]
+script = ExtResource("5_item")
+item = ExtResource("13_spice")
+text = "Gewürz für den Koch"
+count = 1
+
+[sub_resource type="Resource" id="Resource_royal_dish"]
+script = ExtResource("2_mission")
+id = &"royal_dish"
+title = "Ein Gericht für den König"
+description = "Alle Diener schauen dem Narren zu, und der Koch steht allein in der Küche. Für die Lieblingssuppe des Königs fehlt ihm ein Gewürz."
+required = true
+starts_after = &"castle_plan"
+hand_in = true
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_spice_found")])
+reward = ExtResource("14_dish_reward")
+
+[sub_resource type="Resource" id="Resource_king_served"]
+script = ExtResource("4_event")
+event = &"king_served"
+text = "Suppe für den König"
+count = 1
+
+[sub_resource type="Resource" id="Resource_key_taken"]
+script = ExtResource("4_event")
+event = &"king_key_taken"
+text = "Schlüssel neben dem Thron"
+count = 1
+
+[sub_resource type="Resource" id="Resource_royal_key"]
+script = ExtResource("2_mission")
+id = &"royal_key"
+title = "Der Schlüssel des Königs"
+description = "Bring dem König im Dienerfrack die Suppe, dann schläft er ein. Schleich zum Schlüssel, und rühr dich nicht, wenn er die Augen öffnet!"
+required = true
+starts_after = &"royal_dish"
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_king_served"), SubResource("Resource_key_taken")])
+
+[sub_resource type="Resource" id="Resource_vault_opened"]
+script = ExtResource("4_event")
+event = &"vault_opened"
+text = "Tür zur Schatzkammer"
+count = 1
+
+[sub_resource type="Resource" id="Resource_chains"]
+script = ExtResource("4_event")
+event = &"chain_broken"
+text = "Kettenpfeiler zerbrochen"
+count = 3
+
+[sub_resource type="Resource" id="Resource_dragon_freed"]
+script = ExtResource("4_event")
+event = &"dragon_freed"
+text = "Gefangene befreit"
+count = 1
+
+[sub_resource type="Resource" id="Resource_free_dragon"]
+script = ExtResource("2_mission")
+id = &"free_dragon"
+title = "Das Weinen in der Tiefe"
+description = "Vom Thronsaal führt eine Treppe in den Keller. Ganz hinten liegt die Schatzkammer, und dort weint nachts jemand."
+required = true
+starts_after = &"royal_key"
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_vault_opened"), SubResource("Resource_chains"), SubResource("Resource_dragon_freed")])
+reward = ExtResource("15_dragon_reward")
+
+[sub_resource type="Resource" id="Resource_scythe_found"]
+script = ExtResource("5_item")
+item = ExtResource("8_scythe")
+text = "Sense gefunden"
+count = 1
+
+[sub_resource type="Resource" id="Resource_scythe"]
+script = ExtResource("2_mission")
+id = &"scythe"
+title = "Die Sense des Bauern"
+description = "Der kleine Drache hat dem Bauern die Sense gestohlen. Sie liegt sicher in seinem Nest, hinter der Brücke im Osten."
+hand_in = true
+objectives = Array[ExtResource("3_objective")]([SubResource("Resource_scythe_found")])
+reward = ExtResource("10_scythe_reward")
 
 [resource]
 script = ExtResource("1_list")
-missions = Array[ExtResource("2_mission")]([SubResource("Resource_pots")])
+missions = Array[ExtResource("2_mission")]([SubResource("Resource_find_maid"), SubResource("Resource_errand"), SubResource("Resource_castle"), SubResource("Resource_jester_hat"), SubResource("Resource_castle_plan"), SubResource("Resource_royal_dish"), SubResource("Resource_royal_key"), SubResource("Resource_free_dragon"), SubResource("Resource_scythe")])

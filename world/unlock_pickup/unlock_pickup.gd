@@ -56,7 +56,7 @@ func _process(delta: float) -> void:
 		return
 	_clock += delta
 	if _icon != null and bob_height > 0.0:
-		_icon.position.y = _icon_rest.y - roundf((sin(_clock * 3.0) + 1.0) * 0.5 * bob_height)
+		_icon.position.y = _icon_rest.y - (sin(_clock * 3.0) + 1.0) * 0.5 * bob_height
 	if sparkle_interval > 0.0:
 		_sparkle_left -= delta
 		if _sparkle_left <= 0.0:

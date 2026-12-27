@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/baby_dragon.tres" id="4_baby_dragon"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/guard.tres" id="5_guard"]
+
+[sub_resource type="Resource" id="Resource_laugh"]
+script = ExtResource("2_line")
+id = &"laugh"
+text = "Hihihi! Hihihihihi!"
+
+[sub_resource type="Resource" id="Resource_barrel"]
+script = ExtResource("2_line")
+id = &"barrel"
+speaker = ExtResource("5_guard")
+text = "Seit wann kichert unser Fass?"
+
+[sub_resource type="Resource" id="Resource_point"]
+script = ExtResource("2_line")
+id = &"point"
+speaker = ExtResource("5_guard")
+text = "Da sitzt ein Drache drauf! Und er zeigt mit der Kralle nach unten ..."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_baby_dragon")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_laugh"), SubResource("Resource_barrel"), SubResource("Resource_point")])

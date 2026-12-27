@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/paper_round/paper_round.gd" id="1_round"]
+[ext_resource type="Resource" path="res://data/world/paper_round.tres" id="2_settings"]
+[ext_resource type="Resource" path="res://data/items/newspaper.tres" id="3_paper"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="4_mission_cue"]
+
+[node name="PaperRound" type="Node2D"]
+editor_description = "Zeitungen austragen (L4a): unter Mats je Haustür eine Fußmatte (doormat.tscn), bei giver den NPC wählen, der die Zeitungen verteilt. Ist überall eine angekommen, meldet er papers_delivered an die Missionen. Werte in data/world/paper_round.tres. Abschalten: Knoten löschen."
+y_sort_enabled = true
+script = ExtResource("1_round")
+settings = ExtResource("2_settings")
+paper = ExtResource("3_paper")
+
+[node name="Mats" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MissionCue" parent="." instance=ExtResource("4_mission_cue")]
+event = &"papers_delivered"
+source_name = ""
+signal_name = "won"

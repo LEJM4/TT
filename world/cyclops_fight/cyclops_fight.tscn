@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/cyclops_fight/cyclops_fight.gd" id="1_fight"]
+[ext_resource type="Resource" path="res://data/world/cyclops_fight.tres" id="2_settings"]
+[ext_resource type="Resource" path="res://data/items/cyclops_glasses.tres" id="3_glasses"]
+[ext_resource type="PackedScene" path="res://world/cyclops_fight/flying_glasses.tscn" id="4_flying"]
+[ext_resource type="PackedScene" path="res://world/cyclops_fight/blocking_boulder.tscn" id="5_blocking"]
+[ext_resource type="Resource" path="res://data/dialogs/cyclops_greet.tres" id="6_greet"]
+[ext_resource type="Resource" path="res://data/dialogs/cyclops_again.tres" id="7_again"]
+[ext_resource type="Resource" path="res://data/dialogs/cyclops_fit_1.tres" id="8_fit_1"]
+[ext_resource type="Resource" path="res://data/dialogs/cyclops_fit_2.tres" id="9_fit_2"]
+[ext_resource type="Resource" path="res://data/dialogs/cyclops_see.tres" id="10_see"]
+[ext_resource type="Resource" path="res://data/dialogs/cyclops_ships.tres" id="11_ships"]
+[ext_resource type="Resource" path="res://data/dialogs/cyclops_home.tres" id="12_home"]
+[ext_resource type="Resource" path="res://data/dialogs/cyclops_friend.tres" id="13_friend"]
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="14_dialog"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="15_talk"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="16_persistent"]
+[ext_resource type="PackedScene" path="res://world/throw_ride/throw_ride.tscn" id="17_ride"]
+[ext_resource type="Texture2D" path="res://assets/test_art/harbor/boulder.png" id="18_rock"]
+[ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="19_see_through"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_approach"]
+size = Vector2(296, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
+size = Vector2(44, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
+size = Vector2(40, 22)
+
+[node name="CyclopsFight" type="Node2D"]
+editor_description = "Der Kampf gegen den Zyklopen (L2c), von der Begrüßung bis zum Rückwurf. Wählen: cyclops und destination, ein Marker2D in der Stadt. Das Feld Approach, der Blocker und die Plätze unter Spots passen zu levels/antiquity/cyclops_island.tscn. Ort: der Platz des Zyklopen. Werte in data/world/cyclops_fight.tres. Abschalten: Knoten löschen."
+y_sort_enabled = true
+script = ExtResource("1_fight")
+settings = ExtResource("2_settings")
+glasses = ExtResource("3_glasses")
+flying_glasses_scene = ExtResource("4_flying")
+blocking_boulder_scene = ExtResource("5_blocking")
+greet_dialog = ExtResource("6_greet")
+again_dialog = ExtResource("7_again")
+fit_dialogs = Array[ExtResource("14_dialog")]([ExtResource("8_fit_1"), ExtResource("9_fit_2")])
+see_dialog = ExtResource("10_see")
+ships_dialog = ExtResource("11_ships")
+home_dialog = ExtResource("12_home")
+friend_dialog = ExtResource("13_friend")
+
+[node name="Approach" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Approach"]
+position = Vector2(0, 44)
+shape = SubResource("RectangleShape2D_approach")
+
+[node name="TalkAction" parent="." instance=ExtResource("15_talk")]
+
+[node name="Persistent" parent="." instance=ExtResource("16_persistent")]
+
+[node name="ThrowRide" parent="." instance=ExtResource("17_ride")]
+
+[node name="Blocker" type="StaticBody2D" parent="."]
+position = Vector2(0, 108)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker"]
+position = Vector2(0, -19)
+shape = SubResource("RectangleShape2D_blocker")
+disabled = true
+
+[node name="Rock" type="Sprite2D" parent="Blocker"]
+visible = false
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("18_rock")
+offset = Vector2(0, -34)
+
+[node name="SeeThrough" parent="Blocker" instance=ExtResource("19_see_through")]
+image = NodePath("../Rock")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker/SeeThrough"]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_behind")
+
+[node name="Spots" type="Node2D" parent="."]
+
+[node name="Center" type="Marker2D" parent="Spots"]
+position = Vector2(0, 16)
+
+[node name="LookSea" type="Marker2D" parent="Spots"]
+position = Vector2(44, 352)
+
+[node name="Cave" type="Marker2D" parent="Spots"]
+position = Vector2(0, -44)
+
+[node name="LookCave" type="Marker2D" parent="Spots"]
+position = Vector2(0, -34)

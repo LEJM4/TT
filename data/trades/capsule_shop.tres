@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="ShopStock" format=3]
+
+[ext_resource type="Script" path="res://trades/shop_stock.gd" id="1_stock"]
+[ext_resource type="Script" path="res://trades/shop_offer.gd" id="2_offer"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/harbor_trader.tres" id="3_speaker"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="4_coin"]
+[ext_resource type="Resource" path="res://data/items/healing_potion.tres" id="5_healing_potion"]
+[ext_resource type="Resource" path="res://data/items/shuriken.tres" id="6_shuriken"]
+[ext_resource type="Resource" path="res://data/items/kunai.tres" id="7_kunai"]
+[ext_resource type="Resource" path="res://data/items/bronze.tres" id="8_bronze"]
+[ext_resource type="Resource" path="res://data/items/wool.tres" id="9_wool"]
+[ext_resource type="Resource" path="res://data/items/amber.tres" id="10_amber"]
+[ext_resource type="Resource" path="res://data/items/throwing_glove.tres" id="11_throwing_glove"]
+[ext_resource type="Resource" path="res://data/items/katana.tres" id="12_katana"]
+
+[sub_resource type="Resource" id="Resource_potion"]
+script = ExtResource("2_offer")
+id = &"potion"
+line = "Schmeckt nach Feige. Stell dich nicht so an, er heilt zwei Herzen!"
+goods = ExtResource("5_healing_potion")
+amount = 1
+payment = ExtResource("4_coin")
+price = 5
+
+[sub_resource type="Resource" id="Resource_shuriken"]
+script = ExtResource("2_offer")
+id = &"shuriken"
+line = "Zehn Stück, frisch geschliffen. Die Krabben hassen sie."
+goods = ExtResource("6_shuriken")
+amount = 10
+payment = ExtResource("4_coin")
+price = 4
+
+[sub_resource type="Resource" id="Resource_kunai"]
+script = ExtResource("2_offer")
+id = &"kunai"
+line = "Schneiden Seile durch. Auch Wäscheleinen. Frag nicht, woher ich das weiss."
+goods = ExtResource("7_kunai")
+amount = 5
+payment = ExtResource("4_coin")
+price = 4
+
+[sub_resource type="Resource" id="Resource_bronze"]
+script = ExtResource("2_offer")
+id = &"bronze"
+line = "Vom Schrottplatz hinter dem Tempel. Psst!"
+goods = ExtResource("8_bronze")
+amount = 1
+payment = ExtResource("4_coin")
+price = 5
+
+[sub_resource type="Resource" id="Resource_wool"]
+script = ExtResource("2_offer")
+id = &"wool"
+line = "Schön weich. Der Zyklop zählt jetzt seine Schafe, also frag nicht nach mehr."
+goods = ExtResource("9_wool")
+amount = 1
+payment = ExtResource("4_coin")
+price = 4
+
+[sub_resource type="Resource" id="Resource_amber"]
+script = ExtResource("2_offer")
+id = &"amber"
+after_level = "stone_age"
+only_once = true
+line = "Darin steckt eine Biene aus der Steinzeit. Mit ihr läufst du länger. Warum? Frag die Biene."
+goods = ExtResource("10_amber")
+amount = 1
+payment = ExtResource("4_coin")
+price = 20
+
+[sub_resource type="Resource" id="Resource_glove"]
+script = ExtResource("2_offer")
+id = &"glove"
+after_level = "antiquity"
+only_once = true
+line = "Den trug einmal ein Olympiasieger. Er wollte ihn wiederhaben. Zu spät."
+goods = ExtResource("11_throwing_glove")
+amount = 1
+payment = ExtResource("4_coin")
+price = 25
+
+[sub_resource type="Resource" id="Resource_katana"]
+script = ExtResource("2_offer")
+id = &"katana"
+after_level = "middle_ages"
+only_once = true
+line = "Von einem Samurai. Er sammelt jetzt Briefmarken."
+goods = ExtResource("12_katana")
+amount = 1
+payment = ExtResource("4_coin")
+price = 35
+
+[resource]
+script = ExtResource("1_stock")
+speaker = ExtResource("3_speaker")
+offers = Array[ExtResource("2_offer")]([SubResource("Resource_potion"), SubResource("Resource_shuriken"), SubResource("Resource_kunai"), SubResource("Resource_bronze"), SubResource("Resource_wool"), SubResource("Resource_amber"), SubResource("Resource_glove"), SubResource("Resource_katana")])
+greetings = PackedStringArray("Willkommen im einzigen Laden, der durch die Zeit fliegt!", "Der am Hafen? Das bin ich auch. Zeitreisen, du verstehst.", "Du schon wieder! Oder erst jetzt? Ich komme mit den Zeiten durcheinander.", "Schau dich um. Aber bitte nicht am Hebel dort ziehen. Der gehört dem Bären.")
+news = "Endlich! Ich habe etwas ganz Besonderes für dich. Das gibt es nur ein einziges Mal!"
+thanks = PackedStringArray("Gute Wahl!", "Danke! Und zehn Feigen gratis. Nein? Schade.", "Mit dir macht der Handel Spass.", "Klimper, klimper! So klingt Freundschaft.")
+too_poor = "Da fehlen dir noch %d Münzen. Ich warte. Ich habe alle Zeit der Welt."
+no_room = "Deine Taschen sind voll. Räum erst mal auf!"
+limit_reached = "%d Tränke reichen. Mehr verträgt kein Ninja."

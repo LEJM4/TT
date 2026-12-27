@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Backgrounds/Tilesets/TilesetReliefDetail.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cave"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 128, 32, 32)
+
+[node name="BoardedCave" type="Node2D"]
+editor_description = "Zugenagelte Höhle in der Felswand unter dem Tempel (L2a), noch nur Bild. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+z_index = -4
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_cave")
+centered = false
+offset = Vector2(-16, -32)

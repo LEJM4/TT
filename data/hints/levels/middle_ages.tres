@@ -1,0 +1,213 @@
+[gd_resource type="Resource" script_class="HintList" format=3]
+
+[ext_resource type="Script" path="res://hints/hint_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://hints/hint_data.gd" id="2_hint"]
+[ext_resource type="PackedScene" path="res://world/wagon/wagon.tscn" id="3_wagon"]
+[ext_resource type="PackedScene" path="res://entities/npcs/village/maid.tscn" id="4_maid"]
+[ext_resource type="PackedScene" path="res://entities/npcs/village/smith.tscn" id="5_smith"]
+[ext_resource type="PackedScene" path="res://world/destructible/wheat.tscn" id="6_wheat"]
+[ext_resource type="PackedScene" path="res://entities/npcs/village/fishmonger.tscn" id="7_fishmonger"]
+[ext_resource type="PackedScene" path="res://world/destructible/barrel.tscn" id="8_barrel"]
+[ext_resource type="PackedScene" path="res://world/hoard/dragon_nest.tscn" id="9_dragon_nest"]
+[ext_resource type="PackedScene" path="res://entities/npcs/village/farmer.tscn" id="10_farmer"]
+[ext_resource type="PackedScene" path="res://world/time_capsule/time_capsule.tscn" id="11_time_capsule"]
+[ext_resource type="PackedScene" path="res://world/castle/jester_house.tscn" id="12_jester_house"]
+[ext_resource type="PackedScene" path="res://world/castle/laundry_kids.tscn" id="13_laundry"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/hat_kid.tscn" id="14_hat_kid"]
+[ext_resource type="PackedScene" path="res://world/castle/guardhouse.tscn" id="15_guardhouse"]
+[ext_resource type="PackedScene" path="res://world/castle/kitchen_house.tscn" id="16_kitchen"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/palace_guard_left.tscn" id="17_palace_guard"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="20_coin"]
+[ext_resource type="Resource" path="res://data/items/jester_hat.tres" id="21_jester_hat"]
+[ext_resource type="Resource" path="res://data/costumes/child_clothes.tres" id="22_clothes"]
+
+[sub_resource type="Resource" id="Resource_ride"]
+script = ExtResource("2_hint")
+id = &"ride"
+text = "Der Bär schnuppert {richtung}. Dort steht der Wagen der Dorfmagd. Versteck dich unter den Säcken!"
+target_scene = ExtResource("3_wagon")
+mission = &"castle"
+objective = 0
+
+[sub_resource type="Resource" id="Resource_jester"]
+script = ExtResource("2_hint")
+id = &"jester"
+text = "Der Bär lauscht {richtung}. Da schluchzt jemand, in der kleinen Hütte neben der Bühne."
+target_scene = ExtResource("12_jester_house")
+mission = &"castle"
+objective = 1
+in_order = true
+
+[sub_resource type="Resource" id="Resource_hat_back"]
+script = ExtResource("2_hint")
+id = &"hat_back"
+text = "Klingeling! Der Bär stupst dich {richtung}: Bring dem Narren seine Mütze!"
+target_scene = ExtResource("12_jester_house")
+mission = &"jester_hat"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_clothes"]
+script = ExtResource("2_hint")
+id = &"clothes"
+text = "Mit Grossen spielt das Kind nicht. Der Bär schnuppert {richtung}: Dort hängen Kinderkleider auf der Leine."
+target_scene = ExtResource("13_laundry")
+mission = &"jester_hat"
+without_item = ExtResource("22_clothes")
+
+[sub_resource type="Resource" id="Resource_tag"]
+script = ExtResource("2_hint")
+id = &"tag"
+text = "Zieh mit V die Kinderkleider an! Der Bär schaut {richtung}: Dort klingelt die Mütze."
+target_scene = ExtResource("14_hat_kid")
+mission = &"jester_hat"
+with_item = ExtResource("22_clothes")
+only_usable = false
+
+[sub_resource type="Resource" id="Resource_guardroom"]
+script = ExtResource("2_hint")
+id = &"guardroom"
+text = "Alle schauen zur Bühne. Der Bär nickt {richtung}: Im Steinhaus mit dem roten Schild liegt der Plan."
+target_scene = ExtResource("15_guardhouse")
+mission = &"castle_plan"
+
+[sub_resource type="Resource" id="Resource_spice_back"]
+script = ExtResource("2_hint")
+id = &"spice_back"
+text = "Der Bär schnuppert an deiner Tasche und stupst dich {richtung}: Der Koch wartet auf das Gewürz!"
+target_scene = ExtResource("16_kitchen")
+mission = &"royal_dish"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_kitchen"]
+script = ExtResource("2_hint")
+id = &"kitchen"
+text = "Der Bär schnuppert {richtung}. In der Küche fehlt etwas in der Suppe. Hilf dem Koch beim Suchen!"
+target_scene = ExtResource("16_kitchen")
+mission = &"royal_dish"
+
+[sub_resource type="Resource" id="Resource_throne"]
+script = ExtResource("2_hint")
+id = &"throne"
+text = "Zieh mit V den Frack an, dann {richtung} zum Tor! Hinter dem Rücken der Wache knurrt ein Magen."
+target_scene = ExtResource("17_palace_guard")
+mission = &"royal_key"
+objective = 0
+only_usable = false
+
+[sub_resource type="Resource" id="Resource_sleeping_king"]
+script = ExtResource("2_hint")
+id = &"sleeping_king"
+text = "Dort {richtung} schnarcht der König. Der Bär macht es dir vor: schleichen, stehen bleiben, schleichen."
+target_scene = ExtResource("17_palace_guard")
+mission = &"royal_key"
+objective = 1
+in_order = true
+only_usable = false
+
+[sub_resource type="Resource" id="Resource_cellar"]
+script = ExtResource("2_hint")
+id = &"cellar"
+text = "Der Bär lauscht {richtung}. Unter dem Thronsaal weint jemand, tief im Keller. Etwas Grosses."
+target_scene = ExtResource("17_palace_guard")
+mission = &"free_dragon"
+only_usable = false
+
+[sub_resource type="Resource" id="Resource_hand_in"]
+script = ExtResource("2_hint")
+id = &"hand_in"
+text = "Du hast alles beisammen! Der Bär schnuppert {richtung}: Dort wartet die Dorfmagd."
+target_scene = ExtResource("4_maid")
+mission = &"errand"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_maid"]
+script = ExtResource("2_hint")
+id = &"maid"
+text = "Der Bär spitzt die Ohren und schnuppert {richtung}. Dort schimpft jemand am Brunnen."
+target_scene = ExtResource("4_maid")
+mission = &"errand"
+mission_state = 2
+
+[sub_resource type="Resource" id="Resource_smith"]
+script = ExtResource("2_hint")
+id = &"smith"
+text = "Der Bär schnuppert {richtung}. Dort glüht das Feuer der Schmiede. Ein Schwert wäre jetzt gut."
+target_scene = ExtResource("5_smith")
+mission = &"errand"
+without_unlock = &"melee"
+
+[sub_resource type="Resource" id="Resource_wheat"]
+script = ExtResource("2_hint")
+id = &"wheat"
+text = "Der Bär schnuppert {richtung}. Dort steht das Getreide des Bauern. Schneide es mit dem Schwert."
+target_scene = ExtResource("6_wheat")
+mission = &"errand"
+objective = 1
+with_unlock = &"melee"
+
+[sub_resource type="Resource" id="Resource_fish"]
+script = ExtResource("2_hint")
+id = &"fish"
+text = "Fünf Münzen hast du. Der Bär leckt sich die Schnauze und schnuppert {richtung}: Fisch!"
+target_scene = ExtResource("7_fishmonger")
+mission = &"errand"
+objective = 0
+with_item = ExtResource("20_coin")
+item_amount = 5
+
+[sub_resource type="Resource" id="Resource_coins"]
+script = ExtResource("2_hint")
+id = &"coins"
+text = "Für den Fisch fehlen dir Münzen. Der Bär schnuppert {richtung}: In dem alten Fass klimpert es."
+target_scene = ExtResource("8_barrel")
+mission = &"errand"
+objective = 0
+without_item = ExtResource("20_coin")
+item_amount = 5
+with_unlock = &"melee"
+
+[sub_resource type="Resource" id="Resource_hoard"]
+script = ExtResource("2_hint")
+id = &"hoard"
+text = "Hat der kleine Drache deine Münzen? Der Bär schnuppert {richtung}: Dort glitzert es in seinem Nest."
+target_scene = ExtResource("9_dragon_nest")
+mission = &"errand"
+objective = 0
+without_item = ExtResource("20_coin")
+item_amount = 5
+with_unlock = &"melee"
+
+[sub_resource type="Resource" id="Resource_scythe_back"]
+script = ExtResource("2_hint")
+id = &"scythe_back"
+text = "Der Bauer vermisst seine Sense. Der Bär schnuppert {richtung}: Bring sie ihm zurück."
+target_scene = ExtResource("10_farmer")
+mission = &"scythe"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_scythe"]
+script = ExtResource("2_hint")
+id = &"scythe"
+text = "Der Bär schnuppert {richtung}. Dort liegt das Nest des kleinen Drachen, hinter der Brücke."
+target_scene = ExtResource("9_dragon_nest")
+mission = &"scythe"
+
+[sub_resource type="Resource" id="Resource_farmer"]
+script = ExtResource("2_hint")
+id = &"farmer"
+text = "Der Bär schnuppert {richtung}. Dort wohnt der Bauer. Ihm fehlt etwas, das hört man bis hier."
+target_scene = ExtResource("10_farmer")
+mission = &"scythe"
+mission_state = 2
+announce = false
+
+[sub_resource type="Resource" id="Resource_board"]
+script = ExtResource("2_hint")
+id = &"board"
+text = "Alles ist erledigt! Der Bär schnuppert {richtung}: Steigt in die Zeitkapsel."
+target_scene = ExtResource("11_time_capsule")
+when_all_done = true
+
+[resource]
+script = ExtResource("1_list")
+hints = Array[ExtResource("2_hint")]([SubResource("Resource_ride"), SubResource("Resource_jester"), SubResource("Resource_hat_back"), SubResource("Resource_clothes"), SubResource("Resource_tag"), SubResource("Resource_guardroom"), SubResource("Resource_spice_back"), SubResource("Resource_kitchen"), SubResource("Resource_throne"), SubResource("Resource_sleeping_king"), SubResource("Resource_cellar"), SubResource("Resource_hand_in"), SubResource("Resource_maid"), SubResource("Resource_smith"), SubResource("Resource_wheat"), SubResource("Resource_fish"), SubResource("Resource_coins"), SubResource("Resource_hoard"), SubResource("Resource_scythe_back"), SubResource("Resource_scythe"), SubResource("Resource_farmer"), SubResource("Resource_board")])

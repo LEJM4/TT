@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/door/door.gd" id="1_door"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_view"]
+[ext_resource type="PackedScene" path="res://components/prop_view/prop_view.tscn" id="3_prop_view"]
+[ext_resource type="Resource" path="res://data/skins/castle_gate.tres" id="4_skin"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar"]
+size = Vector2(22, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(36, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(80, 8)
+
+[node name="CastleGate" type="StaticBody2D"]
+editor_description = "Burgtor (L3a), 80 Pixel breit: ein Door auf dem Kanal channel - geht auf, wenn der Kanal an ist, so beim Wagen der Dorfmagd. Die Pfeiler (Pillars) sind immer fest. Zwischenbild von Claude. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+script = ExtResource("1_door")
+channel = &"castle_gate"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_door")
+
+[node name="PlaceholderView" parent="." instance=ExtResource("2_view")]
+color = Color(0.55, 0.38, 0.22, 1)
+
+[node name="PropView" parent="." instance=ExtResource("3_prop_view")]
+skin = ExtResource("4_skin")
+
+[node name="Pillars" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Pillars"]
+position = Vector2(-29, -30)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Right" type="CollisionShape2D" parent="Pillars"]
+position = Vector2(29, -30)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Back" type="CollisionShape2D" parent="Pillars"]
+position = Vector2(0, -56)
+shape = SubResource("RectangleShape2D_back")

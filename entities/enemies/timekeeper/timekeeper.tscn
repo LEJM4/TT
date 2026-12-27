@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/timekeeper/timekeeper.gd" id="1_timekeeper"]
+[ext_resource type="Resource" path="res://data/enemies/timekeeper.tres" id="2_stats"]
+[ext_resource type="PackedScene" path="res://components/health/health.tscn" id="3_health"]
+[ext_resource type="Resource" path="res://data/enemies/timekeeper_health.tres" id="4_health_stats"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="5_hurtbox"]
+[ext_resource type="Script" path="res://entities/enemies/timekeeper/lid_hurtbox.gd" id="6_lid"]
+[ext_resource type="PackedScene" path="res://components/hit_flash/hit_flash.tscn" id="7_flash"]
+[ext_resource type="PackedScene" path="res://components/damage_numbers/damage_numbers.tscn" id="8_numbers"]
+[ext_resource type="Script" path="res://entities/enemies/timekeeper/timekeeper_view.gd" id="9_view"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/timekeeper.png" id="10_body"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/cuckoo.png" id="11_cuckoo"]
+[ext_resource type="PackedScene" path="res://components/stunnable/stunnable.tscn" id="12_stunnable"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="13_interactable"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="14_cue"]
+[ext_resource type="Resource" path="res://data/effects/spark.tres" id="15_spark"]
+[ext_resource type="Resource" path="res://data/effects/hit.tres" id="16_hit"]
+[ext_resource type="Script" path="res://entities/enemies/timekeeper/tick_text.gd" id="17_text"]
+[ext_resource type="FontFile" path="res://assets/ninja_adventure/Ui/Font/NormalFont.ttf" id="18_font"]
+[ext_resource type="PackedScene" path="res://components/kick_away/kick_away.tscn" id="19_kick"]
+[ext_resource type="PackedScene" path="res://components/state_machine/state_machine.tscn" id="20_machine"]
+[ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="21_see_through"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/pendulum_shadow.png" id="22_shadow"]
+[ext_resource type="Script" path="res://entities/enemies/timekeeper/rest_state.gd" id="s_Rest"]
+[ext_resource type="Script" path="res://entities/enemies/timekeeper/beat_state.gd" id="s_Beat"]
+[ext_resource type="Script" path="res://entities/enemies/timekeeper/open_state.gd" id="s_Open"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(28, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(30, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(48, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
+size = Vector2(30, 34)
+
+[node name="Timekeeper" type="CharacterBody2D"]
+editor_description = "Der Taktgeber (L4c): ein Roboter aus einer Standuhr. Er schlägt im Takt auf die Felder des Zifferblatts dial und lässt die Zeiger fegen. Der Stun hält alles an, dann steht seine Tür offen, und Treffer zählen. Er wartet, bis die Regie (TimekeeperFight) ihn weckt. Werte in data/enemies/timekeeper.tres. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: seine Füsse. Abschalten: Knoten löschen."
+collision_layer = 4
+collision_mask = 135
+motion_mode = 1
+script = ExtResource("1_timekeeper")
+stats = ExtResource("2_stats")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -1)
+scale = Vector2(0.8, 0.7)
+texture = ExtResource("22_shadow")
+
+[node name="View" type="Node2D" parent="."]
+script = ExtResource("9_view")
+
+[node name="Body" type="Sprite2D" parent="View"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_body")
+centered = false
+offset = Vector2(-56, -124)
+hframes = 5
+vframes = 3
+
+[node name="Cuckoo" type="Sprite2D" parent="View"]
+visible = false
+position = Vector2(0, -43.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_cuckoo")
+centered = false
+offset = Vector2(-32, -44)
+hframes = 4
+
+[node name="SeeThrough" parent="." instance=ExtResource("21_see_through")]
+image = NodePath("../View")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_behind")
+
+[node name="Health" parent="." instance=ExtResource("3_health")]
+stats = ExtResource("4_health_stats")
+
+[node name="Hurtbox" parent="." instance=ExtResource("5_hurtbox")]
+position = Vector2(0, -14)
+collision_layer = 16
+script = ExtResource("6_lid")
+stops_projectiles = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HitFlash" parent="." instance=ExtResource("7_flash")]
+
+[node name="DamageNumbers" parent="." instance=ExtResource("8_numbers")]
+position = Vector2(0, -44)
+
+[node name="Stunnable" parent="." instance=ExtResource("12_stunnable")]
+position = Vector2(0, -8)
+ring_radius = 18.0
+time_factor = 1.5
+spark_size = 2.0
+
+[node name="KickAway" parent="." instance=ExtResource("19_kick")]
+
+[node name="Interactable" parent="." instance=ExtResource("13_interactable")]
+position = Vector2(0, -2)
+enabled = false
+focus_priority = 2
+prompt_offset = Vector2(0, -62)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="LidSpark" parent="." instance=ExtResource("14_cue")]
+position = Vector2(0, -20)
+effect = ExtResource("15_spark")
+source_name = "Hurtbox"
+signal_name = "hit_blocked"
+follow = false
+
+[node name="HitEffect" parent="." instance=ExtResource("14_cue")]
+position = Vector2(0, -18)
+effect = ExtResource("16_hit")
+source_name = "Hurtbox"
+signal_name = "hit_received"
+use_direction = true
+
+[node name="TickText" type="Node2D" parent="."]
+position = Vector2(0, -72)
+script = ExtResource("17_text")
+font = ExtResource("18_font")
+
+[node name="Brain" parent="." instance=ExtResource("20_machine")]
+initial_state = &"Rest"
+
+[node name="Rest" type="Node" parent="Brain"]
+script = ExtResource("s_Rest")
+display_name = "Ruht"
+
+[node name="Beat" type="Node" parent="Brain"]
+script = ExtResource("s_Beat")
+display_name = "Schlägt den Takt"
+
+[node name="Open" type="Node" parent="Brain"]
+script = ExtResource("s_Open")
+display_name = "Tür offen"

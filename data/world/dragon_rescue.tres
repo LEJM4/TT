@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RescueSettings" format=3]
+
+[ext_resource type="Script" path="res://world/rescue/rescue_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+kid_speed = 105.0
+captain_speed = 72.0
+break_pause = 0.7
+roar_time = 1.7
+calm_time = 0.9
+flight_time = 1.3
+leave_distance = 520.0

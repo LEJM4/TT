@@ -4,14 +4,25 @@ extends Ability
 ## Beim Einsatz geht von der Figur ein Ring aus. Jeder Knoten der Gruppe
 ## "stunnable" (der Baustein Stunnable) innerhalb des Umkreises wird für die
 ## Dauer der Fähigkeit betäubt. Was eine Betäubung bewirkt, bestimmt das Ziel.
+## Seit L4a ist es ein Blitz aus dem Handschuh: Ein Ring aus Blitzen breitet sich aus (burst),
+## und um alles, was er trifft, zucken Funken (sparks), bis es sich wieder bewegt. Fehlen die
+## beiden Bilder, zeigt er wie früher einen gelben Kreis.
 
 ## Gruppe der Ziele, die sich betäuben lassen.
 const TARGET_GROUP := "stunnable"
+## Name der Funken am Ziel.
+const SPARKS_NAME := "Sparks"
+## Name des weißen Kreises am Stunnable.
+const CIRCLE_NAME := "StunEffect"
 
 ## So lange ist der Ring zu sehen, in Sekunden.
 @export var pulse_time := 0.25
 ## Farbe des Rings.
 @export var pulse_color := Color(1.0, 0.9, 0.3, 0.9)
+## Der Ring aus Blitzen (L4a); er ist so gross gemalt wie der Umkreis. Leer: der gelbe Kreis.
+@export var burst: EffectData
+## Die Funken um ein Ziel, das stillsteht (L4a). Leer: keine.
+@export var sparks: EffectData
 
 var _pulse_left := 0.0
 
@@ -43,10 +54,30 @@ func _begin_effect() -> void:
 			continue
 		if target.global_position.distance_to(user.global_position) <= radius:
 			target.apply_stun(stats.duration)
-	if _pulse != null:
+			_strike(target)
+	if burst != null:
+		OneShotEffect.spawn(burst, user.global_position, get_tree().current_scene)
+	elif _pulse != null:
 		_pulse.global_position = user.global_position
 		_pulse_left = pulse_time
 		_pulse.queue_redraw()
+
+
+# Funken um das Ziel, bis es sich wieder bewegt. Trifft ihn gleich noch ein Stun, bleiben sie.
+func _strike(target: Stunnable) -> void:
+	if sparks == null or not target.is_stunned() or target.has_node(SPARKS_NAME):
+		return
+	var node := OneShotEffect.spawn(sparks, target.global_position, target, 0.0, true)
+	if node == null:
+		return
+	node.name = SPARKS_NAME
+	node.scale *= target.spark_size
+	target.recovered.connect(node.queue_free, CONNECT_ONE_SHOT)
+	# Der weiße Kreis (Kind StunEffect) ist für Benommene da, nicht für Blitze.
+	var circle := target.get_node_or_null(CIRCLE_NAME) as CanvasItem
+	if circle != null:
+		circle.visible = false
+		target.recovered.connect(circle.show, CONNECT_ONE_SHOT)
 
 
 func _radius() -> float:

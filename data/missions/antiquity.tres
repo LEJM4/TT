@@ -1,25 +1,241 @@
 [gd_resource type="Resource" script_class="MissionList" format=3]
 
-[ext_resource type="Script" path="res://missions/mission_list.gd" id="1_list"]
-[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_mission"]
-[ext_resource type="Script" path="res://missions/mission_objective.gd" id="3_objective"]
-[ext_resource type="Script" path="res://missions/event_objective.gd" id="4_event"]
+[ext_resource type="Script" path="res://missions/mission_list.gd" id="1_mission_list"]
+[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_mission_data"]
+[ext_resource type="Script" path="res://missions/mission_objective.gd" id="3_mission_objective"]
+[ext_resource type="Script" path="res://missions/event_objective.gd" id="4_event_objective"]
+[ext_resource type="Script" path="res://missions/item_objective.gd" id="5_item_objective"]
+[ext_resource type="Resource" path="res://data/items/gear.tres" id="6_gear"]
+[ext_resource type="Resource" path="res://data/loot/mission_gears.tres" id="7_mission_gears"]
+[ext_resource type="Resource" path="res://data/loot/mission_sheep.tres" id="8_mission_sheep"]
+[ext_resource type="Resource" path="res://data/items/bronze_ring.tres" id="l2b_bronze_ring"]
+[ext_resource type="Resource" path="res://data/items/owl_crystal.tres" id="l2b_owl_crystal"]
+[ext_resource type="Resource" path="res://data/loot/mission_glasses.tres" id="l2b_reward"]
+[ext_resource type="Resource" path="res://data/loot/mission_cyclops.tres" id="l2c_reward"]
 
-[sub_resource type="Resource" id="Resource_pots_goal"]
-script = ExtResource("4_event")
-event = &"antiquity_pot"
-text = "Zerschlage die Töpfe"
-count = 3
+[sub_resource type="Resource" id="Resource_find_inventor_goal"]
+script = ExtResource("4_event_objective")
+event = &"inventor_met"
+text = "Sprich mit der Erfinderin"
+count = 1
 
-[sub_resource type="Resource" id="Resource_pots"]
-script = ExtResource("2_mission")
-id = &"pots"
-title = "Die drei Töpfe"
-description = "Platzhalter, bis die Antike gebaut wird: Zerschlage die drei Töpfe, dann ist die Zeitkapsel bereit."
+[sub_resource type="Resource" id="Resource_find_inventor"]
+script = ExtResource("2_mission_data")
+id = &"find_inventor"
+title = "Felsen vom Himmel"
+description = "Kaum bist du gelandet, saust ein Felsbrocken über deinen Kopf. Da kommt jemand angelaufen. Sprich mit der Erfinderin!"
 required = true
 starts_with_level = true
-objectives = Array[ExtResource("3_objective")]([SubResource("Resource_pots_goal")])
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_find_inventor_goal")])
+
+[sub_resource type="Resource" id="Resource_gears_goal"]
+script = ExtResource("5_item_objective")
+item = ExtResource("6_gear")
+text = "Zahnräder vom Strand"
+count = 6
+
+[sub_resource type="Resource" id="Resource_gears"]
+script = ExtResource("2_mission_data")
+id = &"gears"
+title = "Zahnräder im Sand"
+description = "Ein Brocken hat das Dach der Werkstatt getroffen. Sechs grosse Zahnräder liegen am Strand verstreut. Vorsicht, die einäugigen Krabben zwicken!"
+required = true
+hand_in = true
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_gears_goal")])
+reward = ExtResource("7_mission_gears")
+reward_unlocks = Array[StringName]([&"ranged"])
+
+[sub_resource type="Resource" id="Resource_targets_goal"]
+script = ExtResource("4_event_objective")
+event = &"target_hit"
+text = "Zielscheiben im Hof"
+count = 3
+
+[sub_resource type="Resource" id="Resource_targets"]
+script = ExtResource("2_mission_data")
+id = &"targets"
+title = "Ins Schwarze"
+description = "Kleine Zahnräder fliegen wie Shuriken. Im Hof der Werkstatt stehen drei Zielscheiben. Triff jede einmal, eine davon fährt hin und her."
+required = true
+starts_after = &"gears"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_targets_goal")])
+
+[sub_resource type="Resource" id="Resource_suspicion_goal"]
+script = ExtResource("4_event_objective")
+event = &"suspicion_heard"
+text = "Höre dir ihren Verdacht an"
+count = 1
+
+[sub_resource type="Resource" id="Resource_suspicion"]
+script = ExtResource("2_mission_data")
+id = &"suspicion"
+title = "Vierzig Mal daneben"
+description = "Die Erfinderin hat einen Verdacht, warum der Zyklop nie ein Schiff trifft. Sprich mit ihr!"
+required = true
+starts_after = &"targets"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_suspicion_goal")])
+
+[sub_resource type="Resource" id="Resource_contest_goal"]
+script = ExtResource("4_event_objective")
+event = &"contest_won"
+text = "Besiege Herkules im Wettwerfen"
+count = 1
+
+[sub_resource type="Resource" id="Resource_contest"]
+script = ExtResource("2_mission_data")
+id = &"contest"
+title = "Der Reif aus Bronze"
+description = "Im Stadion wirft Herkules gegen jeden, der sich traut. Der Siegerpreis ist ein Reif aus Bronze, genau richtig für die Brille des Zyklopen."
+required = true
+starts_after = &"suspicion"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_contest_goal")])
+
+[sub_resource type="Resource" id="Resource_owl_eye_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"priestess_met"
+text = "Sprich mit der Priesterin am Tempel"
+count = 1
+
+[sub_resource type="Resource" id="Resource_owl_eye_goal_2"]
+script = ExtResource("4_event_objective")
+event = &"owl_eye_taken"
+text = "Hole das Auge der Eule"
+count = 1
+
+[sub_resource type="Resource" id="Resource_owl_eye"]
+script = ExtResource("2_mission_data")
+id = &"owl_eye"
+title = "Das Auge der Eule"
+description = "Im Tempel sitzt eine steinerne Eule mit einem Auge aus Kristall. Bronzewächter lassen niemanden zu ihr. Aber sie hören auf jeden Lärm, und von Bronze prallen Shuriken ab."
+required = true
+starts_after = &"suspicion"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_owl_eye_goal_1"), SubResource("Resource_owl_eye_goal_2")])
+
+[sub_resource type="Resource" id="Resource_glasses_goal_1"]
+script = ExtResource("5_item_objective")
+item = ExtResource("l2b_bronze_ring")
+text = "Der Reif aus Bronze"
+count = 1
+
+[sub_resource type="Resource" id="Resource_glasses_goal_2"]
+script = ExtResource("5_item_objective")
+item = ExtResource("l2b_owl_crystal")
+text = "Das Auge der Eule"
+count = 1
+
+[sub_resource type="Resource" id="Resource_glasses"]
+script = ExtResource("2_mission_data")
+id = &"glasses"
+title = "Eine Brille für den Zyklopen"
+description = "Du hast den Reif und den Kristall. Bring beides zur Erfinderin in die Werkstatt!"
+required = true
+starts_after = &"contest"
+also_after = Array[StringName]([&"owl_eye"])
+hand_in = true
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_glasses_goal_1"), SubResource("Resource_glasses_goal_2")])
+reward = ExtResource("l2b_reward")
+
+[sub_resource type="Resource" id="Resource_boat_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"trader_met"
+text = "Sprich mit dem Händler am Kran"
+count = 1
+
+[sub_resource type="Resource" id="Resource_boat_goal_2"]
+script = ExtResource("4_event_objective")
+event = &"boat_cut"
+text = "Schneide das Seil am Kran durch"
+count = 1
+
+[sub_resource type="Resource" id="Resource_boat"]
+script = ExtResource("2_mission_data")
+id = &"boat"
+title = "Ein Boot am Seil"
+description = "Die Brille ist fertig, jetzt muss sie auf die Insel. Der Händler hat ein Ruderboot, aber es hängt am Kran fest. Shuriken sind zu leicht für das Seil. Ein Kunai schneidet es durch!"
+required = true
+starts_after = &"glasses"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_boat_goal_1"), SubResource("Resource_boat_goal_2")])
+
+[sub_resource type="Resource" id="Resource_cyclops_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"island_reached"
+text = "Fahre mit dem Händler zur Insel"
+count = 1
+
+[sub_resource type="Resource" id="Resource_cyclops_goal_2"]
+script = ExtResource("4_event_objective")
+event = &"cyclops_sees"
+text = "Setze dem Zyklopen die Brille auf"
+count = 1
+
+[sub_resource type="Resource" id="Resource_cyclops"]
+script = ExtResource("2_mission_data")
+id = &"cyclops"
+title = "Besuch beim Zyklopen"
+description = "Der Zyklop sieht schlecht, aber er hört gut. Wer geht statt zu rennen, ist für ihn nicht da. Warte, bis er das Auge aufreisst, und triff. Ist ihm schwindlig, setz ihm die Brille auf!"
+required = true
+starts_after = &"boat"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_cyclops_goal_1"), SubResource("Resource_cyclops_goal_2")])
+reward = ExtResource("l2c_reward")
+
+[sub_resource type="Resource" id="Resource_sheep_goal"]
+script = ExtResource("4_event_objective")
+event = &"sheep_home"
+text = "Schafe im Pferch"
+count = 5
+
+[sub_resource type="Resource" id="Resource_sheep"]
+script = ExtResource("2_mission_data")
+id = &"sheep"
+title = "Schäfchen zählen"
+description = "Die fünf Schafe des Hirten sind aus Angst vor den Brocken weggelaufen. Wirf dicht an ihnen vorbei, dann rennen sie vor dem Lärm davon. Treib alle in den Pferch!"
+hand_in = true
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_sheep_goal")])
+reward = ExtResource("8_mission_sheep")
+
+[sub_resource type="Resource" id="Resource_barrel_man_goal"]
+script = ExtResource("4_event_objective")
+event = &"riddles_solved"
+text = "Drei Rätsel lösen"
+count = 1
+
+[sub_resource type="Resource" id="Resource_barrel_man"]
+script = ExtResource("2_mission_data")
+id = &"barrel_man"
+title = "Der Mann im Fass"
+description = "Auf dem Markt wohnt ein Philosoph in einem Fass. Er stellt drei Rätsel. Für das letzte musst du dich in der Stadt umsehen."
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_barrel_man_goal")])
+
+[sub_resource type="Resource" id="Resource_gull_nest_goal"]
+script = ExtResource("4_event_objective")
+event = &"gull_nest_found"
+text = "Nest gefunden"
+count = 1
+
+[sub_resource type="Resource" id="Resource_gull_nest"]
+script = ExtResource("2_mission_data")
+id = &"gull_nest"
+title = "Das Nest der Möwe"
+description = "Die Möwe trägt alles Glitzernde in ihr Nest hinter dem Leuchtturm."
+hidden = true
+starts_with_level = true
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_gull_nest_goal")])
+
+[sub_resource type="Resource" id="Resource_golden_fleece_goal"]
+script = ExtResource("4_event_objective")
+event = &"golden_sheep_shorn"
+text = "Das goldene Schaf ist geschoren"
+count = 1
+
+[sub_resource type="Resource" id="Resource_golden_fleece"]
+script = ExtResource("2_mission_data")
+id = &"golden_fleece"
+title = "Das Goldene Vlies"
+description = "Auf der Insel des Zyklopen steht ein goldenes Schaf, und ihm ist schrecklich warm."
+hidden = true
+starts_with_level = true
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_golden_fleece_goal")])
 
 [resource]
-script = ExtResource("1_list")
-missions = Array[ExtResource("2_mission")]([SubResource("Resource_pots")])
+script = ExtResource("1_mission_list")
+missions = Array[ExtResource("2_mission_data")]([SubResource("Resource_find_inventor"), SubResource("Resource_gears"), SubResource("Resource_targets"), SubResource("Resource_suspicion"), SubResource("Resource_contest"), SubResource("Resource_owl_eye"), SubResource("Resource_glasses"), SubResource("Resource_boat"), SubResource("Resource_cyclops"), SubResource("Resource_sheep"), SubResource("Resource_barrel_man"), SubResource("Resource_gull_nest"), SubResource("Resource_golden_fleece")])

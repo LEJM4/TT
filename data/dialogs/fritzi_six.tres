@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/fritzi.tres" id="4_fritzi"]
+
+[sub_resource type="Resource" id="Resource_six"]
+script = ExtResource("2_line")
+id = &"six"
+text = "SECHS! ES IST SECHS! ... Tschuldigung. Ich hatte versprochen, ganz laut zu schreien."
+
+[sub_resource type="Resource" id="Resource_news"]
+script = ExtResource("2_line")
+id = &"news"
+text = "Und morgen steht endlich etwas Neues in der Zeitung: Der Dieb der Zeit war eine Uhr!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_fritzi")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_six"), SubResource("Resource_news")])

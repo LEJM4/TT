@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/watch_guard/watch_guard.tscn" id="1"]
+[ext_resource type="Resource" path="res://data/dialogs/cellar_guard_caught.tres" id="2"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="3"]
+
+[node name="CellarGuard" instance=ExtResource("1")]
+editor_description = "Wache im Keller (L3c): wie watch_guard.tscn, fällt aber auf keine Verkleidung herein - im Keller hat auch ein Diener nichts verloren. Sie trägt eine Laterne (NightLight). route, release_spot und territory im Raum wählen. Abschalten: Knoten löschen."
+
+[node name="Perception" parent="."]
+fooled_by = Array[StringName]([])
+
+[node name="Catcher" parent="."]
+dialog = ExtResource("2")
+
+[node name="Lantern" parent="." instance=ExtResource("3")]
+position = Vector2(0, -2)
+color = Color(1, 0.82, 0.5, 1)
+texture_scale = 0.85
+full_energy = 0.9
+flicker = 0.08

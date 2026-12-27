@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/admin_window/admin_window.gd" id="1_window"]
+[ext_resource type="Theme" path="res://ui/menus/menu_theme.tres" id="2_theme"]
+[ext_resource type="Resource" path="res://data/ui/admin_window.tres" id="3_settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 3.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.12, 0.8)
+
+[node name="AdminWindow" type="CanvasLayer"]
+process_mode = 3
+layer = 108
+script = ExtResource("1_window")
+settings = ExtResource("3_settings")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Window" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -110.0
+offset_right = 220.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Interior" type="PanelContainer" parent="Root/Window"]
+layout_mode = 2
+theme_type_variation = &"MenuInterior"
+
+[node name="Rows" type="VBoxContainer" parent="Root/Window/Interior"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Root/Window/Interior/Rows"]
+layout_mode = 2
+theme_type_variation = &"MenuTitle"
+text = "Admin"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="Root/Window/Interior/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Help" type="VBoxContainer" parent="Root/Window/Interior/Rows/Columns"]
+custom_minimum_size = Vector2(134, 0)
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Mode" type="Button" parent="Root/Window/Interior/Rows/Columns/Help"]
+custom_minimum_size = Vector2(134, 14)
+layout_mode = 2
+text = "Admin-Modus: aus"
+
+[node name="ModeInfo" type="Label" parent="Root/Window/Interior/Rows/Columns/Help"]
+custom_minimum_size = Vector2(134, 0)
+layout_mode = 2
+theme_type_variation = &"MenuInfo"
+text = "gleiten, kein Schaden"
+clip_text = true
+
+[node name="TaskTitle" type="Label" parent="Root/Window/Interior/Rows/Columns/Help"]
+layout_mode = 2
+theme_type_variation = &"MenuHeading"
+text = "Aufgabe"
+
+[node name="Task" type="Label" parent="Root/Window/Interior/Rows/Columns/Help"]
+custom_minimum_size = Vector2(134, 0)
+layout_mode = 2
+theme_type_variation = &"MenuInfo"
+text = ""
+clip_text = true
+
+[node name="Goal" type="Button" parent="Root/Window/Interior/Rows/Columns/Help"]
+custom_minimum_size = Vector2(134, 14)
+layout_mode = 2
+text = "Zum nächsten Ziel"
+
+[node name="Finish" type="Button" parent="Root/Window/Interior/Rows/Columns/Help"]
+custom_minimum_size = Vector2(134, 14)
+layout_mode = 2
+text = "Mission erfüllen"
+
+[node name="HelpTitle" type="Label" parent="Root/Window/Interior/Rows/Columns/Help"]
+layout_mode = 2
+theme_type_variation = &"MenuHeading"
+text = "Hilfen"
+
+[node name="Defeat" type="Button" parent="Root/Window/Interior/Rows/Columns/Help"]
+custom_minimum_size = Vector2(134, 14)
+layout_mode = 2
+text = "Gegner hier besiegen"
+
+[node name="Give" type="Button" parent="Root/Window/Interior/Rows/Columns/Help"]
+custom_minimum_size = Vector2(134, 14)
+layout_mode = 2
+text = "Alles frei, Waffen, Münzen"
+
+[node name="Places" type="VBoxContainer" parent="Root/Window/Interior/Rows/Columns"]
+custom_minimum_size = Vector2(134, 0)
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="PlacesTitle" type="Label" parent="Root/Window/Interior/Rows/Columns/Places"]
+layout_mode = 2
+theme_type_variation = &"MenuHeading"
+text = "Ort in diesem Level"
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Window/Interior/Rows/Columns/Places"]
+custom_minimum_size = Vector2(144, 150)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Root/Window/Interior/Rows/Columns/Places/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Levels" type="VBoxContainer" parent="Root/Window/Interior/Rows/Columns"]
+custom_minimum_size = Vector2(134, 0)
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="LevelsTitle" type="Label" parent="Root/Window/Interior/Rows/Columns/Levels"]
+layout_mode = 2
+theme_type_variation = &"MenuHeading"
+text = "Level von vorn"
+
+[node name="LevelsInfo" type="Label" parent="Root/Window/Interior/Rows/Columns/Levels"]
+custom_minimum_size = Vector2(134, 0)
+layout_mode = 2
+theme_type_variation = &"MenuInfo"
+text = "davor gilt als geschafft"
+clip_text = true
+
+[node name="List" type="VBoxContainer" parent="Root/Window/Interior/Rows/Columns/Levels"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Complete" type="Button" parent="Root/Window/Interior/Rows/Columns/Levels"]
+custom_minimum_size = Vector2(134, 14)
+layout_mode = 2
+text = "Level abschliessen"
+
+[node name="Keys" type="Label" parent="Root/Window/Interior/Rows"]
+layout_mode = 2
+theme_type_variation = &"MenuInfo"
+text = "P Admin-Modus    T halten: Zeitraffer    N Tageszeit    F1 Anzeige    O schliesst"
+horizontal_alignment = 1
+
+[node name="Badge" type="Label" parent="."]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_top = -18.0
+offset_right = -33.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_type_variation = &"MenuHeading"
+theme_override_styles/normal = SubResource("StyleBoxFlat_badge")
+text = "ADMIN"

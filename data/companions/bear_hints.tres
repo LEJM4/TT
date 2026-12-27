@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HintGiverSettings" format=3]
+
+[ext_resource type="Script" path="res://components/hint_giver/hint_giver_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+ask_distance = 30.0
+look_angle = 50.0
+look_time = 2.0

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BoulderSettings" format=3]
+
+[ext_resource type="Script" path="res://world/boulder/boulder_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+flight_time = 0.8
+peak_height = 34.0
+start_height = 10.0
+turns = 1.0
+shadow_radius = 5.0
+impact_tiles = 4.0

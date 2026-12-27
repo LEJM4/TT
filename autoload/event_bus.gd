@@ -148,9 +148,9 @@ signal level_leave_requested(player_id: int)
 @warning_ignore("unused_signal")
 signal travel_requested(player_id: int, level_id: String)
 
-## Eine Spielfigur möchte das Zeitreise-Fenster sehen (M21) - am Kristall in der
-## Zeitkapsel. Das Fenster dieser Figur geht auf; gewählt wird dort, gereist über
-## travel_requested. Hört niemand zu, führt der Kristall das Gespräch wie vor M21.
+## Eine Spielfigur möchte das Zeitreise-Fenster sehen (M21), seit Z die Zeitkarte - am
+## Kristall in der Zeitkapsel. Das Fenster dieser Figur geht auf; gewählt wird dort,
+## gereist über travel_requested. Hört niemand zu, führt der Kristall das Gespräch wie vor M21.
 @warning_ignore("unused_signal")
 signal travel_window_requested(player_id: int)
 
@@ -233,6 +233,12 @@ signal day_phase_changed(phase: StringName, previous: StringName)
 @warning_ignore("unused_signal")
 signal day_time_requested()
 
+## Etwas möchte, dass eine Tageszeit beginnt (L4c), etwa der Feierabend den Abend ("dusk"). Die
+## DayNightClock springt an ihren Beginn, wenn sie nicht schon läuft; mit is_quiet ohne Hinweis oben
+## in der Mitte. Ohne Uhr geschieht nichts.
+@warning_ignore("unused_signal")
+signal day_phase_requested(phase: StringName, is_quiet: bool)
+
 ## Etwas möchte einen Merker für das ganze Spiel setzen (T2), etwa
 ## "werewolf_curse_broken": Der Werwolf ist besiegt, sein Fluch gebrochen. Ob er
 ## gesetzt wird, entscheidet GameState; Merker gelten für alle Spielfiguren.
@@ -251,3 +257,129 @@ signal flag_changed(flag_id: StringName)
 ## Stelle für Gegner im Mehrspieler; ohne ihn erscheint keiner.
 @warning_ignore("unused_signal")
 signal enemy_requested(scene: PackedScene, origin: Vector2, setup: Dictionary)
+
+## Eine Spielfigur bittet um einen Tipp (L1d): E neben dem Begleiter. source_id ist die
+## Instanz-Kennung dessen, der ihn erzählen soll. Der HintGuide des Levels antwortet
+## sofort mit hint_given; ohne ihn, oder wenn kein Tipp gilt, kommt nichts.
+@warning_ignore("unused_signal")
+signal hint_requested(player_id: int, source_id: int)
+
+## Der Tipp, der dieser Spielfigur gerade weiterhilft (L1d): text ist fertig, mit der
+## Richtung zum Ziel; direction zeigt von der Figur dorthin - ZERO: kein Ziel.
+## source_id wie bei hint_requested; erzählen tut ihn der Baustein HintGiver.
+@warning_ignore("unused_signal")
+signal hint_given(player_id: int, source_id: int, text: String, direction: Vector2)
+
+## Ob es für eine Spielfigur Tipps gibt und ob der wichtigste neu ist (L1d); gemeldet
+## vom HintGuide, sobald sich das ändert. Der Begleiter zeigt Neues mit einer Sprechblase.
+@warning_ignore("unused_signal")
+signal hint_state_changed(player_id: int, has_hint: bool, is_new: bool)
+
+## Bitte, hint_state_changed gleich noch einmal zu melden (L1d) - für einen Begleiter,
+## der später dazukommt und die letzte Meldung verpasst hat.
+@warning_ignore("unused_signal")
+signal hint_state_requested()
+
+## Ein Wettspiel dieser Spielfigur läuft (L3b), etwa Fangen mit dem Kind: title steht in der
+## Anzeige, done von goal ist geschafft, time_left sind die Sekunden bis zum Ende. goal 0:
+## Es ist vorbei, die Anzeige verschwindet. Gemeldet von dem, der das Spiel leitet.
+@warning_ignore("unused_signal")
+signal challenge_changed(player_id: int, title: String, done: int, goal: int, time_left: float)
+
+## Die Kamera eines Spielers soll auf einen Punkt der Welt blicken statt auf seine Figur (L3c) -
+## für kurze Szenen, etwa wenn die Drachenmutter spricht. Sie gleitet hin und mit is_on aus
+## wieder zurück. Sender: wer eine Szene führt (DragonRescue). Hört zu: PlayerCamera.
+@warning_ignore("unused_signal")
+signal camera_focus_changed(player_id: int, point: Vector2, is_on: bool)
+
+## Eine Spielfigur möchte in eine Lagerkiste sehen (Z), etwa in die der Zeitkapsel.
+## storage_id ist die Kennung der Kiste, etwa "capsule". Das Lagerfenster dieser Figur
+## geht auf; hört keins zu, bleibt die Kiste zu.
+@warning_ignore("unused_signal")
+signal storage_window_requested(player_id: int, storage_id: StringName)
+
+## Eine Spielfigur möchte etwas in eine Lagerkiste legen (into_storage) oder daraus holen
+## (Z). item ist der Gegenstand (ein ItemData), amount die Anzahl. Ob und wie viel davon
+## geht, entscheidet allein die Kiste (StorageChest) - auch später im Mehrspieler.
+@warning_ignore("unused_signal")
+signal storage_move_requested(player_id: int, storage_id: StringName, item: Resource, amount: int, into_storage: bool)
+
+## Eine Spielfigur möchte einen anderen Begleiter mitnehmen (Z), am Platz eines Begleiters
+## oder auf der Zeitkarte. companion_id ist seine Kennung, etwa "wolf"; leer: Sie geht
+## allein. Ob es geht, entscheidet GameState.
+@warning_ignore("unused_signal")
+signal companion_choice_requested(player_id: int, companion_id: StringName)
+
+## Eine Spielfigur nimmt jetzt diesen Begleiter mit (Z); leer: keinen. Gemeldet von
+## GameState, nachdem er es im Stand abgelegt hat. Der CompanionSpawner schickt die
+## anderen an ihren Platz (CompanionPlace).
+@warning_ignore("unused_signal")
+signal companion_choice_changed(player_id: int, companion_id: StringName)
+
+## Ein Geräusch (L2a), etwa ein Wurfstern, der vorbeisurrt oder aufschlägt: origin ist der
+## Ort, reach so weit ist es zu hören, in Pixeln, maker ist, wer es macht, oder null. Wer
+## Ohren hat, hört selbst zu und entscheidet, was er tut: Ein Schaf rennt davon. Gemeldet
+## von Bausteinen wie FlightNoise; ohne Zuhörer geschieht nichts.
+@warning_ignore("unused_signal")
+signal noise_made(origin: Vector2, reach: float, maker: Node)
+
+## Ein Wettkampf dieser Spielfigur läuft (L2b), etwa das Werfen gegen Herkules: own_points
+## sind ihre Punkte, rival_points die des Gegners, time_left die Sekunden bis zum Ende. is_on
+## aus: Er ist vorbei, die Anzeige verschwindet. Gemeldet von dem, der ihn leitet.
+@warning_ignore("unused_signal")
+signal contest_changed(player_id: int, own_points: int, rival_name: String, rival_points: int, time_left: float, is_on: bool)
+
+## Ein kurzer Ruf groß im Bild dieser Spielfigur (L2b): "3", "Los!", "Schluss!". Ein leerer Text
+## nimmt den letzten Ruf gleich weg (L2c).
+@warning_ignore("unused_signal")
+signal contest_called(player_id: int, text: String)
+
+## Ein großer Kampf dieser Spielfigur läuft (L2c), etwa gegen den Zyklopen: share von 1 bis 0 ist,
+## was in dieser Runde noch zu tun ist, round_index die Runde ab 0, rounds ihre Zahl. is_on aus:
+## Er ist vorbei, die Anzeige verschwindet. Gemeldet von dem, der ihn leitet.
+@warning_ignore("unused_signal")
+signal boss_changed(player_id: int, boss_name: String, share: float, round_index: int, rounds: int, is_on: bool)
+
+## Eine Spielfigur möchte an die Werkbank (Z2), etwa an die der Zeitkapsel. bench_id ist ihre
+## Kennung. Das Werkbankfenster dieser Figur geht auf; hört keins zu, geschieht nichts.
+@warning_ignore("unused_signal")
+signal workbench_window_requested(player_id: int, bench_id: StringName)
+
+## Eine Spielfigur möchte an dieser Werkbank einen Gegenstand (ItemData) um eine Stufe
+## verbessern (Z2). Ob es geht und was es kostet, entscheidet allein die Werkbank.
+@warning_ignore("unused_signal")
+signal upgrade_requested(player_id: int, bench_id: StringName, item: Resource)
+
+## Eine Spielfigur möchte in einen Laden sehen (Z2). shop_id ist seine Kennung, etwa
+## "capsule". Das Ladenfenster dieser Figur geht auf; hört keins zu, spricht der Händler nur.
+@warning_ignore("unused_signal")
+signal shop_window_requested(player_id: int, shop_id: StringName)
+
+## Eine Spielfigur möchte in diesem Laden etwas kaufen (Z2); offer ist das Angebot
+## (ShopOffer). Verkaufen tut nur der Händler (ShopKeeper) - auch später im Mehrspieler.
+@warning_ignore("unused_signal")
+signal purchase_requested(player_id: int, shop_id: StringName, offer: Resource)
+
+## Der Admin-Modus dieser Spielfigur soll an- oder ausgehen (27.12.2026), nur im Debug-Build:
+## schneller, durch alles gleiten, kein Schaden. Gemeldet vom AdminWindow (Taste P); angewandt vom
+## Baustein AdminMode an der Figur.
+@warning_ignore("unused_signal")
+signal admin_mode_requested(player_id: int)
+
+## Der Admin-Modus dieser Spielfigur ist jetzt an oder aus (27.12.2026); gemeldet von AdminMode.
+@warning_ignore("unused_signal")
+signal admin_mode_changed(player_id: int, is_on: bool)
+
+## Zum Prüfen (27.12.2026): Diese Mission soll sofort erfüllt sein. Ob es geht, entscheidet allein der
+## MissionTracker des Levels; er meldet ihre Ereignisse und gibt die Belohnung wie sonst.
+@warning_ignore("unused_signal")
+signal mission_finish_requested(player_id: int, mission_id: StringName)
+
+## Zum Prüfen (27.12.2026): Wo geht es für diese Spielfigur mit den Pflichtmissionen weiter? Der
+## HintGuide antwortet mit goal_given; found aus: Er weiß keinen Ort.
+@warning_ignore("unused_signal")
+signal goal_requested(player_id: int)
+
+## Die Antwort auf goal_requested (27.12.2026): der Ort in der Welt, zu dem auch der Bär schicken würde.
+@warning_ignore("unused_signal")
+signal goal_given(player_id: int, found: bool, target: Vector2)

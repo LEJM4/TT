@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/time_lock/time_lock.gd" id="1_lock"]
+[ext_resource type="Resource" path="res://data/world/time_lock_door.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/time_lock_case.png" id="3_case"]
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/time_lock_face.png" id="4_face"]
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/time_lock_hand.png" id="5_hand"]
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/time_lock_lamp.png" id="6_lamp"]
+[ext_resource type="PackedScene" path="res://components/stunnable/stunnable.tscn" id="7_stunnable"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="8_persistent"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="9_effect_cue"]
+[ext_resource type="Resource" path="res://data/effects/bell_ring.tres" id="10_ring"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="11_light"]
+
+[node name="TimeLock" type="Node2D"]
+editor_description = "Zeitschloss (L4b): Sein Zeiger läuft. Hält der Stun ihn auf der Sechs an, ist es auf und bleibt auf. Ein Kind SwitchCue öffnet damit eine Tür, ein MissionCue (Signal solved) meldet es. Zwischenbild von Claude. Ort: die Mitte der Uhr. Abschalten: Knoten löschen."
+script = ExtResource("1_lock")
+settings = ExtResource("2_settings")
+
+[node name="Case" type="Sprite2D" parent="."]
+position = Vector2(0, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_case")
+
+[node name="Face" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_face")
+
+[node name="Hand" type="Sprite2D" parent="Face"]
+texture = ExtResource("5_hand")
+
+[node name="Lamp" type="Sprite2D" parent="."]
+position = Vector2(18, -20)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_lamp")
+hframes = 2
+
+[node name="Stunnable" parent="." instance=ExtResource("7_stunnable")]
+time_factor = 1.0
+spark_size = 1.6
+
+[node name="Ring" parent="." instance=ExtResource("9_effect_cue")]
+effect = ExtResource("10_ring")
+source_name = ""
+signal_name = "solved"
+
+[node name="NightLight" parent="." instance=ExtResource("11_light")]
+color = Color(1, 0.9, 0.65, 1)
+texture_scale = 0.9
+full_energy = 0.7
+
+[node name="Persistent" parent="." instance=ExtResource("8_persistent")]
+save_signal = "solved"

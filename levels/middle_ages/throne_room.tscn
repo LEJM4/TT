@@ -1,0 +1,218 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://data/tiles/interior.tres" id="1_interior"]
+[ext_resource type="PackedScene" path="res://world/castle/dais.tscn" id="2_dais"]
+[ext_resource type="PackedScene" path="res://world/castle/carpet.tscn" id="3_carpet"]
+[ext_resource type="PackedScene" path="res://world/castle/pillar.tscn" id="4_pillar"]
+[ext_resource type="PackedScene" path="res://world/castle/statue.tscn" id="5_statue"]
+[ext_resource type="PackedScene" path="res://world/castle/banner.tscn" id="6_banner"]
+[ext_resource type="PackedScene" path="res://world/castle/torch.tscn" id="7_torch"]
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/window.png" id="8_window"]
+[ext_resource type="PackedScene" path="res://world/interior/plant.tscn" id="9_plant"]
+[ext_resource type="PackedScene" path="res://world/village/crate_bread.tscn" id="10_crate_bread"]
+[ext_resource type="PackedScene" path="res://world/village/barrel_apple.tscn" id="11_barrel_apple"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="12_night_light"]
+[ext_resource type="PackedScene" path="res://world/castle/stairs_down.tscn" id="13_stairs_down"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="14_territory"]
+[ext_resource type="PackedScene" path="res://entities/npcs/king/king.tscn" id="15_king"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/captain_stairs.tscn" id="16_captain_stairs"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="17_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(384, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(16, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_left"]
+size = Vector2(176, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_right"]
+size = Vector2(176, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outside"]
+size = Vector2(40, 8)
+
+[node name="ThroneRoom" instance=ExtResource("17_room")]
+editor_description = "Der Thronsaal (L3c): der König an seiner Tafel, der Schlüssel neben dem Thron, der Hauptmann vor der Kellertreppe. Begleiter warten draussen. Die Durchgänge zum Hof und in den Keller stehen im Level. Abschalten: Knoten löschen."
+y_sort_enabled = true
+room_id = "throne_room"
+title = "Thronsaal"
+size = Vector2i(384, 224)
+companions_fit = false
+draw_floor = true
+show_grid = false
+floor_color = Color(0.078, 0.106, 0.106, 1)
+
+[node name="Floor" type="TileMapLayer" parent="."]
+editor_description = "Boden (L3b), gemalt mit dem TileSet data/tiles/interior.tres, Reiter Terrains. Abschalten: Knoten löschen."
+z_index = -10
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray(0, 0, 1, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 3, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 4, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 5, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 6, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 7, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 8, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 9, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 10, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 11, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 11, 0, 2, 0, 0, 0, 2, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 2, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 2, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 2, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 2, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 2, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 2, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 2, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 2, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 2, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 2, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 3, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 3, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 4, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 4, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 4, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 4, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 4, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 4, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 4, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 4, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 4, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 4, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 4, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 4, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 5, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 5, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 5, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 5, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 5, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 5, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 5, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 5, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 5, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 5, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 5, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 5, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 6, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 6, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 6, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 6, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 6, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 6, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 6, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 6, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 6, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 6, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 6, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 6, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 7, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 7, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 7, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 7, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 7, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 7, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 7, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 7, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 7, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 7, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 7, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 7, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 8, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 8, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 8, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 8, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 8, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 8, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 8, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 8, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 8, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 8, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 8, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 9, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 9, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 9, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 9, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 9, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 9, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 9, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 9, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 9, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 9, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 9, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 9, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 10, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 10, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 10, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 10, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 10, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 10, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 10, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 10, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 10, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 10, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 10, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 10, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 11, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 11, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 11, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 11, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 11, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 11, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 11, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 11, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 11, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 11, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 11, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 11, 0, 12, 0, 0, 0, 17, 0, 1, 0, 0, 0, 11, 0, 13, 0, 0, 0, 11, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 12, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 12, 0, 12, 0, 0, 0, 16, 0, 1, 0, 0, 0, 12, 0, 13, 0, 0, 0, 13, 0, 2, 0, 0, 0, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 13, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 13, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 13, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 13, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 13, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 13, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 13, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 13, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 13, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 13, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 13, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 14, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 14, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 14, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 14, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 14, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 14, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 14, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 14, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 14, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 14, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 14, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 14, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 15, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 15, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 15, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 15, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 15, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 15, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 15, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 15, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 15, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 15, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 15, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 15, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 16, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 16, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 16, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 16, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 16, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 16, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 16, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 16, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 16, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 16, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 16, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 16, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 17, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 17, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 17, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 17, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 17, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 17, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 17, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 17, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 17, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 17, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 17, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 17, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 18, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 18, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 18, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 18, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 18, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 18, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 18, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 18, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 18, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 18, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 18, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 18, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 19, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 19, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 19, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 19, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 19, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 19, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 19, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 19, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 19, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 19, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 19, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 19, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 20, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 20, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 20, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 20, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 20, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 20, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 20, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 20, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 20, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 20, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 20, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 20, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 21, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 21, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 21, 0, 3, 0, 0, 0, 12, 0, 1, 0, 0, 0, 21, 0, 4, 0, 0, 0, 12, 0, 1, 0, 0, 0, 21, 0, 5, 0, 0, 0, 12, 0, 1, 0, 0, 0, 21, 0, 6, 0, 0, 0, 12, 0, 1, 0, 0, 0, 21, 0, 7, 0, 0, 0, 12, 0, 1, 0, 0, 0, 21, 0, 8, 0, 0, 0, 12, 0, 1, 0, 0, 0, 21, 0, 9, 0, 0, 0, 12, 0, 1, 0, 0, 0, 21, 0, 10, 0, 0, 0, 12, 0, 1, 0, 0, 0, 21, 0, 11, 0, 0, 0, 12, 0, 1, 0, 0, 0, 21, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 22, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 0, 22, 0, 2, 0, 0, 0, 13, 0, 1, 0, 0, 0, 22, 0, 3, 0, 0, 0, 13, 0, 1, 0, 0, 0, 22, 0, 4, 0, 0, 0, 13, 0, 1, 0, 0, 0, 22, 0, 5, 0, 0, 0, 13, 0, 1, 0, 0, 0, 22, 0, 6, 0, 0, 0, 13, 0, 1, 0, 0, 0, 22, 0, 7, 0, 0, 0, 13, 0, 1, 0, 0, 0, 22, 0, 8, 0, 0, 0, 13, 0, 1, 0, 0, 0, 22, 0, 9, 0, 0, 0, 13, 0, 1, 0, 0, 0, 22, 0, 10, 0, 0, 0, 13, 0, 1, 0, 0, 0, 22, 0, 11, 0, 0, 0, 13, 0, 1, 0, 0, 0, 22, 0, 12, 0, 0, 0, 13, 0, 2, 0, 0, 0)
+tile_set = ExtResource("1_interior")
+
+[node name="WallTiles" type="TileMapLayer" parent="."]
+editor_description = "Wände (L3b), gemalt mit dem TileSet data/tiles/interior.tres, Quelle Wände. Was fest ist, steht im Knoten Walls. Abschalten: Knoten löschen."
+z_index = -6
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 1, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 2, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 3, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 3, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 4, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 4, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 5, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 5, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 6, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 6, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 7, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 7, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 8, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 8, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 9, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 9, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 10, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 10, 0, 13, 0, 1, 0, 1, 0, 4, 0, 0, 0, 11, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 12, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 13, 0, 13, 0, 1, 0, 2, 0, 4, 0, 0, 0, 14, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 14, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 15, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 15, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 16, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 16, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 17, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 17, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 18, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 18, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 19, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 19, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 20, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 20, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 21, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 21, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 22, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 22, 0, 13, 0, 1, 0, 3, 0, 4, 0, 0, 0, 23, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 23, 0, 13, 0, 1, 0, 4, 0, 4, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 1, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 2, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 3, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 4, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 4, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 5, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 5, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 6, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 6, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 7, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 7, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 8, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 8, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 9, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 9, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 10, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 10, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 11, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 12, 0, 1, 0, 0, 0, 1, 0, 0, 0, 23, 0, 12, 0, 1, 0, 4, 0, 1, 0, 0, 0)
+tile_set = ExtResource("1_interior")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die festen Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(192, 8)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 112)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(376, 112)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(88, 216)
+shape = SubResource("RectangleShape2D_bottom_left")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(296, 216)
+shape = SubResource("RectangleShape2D_bottom_right")
+
+[node name="Outside" type="CollisionShape2D" parent="Walls"]
+position = Vector2(192, 232)
+shape = SubResource("RectangleShape2D_outside")
+
+[node name="Dark" type="Polygon2D" parent="Walls"]
+editor_description = "Dunkel rings um den Raum. Abschalten: Knoten löschen."
+color = Color(0.078, 0.106, 0.106, 1)
+polygon = PackedVector2Array(0, 0, 384, 0, 384, 224, 0, 224)
+z_index = -12
+invert_enabled = true
+invert_border = 240.0
+
+[node name="Dais" parent="." instance=ExtResource("2_dais")]
+position = Vector2(192, 104)
+
+[node name="Carpet" type="Node2D" parent="."]
+editor_description = "Der rote Läufer, Stück für Stück. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Piece" parent="Carpet" instance=ExtResource("3_carpet")]
+position = Vector2(192, 120)
+
+[node name="Piece2" parent="Carpet" instance=ExtResource("3_carpet")]
+position = Vector2(192, 136)
+
+[node name="Piece3" parent="Carpet" instance=ExtResource("3_carpet")]
+position = Vector2(192, 152)
+
+[node name="Piece4" parent="Carpet" instance=ExtResource("3_carpet")]
+position = Vector2(192, 168)
+
+[node name="Piece5" parent="Carpet" instance=ExtResource("3_carpet")]
+position = Vector2(192, 184)
+
+[node name="Piece6" parent="Carpet" instance=ExtResource("3_carpet")]
+position = Vector2(192, 200)
+
+[node name="Piece7" parent="Carpet" instance=ExtResource("3_carpet")]
+position = Vector2(192, 216)
+
+[node name="Piece8" parent="Carpet" instance=ExtResource("3_carpet")]
+position = Vector2(192, 224)
+
+[node name="Furniture" type="Node2D" parent="."]
+editor_description = "Säulen, Statuen, Banner, Fackeln. Alles lässt sich verschieben. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Pillar" parent="Furniture" instance=ExtResource("4_pillar")]
+position = Vector2(108, 146)
+
+[node name="Pillar2" parent="Furniture" instance=ExtResource("4_pillar")]
+position = Vector2(276, 146)
+
+[node name="Pillar3" parent="Furniture" instance=ExtResource("4_pillar")]
+position = Vector2(108, 212)
+
+[node name="Pillar4" parent="Furniture" instance=ExtResource("4_pillar")]
+position = Vector2(276, 212)
+
+[node name="Statue" parent="Furniture" instance=ExtResource("5_statue")]
+position = Vector2(84, 60)
+
+[node name="Statue2" parent="Furniture" instance=ExtResource("5_statue")]
+position = Vector2(300, 60)
+
+[node name="Banner" parent="Furniture" instance=ExtResource("6_banner")]
+position = Vector2(120, 44)
+z_index = -5
+
+[node name="Banner2" parent="Furniture" instance=ExtResource("6_banner")]
+position = Vector2(264, 44)
+z_index = -5
+
+[node name="Torch" parent="Furniture" instance=ExtResource("7_torch")]
+position = Vector2(100, 28)
+
+[node name="Torch2" parent="Furniture" instance=ExtResource("7_torch")]
+position = Vector2(284, 28)
+
+[node name="Window" type="Sprite2D" parent="Furniture"]
+editor_description = "Fenster zum Hof: Von hier sieht man die Bühne. Abschalten: Knoten löschen."
+z_index = -5
+position = Vector2(44, 8)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_window")
+
+[node name="Plant" parent="Furniture" instance=ExtResource("9_plant")]
+position = Vector2(28, 206)
+
+[node name="Plant2" parent="Furniture" instance=ExtResource("9_plant")]
+position = Vector2(356, 206)
+
+[node name="Bread" parent="Furniture" instance=ExtResource("10_crate_bread")]
+position = Vector2(28, 120)
+
+[node name="Apples" parent="Furniture" instance=ExtResource("11_barrel_apple")]
+position = Vector2(28, 144)
+
+[node name="NightLight" parent="." instance=ExtResource("12_night_light")]
+editor_description = "Licht für Abend und Nacht. Abschalten: Knoten löschen."
+position = Vector2(192, 110)
+color = Color(1, 0.85, 0.6, 1)
+texture_scale = 2.4
+full_energy = 0.45
+
+[node name="StairsDown_" parent="." instance=ExtResource("13_stairs_down")]
+editor_description = "Die Treppe in den Keller. Abschalten: Knoten löschen."
+position = Vector2(344, 62)
+
+[node name="WatchArea" parent="." instance=ExtResource("14_territory")]
+editor_description = "Hier merkt der König im Halbschlaf, wer sich bewegt: auf dem Podest, denn nur von dort sieht man ihn. Punkte ziehen, um es zu ändern."
+polygon = PackedVector2Array(102, 18, 282, 18, 282, 108, 102, 108)
+
+[node name="ReleaseSpot" type="Marker2D" parent="."]
+editor_description = "Hier setzt einen der König ab, wenn er einen ertappt."
+position = Vector2(192, 184)
+
+[node name="King" parent="." node_paths=PackedStringArray("watch_area", "release_spot") instance=ExtResource("15_king")]
+position = Vector2(192, 86)
+watch_area = NodePath("../WatchArea")
+release_spot = NodePath("../ReleaseSpot")
+
+[node name="WindowSpot" type="Marker2D" parent="."]
+editor_description = "Hier schaut der Hauptmann dem Narren zu, sobald der König isst."
+position = Vector2(44, 34)
+
+[node name="CaptainStairs" parent="." instance=ExtResource("16_captain_stairs")]
+position = Vector2(344, 68)
+
+[node name="SpotMover" parent="CaptainStairs" node_paths=PackedStringArray("spot")]
+spot = NodePath("../../WindowSpot")
+look_there = Vector2(0, -1)
+
+[editable path="CaptainStairs"]

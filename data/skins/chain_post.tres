@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PropSkin" format=3]
+
+[ext_resource type="Script" path="res://components/prop_view/prop_skin.gd" id="1_skin"]
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/chain_post.png" id="2_sheet"]
+
+[resource]
+script = ExtResource("1_skin")
+texture = ExtResource("2_sheet")
+pixel_density = 2
+frame_size = Vector2i(56, 96)
+off_cell = Vector2i(0, 0)
+on_cell = Vector2i(1, 0)
+offset = Vector2i(0, -48)

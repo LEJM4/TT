@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ConveyorSettings" format=3]
+
+[ext_resource type="Script" path="res://world/conveyor/conveyor_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+speed = 60.0
+acceleration = 420.0
+centering_length = 32.0
+centering_speed = 70.0
+centering_width = 6.0

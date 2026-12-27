@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://items/loot_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://items/loot_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://data/items/punch_card.tres" id="3_punch_card"]
+[ext_resource type="Resource" path="res://data/items/sandwich.tres" id="4_sandwich"]
+
+[sub_resource type="Resource" id="Resource_punch_card"]
+script = ExtResource("2_entry")
+item = ExtResource("3_punch_card")
+amount = 1
+chance = 1.0
+
+[sub_resource type="Resource" id="Resource_sandwich"]
+script = ExtResource("2_entry")
+item = ExtResource("4_sandwich")
+amount = 1
+chance = 1.0
+
+[resource]
+script = ExtResource("1_table")
+entries = Array[ExtResource("2_entry")]([SubResource("Resource_punch_card"), SubResource("Resource_sandwich")])

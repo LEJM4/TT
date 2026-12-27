@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/harbor_trader.tres" id="4_harbor_trader"]
+
+[sub_resource type="Resource" id="Resource_wait_choice_1"]
+script = ExtResource("3_choice")
+text = "Zurück in die Stadt."
+next = &"go"
+
+[sub_resource type="Resource" id="Resource_wait_choice_2"]
+script = ExtResource("3_choice")
+text = "Noch nicht."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_wait"]
+script = ExtResource("2_line")
+id = &"wait"
+text = "Ich warte hier am Boot, ganz nah am Wasser und ganz weit weg von ihm. Willst du zurück?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_wait_choice_1"), SubResource("Resource_wait_choice_2")])
+
+[sub_resource type="Resource" id="Resource_go"]
+script = ExtResource("2_line")
+id = &"go"
+text = "Gute Entscheidung! Ich rudere schneller, als er werfen kann."
+next = &"end"
+action = &"ferry_start"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Dann viel Glück. Und geh leise! Wer rennt, den hört er."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_harbor_trader")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_wait"), SubResource("Resource_go"), SubResource("Resource_later")])

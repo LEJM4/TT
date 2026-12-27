@@ -5,8 +5,8 @@ extends Node2D
 ## Dieser Knoten baut daraus je Gegenstand einen Pickup, hängt ihn als eigenes
 ## Kind ein und lässt ihn vom Ort der Bestellung auf einen freien Platz in der
 ## Nähe springen - zur Seite oder nach vorn, nicht hinter das Ding und nicht in
-## eine Wand, einen Block oder ein anderes Ding. Mehrere Gegenstände vom selben
-## Ort verteilen sich.
+## eine Wand, einen Block oder ein anderes Ding, und nicht in einen Abgrund (Pit, L4c).
+## Mehrere Gegenstände vom selben Ort verteilen sich.
 ## Bestellungen sammelt er und erledigt sie im nächsten Physik-Schritt.
 ## Beute für eine bestimmte Figur (loot_granted, seit dem 05.12.2026) gibt er sofort
 ## ihrem Kind "Collector"; nur was nicht mehr ins Inventar passt, legt er wie oben hin.
@@ -20,6 +20,8 @@ const TRIES := 12
 const ITEM_STEP := 0.618034
 ## Abstand zweier Versuche für denselben Gegenstand, als Anteil des Winkelbereichs.
 const TRY_STEP := 0.29
+## So weit vom Rand eines Abgrunds bleibt Beute, in Pixeln (L4c).
+const PIT_MARGIN := 4.0
 
 ## Szene eines Gegenstands am Boden (Pickup).
 @export var pickup_scene: PackedScene
@@ -102,7 +104,7 @@ func _find_spot(origin: Vector2, start: float, index: int) -> Vector2:
 		var angle := deg_to_rad(lerpf(min_angle, max_angle, share))
 		var distance := randf_range(min_distance, maxf(min_distance, max_distance))
 		var spot := origin + Vector2.from_angle(angle) * distance
-		if _is_free(spot) and _is_reachable(origin, spot):
+		if _is_free(spot) and _is_reachable(origin, spot) and Pit.is_ground_at(get_tree(), spot, PIT_MARGIN):
 			return spot
 	return origin
 

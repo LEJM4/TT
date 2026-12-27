@@ -1,0 +1,891 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://data/tiles/middle_ages.tres" id="1_middle_ages"]
+[ext_resource type="PackedScene" path="res://world/castle/castle_wall.tscn" id="2_castle_wall"]
+[ext_resource type="PackedScene" path="res://world/castle/castle_tower.tscn" id="3_castle_tower"]
+[ext_resource type="PackedScene" path="res://world/castle/banner.tscn" id="4_banner"]
+[ext_resource type="PackedScene" path="res://world/castle/wall_top_side.tscn" id="5_wall_top_side"]
+[ext_resource type="PackedScene" path="res://world/castle/wall_top_front.tscn" id="6_wall_top_front"]
+[ext_resource type="PackedScene" path="res://world/castle/gate_post.tscn" id="7_gate_post"]
+[ext_resource type="PackedScene" path="res://world/castle/castle_gate.tscn" id="8_castle_gate"]
+[ext_resource type="PackedScene" path="res://world/castle/stage.tscn" id="9_stage"]
+[ext_resource type="PackedScene" path="res://world/castle/jester_house.tscn" id="10_jester_house"]
+[ext_resource type="PackedScene" path="res://world/castle/guardhouse.tscn" id="11_guardhouse"]
+[ext_resource type="PackedScene" path="res://world/castle/kitchen_house.tscn" id="12_kitchen_house"]
+[ext_resource type="PackedScene" path="res://world/village/house_stone.tscn" id="13_house_stone"]
+[ext_resource type="PackedScene" path="res://world/village/stable.tscn" id="14_stable"]
+[ext_resource type="PackedScene" path="res://world/castle/fountain.tscn" id="15_fountain"]
+[ext_resource type="PackedScene" path="res://world/castle/laundry_kids.tscn" id="16_laundry_kids"]
+[ext_resource type="PackedScene" path="res://world/village/laundry_full.tscn" id="17_laundry_full"]
+[ext_resource type="PackedScene" path="res://world/village/crate_beet.tscn" id="18_crate_beet"]
+[ext_resource type="PackedScene" path="res://world/village/crate_carrot.tscn" id="19_crate_carrot"]
+[ext_resource type="PackedScene" path="res://world/village/barrel_flour.tscn" id="20_barrel_flour"]
+[ext_resource type="PackedScene" path="res://world/village/barrel_cabbage.tscn" id="21_barrel_cabbage"]
+[ext_resource type="PackedScene" path="res://world/village/barrel_fish.tscn" id="22_barrel_fish"]
+[ext_resource type="PackedScene" path="res://world/village/weapon_rack.tscn" id="23_weapon_rack"]
+[ext_resource type="PackedScene" path="res://world/village/sword_rack.tscn" id="24_sword_rack"]
+[ext_resource type="PackedScene" path="res://world/village/woodpile.tscn" id="25_woodpile"]
+[ext_resource type="PackedScene" path="res://world/village/hay_bale.tscn" id="26_hay_bale"]
+[ext_resource type="PackedScene" path="res://world/village/crate_bread.tscn" id="27_crate_bread"]
+[ext_resource type="PackedScene" path="res://world/village/chopping_block.tscn" id="28_chopping_block"]
+[ext_resource type="PackedScene" path="res://world/village/street_lamp.tscn" id="29_street_lamp"]
+[ext_resource type="PackedScene" path="res://world/hide_spot/hiding_barrel.tscn" id="30_hiding_barrel"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_normal_1.tscn" id="31_tree_normal_1"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_skinny.tscn" id="32_tree_skinny"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_small.tscn" id="33_tree_small"]
+[ext_resource type="PackedScene" path="res://world/nature/bush.tscn" id="34_bush"]
+[ext_resource type="PackedScene" path="res://world/nature/bush_2.tscn" id="35_bush_2"]
+[ext_resource type="PackedScene" path="res://world/nature/bush_3.tscn" id="36_bush_3"]
+[ext_resource type="PackedScene" path="res://world/nature/stone_big.tscn" id="37_stone_big"]
+[ext_resource type="PackedScene" path="res://world/nature/flower_patch.tscn" id="38_flower_patch"]
+[ext_resource type="PackedScene" path="res://world/nature/gras_patch.tscn" id="39_gras_patch"]
+[ext_resource type="PackedScene" path="res://world/nature/gras_patch_2.tscn" id="40_gras_patch_2"]
+[ext_resource type="PackedScene" path="res://world/nature/fern.tscn" id="41_fern"]
+[ext_resource type="PackedScene" path="res://world/nature/flower_blue_single.tscn" id="42_flower_blue_single"]
+[ext_resource type="PackedScene" path="res://world/nature/stone_1.tscn" id="43_stone_1"]
+[ext_resource type="PackedScene" path="res://entities/npcs/village/maid_castle.tscn" id="44_maid_castle"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/palace_guard_left.tscn" id="45_palace_guard_left"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/palace_guard_right.tscn" id="46_palace_guard_right"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/doorkeeper.tscn" id="47_doorkeeper"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/jester_show.tscn" id="48_jester_show"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/kitchen_servant.tscn" id="49_kitchen_servant"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="50_territory"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/hat_kid.tscn" id="51_hat_kid"]
+[ext_resource type="Resource" path="res://data/skins/child_egg_boy.tres" id="52_child_egg_boy"]
+[ext_resource type="Resource" path="res://data/npcs/wander_child.tres" id="53_wander_child"]
+[ext_resource type="PackedScene" path="res://entities/npcs/extras/wanderer/wanderer.tscn" id="54_wanderer"]
+[ext_resource type="Resource" path="res://data/skins/child_girl.tres" id="55_child_girl"]
+[ext_resource type="PackedScene" path="res://entities/enemies/watch_guard/watch_guard.tscn" id="56_watch_guard"]
+[ext_resource type="PackedScene" path="res://components/mission_gate/mission_gate.tscn" id="57_mission_gate"]
+[ext_resource type="Resource" path="res://data/skins/castle_guard.tres" id="58_castle_guard"]
+[ext_resource type="PackedScene" path="res://entities/npcs/extras/puppet/puppet.tscn" id="59_puppet"]
+[ext_resource type="Resource" path="res://data/skins/villager_bald.tres" id="60_villager_bald"]
+[ext_resource type="Resource" path="res://data/skins/villager_dark.tres" id="61_villager_dark"]
+[ext_resource type="Resource" path="res://data/skins/servant.tres" id="62_servant"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/village/cart_loaded.png" id="63_cart_loaded"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_middle_ages.tres" id="64_sign_middle_ages"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="65_sign_post"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_kitchen.tres" id="66_sign_kitchen"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="67_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://world/time_anchor/time_anchor.tscn" id="68_time_anchor"]
+[ext_resource type="PackedScene" path="res://world/mission_area/mission_area.tscn" id="69_mission_area"]
+[ext_resource type="Resource" path="res://data/skins/donkey.tres" id="70_donkey"]
+[ext_resource type="Resource" path="res://data/skins/chicken_white.tres" id="71_chicken_white"]
+[ext_resource type="Resource" path="res://data/skins/chicken_brown.tres" id="72_chicken_brown"]
+[ext_resource type="Resource" path="res://data/skins/cat_orange.tres" id="73_cat_orange"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="74_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(398, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outside"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arrival"]
+size = Vector2(792, 120)
+
+[node name="CastleYard" instance=ExtResource("74_room")]
+editor_description = "Der Burghof (L3b): Bühne, Hütte des Narren, Brunnen mit den Kindern, Wachhaus, Küche und das Tor zum Thronsaal (L3c). Die Durchgänge zu den anderen Räumen und die Ankunft des Wagens stehen im Level. Abschalten: Knoten löschen."
+y_sort_enabled = true
+room_id = "castle_yard"
+title = "Burghof"
+size = Vector2i(832, 608)
+draw_floor = true
+show_grid = false
+floor_color = Color(0.678, 0.737, 0.227, 1)
+
+[node name="Ground" type="TileMapLayer" parent="."]
+editor_description = "Das Pflaster im Hof (L3b), gemalt mit dem TileSet data/tiles/middle_ages.tres, Reiter Terrains: Pflaster. Abschalten: Knoten löschen."
+z_index = -10
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray(0, 0, 4, 0, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 4, 0, 9, 0, 1, 0, 0, 0, 13, 0, 0, 0, 4, 0, 10, 0, 1, 0, 0, 0, 14, 0, 0, 0, 5, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 5, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 5, 0, 10, 0, 1, 0, 1, 0, 14, 0, 0, 0, 5, 0, 20, 0, 1, 0, 0, 0, 12, 0, 0, 0, 5, 0, 21, 0, 1, 0, 0, 0, 13, 0, 0, 0, 5, 0, 22, 0, 1, 0, 0, 0, 14, 0, 0, 0, 6, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 6, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 6, 0, 10, 0, 1, 0, 1, 0, 14, 0, 0, 0, 6, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 6, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 6, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 7, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 7, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 7, 0, 10, 0, 1, 0, 1, 0, 14, 0, 0, 0, 7, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 7, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 7, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 8, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 8, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 8, 0, 10, 0, 1, 0, 1, 0, 14, 0, 0, 0, 8, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 8, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 8, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 9, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 9, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 9, 0, 10, 0, 1, 0, 6, 0, 13, 0, 0, 0, 9, 0, 11, 0, 1, 0, 0, 0, 14, 0, 0, 0, 9, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 9, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 9, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 10, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 10, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 10, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 10, 0, 11, 0, 1, 0, 1, 0, 14, 0, 0, 0, 10, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 10, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 10, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 11, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 11, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 11, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 11, 0, 11, 0, 1, 0, 1, 0, 14, 0, 0, 0, 11, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 11, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 11, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 12, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 12, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 12, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 12, 0, 11, 0, 1, 0, 1, 0, 14, 0, 0, 0, 12, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 12, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 12, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 13, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 13, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 13, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 13, 0, 11, 0, 1, 0, 1, 0, 14, 0, 0, 0, 13, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 13, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 13, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 14, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 14, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 14, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 14, 0, 11, 0, 1, 0, 1, 0, 14, 0, 0, 0, 14, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 14, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 14, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 15, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 15, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 15, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 15, 0, 11, 0, 1, 0, 1, 0, 14, 0, 0, 0, 15, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 15, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 15, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 16, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 16, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 16, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 16, 0, 11, 0, 1, 0, 1, 0, 14, 0, 0, 0, 16, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 16, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 16, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 17, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 17, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 17, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 17, 0, 11, 0, 1, 0, 1, 0, 14, 0, 0, 0, 17, 0, 20, 0, 1, 0, 1, 0, 12, 0, 0, 0, 17, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 17, 0, 22, 0, 1, 0, 1, 0, 14, 0, 0, 0, 18, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 18, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 18, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 18, 0, 11, 0, 1, 0, 1, 0, 14, 0, 0, 0, 18, 0, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 18, 0, 14, 0, 1, 0, 0, 0, 13, 0, 0, 0, 18, 0, 15, 0, 1, 0, 0, 0, 13, 0, 0, 0, 18, 0, 16, 0, 1, 0, 0, 0, 13, 0, 0, 0, 18, 0, 17, 0, 1, 0, 0, 0, 13, 0, 0, 0, 18, 0, 18, 0, 1, 0, 0, 0, 13, 0, 0, 0, 18, 0, 19, 0, 1, 0, 0, 0, 13, 0, 0, 0, 18, 0, 20, 0, 1, 0, 6, 0, 14, 0, 0, 0, 18, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 18, 0, 22, 0, 1, 0, 6, 0, 13, 0, 0, 0, 18, 0, 23, 0, 1, 0, 0, 0, 13, 0, 0, 0, 18, 0, 24, 0, 1, 0, 0, 0, 13, 0, 0, 0, 18, 0, 25, 0, 1, 0, 0, 0, 14, 0, 0, 0, 19, 0, 8, 0, 1, 0, 2, 0, 12, 0, 0, 0, 19, 0, 9, 0, 1, 0, 2, 0, 13, 0, 0, 0, 19, 0, 10, 0, 1, 0, 2, 0, 13, 0, 0, 0, 19, 0, 11, 0, 1, 0, 2, 0, 14, 0, 0, 0, 19, 0, 13, 0, 1, 0, 1, 0, 12, 0, 0, 0, 19, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 19, 0, 25, 0, 1, 0, 1, 0, 14, 0, 0, 0, 20, 0, 13, 0, 1, 0, 1, 0, 12, 0, 0, 0, 20, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 20, 0, 25, 0, 1, 0, 1, 0, 14, 0, 0, 0, 21, 0, 13, 0, 1, 0, 1, 0, 12, 0, 0, 0, 21, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 21, 0, 25, 0, 1, 0, 1, 0, 14, 0, 0, 0, 22, 0, 13, 0, 1, 0, 1, 0, 12, 0, 0, 0, 22, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 22, 0, 25, 0, 1, 0, 1, 0, 14, 0, 0, 0, 23, 0, 13, 0, 1, 0, 1, 0, 12, 0, 0, 0, 23, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 23, 0, 25, 0, 1, 0, 1, 0, 14, 0, 0, 0, 24, 0, 5, 0, 1, 0, 0, 0, 12, 0, 0, 0, 24, 0, 6, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 7, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 8, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 9, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 10, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 11, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 12, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 13, 0, 1, 0, 6, 0, 14, 0, 0, 0, 24, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 24, 0, 25, 0, 1, 0, 6, 0, 13, 0, 0, 0, 24, 0, 26, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 27, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 28, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 29, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 30, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 31, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 32, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 33, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 34, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 35, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 36, 0, 1, 0, 0, 0, 13, 0, 0, 0, 24, 0, 37, 0, 1, 0, 0, 0, 14, 0, 0, 0, 25, 0, 5, 0, 1, 0, 1, 0, 12, 0, 0, 0, 25, 0, 6, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 7, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 8, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 11, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 12, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 13, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 25, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 26, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 27, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 28, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 29, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 30, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 31, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 32, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 33, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 34, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 35, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 36, 0, 1, 0, 1, 0, 13, 0, 0, 0, 25, 0, 37, 0, 1, 0, 1, 0, 14, 0, 0, 0, 26, 0, 5, 0, 1, 0, 1, 0, 12, 0, 0, 0, 26, 0, 6, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 7, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 8, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 11, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 12, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 13, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 25, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 26, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 27, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 28, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 29, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 30, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 31, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 32, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 33, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 34, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 35, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 36, 0, 1, 0, 1, 0, 13, 0, 0, 0, 26, 0, 37, 0, 1, 0, 1, 0, 14, 0, 0, 0, 27, 0, 5, 0, 1, 0, 2, 0, 12, 0, 0, 0, 27, 0, 6, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 7, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 8, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 9, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 10, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 11, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 12, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 13, 0, 1, 0, 5, 0, 14, 0, 0, 0, 27, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 27, 0, 25, 0, 1, 0, 5, 0, 13, 0, 0, 0, 27, 0, 26, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 27, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 28, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 29, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 30, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 31, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 32, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 33, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 34, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 35, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 36, 0, 1, 0, 2, 0, 13, 0, 0, 0, 27, 0, 37, 0, 1, 0, 2, 0, 14, 0, 0, 0, 28, 0, 13, 0, 1, 0, 1, 0, 12, 0, 0, 0, 28, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 28, 0, 25, 0, 1, 0, 1, 0, 14, 0, 0, 0, 29, 0, 13, 0, 1, 0, 1, 0, 12, 0, 0, 0, 29, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 29, 0, 25, 0, 1, 0, 1, 0, 14, 0, 0, 0, 30, 0, 13, 0, 1, 0, 1, 0, 12, 0, 0, 0, 30, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 30, 0, 25, 0, 1, 0, 1, 0, 14, 0, 0, 0, 31, 0, 13, 0, 1, 0, 1, 0, 12, 0, 0, 0, 31, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 31, 0, 25, 0, 1, 0, 1, 0, 14, 0, 0, 0, 32, 0, 13, 0, 1, 0, 1, 0, 12, 0, 0, 0, 32, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 23, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 24, 0, 1, 0, 1, 0, 13, 0, 0, 0, 32, 0, 25, 0, 1, 0, 1, 0, 14, 0, 0, 0, 33, 0, 13, 0, 1, 0, 2, 0, 12, 0, 0, 0, 33, 0, 14, 0, 1, 0, 2, 0, 13, 0, 0, 0, 33, 0, 15, 0, 1, 0, 2, 0, 13, 0, 0, 0, 33, 0, 16, 0, 1, 0, 2, 0, 13, 0, 0, 0, 33, 0, 17, 0, 1, 0, 2, 0, 13, 0, 0, 0, 33, 0, 18, 0, 1, 0, 2, 0, 13, 0, 0, 0, 33, 0, 19, 0, 1, 0, 2, 0, 13, 0, 0, 0, 33, 0, 20, 0, 1, 0, 2, 0, 13, 0, 0, 0, 33, 0, 21, 0, 1, 0, 5, 0, 14, 0, 0, 0, 33, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 33, 0, 23, 0, 1, 0, 5, 0, 13, 0, 0, 0, 33, 0, 24, 0, 1, 0, 2, 0, 13, 0, 0, 0, 33, 0, 25, 0, 1, 0, 2, 0, 14, 0, 0, 0, 34, 0, 21, 0, 1, 0, 1, 0, 12, 0, 0, 0, 34, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 34, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 35, 0, 21, 0, 1, 0, 1, 0, 12, 0, 0, 0, 35, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 35, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 36, 0, 21, 0, 1, 0, 1, 0, 12, 0, 0, 0, 36, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 36, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 37, 0, 21, 0, 1, 0, 1, 0, 12, 0, 0, 0, 37, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 37, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 38, 0, 21, 0, 1, 0, 1, 0, 12, 0, 0, 0, 38, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 38, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 39, 0, 21, 0, 1, 0, 1, 0, 12, 0, 0, 0, 39, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 39, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 40, 0, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 40, 0, 9, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 10, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 11, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 12, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 13, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 14, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 15, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 16, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 17, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 18, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 19, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 20, 0, 1, 0, 0, 0, 13, 0, 0, 0, 40, 0, 21, 0, 1, 0, 6, 0, 14, 0, 0, 0, 40, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 40, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 41, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 41, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 10, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 11, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 12, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 13, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 14, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 15, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 16, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 17, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 18, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 19, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 20, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 21, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 41, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 42, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 42, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 42, 0, 10, 0, 1, 0, 5, 0, 13, 0, 0, 0, 42, 0, 11, 0, 1, 0, 2, 0, 13, 0, 0, 0, 42, 0, 12, 0, 1, 0, 2, 0, 13, 0, 0, 0, 42, 0, 13, 0, 1, 0, 2, 0, 13, 0, 0, 0, 42, 0, 14, 0, 1, 0, 2, 0, 13, 0, 0, 0, 42, 0, 15, 0, 1, 0, 2, 0, 13, 0, 0, 0, 42, 0, 16, 0, 1, 0, 2, 0, 13, 0, 0, 0, 42, 0, 17, 0, 1, 0, 2, 0, 13, 0, 0, 0, 42, 0, 18, 0, 1, 0, 2, 0, 13, 0, 0, 0, 42, 0, 19, 0, 1, 0, 2, 0, 13, 0, 0, 0, 42, 0, 20, 0, 1, 0, 2, 0, 13, 0, 0, 0, 42, 0, 21, 0, 1, 0, 5, 0, 14, 0, 0, 0, 42, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 42, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 43, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 43, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 43, 0, 10, 0, 1, 0, 1, 0, 14, 0, 0, 0, 43, 0, 21, 0, 1, 0, 1, 0, 12, 0, 0, 0, 43, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 43, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 44, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 44, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 44, 0, 10, 0, 1, 0, 1, 0, 14, 0, 0, 0, 44, 0, 21, 0, 1, 0, 1, 0, 12, 0, 0, 0, 44, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 44, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 45, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 45, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 45, 0, 10, 0, 1, 0, 1, 0, 14, 0, 0, 0, 45, 0, 21, 0, 1, 0, 1, 0, 12, 0, 0, 0, 45, 0, 22, 0, 1, 0, 1, 0, 13, 0, 0, 0, 45, 0, 23, 0, 1, 0, 1, 0, 14, 0, 0, 0, 46, 0, 8, 0, 1, 0, 1, 0, 12, 0, 0, 0, 46, 0, 9, 0, 1, 0, 1, 0, 13, 0, 0, 0, 46, 0, 10, 0, 1, 0, 1, 0, 14, 0, 0, 0, 46, 0, 21, 0, 1, 0, 2, 0, 12, 0, 0, 0, 46, 0, 22, 0, 1, 0, 2, 0, 13, 0, 0, 0, 46, 0, 23, 0, 1, 0, 2, 0, 14, 0, 0, 0, 47, 0, 8, 0, 1, 0, 2, 0, 12, 0, 0, 0, 47, 0, 9, 0, 1, 0, 2, 0, 13, 0, 0, 0, 47, 0, 10, 0, 1, 0, 2, 0, 14, 0, 0, 0)
+tile_set = ExtResource("1_middle_ages")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Unsichtbarer Rand des Hofs. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="TopLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(199, 70)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="TopRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(633, 70)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="Outside" type="CollisionShape2D" parent="Walls"]
+position = Vector2(416, 616)
+shape = SubResource("RectangleShape2D_outside")
+
+[node name="Rock" type="Polygon2D" parent="Walls"]
+editor_description = "Dunkler Stein rings um den Hof. Abschalten: Knoten löschen."
+color = Color(0.2, 0.17, 0.15, 1)
+polygon = PackedVector2Array(0, 0, 832, 0, 832, 608, 0, 608)
+z_index = -6
+invert_enabled = true
+invert_border = 240.0
+
+[node name="Palace" type="Node2D" parent="."]
+editor_description = "Der Palas hinter der Mauer - nur Kulisse. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Wall" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(26, 44)
+
+[node name="Wall2" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(104, 44)
+
+[node name="Wall3" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(182, 44)
+
+[node name="Wall4" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(260, 44)
+
+[node name="Wall5" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(338, 44)
+
+[node name="Wall6" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(416, 44)
+
+[node name="Wall7" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(494, 44)
+
+[node name="Wall8" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(572, 44)
+
+[node name="Wall9" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(650, 44)
+
+[node name="Wall10" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(728, 44)
+
+[node name="Wall11" parent="Palace" instance=ExtResource("2_castle_wall")]
+position = Vector2(806, 44)
+
+[node name="Tower" parent="Palace" instance=ExtResource("3_castle_tower")]
+position = Vector2(150, 60)
+
+[node name="Tower2" parent="Palace" instance=ExtResource("3_castle_tower")]
+position = Vector2(300, 60)
+
+[node name="Tower3" parent="Palace" instance=ExtResource("3_castle_tower")]
+position = Vector2(532, 60)
+
+[node name="Tower4" parent="Palace" instance=ExtResource("3_castle_tower")]
+position = Vector2(682, 60)
+
+[node name="CastleWalls" type="Node2D" parent="."]
+editor_description = "Die Mauer rings um den Hof: oben von vorn, an den Seiten und unten von oben gesehen. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Wall" parent="CastleWalls" instance=ExtResource("2_castle_wall")]
+position = Vector2(26, 84)
+
+[node name="Wall2" parent="CastleWalls" instance=ExtResource("2_castle_wall")]
+position = Vector2(104, 84)
+
+[node name="Wall3" parent="CastleWalls" instance=ExtResource("2_castle_wall")]
+position = Vector2(182, 84)
+
+[node name="Wall4" parent="CastleWalls" instance=ExtResource("2_castle_wall")]
+position = Vector2(260, 84)
+
+[node name="Wall5" parent="CastleWalls" instance=ExtResource("2_castle_wall")]
+position = Vector2(338, 84)
+
+[node name="Wall6" parent="CastleWalls" instance=ExtResource("2_castle_wall")]
+position = Vector2(494, 84)
+
+[node name="Wall7" parent="CastleWalls" instance=ExtResource("2_castle_wall")]
+position = Vector2(572, 84)
+
+[node name="Wall8" parent="CastleWalls" instance=ExtResource("2_castle_wall")]
+position = Vector2(650, 84)
+
+[node name="Wall9" parent="CastleWalls" instance=ExtResource("2_castle_wall")]
+position = Vector2(728, 84)
+
+[node name="Wall10" parent="CastleWalls" instance=ExtResource("2_castle_wall")]
+position = Vector2(806, 84)
+
+[node name="Tower" parent="CastleWalls" instance=ExtResource("3_castle_tower")]
+position = Vector2(18, 88)
+
+[node name="Tower2" parent="CastleWalls" instance=ExtResource("3_castle_tower")]
+position = Vector2(336, 88)
+
+[node name="Tower3" parent="CastleWalls" instance=ExtResource("3_castle_tower")]
+position = Vector2(496, 88)
+
+[node name="Tower4" parent="CastleWalls" instance=ExtResource("3_castle_tower")]
+position = Vector2(814, 88)
+
+[node name="Banner" parent="CastleWalls" instance=ExtResource("4_banner")]
+position = Vector2(60, 85)
+
+[node name="Banner2" parent="CastleWalls" instance=ExtResource("4_banner")]
+position = Vector2(372, 85)
+
+[node name="Banner3" parent="CastleWalls" instance=ExtResource("4_banner")]
+position = Vector2(460, 85)
+
+[node name="Banner4" parent="CastleWalls" instance=ExtResource("4_banner")]
+position = Vector2(560, 85)
+
+[node name="Banner5" parent="CastleWalls" instance=ExtResource("4_banner")]
+position = Vector2(770, 85)
+
+[node name="Left" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(8, 96)
+
+[node name="Right" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(824, 96)
+
+[node name="Left2" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(8, 160)
+
+[node name="Right2" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(824, 160)
+
+[node name="Left3" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(8, 224)
+
+[node name="Right3" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(824, 224)
+
+[node name="Left4" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(8, 288)
+
+[node name="Right4" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(824, 288)
+
+[node name="Left5" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(8, 352)
+
+[node name="Right5" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(824, 352)
+
+[node name="Left6" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(8, 416)
+
+[node name="Right6" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(824, 416)
+
+[node name="Left7" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(8, 480)
+
+[node name="Right7" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(824, 480)
+
+[node name="Left8" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(8, 544)
+
+[node name="Right8" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(824, 544)
+
+[node name="Left9" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(8, 608)
+
+[node name="Right9" parent="CastleWalls" instance=ExtResource("5_wall_top_side")]
+position = Vector2(824, 608)
+
+[node name="FrontLeft" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(32, 608)
+
+[node name="FrontRight" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(800, 608)
+
+[node name="FrontLeft2" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(96, 608)
+
+[node name="FrontRight2" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(736, 608)
+
+[node name="FrontLeft3" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(160, 608)
+
+[node name="FrontRight3" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(672, 608)
+
+[node name="FrontLeft4" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(224, 608)
+
+[node name="FrontRight4" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(608, 608)
+
+[node name="FrontLeft5" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(288, 608)
+
+[node name="FrontRight5" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(544, 608)
+
+[node name="FrontLeft6" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(352, 608)
+
+[node name="FrontRight6" parent="CastleWalls" instance=ExtResource("6_wall_top_front")]
+position = Vector2(480, 608)
+
+[node name="Post" parent="CastleWalls" instance=ExtResource("7_gate_post")]
+position = Vector2(14, 608)
+
+[node name="Post2" parent="CastleWalls" instance=ExtResource("7_gate_post")]
+position = Vector2(386, 608)
+
+[node name="Post3" parent="CastleWalls" instance=ExtResource("7_gate_post")]
+position = Vector2(446, 608)
+
+[node name="Post4" parent="CastleWalls" instance=ExtResource("7_gate_post")]
+position = Vector2(818, 608)
+
+[node name="PalaceGate" parent="." instance=ExtResource("8_castle_gate")]
+editor_description = "Das Tor zum Thronsaal. Die linke Wache davor öffnet es dem Diener mit der Suppe (L3c). Abschalten: Knoten löschen."
+position = Vector2(416, 87)
+channel = &"throne_gate"
+
+[node name="Stage" parent="." instance=ExtResource("9_stage")]
+position = Vector2(222, 138)
+
+[node name="JesterHutFront" parent="." instance=ExtResource("10_jester_house")]
+position = Vector2(104, 138)
+
+[node name="Guardhouse" parent="." instance=ExtResource("11_guardhouse")]
+position = Vector2(716, 336)
+
+[node name="Kitchen" parent="." instance=ExtResource("12_kitchen_house")]
+position = Vector2(716, 140)
+
+[node name="ServantsHouse" parent="." instance=ExtResource("13_house_stone")]
+editor_description = "Das Haus der Dienstleute. Abschalten: Knoten löschen."
+position = Vector2(92, 318)
+
+[node name="Stable" parent="." instance=ExtResource("14_stable")]
+position = Vector2(712, 520)
+
+[node name="Fountain" parent="." instance=ExtResource("15_fountain")]
+position = Vector2(416, 330)
+
+[node name="LaundryKids" parent="." instance=ExtResource("16_laundry_kids")]
+position = Vector2(158, 322)
+
+[node name="Laundry" parent="." instance=ExtResource("17_laundry_full")]
+position = Vector2(120, 372)
+
+[node name="Things" type="Node2D" parent="."]
+editor_description = "Kisten, Fässer, Laternen, Heu. Alles lässt sich verschieben. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Crate" parent="Things" instance=ExtResource("18_crate_beet")]
+position = Vector2(668, 140)
+
+[node name="Crate2" parent="Things" instance=ExtResource("19_crate_carrot")]
+position = Vector2(684, 150)
+
+[node name="Flour" parent="Things" instance=ExtResource("20_barrel_flour")]
+position = Vector2(756, 140)
+
+[node name="Cabbage" parent="Things" instance=ExtResource("21_barrel_cabbage")]
+position = Vector2(772, 146)
+
+[node name="Fish" parent="Things" instance=ExtResource("22_barrel_fish")]
+position = Vector2(770, 166)
+
+[node name="WeaponRack" parent="Things" instance=ExtResource("23_weapon_rack")]
+position = Vector2(640, 330)
+
+[node name="SwordRack" parent="Things" instance=ExtResource("24_sword_rack")]
+position = Vector2(790, 344)
+
+[node name="Woodpile" parent="Things" instance=ExtResource("25_woodpile")]
+position = Vector2(780, 226)
+
+[node name="Hay" parent="Things" instance=ExtResource("26_hay_bale")]
+position = Vector2(640, 530)
+
+[node name="Hay2" parent="Things" instance=ExtResource("26_hay_bale")]
+position = Vector2(640, 562)
+
+[node name="Hay3" parent="Things" instance=ExtResource("26_hay_bale")]
+position = Vector2(782, 540)
+
+[node name="Bread" parent="Things" instance=ExtResource("27_crate_bread")]
+position = Vector2(44, 328)
+
+[node name="Block" parent="Things" instance=ExtResource("28_chopping_block")]
+position = Vector2(760, 240)
+
+[node name="StreetLamp" parent="Things" instance=ExtResource("29_street_lamp")]
+position = Vector2(294, 206)
+
+[node name="StreetLamp2" parent="Things" instance=ExtResource("29_street_lamp")]
+position = Vector2(538, 206)
+
+[node name="StreetLamp3" parent="Things" instance=ExtResource("29_street_lamp")]
+position = Vector2(294, 420)
+
+[node name="StreetLamp4" parent="Things" instance=ExtResource("29_street_lamp")]
+position = Vector2(538, 420)
+
+[node name="StreetLamp5" parent="Things" instance=ExtResource("29_street_lamp")]
+position = Vector2(376, 112)
+
+[node name="StreetLamp6" parent="Things" instance=ExtResource("29_street_lamp")]
+position = Vector2(456, 112)
+
+[node name="StreetLamp7" parent="Things" instance=ExtResource("29_street_lamp")]
+position = Vector2(652, 160)
+
+[node name="StreetLamp8" parent="Things" instance=ExtResource("29_street_lamp")]
+position = Vector2(346, 574)
+
+[node name="StreetLamp9" parent="Things" instance=ExtResource("29_street_lamp")]
+position = Vector2(660, 352)
+
+[node name="HidingBarrels" type="Node2D" parent="."]
+editor_description = "Leere Fässer zum Verstecken: E davor. Mehr davon: eins anklicken und mit Strg+D verdoppeln. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Barrel" parent="HidingBarrels" instance=ExtResource("30_hiding_barrel")]
+position = Vector2(44, 214)
+
+[node name="Barrel2" parent="HidingBarrels" instance=ExtResource("30_hiding_barrel")]
+position = Vector2(256, 250)
+
+[node name="Barrel3" parent="HidingBarrels" instance=ExtResource("30_hiding_barrel")]
+position = Vector2(576, 300)
+
+[node name="Barrel4" parent="HidingBarrels" instance=ExtResource("30_hiding_barrel")]
+position = Vector2(596, 150)
+
+[node name="Barrel5" parent="HidingBarrels" instance=ExtResource("30_hiding_barrel")]
+position = Vector2(312, 452)
+
+[node name="Nature" type="Node2D" parent="."]
+editor_description = "Bäume, Büsche und Blumen aus world/nature/. Zwischen festen Dingen mindestens 26 Pixel Platz lassen. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Tree" parent="Nature" instance=ExtResource("31_tree_normal_1")]
+position = Vector2(52, 476)
+
+[node name="Tree2" parent="Nature" instance=ExtResource("31_tree_normal_1")]
+position = Vector2(110, 540)
+
+[node name="Tree3" parent="Nature" instance=ExtResource("31_tree_normal_1")]
+position = Vector2(774, 440)
+
+[node name="TreeSkinny" parent="Nature" instance=ExtResource("32_tree_skinny")]
+position = Vector2(44, 420)
+
+[node name="TreeSkinny2" parent="Nature" instance=ExtResource("32_tree_skinny")]
+position = Vector2(236, 560)
+
+[node name="TreeSmall" parent="Nature" instance=ExtResource("33_tree_small")]
+position = Vector2(188, 486)
+
+[node name="TreeSmall2" parent="Nature" instance=ExtResource("33_tree_small")]
+position = Vector2(592, 500)
+
+[node name="TreeSmall3" parent="Nature" instance=ExtResource("33_tree_small")]
+position = Vector2(600, 236)
+
+[node name="BushA" parent="Nature" instance=ExtResource("34_bush")]
+position = Vector2(150, 560)
+
+[node name="BushB" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(250, 470)
+
+[node name="BushA2" parent="Nature" instance=ExtResource("34_bush")]
+position = Vector2(560, 560)
+
+[node name="BushC" parent="Nature" instance=ExtResource("36_bush_3")]
+position = Vector2(72, 566)
+
+[node name="BushB2" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(520, 500)
+
+[node name="BushA3" parent="Nature" instance=ExtResource("34_bush")]
+position = Vector2(310, 560)
+
+[node name="BushC2" parent="Nature" instance=ExtResource("36_bush_3")]
+position = Vector2(612, 436)
+
+[node name="BushA4" parent="Nature" instance=ExtResource("34_bush")]
+position = Vector2(790, 290)
+
+[node name="BushB3" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(44, 266)
+
+[node name="Rock" parent="Nature" instance=ExtResource("37_stone_big")]
+position = Vector2(196, 424)
+
+[node name="BushB4" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(372, 146)
+
+[node name="BushB5" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(372, 172)
+
+[node name="BushB6" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(372, 198)
+
+[node name="BushB7" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(460, 146)
+
+[node name="BushB8" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(460, 172)
+
+[node name="BushB9" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(460, 198)
+
+[node name="BushA5" parent="Nature" instance=ExtResource("34_bush")]
+position = Vector2(300, 100)
+
+[node name="BushC3" parent="Nature" instance=ExtResource("36_bush_3")]
+position = Vector2(540, 104)
+
+[node name="BushA6" parent="Nature" instance=ExtResource("34_bush")]
+position = Vector2(588, 104)
+
+[node name="BushB10" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(640, 470)
+
+[node name="BushB11" parent="Nature" instance=ExtResource("35_bush_2")]
+position = Vector2(664, 470)
+
+[node name="FlowerPatch" parent="Nature" instance=ExtResource("38_flower_patch")]
+position = Vector2(212, 540)
+
+[node name="FlowerPatch2" parent="Nature" instance=ExtResource("38_flower_patch")]
+position = Vector2(344, 180)
+
+[node name="FlowerPatch3" parent="Nature" instance=ExtResource("38_flower_patch")]
+position = Vector2(500, 180)
+
+[node name="GrassPatch" parent="Nature" instance=ExtResource("39_gras_patch")]
+position = Vector2(90, 440)
+
+[node name="GrassPatch2" parent="Nature" instance=ExtResource("39_gras_patch")]
+position = Vector2(150, 500)
+
+[node name="GrassPatchWide" parent="Nature" instance=ExtResource("40_gras_patch_2")]
+position = Vector2(560, 470)
+
+[node name="GrassPatch3" parent="Nature" instance=ExtResource("39_gras_patch")]
+position = Vector2(600, 560)
+
+[node name="GrassPatch4" parent="Nature" instance=ExtResource("39_gras_patch")]
+position = Vector2(500, 560)
+
+[node name="Fern" parent="Nature" instance=ExtResource("41_fern")]
+position = Vector2(28, 520)
+
+[node name="Flower" parent="Nature" instance=ExtResource("42_flower_blue_single")]
+position = Vector2(130, 470)
+
+[node name="Flower2" parent="Nature" instance=ExtResource("42_flower_blue_single")]
+position = Vector2(280, 520)
+
+[node name="FlowerPatch4" parent="Nature" instance=ExtResource("38_flower_patch")]
+position = Vector2(600, 360)
+
+[node name="GrassPatch5" parent="Nature" instance=ExtResource("39_gras_patch")]
+position = Vector2(210, 250)
+
+[node name="GrassPatchWide2" parent="Nature" instance=ExtResource("40_gras_patch_2")]
+position = Vector2(90, 220)
+
+[node name="Flower3" parent="Nature" instance=ExtResource("42_flower_blue_single")]
+position = Vector2(200, 220)
+
+[node name="GrassPatch6" parent="Nature" instance=ExtResource("39_gras_patch")]
+position = Vector2(560, 120)
+
+[node name="FlowerPatch5" parent="Nature" instance=ExtResource("38_flower_patch")]
+position = Vector2(610, 110)
+
+[node name="GrassPatch7" parent="Nature" instance=ExtResource("39_gras_patch")]
+position = Vector2(790, 200)
+
+[node name="Fern2" parent="Nature" instance=ExtResource("41_fern")]
+position = Vector2(800, 470)
+
+[node name="GrassPatch8" parent="Nature" instance=ExtResource("39_gras_patch")]
+position = Vector2(220, 400)
+
+[node name="Stone" parent="Nature" instance=ExtResource("43_stone_1")]
+position = Vector2(300, 484)
+
+[node name="GrassPatchWide3" parent="Nature" instance=ExtResource("40_gras_patch_2")]
+position = Vector2(480, 470)
+
+[node name="GrassPatch9" parent="Nature" instance=ExtResource("39_gras_patch")]
+position = Vector2(350, 480)
+
+[node name="People" type="Node2D" parent="."]
+editor_description = "Alle im Hof, mit denen man sprechen kann. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="MaidCastle" parent="People" instance=ExtResource("44_maid_castle")]
+position = Vector2(348, 524)
+
+[node name="PalaceGuardLeft" parent="People" instance=ExtResource("45_palace_guard_left")]
+position = Vector2(364, 98)
+
+[node name="PalaceGuardRight" parent="People" instance=ExtResource("46_palace_guard_right")]
+position = Vector2(468, 98)
+
+[node name="Doorkeeper" parent="People" instance=ExtResource("47_doorkeeper")]
+position = Vector2(716, 344)
+
+[node name="JesterShow" parent="People" instance=ExtResource("48_jester_show")]
+position = Vector2(222, 116)
+
+[node name="KitchenServant" parent="People" instance=ExtResource("49_kitchen_servant")]
+position = Vector2(716, 147)
+
+[node name="Kids" type="Node2D" parent="."]
+editor_description = "Die spielenden Kinder am Brunnen. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Playground" parent="Kids" instance=ExtResource("50_territory")]
+editor_description = "Das Spielfeld beim Fangen. Punkte ziehen, um es zu ändern."
+polygon = PackedVector2Array(292, 212, 540, 212, 540, 412, 292, 412)
+
+[node name="HatKid" parent="Kids" node_paths=PackedStringArray("area") instance=ExtResource("51_hat_kid")]
+position = Vector2(352, 250)
+area = NodePath("../Playground")
+
+[node name="KidA" parent="Kids" node_paths=PackedStringArray("area") instance=ExtResource("54_wanderer")]
+position = Vector2(480, 260)
+skin = ExtResource("52_child_egg_boy")
+area = NodePath("../Playground")
+walk_settings = ExtResource("53_wander_child")
+
+[node name="KidB" parent="Kids" node_paths=PackedStringArray("area") instance=ExtResource("54_wanderer")]
+position = Vector2(470, 390)
+skin = ExtResource("55_child_girl")
+area = NodePath("../Playground")
+walk_settings = ExtResource("53_wander_child")
+
+[node name="Watch" type="Node2D" parent="."]
+editor_description = "Die Wachen auf ihrer Runde. Sie sind weg, sobald der Narr auftritt (Kind MissionGate): Dann stehen sie vor der Bühne. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Beat" parent="Watch" instance=ExtResource("50_territory")]
+editor_description = "Nur hier bemerken und verfolgen die Wachen jemanden. Unten am Tor ist man sicher. Punkte ziehen, um es zu ändern."
+polygon = PackedVector2Array(16, 84, 816, 84, 816, 470, 16, 470)
+
+[node name="RoutePlaza" type="Node2D" parent="Watch"]
+editor_description = "Runde um den Platz. Wegpunkte verschieben, um sie zu ändern."
+
+[node name="Point1" type="Marker2D" parent="Watch/RoutePlaza"]
+position = Vector2(276, 196)
+
+[node name="Point2" type="Marker2D" parent="Watch/RoutePlaza"]
+position = Vector2(560, 196)
+
+[node name="Point3" type="Marker2D" parent="Watch/RoutePlaza"]
+position = Vector2(560, 432)
+
+[node name="Point4" type="Marker2D" parent="Watch/RoutePlaza"]
+position = Vector2(276, 432)
+
+[node name="RouteStage" type="Node2D" parent="Watch"]
+editor_description = "Vor der Bühne auf und ab. Wegpunkte verschieben, um sie zu ändern."
+
+[node name="Point1" type="Marker2D" parent="Watch/RouteStage"]
+position = Vector2(62, 240)
+
+[node name="Point2" type="Marker2D" parent="Watch/RouteStage"]
+position = Vector2(190, 194)
+
+[node name="Point3" type="Marker2D" parent="Watch/RouteStage"]
+position = Vector2(300, 186)
+
+[node name="Point4" type="Marker2D" parent="Watch/RouteStage"]
+position = Vector2(330, 140)
+
+[node name="RouteGuardhouse" type="Node2D" parent="Watch"]
+editor_description = "Zwischen Wachhaus und Küche hin und her. Wegpunkte verschieben, um sie zu ändern."
+
+[node name="Point1" type="Marker2D" parent="Watch/RouteGuardhouse"]
+position = Vector2(620, 372)
+
+[node name="Point2" type="Marker2D" parent="Watch/RouteGuardhouse"]
+position = Vector2(656, 250)
+
+[node name="Point3" type="Marker2D" parent="Watch/RouteGuardhouse"]
+position = Vector2(656, 190)
+
+[node name="Point4" type="Marker2D" parent="Watch/RouteGuardhouse"]
+position = Vector2(740, 186)
+
+[node name="GuardPlaza" parent="Watch" node_paths=PackedStringArray("route", "release_spot", "territory") instance=ExtResource("56_watch_guard")]
+position = Vector2(420, 196)
+route = NodePath("../RoutePlaza")
+loop_route = true
+release_spot = NodePath("../ReleaseSpot")
+territory = NodePath("../Beat")
+
+[node name="GuardStage" parent="Watch" node_paths=PackedStringArray("route", "release_spot", "territory") instance=ExtResource("56_watch_guard")]
+position = Vector2(240, 190)
+route = NodePath("../RouteStage")
+loop_route = false
+release_spot = NodePath("../ReleaseSpot")
+territory = NodePath("../Beat")
+
+[node name="GuardHouse" parent="Watch" node_paths=PackedStringArray("route", "release_spot", "territory") instance=ExtResource("56_watch_guard")]
+position = Vector2(650, 300)
+route = NodePath("../RouteGuardhouse")
+loop_route = false
+release_spot = NodePath("../ReleaseSpot")
+territory = NodePath("../Beat")
+
+[node name="ReleaseSpot" type="Marker2D" parent="Watch"]
+editor_description = "Hier setzen die Wachen ab, wen sie erwischen: unten am Tor."
+position = Vector2(416, 556)
+
+[node name="MissionGate" parent="Watch" instance=ExtResource("57_mission_gate")]
+show_when_met = false
+
+[node name="Condition" parent="Watch/MissionGate"]
+mission_id = &"jester_hat"
+
+[node name="Audience" type="Node2D" parent="."]
+editor_description = "Zuschauer vor der Bühne, sobald der Narr auftritt (Kind MissionGate). Nur fürs Auge. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="GuardA" parent="Audience" instance=ExtResource("59_puppet")]
+position = Vector2(186, 160)
+skin = ExtResource("58_castle_guard")
+start_facing = Vector2(0, -1)
+hop_every = 2.6
+
+[node name="GuardB" parent="Audience" instance=ExtResource("59_puppet")]
+position = Vector2(210, 166)
+skin = ExtResource("58_castle_guard")
+start_facing = Vector2(0, -1)
+hop_every = 3.4
+
+[node name="GuardC" parent="Audience" instance=ExtResource("59_puppet")]
+position = Vector2(238, 162)
+skin = ExtResource("58_castle_guard")
+start_facing = Vector2(0, -1)
+hop_every = 2.2
+
+[node name="GuardD" parent="Audience" instance=ExtResource("59_puppet")]
+position = Vector2(262, 168)
+skin = ExtResource("58_castle_guard")
+start_facing = Vector2(0, -1)
+hop_every = 3.0
+
+[node name="Villager" parent="Audience" instance=ExtResource("59_puppet")]
+position = Vector2(196, 184)
+skin = ExtResource("60_villager_bald")
+start_facing = Vector2(0, -1)
+hop_every = 2.8
+
+[node name="Woman" parent="Audience" instance=ExtResource("59_puppet")]
+position = Vector2(226, 186)
+skin = ExtResource("61_villager_dark")
+start_facing = Vector2(0, -1)
+hop_every = 2.0
+
+[node name="Child" parent="Audience" instance=ExtResource("59_puppet")]
+position = Vector2(250, 186)
+skin = ExtResource("52_child_egg_boy")
+start_facing = Vector2(0, -1)
+hop_every = 1.1
+
+[node name="MissionGate" parent="Audience" instance=ExtResource("57_mission_gate")]
+show_when_met = true
+
+[node name="Condition" parent="Audience/MissionGate"]
+mission_id = &"jester_hat"
+
+[node name="ServantAudience" type="Node2D" parent="."]
+editor_description = "Die Diener vor der Bühne, sobald der Burgplan gefunden ist (Kind MissionGate, L3c) - darum hat der Koch keine Hilfe. Nur fürs Auge. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="ServantA" parent="ServantAudience" instance=ExtResource("59_puppet")]
+position = Vector2(174, 176)
+skin = ExtResource("62_servant")
+start_facing = Vector2(0, -1)
+hop_every = 2.3
+
+[node name="ServantB" parent="ServantAudience" instance=ExtResource("59_puppet")]
+position = Vector2(274, 186)
+skin = ExtResource("62_servant")
+start_facing = Vector2(0, -1)
+hop_every = 2.9
+
+[node name="ServantC" parent="ServantAudience" instance=ExtResource("59_puppet")]
+position = Vector2(212, 204)
+skin = ExtResource("62_servant")
+start_facing = Vector2(0, -1)
+hop_every = 1.9
+
+[node name="MissionGate" parent="ServantAudience" instance=ExtResource("57_mission_gate")]
+show_when_met = true
+
+[node name="Condition" parent="ServantAudience/MissionGate"]
+mission_id = &"castle_plan"
+
+[node name="ParkedCart" type="Sprite2D" parent="."]
+editor_description = "Der Wagen der Dorfmagd, abgestellt. Nur ein Bild. Abschalten: Knoten löschen."
+position = Vector2(318, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("63_cart_loaded")
+centered = false
+offset = Vector2(-27, -56)
+
+[node name="SignPost" parent="." instance=ExtResource("65_sign_post")]
+position = Vector2(462, 520)
+dialog = ExtResource("64_sign_middle_ages")
+
+[node name="KitchenSign" parent="." instance=ExtResource("65_sign_post")]
+position = Vector2(740, 158)
+dialog = ExtResource("66_sign_kitchen")
+
+[node name="UnlockSneak" parent="." instance=ExtResource("67_unlock_pickup")]
+position = Vector2(416, 500)
+unlock_id = &"sneak"
+
+[node name="TimeAnchor" parent="." instance=ExtResource("68_time_anchor")]
+editor_description = "Zeitanker am Tor: Von hier geht es nach einem Tod in der Burg weiter - auch ohne E, sobald man angekommen ist (activate_on_event). Abschalten: Knoten löschen."
+position = Vector2(496, 548)
+activate_on_event = &"castle_arrived"
+
+[node name="Arrival" parent="." instance=ExtResource("69_mission_area")]
+editor_description = "Meldet castle_arrived: Die Figur ist in der Burg. Abschalten: Knoten löschen."
+position = Vector2(416, 530)
+event = &"castle_arrived"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrival"]
+shape = SubResource("RectangleShape2D_arrival")
+
+[node name="Extras" type="Node2D" parent="."]
+editor_description = "Tiere im Hof - Statisten. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Donkey" parent="Extras" instance=ExtResource("54_wanderer")]
+position = Vector2(690, 546)
+skin = ExtResource("70_donkey")
+roam_radius = 24.0
+
+[node name="ChickenA" parent="Extras" instance=ExtResource("54_wanderer")]
+position = Vector2(150, 430)
+skin = ExtResource("71_chicken_white")
+roam_radius = 30.0
+
+[node name="ChickenB" parent="Extras" instance=ExtResource("54_wanderer")]
+position = Vector2(596, 540)
+skin = ExtResource("72_chicken_brown")
+roam_radius = 24.0
+
+[node name="Cat" parent="Extras" instance=ExtResource("54_wanderer")]
+position = Vector2(760, 196)
+skin = ExtResource("73_cat_orange")
+roam_radius = 22.0
+
+[editable path="Watch/MissionGate"]
+[editable path="Audience/MissionGate"]
+[editable path="ServantAudience/MissionGate"]

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PressSettings" format=3]
+
+[ext_resource type="Script" path="res://world/press/press_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+up_time = 1.2
+warn_time = 0.5
+fall_time = 0.12
+down_time = 0.35
+lift_time = 0.45
+damage = 20.0
+enemy_damage = 60.0
+push_margin = 8.0
+push_time = 0.16
+noise_tiles = 0.0
+height = 28.0

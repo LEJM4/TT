@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/fritzi.tres" id="4_fritzi"]
+
+[sub_resource type="Resource" id="Resource_mice"]
+script = ExtResource("2_line")
+id = &"mice"
+text = "Mäuse! Echte Mäuse! Mit Kopftuch! Darf ich eine streicheln? Nein? Aber angucken darf ich?"
+
+[sub_resource type="Resource" id="Resource_tram"]
+script = ExtResource("2_line")
+id = &"tram"
+text = "Zu Frau Funke? Schlau! Ihre Strassenbahn fährt nirgends mehr hin. Unten links, immer dem Knistern nach."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_fritzi")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_mice"), SubResource("Resource_tram")])

@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="1_room"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_placeholder_view"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="3_sign_post"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_harbor_practice.tres" id="4_sign_harbor_practice"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="5_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://world/ammo_basket/ammo_basket.tscn" id="6_ammo_basket"]
+[ext_resource type="PackedScene" path="res://world/throw_target/throw_target.tscn" id="7_throw_target"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="8_territory"]
+[ext_resource type="PackedScene" path="res://world/boulder/boulder_thrower.tscn" id="9_boulder_thrower"]
+[ext_resource type="PackedScene" path="res://world/sheep_pen/sheep_pen.tscn" id="10_sheep_pen"]
+[ext_resource type="PackedScene" path="res://entities/creatures/sheep/sheep.tscn" id="11_sheep"]
+[ext_resource type="PackedScene" path="res://entities/enemies/crab/crab.tscn" id="12_crab"]
+[ext_resource type="PackedScene" path="res://world/hoard/gull_nest.tscn" id="13_gull_nest"]
+[ext_resource type="PackedScene" path="res://entities/creatures/gull/gull.tscn" id="14_gull"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b"]
+size = Vector2(304, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 400)
+
+[node name="HarborPractice" instance=ExtResource("1_room")]
+editor_description = "Hafenhof der Testkammer (L2a): Korb und drei Zielscheiben, ein Teich, in den Geworfenes fällt und Brocken einschlagen, drei Schafe mit Pferch, eine Krabbe in ihrem Revier und die Möwe mit Nest. Das Gatter ist hier gleich offen (Bedingung am Pferch leer). Eingang oben in der Halle. Abschalten: Raum und HarborEntrance in der Halle löschen."
+y_sort_enabled = true
+room_id = "harbor_practice"
+title = "Hafenhof"
+size = Vector2i(640, 400)
+draw_floor = true
+floor_color = Color(1, 0.796, 0.553, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 8)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(152, 392)
+shape = SubResource("RectangleShape2D_b")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(488, 392)
+shape = SubResource("RectangleShape2D_b")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 200)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(632, 200)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlaceholderView" parent="Walls" instance=ExtResource("2_placeholder_view")]
+color = Color(0.62, 0.45, 0.3, 1)
+
+[node name="PracticeSign" parent="." instance=ExtResource("3_sign_post")]
+position = Vector2(276, 352)
+dialog = ExtResource("4_sign_harbor_practice")
+
+[node name="UnlockRanged" parent="." instance=ExtResource("5_unlock_pickup")]
+position = Vector2(320, 330)
+unlock_id = &"ranged"
+
+[node name="Basket" parent="." instance=ExtResource("6_ammo_basket")]
+position = Vector2(76, 316)
+
+[node name="TargetNear" parent="." instance=ExtResource("7_throw_target")]
+position = Vector2(56, 232)
+
+[node name="TargetFar" parent="." instance=ExtResource("7_throw_target")]
+position = Vector2(120, 100)
+
+[node name="TargetMoving" parent="." instance=ExtResource("7_throw_target")]
+position = Vector2(152, 176)
+travel = Vector2(64, 0)
+
+[node name="Pond" type="StaticBody2D" parent="."]
+collision_layer = 128
+collision_mask = 0
+
+[node name="Shape" type="CollisionPolygon2D" parent="Pond"]
+polygon = PackedVector2Array(270, 60, 300, 42, 350, 40, 378, 58, 380, 96, 352, 122, 300, 124, 268, 100)
+
+[node name="Water" type="Polygon2D" parent="Pond"]
+color = Color(0.45, 0.87, 0.94, 1)
+z_index = -5
+polygon = PackedVector2Array(270, 60, 300, 42, 350, 40, 378, 58, 380, 96, 352, 122, 300, 124, 268, 100)
+
+[node name="PondZone" parent="." instance=ExtResource("8_territory")]
+polygon = PackedVector2Array(284, 62, 364, 62, 364, 104, 284, 104)
+
+[node name="Thrower" parent="." node_paths=PackedStringArray("zone") instance=ExtResource("9_boulder_thrower")]
+position = Vector2(600, 330)
+zone = NodePath("../PondZone")
+pause_min = 10.0
+pause_max = 14.0
+
+[node name="Meadow" parent="." instance=ExtResource("8_territory")]
+polygon = PackedVector2Array(386, 180, 622, 180, 622, 378, 386, 378)
+
+[node name="SheepPen" parent="." instance=ExtResource("10_sheep_pen")]
+position = Vector2(264, 190)
+sheep_count = 3
+
+[node name="Sheep1" parent="." node_paths=PackedStringArray("meadow", "pen") instance=ExtResource("11_sheep")]
+position = Vector2(470, 250)
+meadow = NodePath("../Meadow")
+pen = NodePath("../SheepPen")
+
+[node name="Sheep2" parent="." node_paths=PackedStringArray("meadow", "pen") instance=ExtResource("11_sheep")]
+position = Vector2(540, 330)
+meadow = NodePath("../Meadow")
+pen = NodePath("../SheepPen")
+
+[node name="Sheep3" parent="." node_paths=PackedStringArray("meadow", "pen") instance=ExtResource("11_sheep")]
+position = Vector2(590, 220)
+meadow = NodePath("../Meadow")
+pen = NodePath("../SheepPen")
+
+[node name="CrabTerritory" parent="." instance=ExtResource("8_territory")]
+polygon = PackedVector2Array(404, 28, 570, 28, 570, 140, 404, 140)
+debug_draw = true
+
+[node name="Crab" parent="." node_paths=PackedStringArray("territory") instance=ExtResource("12_crab")]
+position = Vector2(480, 80)
+patrol_tiles = Vector2(3, 0)
+territory = NodePath("../CrabTerritory")
+
+[node name="GullTerritory" parent="." instance=ExtResource("8_territory")]
+polygon = PackedVector2Array(24, 24, 616, 24, 616, 376, 24, 376)
+
+[node name="GullNest" parent="." instance=ExtResource("13_gull_nest")]
+position = Vector2(600, 44)
+
+[node name="Gull" parent="." node_paths=PackedStringArray("territory", "nest") instance=ExtResource("14_gull")]
+position = Vector2(600, 44)
+territory = NodePath("../GullTerritory")
+nest = NodePath("../GullNest")

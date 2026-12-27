@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/view/sharp_view.gd" id="1_sharp_view"]
+
+[node name="SharpView" type="Node"]
+editor_description = "Zeichnet das Spiel in der vollen Auflösung des Fensters (A4b), damit die Bilder der Natur und die feinen Figuren scharf sind. Kamera, Maus und Anzeigen rechnen weiter mit 480 × 270. Abschalten: Knoten löschen."
+script = ExtResource("1_sharp_view")

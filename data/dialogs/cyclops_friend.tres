@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/cyclops_glass.tres" id="4_cyclops_glass"]
+
+[sub_resource type="Resource" id="Resource_count_choice_1"]
+script = ExtResource("3_choice")
+text = "Wirf mich in die Stadt!"
+next = &"throw"
+
+[sub_resource type="Resource" id="Resource_count_choice_2"]
+script = ExtResource("3_choice")
+text = "Bis bald!"
+next = &"bye"
+
+[sub_resource type="Resource" id="Resource_count"]
+script = ExtResource("2_line")
+id = &"count"
+text = "Schau, ich zähle Schafe! Eins, zwei, drei, ein goldenes. Früher waren das alles Wolken."
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_count_choice_1"), SubResource("Resource_count_choice_2")])
+
+[sub_resource type="Resource" id="Resource_throw"]
+script = ExtResource("2_line")
+id = &"throw"
+text = "Arme anlegen, Mund zu! Und grüss die Erfinderin von mir!"
+next = &"end"
+action = &"throw_home"
+
+[sub_resource type="Resource" id="Resource_bye"]
+script = ExtResource("2_line")
+id = &"bye"
+text = "Bis bald, kleiner Zweiäugiger! Ich sehe dich. Ist das schön: Ich sehe dich!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_cyclops_glass")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_count"), SubResource("Resource_throw"), SubResource("Resource_bye")])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/gardener.tres" id="4_gardener"]
+
+[sub_resource type="Resource" id="Resource_tree"]
+script = ExtResource("2_line")
+id = &"tree"
+text = "Schön, nicht? Fünfhundert Jahre alt! In der habe ich schon als Kind geschaukelt. Mein Grossvater auch."
+
+[sub_resource type="Resource" id="Resource_odd"]
+script = ExtResource("2_line")
+id = &"odd"
+text = "Komisch. Mir ist, als wäre hier gestern noch ein leeres Beet gewesen. Ich werde wohl alt."
+
+[sub_resource type="Resource" id="Resource_legend"]
+script = ExtResource("2_line")
+id = &"legend"
+text = "Ein Fremder brachte meinem Urahn die Eichel, heisst es. Ganz in Grün, mit einem Bären ... Moment mal!"
+
+[sub_resource type="Resource" id="Resource_bow"]
+script = ExtResource("2_line")
+id = &"bow"
+text = "Dieser Ast kam heute früh von selbst herunter. Ich habe einen Bogen daraus geschnitzt. Er gehört dir."
+marks_done = true
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_gardener")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_tree"), SubResource("Resource_odd"), SubResource("Resource_legend"), SubResource("Resource_bow")])

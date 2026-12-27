@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" path="res://components/character_view/character_skin.gd" id="1_skin"]
 [ext_resource type="Script" path="res://components/character_view/skin_animation.gd" id="2_animation"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Actor/Character/Shadow.png" id="3_shadow"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Actor/Character/Caveman2/SeparateAnim/Idle.png" id="4_idle"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Actor/Character/Caveman2/SeparateAnim/Walk.png" id="5_walk"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Actor/Character/Caveman2/SeparateAnim/Attack.png" id="6_attack"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Actor/Character/Caveman2/SeparateAnim/Dead.png" id="7_dead"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Character/Shadow.png" id="3_shadow"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Character/Caveman2/SeparateAnim/Idle.png" id="4_idle"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Character/Caveman2/SeparateAnim/Walk.png" id="5_walk"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Character/Caveman2/SeparateAnim/Attack.png" id="6_attack"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Character/Caveman2/SeparateAnim/Dead.png" id="7_dead"]
 
 [sub_resource type="Resource" id="Resource_idle"]
 script = ExtResource("2_animation")
@@ -50,11 +50,12 @@ loop = false
 
 [resource]
 script = ExtResource("1_skin")
-frame_size = Vector2i(16, 16)
-offset = Vector2i(0, -2)
+pixel_density = 2
+frame_size = Vector2i(32, 32)
+offset = Vector2i(0, -4)
 walk_reference_speed = 60.0
 shadow = ExtResource("3_shadow")
-shadow_center = Vector2i(0, 5)
+shadow_center = Vector2i(0, 11)
 idle = SubResource("Resource_idle")
 walk = SubResource("Resource_walk")
 attack = SubResource("Resource_attack")

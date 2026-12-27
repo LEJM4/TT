@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/castle_guard/castle_guard.tscn" id="1"]
+[ext_resource type="Script" path="res://entities/enemies/captain/captain.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/captain.tres" id="3"]
+[ext_resource type="Resource" path="res://data/enemies/captain_perception.tres" id="4"]
+[ext_resource type="Resource" path="res://data/skins/captain_fight.tres" id="5"]
+[ext_resource type="Resource" path="res://data/enemies/captain_health.tres" id="6"]
+[ext_resource type="Resource" path="res://data/loot/captain.tres" id="7"]
+[ext_resource type="Resource" path="res://data/enemies/captain_attack.tres" id="8"]
+[ext_resource type="Resource" path="res://data/enemies/captain_sword.tres" id="9"]
+[ext_resource type="Script" path="res://entities/enemies/attacks/enemy_charge_attack.gd" id="10"]
+[ext_resource type="Resource" path="res://data/enemies/captain_charge_attack.tres" id="11"]
+[ext_resource type="Resource" path="res://data/enemies/captain_charge.tres" id="12"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://components/rammer/rammer.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="15"]
+[ext_resource type="Resource" path="res://data/effects/charge_windup.tres" id="16"]
+[ext_resource type="Resource" path="res://data/effects/charge_crash.tres" id="17"]
+[ext_resource type="Resource" path="res://data/effects/emote_caught.tres" id="18"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_charge"]
+size = Vector2(18, 14)
+
+[node name="Captain" instance=ExtResource("1")]
+editor_description = "Der Hauptmann (L3c): 150 Leben, Schwert und Ansturm. Bestellt von der Rettung in der Schatzkammer, lässt sich aber auch ins Level ziehen. Prallt er gegen etwas Zerbrechliches, geht es kaputt (Kind Rammer). Werte in data/enemies/captain*.tres. Abschalten: Knoten löschen."
+script = ExtResource("2")
+stats = ExtResource("3")
+
+[node name="Perception" parent="."]
+stats = ExtResource("4")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("5")
+
+[node name="Health" parent="."]
+stats = ExtResource("6")
+
+[node name="LootDropper" parent="."]
+table = ExtResource("7")
+
+[node name="Melee" parent="Attacks"]
+stats = ExtResource("8")
+
+[node name="Charge" type="Node" parent="Attacks" index="0"]
+script = ExtResource("10")
+charge = ExtResource("12")
+stats = ExtResource("11")
+weapon_name = "ChargeHitbox"
+
+[node name="MeleeAttack" parent="."]
+stats = ExtResource("9")
+
+[node name="ChargeHitbox" parent="." instance=ExtResource("13")]
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChargeHitbox"]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_charge")
+
+[node name="MissionCue" parent="."]
+event = &"captain_defeated"
+
+[node name="Rammer" parent="." instance=ExtResource("14")]
+
+[node name="WindupDust" parent="." instance=ExtResource("15")]
+effect = ExtResource("16")
+source_name = "Attacks/Charge"
+signal_name = "windup_started"
+follow = false
+distance = -6.0
+
+[node name="WindupEmote" parent="." instance=ExtResource("15")]
+effect = ExtResource("18")
+source_name = "Attacks/Charge"
+signal_name = "windup_started"
+
+[node name="CrashDust" parent="." instance=ExtResource("15")]
+effect = ExtResource("17")
+source_name = "Attacks/Charge"
+signal_name = "crashed"
+follow = false
+distance = 8.0

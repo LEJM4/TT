@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/companions/companion.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/companions/wolf.tres" id="2_stats"]
+[ext_resource type="PackedScene" path="res://components/character_view/character_view.tscn" id="3_character_view"]
+[ext_resource type="Resource" path="res://data/skins/wolf.tres" id="4_skin"]
+[ext_resource type="PackedScene" path="res://components/danger_sense/danger_sense.tscn" id="5_danger_sense"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/wolf.tres" id="6_speaker"]
+[ext_resource type="Resource" path="res://data/companions/wolf_sense.tres" id="7_sense"]
+
+[node name="Wolf" instance=ExtResource("1_base")]
+stats = ExtResource("2_stats")
+title = "Wolf"
+
+[node name="PlaceholderView" parent="."]
+color = Color(0.32, 0.34, 0.4, 1)
+
+[node name="CharacterView" parent="." instance=ExtResource("3_character_view")]
+skin = ExtResource("4_skin")
+
+[node name="DangerSense" parent="." instance=ExtResource("5_danger_sense")]
+speaker = ExtResource("6_speaker")
+settings = ExtResource("7_sense")

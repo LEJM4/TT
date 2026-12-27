@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/fishmonger.tres" id="4_fishmonger"]
+
+[sub_resource type="Resource" id="Resource_price"]
+script = ExtResource("2_line")
+id = &"price"
+text = "Frischer Fisch! Fünf Münzen das Stück. Die hast du nicht? Dann bleibt der Fisch im Fass."
+
+[sub_resource type="Resource" id="Resource_tip"]
+script = ExtResource("2_line")
+id = &"tip"
+text = "Frag den Schmied nebenan. In seinen alten Fässern klimpert es manchmal."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_fishmonger")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_price"), SubResource("Resource_tip")])

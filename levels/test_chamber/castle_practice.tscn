@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="1_placeholder_view"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_castle_practice.tres" id="2_sign_castle_practice"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="3_sign_post"]
+[ext_resource type="PackedScene" path="res://world/castle/laundry_kids.tscn" id="4_laundry_kids"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="5_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://world/castle/fountain.tscn" id="6_fountain"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="7_territory"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/hat_kid.tscn" id="8_hat_kid"]
+[ext_resource type="PackedScene" path="res://entities/enemies/watch_guard/watch_guard.tscn" id="9_watch_guard"]
+[ext_resource type="PackedScene" path="res://world/hide_spot/hiding_barrel.tscn" id="10_hiding_barrel"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="11_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lt"]
+size = Vector2(16, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lb"]
+size = Vector2(16, 144)
+
+[node name="CastlePractice" instance=ExtResource("11_room")]
+editor_description = "Übungshof der Testkammer (L3b): Verkleiden, Fangen, eine Wache auf ihrer Runde und Fässer zum Verstecken - jede neue Mechanik der Burg für sich. Eingang rechts im Dorfhof, rechts geht es in die Wachstube. Abschalten: Raum, Wachstube und CastleEntrance im Dorfhof löschen."
+y_sort_enabled = true
+room_id = "castle_practice"
+title = "Übungshof"
+size = Vector2i(480, 288)
+draw_floor = true
+floor_color = Color(0.62, 0.52, 0.38, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(240, 8)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(240, 280)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="LeftTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 56)
+shape = SubResource("RectangleShape2D_lt")
+
+[node name="LeftBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 216)
+shape = SubResource("RectangleShape2D_lb")
+
+[node name="RightTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(472, 56)
+shape = SubResource("RectangleShape2D_lt")
+
+[node name="RightBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(472, 216)
+shape = SubResource("RectangleShape2D_lb")
+
+[node name="PlaceholderView" parent="Walls" instance=ExtResource("1_placeholder_view")]
+color = Color(0.46, 0.42, 0.36, 1)
+
+[node name="PracticeSign" parent="." instance=ExtResource("3_sign_post")]
+position = Vector2(60, 100)
+dialog = ExtResource("2_sign_castle_practice")
+
+[node name="LaundryKids" parent="." instance=ExtResource("4_laundry_kids")]
+position = Vector2(100, 58)
+
+[node name="UnlockSneak" parent="." instance=ExtResource("5_unlock_pickup")]
+position = Vector2(44, 150)
+unlock_id = &"sneak"
+
+[node name="Fountain" parent="." instance=ExtResource("6_fountain")]
+position = Vector2(310, 126)
+
+[node name="Playground" parent="." instance=ExtResource("7_territory")]
+editor_description = "Das Spielfeld beim Fangen."
+polygon = PackedVector2Array(176, 28, 448, 28, 448, 172, 176, 172)
+
+[node name="HatKid" parent="." node_paths=PackedStringArray("area") instance=ExtResource("8_hat_kid")]
+position = Vector2(220, 70)
+area = NodePath("../Playground")
+
+[node name="Route" type="Node2D" parent="."]
+editor_description = "Runde der Wache. Wegpunkte verschieben, um sie zu ändern."
+
+[node name="Point1" type="Marker2D" parent="Route"]
+position = Vector2(60, 246)
+
+[node name="Point2" type="Marker2D" parent="Route"]
+position = Vector2(420, 246)
+
+[node name="Point3" type="Marker2D" parent="Route"]
+position = Vector2(420, 204)
+
+[node name="Point4" type="Marker2D" parent="Route"]
+position = Vector2(60, 204)
+
+[node name="ReleaseSpot" type="Marker2D" parent="."]
+position = Vector2(44, 128)
+
+[node name="Beat" parent="." instance=ExtResource("7_territory")]
+editor_description = "Nur hier bemerkt die Wache jemanden."
+polygon = PackedVector2Array(16, 180, 464, 180, 464, 272, 16, 272)
+
+[node name="PracticeGuard" parent="." node_paths=PackedStringArray("route", "release_spot", "territory") instance=ExtResource("9_watch_guard")]
+position = Vector2(240, 246)
+route = NodePath("../Route")
+release_spot = NodePath("../ReleaseSpot")
+territory = NodePath("../Beat")
+
+[node name="PracticeBarrel" parent="." instance=ExtResource("10_hiding_barrel")]
+position = Vector2(240, 196)
+
+[node name="PracticeBarrel2" parent="." instance=ExtResource("10_hiding_barrel")]
+position = Vector2(150, 264)

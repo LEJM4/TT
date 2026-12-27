@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/cook.tres" id="4_cook"]
+
+[sub_resource type="Resource" id="Resource_help"]
+script = ExtResource("2_line")
+id = &"help"
+text = "Endlich hilft mir jemand! Alle Diener stehen vor der Bühne und lachen, und der König hat Hunger!"
+
+[sub_resource type="Resource" id="Resource_sniff_choice_1"]
+script = ExtResource("3_choice")
+text = "Hier, bitte."
+next = &"cook"
+
+[sub_resource type="Resource" id="Resource_sniff_choice_2"]
+script = ExtResource("3_choice")
+text = "Noch nicht."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_sniff"]
+script = ExtResource("2_line")
+id = &"sniff"
+text = "Moment mal ... Das riecht ja nach meinem Gewürz! Schnell, bevor der Drache es sieht. Gibst du es mir?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_sniff_choice_1"), SubResource("Resource_sniff_choice_2")])
+
+[sub_resource type="Resource" id="Resource_cook"]
+script = ExtResource("2_line")
+id = &"cook"
+text = "Eine Prise hier, eine Prise da, und fertig ist die Königssuppe! Vorsicht, heiss!"
+hand_in_mission = &"royal_dish"
+
+[sub_resource type="Resource" id="Resource_clothes"]
+script = ExtResource("2_line")
+id = &"clothes"
+text = "Zum König dürfen nur Diener. Nimm den Frack hier, zieh ihn mit V an, und bring ihm die Suppe!"
+next = &"end"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Dann beeil dich! Wenn der König Hunger hat, wackeln hier die Töpfe an der Wand."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_cook")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_help"), SubResource("Resource_sniff"), SubResource("Resource_cook"), SubResource("Resource_clothes"), SubResource("Resource_later")])

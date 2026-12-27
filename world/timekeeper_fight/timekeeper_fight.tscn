@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/timekeeper_fight/timekeeper_fight.gd" id="1_fight"]
+[ext_resource type="Resource" path="res://data/world/timekeeper_fight.tres" id="2_settings"]
+[ext_resource type="Resource" path="res://data/effects/gong_ring.tres" id="3_gong"]
+[ext_resource type="Resource" path="res://data/effects/shout_squeak.tres" id="4_squeak"]
+[ext_resource type="Resource" path="res://data/effects/word_dong.tres" id="4_word"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="5_talk"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="6_persistent"]
+[ext_resource type="Resource" path="res://data/dialogs/timekeeper_greet.tres" id="d_greet"]
+[ext_resource type="Resource" path="res://data/dialogs/timekeeper_again.tres" id="d_again"]
+[ext_resource type="Resource" path="res://data/dialogs/timekeeper_cuckoo.tres" id="d_cuckoo"]
+[ext_resource type="Resource" path="res://data/dialogs/timekeeper_thanks.tres" id="d_thanks"]
+[ext_resource type="Resource" path="res://data/dialogs/timekeeper_friend.tres" id="d_friend"]
+
+[node name="TimekeeperFight" type="Node2D"]
+editor_description = "Der Kampf gegen den Taktgeber (L4c), von der Begrüssung bis zur Mäusefamilie. Wählen: timekeeper, gear und family. Das Zifferblatt, an dem es losgeht, ist das des Taktgebers. Plätze unter Spots. Werte in data/world/timekeeper_fight.tres. Abschalten: Knoten löschen."
+script = ExtResource("1_fight")
+settings = ExtResource("2_settings")
+gong = ExtResource("3_gong")
+gong_word = ExtResource("4_word")
+squeak = ExtResource("4_squeak")
+greet_dialog = ExtResource("d_greet")
+again_dialog = ExtResource("d_again")
+cuckoo_dialog = ExtResource("d_cuckoo")
+thanks_dialog = ExtResource("d_thanks")
+friend_dialog = ExtResource("d_friend")
+
+[node name="TalkAction" parent="." instance=ExtResource("5_talk")]
+
+[node name="Persistent" parent="." instance=ExtResource("6_persistent")]
+
+[node name="Spots" type="Node2D" parent="."]

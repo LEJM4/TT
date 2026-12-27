@@ -2,6 +2,10 @@ extends MenuScreen
 ## TimeTravelWindow - das Zeitreise-Fenster in der Zeitkapsel (M21): alle Epochen
 ## in der Reihenfolge der Reise, darunter im Debug-Build die Testlevel.
 ##
+## Seit Z nur noch der Rückfall: Im LevelFrame steht vor ihm die Zeitkarte
+## (TimeMapWindow). Sie geht zuerst auf, und weil dann schon ein Fenster offen ist,
+## bleibt dieses hier zu. Ist sie gelöscht, geht wieder dieses auf.
+##
 ## Es geht auf, wenn die eigene Figur am Kristall E drückt
 ## (EventBus.travel_window_requested mit ihrer player_id) - nur, wenn sonst kein
 ## Fenster dieser Figur offen ist. Je Epoche eine Zeile mit Name und Stand:

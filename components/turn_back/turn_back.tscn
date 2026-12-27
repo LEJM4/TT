@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/turn_back/turn_back.gd" id="1_turn"]
+
+[node name="TurnBack" type="Node"]
+editor_description = "Dreht einen NPC nach dem Gespräch wieder in seine Blickrichtung (L4b), damit er weiterarbeitet. Abschalten: Knoten löschen."
+script = ExtResource("1_turn")

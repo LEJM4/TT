@@ -1,0 +1,264 @@
+[gd_resource type="Resource" script_class="HintList" format=3]
+
+[ext_resource type="Script" path="res://hints/hint_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://hints/hint_data.gd" id="2_hint"]
+[ext_resource type="PackedScene" path="res://entities/npcs/town/inventor.tscn" id="s_inventor"]
+[ext_resource type="PackedScene" path="res://world/town/gear_pickup.tscn" id="s_gear_pickup"]
+[ext_resource type="PackedScene" path="res://world/ammo_basket/ammo_basket.tscn" id="s_ammo_basket"]
+[ext_resource type="PackedScene" path="res://world/throw_target/throw_target.tscn" id="s_throw_target"]
+[ext_resource type="PackedScene" path="res://world/town/stadium_open.tscn" id="s_stadium_open"]
+[ext_resource type="PackedScene" path="res://entities/npcs/town/priestess.tscn" id="s_priestess"]
+[ext_resource type="PackedScene" path="res://world/town/temple_open.tscn" id="s_temple_open"]
+[ext_resource type="PackedScene" path="res://world/lost_item/lost_item.tscn" id="s_lost_item"]
+[ext_resource type="PackedScene" path="res://entities/npcs/town/harbor_trader.tscn" id="s_harbor_trader"]
+[ext_resource type="PackedScene" path="res://world/ammo_basket/kunai_basket.tscn" id="s_kunai_basket"]
+[ext_resource type="PackedScene" path="res://world/rope/rope.tscn" id="s_rope"]
+[ext_resource type="PackedScene" path="res://entities/npcs/town/shepherd.tscn" id="s_shepherd"]
+[ext_resource type="PackedScene" path="res://entities/creatures/sheep/sheep.tscn" id="s_sheep"]
+[ext_resource type="PackedScene" path="res://world/town/temple.tscn" id="s_temple"]
+[ext_resource type="PackedScene" path="res://world/time_capsule/time_capsule.tscn" id="s_time_capsule"]
+[ext_resource type="PackedScene" path="res://entities/npcs/barrel_man/barrel_man.tscn" id="s_barrel_man"]
+[ext_resource type="PackedScene" path="res://world/hoard/gull_nest.tscn" id="s_gull_nest"]
+[ext_resource type="Resource" path="res://data/items/shuriken.tres" id="i_shuriken"]
+[ext_resource type="Resource" path="res://data/items/kunai.tres" id="i_kunai"]
+
+[sub_resource type="Resource" id="Resource_landing"]
+script = ExtResource("2_hint")
+id = &"landing"
+text = "Der Bär spitzt die Ohren und schaut {richtung}. Da kommt jemand angelaufen!"
+target_scene = ExtResource("s_inventor")
+only_usable = false
+mission = &"find_inventor"
+
+[sub_resource type="Resource" id="Resource_gears_back"]
+script = ExtResource("2_hint")
+id = &"gears_back"
+text = "Alle Zahnräder beisammen! Der Bär schnuppert {richtung}: Dort wartet die Erfinderin."
+target_scene = ExtResource("s_inventor")
+only_usable = false
+mission = &"gears"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_inventor"]
+script = ExtResource("2_hint")
+id = &"inventor"
+text = "Die Erfinderin braucht Hilfe. Der Bär stupst dich {richtung}."
+target_scene = ExtResource("s_inventor")
+only_usable = false
+mission = &"gears"
+mission_state = 2
+
+[sub_resource type="Resource" id="Resource_gears"]
+script = ExtResource("2_hint")
+id = &"gears"
+text = "Der Bär schnuppert {richtung}. Dort blitzt etwas im Sand!"
+target_scene = ExtResource("s_gear_pickup")
+mission = &"gears"
+
+[sub_resource type="Resource" id="Resource_empty_hands"]
+script = ExtResource("2_hint")
+id = &"empty_hands"
+text = "Nichts mehr zum Werfen? Der Bär schnuppert {richtung}: Dort steht ein voller Korb."
+target_scene = ExtResource("s_ammo_basket")
+only_usable = false
+mission = &"targets"
+without_item = ExtResource("i_shuriken")
+with_unlock = &"ranged"
+
+[sub_resource type="Resource" id="Resource_targets"]
+script = ExtResource("2_hint")
+id = &"targets"
+text = "Der Bär schaut {richtung}. Dort steht noch eine Scheibe ohne Kratzer."
+target_scene = ExtResource("s_throw_target")
+mission = &"targets"
+
+[sub_resource type="Resource" id="Resource_suspicion"]
+script = ExtResource("2_hint")
+id = &"suspicion"
+text = "Die Erfinderin grübelt laut. Der Bär stupst dich {richtung}: Hör sie dir an!"
+target_scene = ExtResource("s_inventor")
+only_usable = false
+mission = &"suspicion"
+
+[sub_resource type="Resource" id="Resource_crier"]
+script = ExtResource("2_hint")
+id = &"crier"
+text = "Hörst du den Jubel? Der Bär schaut {richtung}: Im Stadion wird geworfen!"
+target_scene = ExtResource("s_stadium_open")
+only_usable = false
+mission = &"contest"
+
+[sub_resource type="Resource" id="Resource_priestess"]
+script = ExtResource("2_hint")
+id = &"priestess"
+text = "Der Bär schnuppert {richtung}. Dort oben riecht es nach Kerzen und Bronze."
+target_scene = ExtResource("s_priestess")
+only_usable = false
+mission = &"owl_eye"
+objective = 0
+
+[sub_resource type="Resource" id="Resource_temple"]
+script = ExtResource("2_hint")
+id = &"temple"
+text = "Die Tür ist offen! Der Bär schaut {richtung}. Er passt nicht hindurch und wartet lieber."
+target_scene = ExtResource("s_temple_open")
+only_usable = false
+mission = &"owl_eye"
+objective = 1
+in_order = true
+
+[sub_resource type="Resource" id="Resource_glasses_back"]
+script = ExtResource("2_hint")
+id = &"glasses_back"
+text = "Reif und Kristall, beides da! Der Bär stupst dich {richtung}: ab zur Erfinderin."
+target_scene = ExtResource("s_inventor")
+only_usable = false
+mission = &"glasses"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_glasses_lost"]
+script = ExtResource("2_hint")
+id = &"glasses_lost"
+text = "Fehlt dir etwas für die Brille? Der Bär schnuppert {richtung}. Dort liegt etwas Glänzendes!"
+target_scene = ExtResource("s_lost_item")
+only_usable = false
+mission = &"glasses"
+
+[sub_resource type="Resource" id="Resource_throw_more"]
+script = ExtResource("2_hint")
+id = &"throw_more"
+text = "Nichts mehr zum Werfen? Der Bär schnuppert {richtung}: Dort steht ein voller Korb."
+target_scene = ExtResource("s_ammo_basket")
+only_usable = false
+mission = &"owl_eye"
+without_item = ExtResource("i_shuriken")
+with_unlock = &"ranged"
+
+[sub_resource type="Resource" id="Resource_trader"]
+script = ExtResource("2_hint")
+id = &"trader"
+text = "Die Brille ist fertig! Der Bär schaut {richtung}: Dort am Kran wartet der Händler."
+target_scene = ExtResource("s_harbor_trader")
+only_usable = false
+mission = &"boat"
+objective = 0
+
+[sub_resource type="Resource" id="Resource_kunai"]
+script = ExtResource("2_hint")
+id = &"kunai"
+text = "Kein Kunai mehr? Der Bär schnuppert {richtung}: Gleich beim Kran steht ein Korb."
+target_scene = ExtResource("s_kunai_basket")
+only_usable = false
+mission = &"boat"
+objective = 1
+without_item = ExtResource("i_kunai")
+with_unlock = &"ranged"
+
+[sub_resource type="Resource" id="Resource_rope"]
+script = ExtResource("2_hint")
+id = &"rope"
+text = "Das Seil dort {richtung} ist alt. Der Bär schaut erst das Seil an und dann deine Kunai."
+target_scene = ExtResource("s_rope")
+only_usable = false
+mission = &"boat"
+objective = 1
+
+[sub_resource type="Resource" id="Resource_ferry"]
+script = ExtResource("2_hint")
+id = &"ferry"
+text = "Das Boot schwimmt! Der Bär schaut {richtung}. Er selbst bleibt lieber an Land."
+target_scene = ExtResource("s_harbor_trader")
+only_usable = false
+mission = &"cyclops"
+
+[sub_resource type="Resource" id="Resource_sheep_back"]
+script = ExtResource("2_hint")
+id = &"sheep_back"
+text = "Alle fünf sind daheim! Der Bär schnuppert {richtung}: Sag dem Hirten Bescheid."
+target_scene = ExtResource("s_shepherd")
+mission = &"sheep"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_sheep_basket"]
+script = ExtResource("2_hint")
+id = &"sheep_basket"
+text = "Ohne Wurf kein Lärm. Der Bär schnuppert {richtung}: Dort steht ein voller Korb."
+target_scene = ExtResource("s_ammo_basket")
+only_usable = false
+mission = &"sheep"
+without_item = ExtResource("i_shuriken")
+with_unlock = &"ranged"
+
+[sub_resource type="Resource" id="Resource_sheep"]
+script = ExtResource("2_hint")
+id = &"sheep"
+text = "Der Bär lauscht {richtung}: Mäh! Stell dich so hin, dass das Schaf zwischen dir und dem Pferch steht."
+target_scene = ExtResource("s_sheep")
+mission = &"sheep"
+with_unlock = &"ranged"
+
+[sub_resource type="Resource" id="Resource_sheep_later"]
+script = ExtResource("2_hint")
+id = &"sheep_later"
+text = "Die Schafe hören nur auf Lärm. Erst brauchst du etwas zum Werfen, sagt der Blick des Bären."
+announce = false
+mission = &"sheep"
+without_unlock = &"ranged"
+
+[sub_resource type="Resource" id="Resource_riddles"]
+script = ExtResource("2_hint")
+id = &"riddles"
+text = "Säulen? Der Bär schaut {richtung}, die Treppe hinauf. Dort kann man sie zählen."
+target_scene = ExtResource("s_temple")
+mission = &"barrel_man"
+
+[sub_resource type="Resource" id="Resource_board"]
+script = ExtResource("2_hint")
+id = &"board"
+text = "Alles ist erledigt! Der Bär schnuppert {richtung}: Steigt in die Zeitkapsel."
+target_scene = ExtResource("s_time_capsule")
+when_all_done = true
+
+[sub_resource type="Resource" id="Resource_shepherd"]
+script = ExtResource("2_hint")
+id = &"shepherd"
+text = "Der Bär schnuppert {richtung}. Dort jammert ein Hirte. Seine Schafe sind weg."
+target_scene = ExtResource("s_shepherd")
+mission = &"sheep"
+mission_state = 2
+with_unlock = &"ranged"
+
+[sub_resource type="Resource" id="Resource_barrel_man"]
+script = ExtResource("2_hint")
+id = &"barrel_man"
+text = "Der Bär schnuppert {richtung}. In dem Fass dort wohnt jemand!"
+target_scene = ExtResource("s_barrel_man")
+mission = &"barrel_man"
+mission_state = 2
+
+[sub_resource type="Resource" id="Resource_fleece"]
+script = ExtResource("2_hint")
+id = &"fleece"
+text = "Der Hirte sprach von einem goldenen Schaf auf der Insel. Der Bär sieht dich an und macht: Schnipp, schnapp."
+announce = false
+mission = &"golden_fleece"
+when_all_done = true
+
+[sub_resource type="Resource" id="Resource_gull"]
+script = ExtResource("2_hint")
+id = &"gull"
+text = "Die Möwe klaut alles, was glitzert! Der Bär schaut ihr nach, {richtung}."
+target_scene = ExtResource("s_gull_nest")
+announce = false
+mission = &"gull_nest"
+
+[sub_resource type="Resource" id="Resource_crabs"]
+script = ExtResource("2_hint")
+id = &"crabs"
+text = "Die Krabben zwicken nur in ihrem Stück Strand. Rund um die Zeitkapsel bist du sicher."
+announce = false
+mission = &"gears"
+
+[resource]
+script = ExtResource("1_list")
+hints = Array[ExtResource("2_hint")]([SubResource("Resource_landing"), SubResource("Resource_gears_back"), SubResource("Resource_inventor"), SubResource("Resource_gears"), SubResource("Resource_empty_hands"), SubResource("Resource_targets"), SubResource("Resource_suspicion"), SubResource("Resource_crier"), SubResource("Resource_priestess"), SubResource("Resource_temple"), SubResource("Resource_glasses_back"), SubResource("Resource_glasses_lost"), SubResource("Resource_throw_more"), SubResource("Resource_trader"), SubResource("Resource_kunai"), SubResource("Resource_rope"), SubResource("Resource_ferry"), SubResource("Resource_sheep_back"), SubResource("Resource_sheep_basket"), SubResource("Resource_sheep"), SubResource("Resource_sheep_later"), SubResource("Resource_riddles"), SubResource("Resource_board"), SubResource("Resource_shepherd"), SubResource("Resource_barrel_man"), SubResource("Resource_fleece"), SubResource("Resource_gull"), SubResource("Resource_crabs")])

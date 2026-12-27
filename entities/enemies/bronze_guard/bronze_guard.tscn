@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/melee_enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/enemies/bronze_guard/bronze_guard.gd" id="2_guard"]
+[ext_resource type="Resource" path="res://data/enemies/bronze_guard.tres" id="3_stats"]
+[ext_resource type="Resource" path="res://data/enemies/bronze_guard_perception.tres" id="4_perception"]
+[ext_resource type="Resource" path="res://data/skins/bronze_guard.tres" id="5_skin"]
+[ext_resource type="Resource" path="res://data/enemies/bronze_guard_health.tres" id="6_health"]
+[ext_resource type="Resource" path="res://data/loot/bronze_guard.tres" id="7_loot"]
+[ext_resource type="Resource" path="res://data/enemies/bronze_guard_attack.tres" id="8_attack"]
+[ext_resource type="Resource" path="res://data/enemies/bronze_guard_thrust.tres" id="9_thrust"]
+[ext_resource type="Resource" path="res://data/effects/sword_slash.tres" id="10_slash"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="11_navigator"]
+[ext_resource type="PackedScene" path="res://components/noise_ear/noise_ear.tscn" id="12_ear"]
+[ext_resource type="PackedScene" path="res://components/reflector/reflector.tscn" id="13_reflector"]
+[ext_resource type="Script" path="res://entities/enemies/bronze_guard/shielded_hurtbox.gd" id="14_hurtbox"]
+[ext_resource type="Script" path="res://entities/enemies/bronze_guard/guard_shield_view.gd" id="15_view"]
+[ext_resource type="Texture2D" path="res://assets/test_art/temple/guard_shield_front.png" id="16_front"]
+[ext_resource type="Texture2D" path="res://assets/test_art/temple/guard_shield_side.png" id="17_side"]
+[ext_resource type="Texture2D" path="res://assets/test_art/temple/guard_shield_back.png" id="18_back"]
+[ext_resource type="Script" path="res://entities/enemies/bronze_guard/post_state.gd" id="19_post"]
+[ext_resource type="Script" path="res://entities/enemies/states/investigate_state.gd" id="20_investigate"]
+[ext_resource type="Script" path="res://entities/enemies/bronze_guard/halt_state.gd" id="21_halt"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="22_condition"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="23_cue"]
+[ext_resource type="Resource" path="res://data/effects/spark.tres" id="24_spark"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shield"]
+size = Vector2(5, 17)
+
+[node name="BronzeGuard" instance=ExtResource("1_base")]
+editor_description = "Bronzewächter (L2b): 30 Leben, sein Stoß kostet ein Herz. Vorn hält der Schild alles ab, hinten nicht. Er hört Lärm und geht nachsehen. route: Knoten mit Marker2D als Kindern, leer: Er steht auf seinem Posten. Am Kind Condition steht, wann sein Dienst endet. Abschalten: Knoten löschen."
+script = ExtResource("2_guard")
+stats = ExtResource("3_stats")
+
+[node name="Perception" parent="."]
+stats = ExtResource("4_perception")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("5_skin")
+
+[node name="Health" parent="."]
+stats = ExtResource("6_health")
+
+[node name="Hurtbox" parent="."]
+script = ExtResource("14_hurtbox")
+
+[node name="LootDropper" parent="."]
+table = ExtResource("7_loot")
+
+[node name="LifeBar" parent="."]
+position = Vector2(0, -17)
+
+[node name="Melee" parent="Attacks"]
+stats = ExtResource("8_attack")
+
+[node name="Patrol" parent="Brain"]
+script = ExtResource("19_post")
+display_name = "Posten"
+
+[node name="Investigate" type="Node" parent="Brain"]
+script = ExtResource("20_investigate")
+display_name = "Nachsehen"
+
+[node name="Halt" type="Node" parent="Brain"]
+script = ExtResource("21_halt")
+display_name = "Steht still"
+
+[node name="MeleeAttack" parent="."]
+stats = ExtResource("9_thrust")
+
+[node name="ClawEffect" parent="."]
+effect = ExtResource("10_slash")
+distance = 10.0
+
+[node name="Navigator" parent="." instance=ExtResource("11_navigator")]
+
+[node name="NoiseEar" parent="." instance=ExtResource("12_ear")]
+
+[node name="Shield" parent="." instance=ExtResource("13_reflector")]
+position = Vector2(0, 9)
+rotation = 1.5708
+is_target = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shield"]
+shape = SubResource("RectangleShape2D_shield")
+
+[node name="ShieldView" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("15_view")
+front = ExtResource("16_front")
+side = ExtResource("17_side")
+back = ExtResource("18_back")
+
+[node name="ShieldSpark" parent="." instance=ExtResource("23_cue")]
+effect = ExtResource("24_spark")
+source_name = "Shield"
+signal_name = "hit_blocked"
+
+[node name="Condition" parent="." instance=ExtResource("22_condition")]

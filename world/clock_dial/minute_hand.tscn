@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/clock_dial/clock_hand.gd" id="1_hand"]
+[ext_resource type="Resource" path="res://data/world/clock_hand.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/hand_minute.png" id="3_image"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="4_hitbox"]
+
+[node name="MinuteHand" type="Node2D"]
+editor_description = "Der grosse Zeiger über dem Zifferblatt am Boden (L4c): fegt im Kreis und schubst weg, wer im Weg steht. Werte in data/world/clock_hand.tres. Zwischenbild von Claude, zeigt nach oben. Ort: die Mitte des Zifferblatts. Abschalten: Knoten löschen."
+z_index = -3
+script = ExtResource("1_hand")
+settings = ExtResource("2_settings")
+length = 106.0
+start = 17.0
+half_width = 3.5
+flatness = 0.7155
+
+[node name="Shadow" type="Node2D" parent="."]
+modulate = Color(0, 0, 0, 0.35)
+position = Vector2(1, 2)
+
+[node name="Picture" type="Sprite2D" parent="Shadow"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_image")
+centered = false
+offset = Vector2(-16, -214)
+
+[node name="Plane" type="Node2D" parent="."]
+
+[node name="Picture" type="Sprite2D" parent="Plane"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_image")
+centered = false
+offset = Vector2(-16, -214)
+
+[node name="Hitbox" parent="." instance=ExtResource("4_hitbox")]
+collision_mask = 8
+kind = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]

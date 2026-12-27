@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/search_spot/search_spot.gd" id="1_spot"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="2_interactable"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="3_talk"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="4_persistent"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
+radius = 13.0
+
+[node name="SearchSpot" type="Node2D"]
+editor_description = "Eine Stelle zum Durchsuchen (L3c): auf ein Möbel legen, mit E sucht man darin. item: was dort liegt; empty_dialog: was man sonst liest. Abschalten: Knoten löschen."
+script = ExtResource("1_spot")
+
+[node name="Interactable" parent="." instance=ExtResource("2_interactable")]
+prompt_offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("CircleShape2D_reach")
+
+[node name="TalkAction" parent="." instance=ExtResource("3_talk")]
+
+[node name="Persistent" parent="." instance=ExtResource("4_persistent")]
+save_signal = "found"

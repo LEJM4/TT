@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/guard.tres" id="4_guard"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/maid.tres" id="5_maid"]
+
+[sub_resource type="Resource" id="Resource_halt"]
+script = ExtResource("2_line")
+id = &"halt"
+text = "Halt! Was hast du da im Wagen?"
+
+[sub_resource type="Resource" id="Resource_answer"]
+script = ExtResource("2_line")
+id = &"answer"
+speaker = ExtResource("5_maid")
+text = "Fisch und Getreide für den Koch. Und er wartet schon!"
+
+[sub_resource type="Resource" id="Resource_doubt"]
+script = ExtResource("2_line")
+id = &"doubt"
+text = "Hm. Da unter den Säcken hat sich doch etwas bewegt."
+
+[sub_resource type="Resource" id="Resource_fish"]
+script = ExtResource("2_line")
+id = &"fish"
+speaker = ExtResource("5_maid")
+text = "Das ist der Fisch. So frisch ist der!"
+
+[sub_resource type="Resource" id="Resource_pass"]
+script = ExtResource("2_line")
+id = &"pass"
+text = "Na gut, dann schnell in die Küche damit. Tor auf!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_guard")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_halt"), SubResource("Resource_answer"), SubResource("Resource_doubt"), SubResource("Resource_fish"), SubResource("Resource_pass")])

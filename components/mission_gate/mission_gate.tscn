@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/mission_gate/mission_gate.gd" id="1_gate"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="2_condition"]
+
+[node name="MissionGate" type="Node"]
+editor_description = "Lässt sein Ding nur da sein, wenn eine Mission so weit ist (L3b). Am Kind Condition die Mission eintragen. Abschalten: Knoten löschen - das Ding ist immer da."
+script = ExtResource("1_gate")
+
+[node name="Condition" parent="." instance=ExtResource("2_condition")]

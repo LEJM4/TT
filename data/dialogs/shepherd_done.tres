@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/shepherd.tres" id="4_shepherd"]
+
+[sub_resource type="Resource" id="Resource_eat"]
+script = ExtResource("2_line")
+id = &"eat"
+text = "Sie fressen wieder. Nur mein sechstes fehlt mir noch immer."
+
+[sub_resource type="Resource" id="Resource_gold"]
+script = ExtResource("2_line")
+id = &"gold"
+text = "Das glänzt wie Gold, sagt man, und steht drüben auf der Insel beim Zyklopen."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_shepherd")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_eat"), SubResource("Resource_gold")])

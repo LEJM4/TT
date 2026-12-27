@@ -64,6 +64,8 @@ signal_name = "landed"
 follow = false
 
 [node name="NightLight" parent="View" instance=ExtResource("12_night_light")]
-position = Vector2(-9, -34)
+editor_description = "Licht aus dem Bullauge. Es hängt am Bild und landet mit ihm; das Bild ist 1/8 so groß gezeichnet (pixel_density 8 im Skin), deshalb sind Ort und Größe hier mal 8."
+position = Vector2(-72, -272)
+scale = Vector2(8, 8)
 color = Color(0.62, 0.9, 1, 1)
 full_energy = 0.6

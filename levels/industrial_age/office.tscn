@@ -1,0 +1,199 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/office.png" id="1_office"]
+[ext_resource type="PackedScene" path="res://world/factory/safe.tscn" id="2_safe"]
+[ext_resource type="Resource" path="res://data/world/time_lock_safe.tres" id="3_time_lock_safe"]
+[ext_resource type="PackedScene" path="res://world/time_lock/time_lock.tscn" id="4_time_lock"]
+[ext_resource type="PackedScene" path="res://components/switch_cue/switch_cue.tscn" id="5_switch_cue"]
+[ext_resource type="PackedScene" path="res://components/state_cue/state_cue.tscn" id="6_state_cue"]
+[ext_resource type="Resource" path="res://data/loot/office_safe.tres" id="7_office_safe"]
+[ext_resource type="PackedScene" path="res://components/loot_dropper/loot_dropper.tscn" id="8_loot_dropper"]
+[ext_resource type="Resource" path="res://data/items/tower_key.tres" id="9_tower_key"]
+[ext_resource type="PackedScene" path="res://world/lost_item/lost_item.tscn" id="10_lost_item"]
+[ext_resource type="PackedScene" path="res://components/mission_gate/mission_gate.tscn" id="11_mission_gate"]
+[ext_resource type="PackedScene" path="res://world/factory/office_window.tscn" id="12_office_window"]
+[ext_resource type="PackedScene" path="res://world/factory/wall_clocks.tscn" id="13_wall_clocks"]
+[ext_resource type="PackedScene" path="res://world/factory/desk.tscn" id="14_desk"]
+[ext_resource type="PackedScene" path="res://world/factory/file_shelf.tscn" id="15_file_shelf"]
+[ext_resource type="PackedScene" path="res://world/factory/coat_rack.tscn" id="16_coat_rack"]
+[ext_resource type="PackedScene" path="res://world/charge_post/charge_post.tscn" id="17_charge_post"]
+[ext_resource type="PackedScene" path="res://entities/npcs/city/director.tscn" id="18_director"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="19_night_light"]
+[ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="20_room_ambient"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="21_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12x208"]
+size = Vector2(12, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_280x56"]
+size = Vector2(280, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_136x12"]
+size = Vector2(136, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48x8"]
+size = Vector2(48, 8)
+
+[node name="Office" instance=ExtResource("21_room")]
+editor_description = "Das Büro des Direktors (L4b): viele Uhren, die alle stehen, und ein Tresor mit der einen, die noch läuft. Begleiter warten draußen. Die Durchgänge liegen im Level. Abschalten: Raum und Durchgänge im Level löschen."
+y_sort_enabled = true
+room_id = "office"
+title = "Büro"
+size = Vector2i(304, 208)
+companions_fit = false
+
+[node name="Image" type="Sprite2D" parent="."]
+editor_description = "Boden und Wände (Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt). Alles andere steht einzeln darauf. Abschalten: Knoten löschen."
+z_index = -12
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_office")
+centered = false
+
+[node name="Dark" type="Polygon2D" parent="."]
+editor_description = "Dunkel rings um den Raum. Abschalten: Knoten löschen."
+color = Color(0.09, 0.075, 0.105, 1)
+polygon = PackedVector2Array(0, 0, 304, 0, 304, 208, 0, 208)
+z_index = -13
+invert_enabled = true
+invert_border = 300.0
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die festen Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(6, 104)
+shape = SubResource("RectangleShape2D_12x208")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(298, 104)
+shape = SubResource("RectangleShape2D_12x208")
+
+[node name="Back" type="CollisionShape2D" parent="Walls"]
+position = Vector2(152, 28)
+shape = SubResource("RectangleShape2D_280x56")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(68, 202)
+shape = SubResource("RectangleShape2D_136x12")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(236, 202)
+shape = SubResource("RectangleShape2D_136x12")
+
+[node name="Sill" type="CollisionShape2D" parent="Walls"]
+position = Vector2(152, 216)
+shape = SubResource("RectangleShape2D_48x8")
+
+[node name="Safe" parent="." instance=ExtResource("2_safe")]
+position = Vector2(258, 84)
+
+[node name="SafeLock" parent="." instance=ExtResource("4_time_lock")]
+editor_description = "Die einzige Uhr im Büro, die noch läuft: das Zeitschloss des Tresors. Abschalten: Knoten löschen."
+position = Vector2(208, 32)
+settings = ExtResource("3_time_lock_safe")
+start_hour = 3.0
+
+[node name="SwitchCue" parent="SafeLock" instance=ExtResource("5_switch_cue")]
+channel = &"office_safe"
+
+[node name="StateCue" parent="SafeLock" instance=ExtResource("6_state_cue")]
+event = &"safe_open"
+mission_id = &"tower_key"
+
+[node name="SafeLoot" parent="." instance=ExtResource("8_loot_dropper")]
+editor_description = "Fällt aus dem Tresor, sobald er aufgeht: der Schlüssel zum Uhrturm. Abschalten: Knoten löschen."
+position = Vector2(250, 92)
+table = ExtResource("7_office_safe")
+source_name = "SafeLock"
+signal_name = "solved"
+
+[node name="LostKey" parent="." instance=ExtResource("10_lost_item")]
+editor_description = "Blieb der Turmschlüssel liegen, liegt er hier wieder vor dem Tresor. Abschalten: Knoten löschen."
+position = Vector2(236, 112)
+item = ExtResource("9_tower_key")
+after_mission = &"director"
+until_mission = &"tower_key"
+
+[node name="MissionGate" parent="LostKey" instance=ExtResource("11_mission_gate")]
+wait_for_talk = false
+
+[node name="Condition" parent="LostKey/MissionGate"]
+mission_id = &"tower_key"
+objective = 0
+
+[node name="Wall" type="Node2D" parent="."]
+editor_description = "Was an der Wand hängt. Abschalten: Knoten löschen."
+y_sort_enabled = true
+z_index = -3
+
+[node name="Window" parent="Wall" instance=ExtResource("12_office_window")]
+position = Vector2(136, 51)
+
+[node name="Clocks" parent="Wall" instance=ExtResource("13_wall_clocks")]
+position = Vector2(51, 51)
+
+[node name="ClockView" type="Marker2D" parent="Wall"]
+position = Vector2(136, 60)
+
+[node name="Furniture" type="Node2D" parent="."]
+editor_description = "Die Möbel des Direktors. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Desk" parent="Furniture" instance=ExtResource("14_desk")]
+position = Vector2(136, 122)
+
+[node name="Shelf" parent="Furniture" instance=ExtResource("15_file_shelf")]
+position = Vector2(266, 192)
+
+[node name="CoatRack" parent="Furniture" instance=ExtResource("16_coat_rack")]
+position = Vector2(26, 120)
+
+[node name="ChargePost" parent="Furniture" instance=ExtResource("17_charge_post")]
+position = Vector2(30, 180)
+
+[node name="Director" parent="." instance=ExtResource("18_director")]
+position = Vector2(80, 128)
+
+[node name="LookCue" parent="Director" node_paths=PackedStringArray("target")]
+target = NodePath("../../Wall/ClockView")
+
+[node name="MissionGate" parent="Director" instance=ExtResource("11_mission_gate")]
+show_when_met = false
+
+[node name="Condition" parent="Director/MissionGate"]
+mission_id = &"mice"
+
+[node name="Lights" type="Node2D" parent="."]
+editor_description = "Lampen und Fensterlicht. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Glow" parent="Lights" instance=ExtResource("19_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(244, 120)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.4
+full_energy = 0.40
+
+[node name="Glow2" parent="Lights" instance=ExtResource("19_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(64, 130)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.4
+full_energy = 0.40
+
+[node name="Glow3" parent="Lights" instance=ExtResource("19_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(152, 170)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.4
+full_energy = 0.40
+
+[node name="RoomAmbient" parent="." instance=ExtResource("20_room_ambient")]
+editor_description = "In der Fabrik ist es immer gleich dunkel, die Lampen leuchten auch am Tag. Abschalten: Knoten löschen."
+color = Color(0.8, 0.7, 0.66, 1)
+darkness = 0.50
+
+[editable path="LostKey/MissionGate"]
+[editable path="Director"]
+[editable path="Director/MissionGate"]

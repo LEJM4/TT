@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/skins/harbor_trader.tres" id="2_skin"]
+[ext_resource type="Resource" path="res://data/dialogs/harbor_trader.tres" id="3_dialog"]
+[ext_resource type="Resource" path="res://data/dialogs/harbor_trader_repeat.tres" id="4_repeat"]
+[ext_resource type="Script" path="res://entities/npcs/ferryman/ferryman.gd" id="5_script"]
+[ext_resource type="Script" path="res://entities/npcs/dialog_stage.gd" id="3_stage"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="6_navigator"]
+[ext_resource type="PackedScene" path="res://components/spot_mover/spot_mover.tscn" id="7_mover"]
+[ext_resource type="Resource" path="res://data/dialogs/trader_offer.tres" id="d_offer"]
+[ext_resource type="Resource" path="res://data/dialogs/trader_waiting.tres" id="d_waiting"]
+[ext_resource type="Resource" path="res://data/dialogs/trader_early.tres" id="d_early"]
+[ext_resource type="Resource" path="res://data/dialogs/trader_ferry.tres" id="d_ferry"]
+[ext_resource type="Resource" path="res://data/dialogs/trader_again.tres" id="d_again"]
+[ext_resource type="Resource" path="res://data/dialogs/trader_free.tres" id="d_free"]
+
+[sub_resource type="Resource" id="Resource_offer"]
+script = ExtResource("3_stage")
+mission_id = &"boat"
+need = 1
+dialog = ExtResource("d_offer")
+is_news = true
+done_event = &"trader_met"
+
+[sub_resource type="Resource" id="Resource_waiting"]
+script = ExtResource("3_stage")
+mission_id = &"boat"
+need = 1
+objective = 0
+dialog = ExtResource("d_waiting")
+
+[sub_resource type="Resource" id="Resource_early"]
+script = ExtResource("3_stage")
+mission_id = &"boat"
+need = 1
+objective = 1
+dialog = ExtResource("d_early")
+is_news = true
+done_event = &"trader_met"
+
+[sub_resource type="Resource" id="Resource_ferry"]
+script = ExtResource("3_stage")
+mission_id = &"boat"
+need = 3
+dialog = ExtResource("d_ferry")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_again"]
+script = ExtResource("3_stage")
+mission_id = &"cyclops"
+need = 1
+objective = 0
+dialog = ExtResource("d_again")
+
+[sub_resource type="Resource" id="Resource_free"]
+script = ExtResource("3_stage")
+mission_id = &"cyclops"
+need = 3
+dialog = ExtResource("d_free")
+
+[node name="HarborTrader" instance=ExtResource("1_base")]
+editor_description = "Händler am Hafen (L2a), seit L2c auch der Fährmann: Sein Schiff kommt wegen des Zyklopen nicht weg. Sobald die Brille fertig ist, geht er zum Kran (Kind SpotMover, im Level spot wählen), und hängt sein Boot im Wasser, rudert er zur Insel (im Level crossing und boat_hand wählen). Abschalten: Knoten löschen."
+script = ExtResource("5_script")
+stages = Array[ExtResource("3_stage")]([SubResource("Resource_offer"), SubResource("Resource_waiting"), SubResource("Resource_early"), SubResource("Resource_ferry"), SubResource("Resource_again"), SubResource("Resource_free")])
+dialog = ExtResource("3_dialog")
+repeat_dialog = ExtResource("4_repeat")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("2_skin")
+
+[node name="Navigator" parent="." instance=ExtResource("6_navigator")]
+
+[node name="SpotMover" parent="." instance=ExtResource("7_mover")]
+
+[node name="Condition" parent="SpotMover"]
+mission_id = &"boat"
+when_started = true
+
+[editable path="SpotMover"]

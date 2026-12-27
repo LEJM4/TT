@@ -18,6 +18,9 @@ extends Node2D
 ## "PlaceholderView" aus. Ohne Skin bleibt der Platzhalter sichtbar.
 ## set_skin() wechselt den Skin im laufenden Spiel (T2) - etwa beim Wolf, der zum
 ## Werwolf wird; Richtung und Signale bleiben.
+## Feine Bilder (A4b): Hat der Skin mehr als einen Bildpunkt je Pixel der Welt
+## (pixel_density), zeigt er das Bild entsprechend kleiner - die Figur bleibt so groß,
+## wie sie ist, und zeigt mehr Einzelheiten.
 ##
 ## Abschalten: Knoten löschen oder im Editor ausblenden - die Figur zeigt
 ## wieder ihren Platzhalter.
@@ -163,11 +166,13 @@ func _apply_flip() -> void:
 		return
 	var flip := skin.side_view and direction == Direction.LEFT
 	var frame := Vector2(skin.frame_size)
+	var picture_scale := Vector2.ONE / float(maxi(skin.pixel_density, 1))
 	var sprite_offset := Vector2(skin.offset) - (frame / 2.0).floor()
 	if flip:
 		sprite_offset.x = -(sprite_offset.x + frame.x)
 	_sprite.flip_h = flip
 	_sprite.offset = sprite_offset
+	_sprite.scale = picture_scale
 	if _shadow == null or skin.shadow == null:
 		return
 	var shadow_size := Vector2(Vector2i(skin.shadow.get_size()))
@@ -176,6 +181,7 @@ func _apply_flip() -> void:
 		shadow_offset.x = -(shadow_offset.x + shadow_size.x)
 	_shadow.flip_h = flip
 	_shadow.offset = shadow_offset
+	_shadow.scale = picture_scale
 
 
 func _build_frames() -> SpriteFrames:

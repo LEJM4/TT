@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/rope/hanging_load.gd" id="1_load"]
+[ext_resource type="Texture2D" path="res://assets/test_art/harbor/crate_hanging.png" id="2_image"]
+[ext_resource type="Resource" path="res://data/effects/boulder_crash.tres" id="3_crash"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(16, 10)
+
+[node name="HangingCrate" type="Node2D"]
+editor_description = "Eine Kiste am Seil (L2c), zum Ausprobieren in der Testkammer: Reißt das Seil, kracht sie auf den Boden und steht dort. Ort: am Boden unter ihr. Abschalten: Knoten löschen."
+script = ExtResource("1_load")
+height = 20.0
+grip = Vector2(0, -23)
+gravity = 420.0
+floats = false
+drift = Vector2(0, 0)
+shadow_radius = 8.0
+crash = ExtResource("3_crash")
+
+[node name="Hanging" type="Node2D" parent="."]
+
+[node name="Image" type="Sprite2D" parent="Hanging"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_image")
+centered = false
+offset = Vector2(-18, -46)
+
+[node name="Landed" type="Node2D" parent="."]
+
+[node name="Image" type="Sprite2D" parent="Landed"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_image")
+centered = false
+offset = Vector2(-18, -46)
+region_enabled = true
+region_rect = Rect2(0, 0, 36, 48)
+
+[node name="Body" type="StaticBody2D" parent="Landed"]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Landed/Body"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_foot")
+disabled = true

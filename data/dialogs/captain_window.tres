@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/captain.tres" id="4_captain"]
+
+[sub_resource type="Resource" id="Resource_window"]
+script = ExtResource("2_line")
+id = &"window"
+text = "Psst! Der Narr balanciert einen Fisch auf der Nase. Du hast mich nicht gesehen, und ich dich auch nicht."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_captain")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_window")])

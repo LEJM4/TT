@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/front_page.tres" id="4_front_page"]
+
+[sub_resource type="Resource" id="Resource_head"]
+script = ExtResource("2_line")
+id = &"head"
+text = "EXTRABLATT! Es ist sechs! Und danach gleich sieben! Experten rechnen fest mit acht."
+
+[sub_resource type="Resource" id="Resource_weather"]
+script = ExtResource("2_line")
+id = &"weather"
+text = "Das Wetter: Zum ersten Mal seit Jahren wurde ein Stern gesichtet. Er hat stark gehustet."
+
+[sub_resource type="Resource" id="Resource_home"]
+script = ExtResource("2_line")
+id = &"home"
+text = "Zu vermieten: Wohnung im grössten Zahnrad der Stadt. Hell, fünf Zimmer, dreht sich leider."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_front_page")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_head"), SubResource("Resource_weather"), SubResource("Resource_home")])

@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/door/door.gd" id="1_door"]
+[ext_resource type="PackedScene" path="res://components/step_view/step_view.tscn" id="2_step_view"]
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/grid_gate.png" id="3_sheet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_doorway"]
+size = Vector2(26, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_post"]
+size = Vector2(4, 8)
+
+[node name="GridGate" type="StaticBody2D"]
+editor_description = "Gitter aus Stahl (L4b), 40 x 40 Pixel, 32 frei. Ein Door auf dem Kanal channel. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+script = ExtResource("1_door")
+channel = &"boiler_door"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_door")
+
+[node name="StepView" parent="." instance=ExtResource("2_step_view")]
+texture = ExtResource("3_sheet")
+centered = false
+offset = Vector2(-40, -80)
+hframes = 2
+move_time = 0.25
+
+[node name="DoorwaySensor" type="Area2D" parent="."]
+position = Vector2(0, -4)
+collision_layer = 0
+collision_mask = 6
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorwaySensor"]
+shape = SubResource("RectangleShape2D_doorway")
+
+[node name="Posts" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="PostLeft" type="CollisionShape2D" parent="Posts"]
+position = Vector2(-18, -4)
+shape = SubResource("RectangleShape2D_post")
+
+[node name="PostRight" type="CollisionShape2D" parent="Posts"]
+position = Vector2(18, -4)
+shape = SubResource("RectangleShape2D_post")

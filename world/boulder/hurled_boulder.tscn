@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/boulder/boulder.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/world/boulder_hurled.tres" id="2_settings"]
+[ext_resource type="PackedScene" path="res://world/boulder/boulder_strike.tscn" id="3_strike"]
+
+[node name="HurledBoulder" instance=ExtResource("1_base")]
+editor_description = "Ein Felsbrocken, der trifft (L2c): Ein roter Kreis zeigt, wo er landet; wer darin stehen bleibt, verliert ein Herz. Werte: data/world/boulder_hurled.tres für den Flug, boulder_strike.tres für den Aufschlag. Abschalten: Knoten löschen."
+settings = ExtResource("2_settings")
+
+[node name="Strike" parent="." instance=ExtResource("3_strike")]

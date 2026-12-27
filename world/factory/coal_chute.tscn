@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/coal_chute.png" id="1_image"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_post"]
+size = Vector2(8, 20)
+
+[node name="CoalChute" type="StaticBody2D"]
+editor_description = "Kohlerutsche in der Wand des Kesselhauses (L4b), 48 x 52 Pixel: Hier kommt man vom Kohleband heraus. Zwischenbild von Claude. Ort: Mitte der Unterkante; die Wand endet 22 Pixel darüber. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Image" type="Sprite2D" parent="."]
+z_index = -4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-48, -104)

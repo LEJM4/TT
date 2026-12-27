@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="TimeMapSettings" format=3]
+
+[ext_resource type="Script" path="res://ui/menus/time_map/time_map_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+missions_folder = "res://data/missions"
+stream_middle = 34.0
+stream_height = 7.0
+stream_start = 40.0
+stream_step = 80.0
+locked_color = Color(0.62, 0.62, 0.72, 0.75)
+completed_text = "abgeschlossen"
+open_text = "offen"
+locked_text = "gesperrt"
+locked_reason = "Erst nach %s."
+required_text = "Pflicht %d/%d"
+side_text = "Neben %d/%d"
+secret_open_text = "Hier ist noch etwas verborgen."
+all_done_text = "Hier hast du alles gefunden."
+unfinished_text = "Hier wartet noch eine Aufgabe."
+new_text = "Hier ist noch alles offen."
+travel_hint = "Enter oder Klick: losreisen"
+no_travel_hint = "Gereist wird nur aus der Zeitkapsel."
+companion_text = "Begleiter: %s"

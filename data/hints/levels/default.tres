@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="HintList" format=3]
+
+[ext_resource type="Script" path="res://hints/hint_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://hints/hint_data.gd" id="2_hint"]
+[ext_resource type="PackedScene" path="res://world/destructible/pot.tscn" id="3_pot"]
+[ext_resource type="PackedScene" path="res://world/time_capsule/time_capsule.tscn" id="4_capsule"]
+
+[sub_resource type="Resource" id="Resource_pots"]
+script = ExtResource("2_hint")
+id = &"pots"
+text = "Der Bär schnuppert {richtung}. Dort steht noch ein Topf, den du zerschlagen kannst."
+target_scene = ExtResource("3_pot")
+mission = &"pots"
+
+[sub_resource type="Resource" id="Resource_board"]
+script = ExtResource("2_hint")
+id = &"board"
+text = "Alles ist bereit! Der Bär schnuppert {richtung}: Steigt in die Zeitkapsel."
+target_scene = ExtResource("4_capsule")
+when_all_done = true
+
+[resource]
+script = ExtResource("1_list")
+hints = Array[ExtResource("2_hint")]([SubResource("Resource_pots"), SubResource("Resource_board")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ClosingTimeSettings" format=3]
+
+[ext_resource type="Script" path="res://world/closing_time/closing_time_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+start_delay = 0.8
+look_time = 1.6
+turn_time = 2.0
+gong_time = 0.55
+gongs = 6
+yard_time = 5.0
+rush_time = 2.4
+street_time = 3.0
+speeds = Vector3(64, 108, 178)
+closing_minutes = 1080

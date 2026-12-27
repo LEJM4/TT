@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/stage_floor.png" id="1_floor"]
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/stage_back.png" id="2_back"]
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/pennants.png" id="3_pennants"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(112, 40)
+
+[node name="Stage" type="StaticBody2D"]
+editor_description = "Die Bühne im Burghof (L3b): Podest, roter Vorhang und Wimpel, 112 x 94 Pixel. Das Podest ist fest; eine Figur, die auftreten soll, etwa 20 Pixel über den Ort der Bühne stellen. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+y_sort_enabled = true
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -5
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_floor")
+centered = false
+offset = Vector2(-112, -80)
+
+[node name="Back" type="Sprite2D" parent="."]
+position = Vector2(0, -36)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_back")
+centered = false
+offset = Vector2(-112, -116)
+
+[node name="Pennants" type="Sprite2D" parent="."]
+position = Vector2(0, -35)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_pennants")
+centered = false
+offset = Vector2(-112, -112)

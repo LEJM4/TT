@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/harbor_trader.tres" id="4_harbor_trader"]
+
+[sub_resource type="Resource" id="Resource_boat"]
+script = ExtResource("2_line")
+id = &"boat"
+text = "Mein Boot! Es schwimmt! Wer war das? Du? Einfach so, mit einem Kunai?"
+
+[sub_resource type="Resource" id="Resource_glasses"]
+script = ExtResource("2_line")
+id = &"glasses"
+text = "Und du willst damit zum Zyklopen, mit einer Brille? Na gut. Alles ist besser als diese Feigen."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_harbor_trader")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_boat"), SubResource("Resource_glasses")])

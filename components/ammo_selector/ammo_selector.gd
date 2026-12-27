@@ -9,6 +9,8 @@ extends Node
 ## das vorige. Ist das gewählte aufgebraucht, rückt das nächste nach.
 ## Der Fernkampf (RangedAttack) holt hier mit get_shot() die Werte des Wurfs
 ## und bezahlt mit consume(); entnommen wird nur über das Inventar.
+## Hat die Figur ihre Geschosse an der Werkbank geschärft (Geschwister Upgrades, Z2),
+## liefert get_shot() die besseren Werte.
 ##
 ## Abschalten: Knoten löschen - der Fernkampf nutzt dann wieder seine eigene
 ## Werte-Datei und seinen Vorrat, wie vor M11a.
@@ -38,7 +40,8 @@ func _ready() -> void:
 func get_shot() -> RangedStats:
 	if selected == null:
 		return null
-	return selected.shot
+	var sharpened := Upgrades.shown(get_parent(), selected) as AmmoData
+	return sharpened.shot if sharpened != null else selected.shot
 
 
 ## Wie viele des gewählten Geschosses im Inventar liegen.

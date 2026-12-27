@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/smith.tres" id="4_smith"]
+
+[sub_resource type="Resource" id="Resource_barrels"]
+script = ExtResource("2_line")
+id = &"barrels"
+text = "Schlag die alten Fässer ruhig kurz und klein. Und wenn der Drache kommt: immer drauf!"
+
+[sub_resource type="Resource" id="Resource_shears_choice_1"]
+script = ExtResource("3_choice")
+text = "Die nehme ich."
+next = &"sell"
+
+[sub_resource type="Resource" id="Resource_shears_choice_2"]
+script = ExtResource("3_choice")
+text = "Nein, danke."
+next = &"no"
+
+[sub_resource type="Resource" id="Resource_shears"]
+script = ExtResource("2_line")
+id = &"shears"
+text = "Hier liegt noch eine Schere, frisch geschliffen. Für Schafe, Hecken oder Bärte. Acht Münzen?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_shears_choice_1"), SubResource("Resource_shears_choice_2")])
+
+[sub_resource type="Resource" id="Resource_sell"]
+script = ExtResource("2_line")
+id = &"sell"
+text = "Gute Wahl! Und falls du je ein Schaf triffst, das glänzt: Das ist genau die richtige."
+next = &"end"
+action = &"trade"
+
+[sub_resource type="Resource" id="Resource_no"]
+script = ExtResource("2_line")
+id = &"no"
+text = "Auch gut. Dann schneide ich mir damit selbst den Bart. Oder lieber nicht."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_smith")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_barrels"), SubResource("Resource_shears"), SubResource("Resource_sell"), SubResource("Resource_no")])

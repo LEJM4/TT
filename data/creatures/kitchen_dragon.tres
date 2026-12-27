@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ThiefSettings" format=3]
+
+[ext_resource type="Script" path="res://entities/creatures/thief/thief_settings.gd" id="1_settings"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://data/items/spice.tres" id="3_spice"]
+
+[resource]
+script = ExtResource("1_settings")
+wanted = Array[ExtResource("2_item")]([ExtResource("3_spice")])
+steal_amount = 1
+min_amount = 1
+vanish_with_loot = true
+notice_tiles = 16.0
+lure_chance = 1.0
+windup_time = 1.8
+chase_time = 5.0
+miss_pause = 4.0
+grab_distance = 9.0
+roam_speed = 44.0
+swoop_speed = 104.0
+carry_speed = 58.0
+flee_speed = 105.0
+hover_height = 11.0
+bob_height = 2.0
+bob_rate = 1.6
+hover_min = 0.8
+hover_max = 1.6
+daze_time = 0.8
+rest_time = 30.0
+sulk_time = 30.0

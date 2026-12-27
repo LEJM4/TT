@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/town/fish_net.png" id="1_image"]
+
+[node name="FishNet" type="Node2D"]
+editor_description = "Fischernetz (L2a), aus Kacheln des Pakets mit tools/make_town.py. Ohne Kollision; liegt unter den Figuren. Abschalten: Knoten löschen."
+z_index = -4
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-33, -50)

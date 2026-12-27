@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/city/factory_hall.tscn" id="1_base"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
+size = Vector2(94, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
+size = Vector2(50, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(32, 44)
+
+[node name="FactoryHallGate" instance=ExtResource("1_base")]
+editor_description = "Fabrikhalle, durch deren Tor man hineinkann (L4b): sonst wie factory_hall.tscn, nur ist sie am Tor hohl. Das Tor selbst ist world/factory/hall_door.tscn, 22 Pixel rechts der Mitte. Abschalten: Knoten löschen."
+
+[node name="CollisionShape2D" parent="."]
+position = Vector2(-41, -30)
+shape = SubResource("RectangleShape2D_left")
+
+[node name="FootRight" type="CollisionShape2D" parent="."]
+position = Vector2(63, -30)
+shape = SubResource("RectangleShape2D_right")
+
+[node name="FootBack" type="CollisionShape2D" parent="."]
+position = Vector2(22, -38)
+shape = SubResource("RectangleShape2D_back")

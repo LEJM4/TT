@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/bear.tres" id="3_speaker"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="4_choice"]
+
+[sub_resource type="Resource" id="Resource_yes"]
+script = ExtResource("4_choice")
+text = "Ja, komm mit!"
+next = &"join"
+
+[sub_resource type="Resource" id="Resource_no"]
+script = ExtResource("4_choice")
+text = "Nein."
+next = &"end"
+
+[sub_resource type="Resource" id="Resource_ask"]
+script = ExtResource("2_line")
+id = &"ask"
+text = "Ein zahmer Bär. Soll er mitkommen?"
+choices = Array[ExtResource("4_choice")]([SubResource("Resource_yes"), SubResource("Resource_no")])
+
+[sub_resource type="Resource" id="Resource_join"]
+script = ExtResource("2_line")
+id = &"join"
+text = "Brumm! Er trottet zu dir."
+next = &"end"
+action = &"join"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("3_speaker")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_ask"), SubResource("Resource_join")])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WagonSettings" format=3]
+
+[ext_resource type="Script" path="res://world/wagon/wagon_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+speed = 38.0
+board_time = 1.2
+gate_time = 0.7
+fade_distance = 16.0
+bump_height = 0.7
+bump_rate = 5.0

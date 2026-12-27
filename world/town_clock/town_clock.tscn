@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/town_clock/town_clock.gd" id="1_clock"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="TownClock" type="Node2D"]
+editor_description = "Die Zeiger einer Uhr in der Stadt (L4c). Das Bild darunter hat keine. radius: so gross ist das helle Blatt, in Pixeln. Ort: die Mitte des Zifferblatts. Abschalten: Knoten löschen."
+material = SubResource("CanvasItemMaterial_unshaded")
+script = ExtResource("1_clock")

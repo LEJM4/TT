@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/still_cue/still_cue.gd" id="1_cue"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="2_persistent"]
+
+[node name="StillCue" type="Node"]
+editor_description = "Merkt, wenn mehrere Dinge zugleich stillstehen (L4a): in watched die Dinge wählen, als Kind einen SwitchCue für eine Tür oder einen MissionCue (Signal all_still) anhängen. latch: Er bleibt an. Abschalten: Knoten löschen."
+script = ExtResource("1_cue")
+
+[node name="Persistent" parent="." instance=ExtResource("2_persistent")]
+save_signal = "all_still"

@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/paper_round/doormat.gd" id="1_mat"]
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/doormat.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/newspaper_fine.png" id="3_paper"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="4_effect_cue"]
+[ext_resource type="Resource" path="res://data/effects/spark.tres" id="5_spark"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="Doormat" type="Node2D"]
+editor_description = "Fußmatte vor einer Haustür (L4a): Hierhin gehört eine Zeitung, solange eine Runde läuft. Zwischenbild von Claude. Ort: Mitte der Matte. Abschalten: Knoten löschen."
+script = ExtResource("1_mat")
+
+[node name="Picture" type="Sprite2D" parent="."]
+z_index = -4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_sheet")
+hframes = 2
+
+[node name="Marker" type="Sprite2D" parent="."]
+visible = false
+z_index = 40
+material = SubResource("CanvasItemMaterial_unshaded")
+position = Vector2(0, -20)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_paper")
+
+[node name="Landed" parent="." instance=ExtResource("4_effect_cue")]
+position = Vector2(0, -4)
+effect = ExtResource("5_spark")
+source_name = ""
+signal_name = "state_changed"

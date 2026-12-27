@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PitSettings" format=3]
+
+[ext_resource type="Script" path="res://world/pit/pit_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+damage = 10.0
+grace_time = 0.09
+fall_time = 0.4
+rest_time = 0.15
+safe_margin = 8.0
+fall_size = 0.2

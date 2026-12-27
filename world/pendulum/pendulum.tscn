@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pendulum/pendulum.gd" id="1_pendulum"]
+[ext_resource type="Resource" path="res://data/world/pendulum.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/pendulum.png" id="3_bob"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/pendulum_shadow.png" id="4_shadow"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="5_hitbox"]
+[ext_resource type="PackedScene" path="res://components/stunnable/stunnable.tscn" id="6_stunnable"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hit"]
+radius = 6.0
+height = 21.0
+
+[node name="Pendulum" type="Node2D"]
+editor_description = "Schweres Pendel über einem Steg (L4c): schwingt nach links und rechts und schubst weg, wen es trifft. Der Stun hält es an. start_share versetzt den Schwung. Werte in data/world/pendulum.tres. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: die Mitte seines Wegs am Boden. Abschalten: Knoten löschen."
+y_sort_enabled = true
+script = ExtResource("1_pendulum")
+settings = ExtResource("2_settings")
+
+[node name="Bob" type="Node2D" parent="."]
+
+[node name="Shadow" type="Sprite2D" parent="Bob"]
+z_index = -4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_shadow")
+
+[node name="Rod" type="Node2D" parent="Bob"]
+
+[node name="Picture" type="Node2D" parent="Bob"]
+
+[node name="Image" type="Sprite2D" parent="Bob/Picture"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_bob")
+centered = false
+offset = Vector2(-24, -52)
+
+[node name="Hitbox" parent="Bob" instance=ExtResource("5_hitbox")]
+collision_mask = 8
+kind = 2
+hit_interval = 0.8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bob/Hitbox"]
+position = Vector2(0, -6)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_hit")
+
+[node name="Stunnable" parent="Bob" instance=ExtResource("6_stunnable")]
+position = Vector2(0, -14)
+ring_radius = 14.0
+time_factor = 1.5
+spark_size = 1.3

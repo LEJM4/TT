@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/hoard/hoard.gd" id="1_hoard"]
+[ext_resource type="Texture2D" path="res://assets/test_art/harbor/gull_nest.png" id="2_image"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="3_persistent"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="4_mission_cue"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nest"]
+radius = 11.0
+
+[node name="GullNest" type="Area2D"]
+editor_description = "Nest der Möwe (L2a): Was sie stibitzt, liegt hier - wer hineinläuft, bekommt es zurück. start_loot liegt von Anfang an darin. Ort: Mitte. Abschalten: Knoten löschen."
+z_index = -5
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_hoard")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_nest")
+
+[node name="Image" type="Sprite2D" parent="."]
+show_behind_parent = true
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_image")
+
+[node name="Persistent" parent="." instance=ExtResource("3_persistent")]
+save_signal = "changed"
+
+[node name="MissionCue" parent="." instance=ExtResource("4_mission_cue")]
+event = &"gull_nest_found"
+source_name = ""
+signal_name = "emptied"

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/creatures/mother_dragon/mother_dragon.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/test_art/dragon/mother_head.png" id="2_head"]
+[ext_resource type="Texture2D" path="res://assets/test_art/dragon/mother_body_green.png" id="3_green"]
+[ext_resource type="Texture2D" path="res://assets/test_art/dragon/mother_body_cream.png" id="4_cream"]
+[ext_resource type="Texture2D" path="res://assets/test_art/dragon/mother_body_iron.png" id="5_iron"]
+[ext_resource type="Texture2D" path="res://assets/test_art/dragon/mother_tail.png" id="6_tail"]
+[ext_resource type="Texture2D" path="res://assets/test_art/dragon/mother_wing.png" id="7_wing"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(112, 46)
+
+[node name="MotherDragon" type="StaticBody2D"]
+editor_description = "Die Drachenmutter (L3c), aus Teilen des Pakets zusammengesetzt. start_free aus: angekettet und traurig; an: frei, mit ausgebreiteten Flügeln. Sie zeigt nur etwas und steht im Weg. Ort: Mitte, unten. Abschalten: Knoten löschen."
+collision_mask = 0
+script = ExtResource("1_script")
+head_sheet = ExtResource("2_head")
+green_body = ExtResource("3_green")
+cream_body = ExtResource("4_cream")
+iron_body = ExtResource("5_iron")
+tail = ExtResource("6_tail")
+wing_sheet = ExtResource("7_wing")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(12, -24)
+shape = SubResource("RectangleShape2D_body")

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/hercules.tres" id="4_hercules"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/citizen.tres" id="5_citizen"]
+[ext_resource type="Resource" path="res://data/loot/contest_prize.tres" id="6_contest_prize"]
+
+[sub_resource type="Resource" id="Resource_what"]
+script = ExtResource("2_line")
+id = &"what"
+text = "Was? Das war der Wind! Die Sonne! Und meine Sandale war offen!"
+
+[sub_resource type="Resource" id="Resource_crowd"]
+script = ExtResource("2_line")
+id = &"crowd"
+speaker = ExtResource("5_citizen")
+text = "Buh! Wir haben die Krüge genau gesehen, Herkules!"
+
+[sub_resource type="Resource" id="Resource_fine"]
+script = ExtResource("2_line")
+id = &"fine"
+text = "Schon gut, schon gut! Du hast gewonnen. Gegen mich und gegen meine Krüge."
+
+[sub_resource type="Resource" id="Resource_prize"]
+script = ExtResource("2_line")
+id = &"prize"
+text = "Hier ist der Reif. Und nimm die Kunai dazu, die fliegen schneller und treffen härter."
+reward = ExtResource("6_contest_prize")
+marks_done = true
+
+[sub_resource type="Resource" id="Resource_switch"]
+script = ExtResource("2_line")
+id = &"switch"
+text = "Mit dem Mausrad wechselst du, was du wirfst. Von Bronze prallen aber nur die Shuriken ab."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_hercules")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_what"), SubResource("Resource_crowd"), SubResource("Resource_fine"), SubResource("Resource_prize"), SubResource("Resource_switch")])

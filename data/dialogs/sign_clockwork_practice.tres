@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/sign_post.tres" id="4_sign_post"]
+
+[sub_resource type="Resource" id="Resource_title"]
+script = ExtResource("2_line")
+id = &"title"
+text = "Uhrwerk: Zahnräder tragen dich im Kreis über den Abgrund. Wer hinunterfällt, steht gleich wieder oben."
+
+[sub_resource type="Resource" id="Resource_dash"]
+script = ExtResource("2_line")
+id = &"dash"
+text = "Zur kleinen Insel links kommst du nur mit dem Dash. Das Pendel hält ein Blitz an."
+
+[sub_resource type="Resource" id="Resource_fight"]
+script = ExtResource("2_line")
+id = &"fight"
+text = "Rechts wartet der Taktgeber. Tick: Lauf aus dem Licht! Tack: Dort schlägt es ein. Sein Gehäuse öffnet nur ein Blitz."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_sign_post")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_title"), SubResource("Resource_dash"), SubResource("Resource_fight")])

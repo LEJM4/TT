@@ -80,13 +80,18 @@ func _on_power_requested(player_id: int, power: StringName) -> void:
 	if power != FREE_FLIGHT and power != INVULNERABLE:
 		push_warning("DebugPowers: \"%s\" gibt es nicht - nur %s und %s." % [power, FREE_FLIGHT, INVULNERABLE])
 		return
+	set_on(power, not is_on(power))
+	EventBus.notice_requested.emit(NOTICE_KIND, "%s %s" % [TITLES[power], "an" if is_on(power) else "aus"])
+
+
+## Schaltet etwas ohne Hinweis ein oder aus - für den Nachbarn AdminMode (27.12.2026).
+func set_on(power: StringName, now_on: bool) -> void:
+	var player_id := _player_id()
 	var flags: Dictionary = _active.get(player_id, {})
-	var now_on := not is_on(power)
 	flags[power] = now_on
 	_active[player_id] = flags
 	_apply()
 	_report()
-	EventBus.notice_requested.emit(NOTICE_KIND, "%s %s" % [TITLES[power], "an" if now_on else "aus"])
 
 
 func _apply() -> void:

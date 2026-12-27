@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/office_window.png" id="1_image"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="l_light"]
+
+[node name="OfficeWindow" type="Node2D"]
+editor_description = "Grosses Fenster mit Blick auf den Uhrturm (L4b), 92 x 44 Pixel, für die Wand. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-92, -88)
+
+[node name="NightLight" parent="." instance=ExtResource("l_light")]
+position = Vector2(0, -16)
+color = Color(1, 0.8, 0.6, 1)
+texture_scale = 1.8
+full_energy = 0.7

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/village/lantern.tscn" id="1_lantern"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="2_light"]
+
+[node name="StreetLamp" instance=ExtResource("1_lantern")]
+editor_description = "Laterne im Dorf (L3a): Abends und nachts leuchtet sie warm. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+
+[node name="NightLight" parent="." instance=ExtResource("2_light")]
+position = Vector2(4, -12)
+color = Color(1, 0.78, 0.45, 1)
+texture_scale = 1.1
+full_energy = 0.8
+flicker = 0.06

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/boulder/boulder_thrower.gd" id="1_thrower"]
+[ext_resource type="PackedScene" path="res://world/boulder/boulder.tscn" id="2_boulder"]
+
+[node name="BoulderThrower" type="Node2D"]
+editor_description = "Wirft Felsbrocken ins Gebiet zone (L2a), der erste saust beim Betreten des Levels nach greeting. Nur Kulisse, niemand wird verletzt. Mit einem Kind Figure (AnimatedSprite2D, Animationen idle und throw) holt jemand dazu aus. Abschalten: Knoten löschen."
+script = ExtResource("1_thrower")
+boulder_scene = ExtResource("2_boulder")

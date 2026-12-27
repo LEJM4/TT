@@ -33,6 +33,9 @@ const FLOOR_Z_INDEX := -20
 @export var title := ""
 ## Größe des Raums in Pixeln, ab seinem Ort nach rechts und unten.
 @export var size := Vector2i(320, 192)
+## Passen Begleiter hinein? Aus: Sie warten draußen, bis ihre Figur wieder herauskommt (L3b) -
+## etwa der Bär vor der Hütte des Dorfnarren.
+@export var companions_fit := true
 
 @export_group("Boden")
 ## Malt der Raum seinen Boden? Aus, wenn das Level den Boden schon malt. Seit A4

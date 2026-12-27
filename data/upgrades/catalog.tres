@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="UpgradeCatalog" format=3]
+
+[ext_resource type="Script" path="res://upgrades/upgrade_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://upgrades/upgrade_path.gd" id="2_path"]
+[ext_resource type="Resource" path="res://data/upgrades/shuriken.tres" id="3_shuriken"]
+[ext_resource type="Resource" path="res://data/upgrades/kunai.tres" id="4_kunai"]
+[ext_resource type="Resource" path="res://data/upgrades/iron_sword.tres" id="5_iron_sword"]
+[ext_resource type="Resource" path="res://data/upgrades/broadsword.tres" id="6_broadsword"]
+[ext_resource type="Resource" path="res://data/upgrades/katana.tres" id="7_katana"]
+[ext_resource type="Resource" path="res://data/upgrades/throwing_glove.tres" id="8_throwing_glove"]
+[ext_resource type="Resource" path="res://data/upgrades/bow.tres" id="9_bow"]
+[ext_resource type="Resource" path="res://data/upgrades/fur_cloak.tres" id="10_fur_cloak"]
+[ext_resource type="Resource" path="res://data/upgrades/leather_armor.tres" id="11_leather_armor"]
+[ext_resource type="Resource" path="res://data/upgrades/golden_fleece.tres" id="12_golden_fleece"]
+[ext_resource type="Resource" path="res://data/upgrades/lantern.tres" id="13_lantern"]
+[ext_resource type="Resource" path="res://data/upgrades/pebble.tres" id="14_pebble"]
+[ext_resource type="Resource" path="res://data/upgrades/wolf_tooth.tres" id="15_wolf_tooth"]
+[ext_resource type="Resource" path="res://data/upgrades/ruby_charm.tres" id="16_ruby_charm"]
+[ext_resource type="Resource" path="res://data/upgrades/dragon_scale.tres" id="17_dragon_scale"]
+[ext_resource type="Resource" path="res://data/upgrades/amber.tres" id="18_amber"]
+[ext_resource type="Resource" path="res://data/upgrades/roller_skates.tres" id="19_roller_skates"]
+[ext_resource type="Resource" path="res://data/upgrades/pocket_watch.tres" id="20_pocket_watch"]
+
+[resource]
+script = ExtResource("1_catalog")
+paths = Array[ExtResource("2_path")]([ExtResource("3_shuriken"), ExtResource("4_kunai"), ExtResource("5_iron_sword"), ExtResource("6_broadsword"), ExtResource("7_katana"), ExtResource("8_throwing_glove"), ExtResource("9_bow"), ExtResource("10_fur_cloak"), ExtResource("11_leather_armor"), ExtResource("12_golden_fleece"), ExtResource("13_lantern"), ExtResource("14_pebble"), ExtResource("15_wolf_tooth"), ExtResource("16_ruby_charm"), ExtResource("17_dragon_scale"), ExtResource("18_amber"), ExtResource("19_roller_skates"), ExtResource("20_pocket_watch")])

@@ -2,12 +2,23 @@
 
 [ext_resource type="Script" path="res://items/equipment_data.gd" id="1_item"]
 [ext_resource type="Texture2D" path="res://assets/ninja_adventure/Items/Weapons/Katana/Sprite.png" id="2_icon"]
-[ext_resource type="Resource" path="res://data/player/sword.tres" id="3_melee"]
+[ext_resource type="Script" path="res://components/melee_attack/melee_stats.gd" id="3_melee_stats"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Items/Weapons/Katana/Sprite.png" id="fine_world"]
+
+[sub_resource type="Resource" id="Resource_melee"]
+script = ExtResource("3_melee_stats")
+damage = 10.0
+gain_per_hit = 10.0
+start_distance = 6.0
+reach = 18.0
+width = 20.0
+active_time = 0.12
+cooldown = 0.25
 
 [resource]
 script = ExtResource("1_item")
 slot = 0
-melee = ExtResource("3_melee")
+melee = SubResource("Resource_melee")
 projectile_damage_bonus = 0.0
 armor = 0.0
 max_health_bonus = 0.0
@@ -15,4 +26,6 @@ id = &"katana"
 display_name = "Katana"
 category = 0
 icon = ExtResource("2_icon")
+world_image = ExtResource("fine_world")
+world_pixel_density = 2
 max_stack = 1

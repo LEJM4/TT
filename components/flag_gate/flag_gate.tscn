@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/flag_gate/flag_gate.gd" id="1_gate"]
+
+[node name="FlagGate" type="Node"]
+editor_description = "Zeigt seinen Elternknoten erst, wenn ein Merker gesetzt ist - oder nur bis dahin (L4c). Abschalten: Knoten löschen."
+script = ExtResource("1_gate")

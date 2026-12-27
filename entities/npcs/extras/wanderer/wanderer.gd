@@ -36,6 +36,8 @@ extends ExtraNpc
 @export var sleep_spot: Node2D
 ## Wohin er am Schlafplatz blickt, etwa zum Lagerfeuer. Leer: nach unten.
 @export var sleep_look_at: Node2D
+## Eigene Werte fürs Gehen (L3a), etwa für spielende Kinder. Leer: die aus wander.tres.
+@export var walk_settings: WanderSettings
 
 ## Blickrichtung - so zeigt sein CharacterView, wohin er schaut.
 var facing := Vector2.DOWN
@@ -57,6 +59,8 @@ func _ready() -> void:
 	_wander.roam_radius = roam_radius
 	_wander.sleep_spot = sleep_spot
 	_wander.sleep_look_at = sleep_look_at
+	if walk_settings != null:
+		_wander.settings = walk_settings
 
 
 ## Was er gerade tut: "walk", "pause", "wait", "to_sleep", "sleep"; ohne Wander leer.

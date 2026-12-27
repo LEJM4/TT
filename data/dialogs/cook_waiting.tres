@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/cook.tres" id="4_cook"]
+
+[sub_resource type="Resource" id="Resource_help"]
+script = ExtResource("2_line")
+id = &"help"
+text = "Endlich hilft mir jemand! Alle Diener stehen vor der Bühne und lachen, und der König hat Hunger!"
+
+[sub_resource type="Resource" id="Resource_spice"]
+script = ExtResource("2_line")
+id = &"spice"
+text = "Für seine Lieblingssuppe fehlt mir das Gewürz. Der kleine Drache am Fenster stibitzt es mir jedes Mal!"
+
+[sub_resource type="Resource" id="Resource_where"]
+script = ExtResource("2_line")
+id = &"where"
+text = "Aber ich habe noch etwas versteckt. Dort, wo alles weiss ist und man niesen muss. Such danach!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_cook")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_help"), SubResource("Resource_spice"), SubResource("Resource_where")])

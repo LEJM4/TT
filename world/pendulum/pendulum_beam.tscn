@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/pendulum_beam.png" id="1_image"]
+
+[node name="PendulumBeam" type="Node2D"]
+editor_description = "Balken, an dem ein Pendel hängt (L4c), 32 x 14 Pixel, über allem. Zwischenbild von Claude. Ort: seine Mitte. Abschalten: Knoten löschen."
+z_index = 11
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")

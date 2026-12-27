@@ -23,9 +23,21 @@ shape = SubResource("RectangleShape2D_painting")
 [node name="PlaceholderView" parent="." instance=ExtResource("2_view")]
 color = Color(0.86, 0.58, 0.32, 1)
 
+[node name="Painting" type="Node2D" parent="."]
+editor_description = "Die Malerei auf ihrer Felsplatte (A4c) - zu sehen, sobald am Zeichen ein Bild gewählt ist (painting). Abschalten: Knoten löschen, dann bleibt der farbige Fleck."
+visible = false
+position = Vector2(0, -12)
+
+[node name="Slab" type="Polygon2D" parent="Painting"]
+color = Color(0.36, 0.315, 0.28, 1)
+polygon = PackedVector2Array(-23, 13, -25, 4, -24, -7, -21, -14, -11, -16, 1, -15, 12, -17, 21, -14, 25, -6, 24, 5, 25, 13, 13, 15, -1, 14, -13, 16)
+
+[node name="Image" type="Sprite2D" parent="Painting"]
+scale = Vector2(0.5, 0.5)
+
 [node name="Interactable" parent="." instance=ExtResource("3_interactable")]
 position = Vector2(0, 8)
-prompt_offset = Vector2(0, -16)
+prompt_offset = Vector2(0, -46)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
 shape = SubResource("RectangleShape2D_reach")

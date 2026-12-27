@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/fritzi.tres" id="4_fritzi"]
+
+[sub_resource type="Resource" id="Resource_found"]
+script = ExtResource("2_line")
+id = &"found"
+text = "Du hast sie gefunden! Geht es ihr gut? Hat sie gefragt, ob ich eine Mütze aufhabe? Sie fragt das immer."
+
+[sub_resource type="Resource" id="Resource_bread_choice_1"]
+script = ExtResource("3_choice")
+text = "Mit Gruss von Mama."
+next = &"eat"
+
+[sub_resource type="Resource" id="Resource_bread_choice_2"]
+script = ExtResource("3_choice")
+text = "Gleich."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_bread"]
+script = ExtResource("2_line")
+id = &"bread"
+text = "Und du riechst nach Leberwurst. Ist das ... ist das für mich?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_bread_choice_1"), SubResource("Resource_bread_choice_2")])
+
+[sub_resource type="Resource" id="Resource_eat"]
+script = ExtResource("2_line")
+id = &"eat"
+text = "Mampf! Elf Tage alt und trotzdem das beste Brot der Welt. Hier, das ist mein Zeitungsgeld. Für dich!"
+next = &"end"
+hand_in_mission = &"lunch"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Das ist gemein. Man darf niemandem ein Brot zeigen und es dann nicht hergeben."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_fritzi")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_found"), SubResource("Resource_bread"), SubResource("Resource_eat"), SubResource("Resource_later")])

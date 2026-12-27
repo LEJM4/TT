@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/fishmonger.tres" id="4_fishmonger"]
+
+[sub_resource type="Resource" id="Resource_ask_choice_1"]
+script = ExtResource("3_choice")
+text = "Einen Fisch, bitte."
+next = &"sell"
+
+[sub_resource type="Resource" id="Resource_ask_choice_2"]
+script = ExtResource("3_choice")
+text = "Ich schaue nur."
+next = &"look"
+
+[sub_resource type="Resource" id="Resource_ask"]
+script = ExtResource("2_line")
+id = &"ask"
+text = "Frischer Fisch! Heute früh noch im Bach, jetzt im Fass. Fünf Münzen das Stück."
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_ask_choice_1"), SubResource("Resource_ask_choice_2")])
+
+[sub_resource type="Resource" id="Resource_sell"]
+script = ExtResource("2_line")
+id = &"sell"
+text = "Fünf Münzen, stimmt genau. Hier, ein Prachtkerl!"
+next = &"end"
+action = &"trade"
+
+[sub_resource type="Resource" id="Resource_look"]
+script = ExtResource("2_line")
+id = &"look"
+text = "Schauen kostet nichts. Riechen leider auch nicht."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_fishmonger")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_ask"), SubResource("Resource_sell"), SubResource("Resource_look")])

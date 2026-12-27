@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/coal_hopper.png" id="1_image"]
+[ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(50, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
+size = Vector2(44, 24)
+
+[node name="CoalHopper" type="StaticBody2D"]
+editor_description = "Kohletrichter über dem Anfang des Kohlebands (L4b), 52 x 54 Pixel. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-52, -108)
+
+[node name="SeeThrough" parent="." instance=ExtResource("2_see_through")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_behind")

@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/npcs/staged_npc.gd" id="2_script"]
+[ext_resource type="Script" path="res://entities/npcs/dialog_stage.gd" id="3_stage"]
+[ext_resource type="Resource" path="res://data/skins/director.tres" id="4_skin"]
+[ext_resource type="PackedScene" path="res://components/turn_back/turn_back.tscn" id="5_turn"]
+[ext_resource type="PackedScene" path="res://components/look_cue/look_cue.tscn" id="6_look"]
+[ext_resource type="Resource" path="res://data/dialogs/director_waiting.tres" id="d_waiting"]
+[ext_resource type="Resource" path="res://data/dialogs/director_first.tres" id="d_first"]
+[ext_resource type="Resource" path="res://data/dialogs/director_waiting.tres" id="d_safe"]
+[ext_resource type="Resource" path="res://data/dialogs/director_key.tres" id="d_key"]
+
+[sub_resource type="Resource" id="Resource_waiting"]
+script = ExtResource("3_stage")
+need = 0
+dialog = ExtResource("d_waiting")
+
+[sub_resource type="Resource" id="Resource_first"]
+script = ExtResource("3_stage")
+mission_id = &"director"
+need = 1
+dialog = ExtResource("d_first")
+is_news = true
+done_event = &"director_met"
+
+[sub_resource type="Resource" id="Resource_safe"]
+script = ExtResource("3_stage")
+mission_id = &"director"
+need = 3
+dialog = ExtResource("d_safe")
+
+[sub_resource type="Resource" id="Resource_key"]
+script = ExtResource("3_stage")
+mission_id = &"tower_key"
+need = 3
+dialog = ExtResource("d_key")
+is_news = true
+
+[node name="Director" instance=ExtResource("1_base")]
+editor_description = "Der Direktor in seinem Büro (L4b): Er glaubt nur der Uhr. Bei der Zeile clock blickt die Kamera zum Fenster (Kind LookCue, im Level target wählen). Was er sagt, steht in den Stufen (stages). Abschalten: Knoten löschen."
+script = ExtResource("2_script")
+stages = Array[ExtResource("3_stage")]([SubResource("Resource_waiting"), SubResource("Resource_first"), SubResource("Resource_safe"), SubResource("Resource_key")])
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("4_skin")
+
+[node name="TurnBack" parent="." instance=ExtResource("5_turn")]
+
+[node name="LookCue" parent="." instance=ExtResource("6_look")]
+lines = Array[StringName]([&"clock"])

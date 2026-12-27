@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/sign_post/sign_post.gd" id="1_sign"]
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/front_page.png" id="2_image"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="3_interactable"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="4_talk_action"]
+[ext_resource type="Resource" path="res://data/dialogs/front_page.tres" id="5_dialog"]
+[ext_resource type="PackedScene" path="res://components/glint/glint.tscn" id="6_glint"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(22, 20)
+
+[node name="FrontPage" type="StaticBody2D"]
+editor_description = "Ein Extrablatt auf dem Boden (L4a): E liest es vor. Man läuft darüber. Zwischenbild von Claude. Ort: die Mitte. Abschalten: Knoten löschen."
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_sign")
+dialog = ExtResource("5_dialog")
+
+[node name="Image" type="Sprite2D" parent="."]
+z_index = -4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_image")
+
+[node name="Glint" parent="." instance=ExtResource("6_glint")]
+
+[node name="Interactable" parent="." instance=ExtResource("3_interactable")]
+prompt_offset = Vector2(0, -14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="TalkAction" parent="." instance=ExtResource("4_talk_action")]

@@ -19,8 +19,10 @@ extends StaticBody2D
 ## Ob sie erwacht ist, merkt sich ihr Kind "Persistent" im Spielstand; wie oft
 ## schon geklopft wurde, nicht. Ob sich der Begleiter anschließt, entscheidet nur
 ## GameState.
-## Das Bild: der Stamm als Platzhalter, die Krone (Kind Canopy) auf Zeichenebene 10
-## über allem. Der Stamm liegt als fester Körper auf "world".
+## Das Bild ist seit A4b das Original assets/nature/trees/oak_big.png (Kind Image),
+## 1 Pixel der Welt sind 10 Bildpunkte. Beim Rascheln neigt es sich um seinen Fuß, die
+## Wurzeln bleiben stehen. Steht jemand hinter ihr, wird sie durchsichtig (Kind
+## SeeThrough). Der Stamm liegt als fester Körper auf "world".
 ##
 ## Abschalten: Knoten löschen - das Rätsel lässt sich nicht lösen; der Bär kommt nicht.
 
@@ -42,6 +44,8 @@ signal progress_changed
 @export var solved_event: StringName = &"cave_riddle_solved"
 ## So viele Sekunden fallen die Blätter, bevor der Begleiter erscheint.
 @export_range(0.0, 5.0, 0.1) var awaken_delay := 1.2
+## So hoch ist sie, in Pixeln - danach richtet sich, wie weit sie sich beim Rascheln neigt.
+@export var height := 78.0
 
 ## Ist sie erwacht?
 var is_awake := false
@@ -50,14 +54,13 @@ var knocks := 0
 
 var _awakening := false
 var _locked_id := 0
-var _canopy_home := Vector2.ZERO
 var _shake: Tween
 
 @onready var _interactable := get_node_or_null("Interactable") as Interactable
 @onready var _front := get_node_or_null("FrontZone") as Area2D
 @onready var _talk := get_node_or_null("TalkAction") as TalkAction
 @onready var _condition := get_node_or_null("Condition") as MissionCondition
-@onready var _canopy := get_node_or_null("Canopy") as Node2D
+@onready var _image := get_node_or_null("Image") as Node2D
 @onready var _leaves_few := get_node_or_null("LeavesFew") as CPUParticles2D
 @onready var _leaves_many := get_node_or_null("LeavesMany") as CPUParticles2D
 @onready var _appear := get_node_or_null("AppearPoint") as Node2D
@@ -66,8 +69,6 @@ var _shake: Tween
 func _ready() -> void:
 	if _interactable != null:
 		_interactable.interacted.connect(_on_interacted)
-	if _canopy != null:
-		_canopy_home = _canopy.position
 	if _condition != null:
 		_condition.met_changed.connect(_on_condition_changed)
 	_report()
@@ -164,21 +165,22 @@ func _unlock() -> void:
 	EventBus.menu_changed.emit(player_id, false)
 
 
-# Blätter fallen und die Krone wackelt: strength Pixel, duration Sekunden.
+# Blätter fallen und der Baum schwankt: strength Pixel am Wipfel, duration Sekunden.
 func _rustle(leaves: CPUParticles2D, strength: float, duration: float) -> void:
 	if leaves != null:
 		leaves.restart()
-	if _canopy == null:
+	if _image == null:
 		return
 	if _shake != null and _shake.is_valid():
 		_shake.kill()
-	_canopy.position = _canopy_home
+	_image.skew = 0.0
 	_shake = create_tween()
+	var lean := atan(strength / maxf(height, 1.0))
 	var step := duration / 4.0
-	_shake.tween_property(_canopy, "position", _canopy_home + Vector2(strength, 0.0), step)
-	_shake.tween_property(_canopy, "position", _canopy_home - Vector2(strength, 0.0), step)
-	_shake.tween_property(_canopy, "position", _canopy_home + Vector2(strength * 0.5, 0.0), step)
-	_shake.tween_property(_canopy, "position", _canopy_home, step)
+	_shake.tween_property(_image, "skew", lean, step)
+	_shake.tween_property(_image, "skew", -lean, step)
+	_shake.tween_property(_image, "skew", lean * 0.5, step)
+	_shake.tween_property(_image, "skew", 0.0, step)
 
 
 func _on_condition_changed(_is_met: bool) -> void:

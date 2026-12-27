@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/fritzi.tres" id="4_fritzi"]
+
+[sub_resource type="Resource" id="Resource_where"]
+script = ExtResource("2_line")
+id = &"where"
+text = "Frau Funke wohnt unten links in der alten Strassenbahn. Immer dem Knistern nach!"
+
+[sub_resource type="Resource" id="Resource_sell"]
+script = ExtResource("2_line")
+id = &"sell"
+text = "Zeitung gefällig? Von heute! Also, von vor elf Tagen. Aber hier ist ja immer noch heute."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_fritzi")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_where"), SubResource("Resource_sell")])

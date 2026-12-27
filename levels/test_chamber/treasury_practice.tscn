@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="1_placeholder_view"]
+[ext_resource type="PackedScene" path="res://world/castle/stairs_up.tscn" id="2_stairs_up"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_treasury_practice.tres" id="3_sign_treasury_practice"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="4_sign_post"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="5_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://world/chest/chest_small.tscn" id="6_chest_small"]
+[ext_resource type="Resource" path="res://data/loot/mission_royal_dish.tres" id="7_mission_royal_dish"]
+[ext_resource type="PackedScene" path="res://world/castle/flour_sack.tscn" id="8_flour_sack"]
+[ext_resource type="PackedScene" path="res://world/castle/spice_shelf.tscn" id="9_spice_shelf"]
+[ext_resource type="Resource" path="res://data/items/spice.tres" id="10_spice"]
+[ext_resource type="Resource" path="res://data/dialogs/search_flour.tres" id="11_search_flour"]
+[ext_resource type="Resource" path="res://data/dialogs/search_flour_empty.tres" id="12_search_flour_empty"]
+[ext_resource type="PackedScene" path="res://world/search_spot/search_spot.tscn" id="13_search_spot"]
+[ext_resource type="Resource" path="res://data/dialogs/search_shelf.tres" id="14_search_shelf"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="15_territory"]
+[ext_resource type="PackedScene" path="res://entities/creatures/baby_dragon/kitchen_dragon.tscn" id="16_kitchen_dragon"]
+[ext_resource type="PackedScene" path="res://world/door/door.tscn" id="17_door"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/palace_guard_left.tscn" id="18_palace_guard_left"]
+[ext_resource type="PackedScene" path="res://world/castle/dais.tscn" id="19_dais"]
+[ext_resource type="PackedScene" path="res://entities/npcs/king/king.tscn" id="20_king"]
+[ext_resource type="PackedScene" path="res://world/castle/vault_door.tscn" id="21_vault_door"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="22_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 288)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mt"]
+size = Vector2(16, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mb"]
+size = Vector2(16, 120)
+
+[node name="TreasuryPractice" instance=ExtResource("22_room")]
+editor_description = "Übungssaal der Testkammer (L3c): Durchsuchen, der Drache mit Appetit auf Gewürz, eine Torwache, der König im Halbschlaf und das Schloss der Schatzkammer - jede neue Mechanik für sich. Eingang über die Treppe im Übungshof; hinter der dicken Tür liegt die Schatzkammer. Abschalten: Raum, Schatzkammer und TreasuryEntrance im Übungshof löschen."
+y_sort_enabled = true
+room_id = "treasury_practice"
+title = "Übungssaal"
+size = Vector2i(480, 288)
+draw_floor = true
+floor_color = Color(0.62, 0.55, 0.44, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(240, 8)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(240, 280)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 144)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(472, 144)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="MiddleTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(184, 76)
+shape = SubResource("RectangleShape2D_mt")
+
+[node name="MiddleBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(184, 212)
+shape = SubResource("RectangleShape2D_mb")
+
+[node name="PlaceholderView" parent="Walls" instance=ExtResource("1_placeholder_view")]
+color = Color(0.46, 0.42, 0.36, 1)
+
+[node name="StairsUp_" parent="." instance=ExtResource("2_stairs_up")]
+position = Vector2(44, 62)
+
+[node name="PracticeSign" parent="." instance=ExtResource("4_sign_post")]
+position = Vector2(84, 70)
+dialog = ExtResource("3_sign_treasury_practice")
+
+[node name="UnlockSneak" parent="." instance=ExtResource("5_unlock_pickup")]
+position = Vector2(40, 140)
+unlock_id = &"sneak"
+
+[node name="SupplyChest" parent="." instance=ExtResource("6_chest_small")]
+editor_description = "Truhe mit Königssuppe und Dienerfrack. Abschalten: Knoten löschen."
+position = Vector2(140, 64)
+
+[node name="LootDropper" parent="SupplyChest"]
+table = ExtResource("7_mission_royal_dish")
+
+[node name="FlourSack" parent="." instance=ExtResource("8_flour_sack")]
+position = Vector2(50, 240)
+
+[node name="SpiceShelf" parent="." instance=ExtResource("9_spice_shelf")]
+position = Vector2(130, 250)
+
+[node name="SearchFlour" parent="." instance=ExtResource("13_search_spot")]
+position = Vector2(50, 240)
+item = ExtResource("10_spice")
+found_dialog = ExtResource("11_search_flour")
+empty_dialog = ExtResource("12_search_flour_empty")
+
+[node name="SearchShelf" parent="." instance=ExtResource("13_search_spot")]
+position = Vector2(130, 256)
+empty_dialog = ExtResource("14_search_shelf")
+
+[node name="DragonArea" parent="." instance=ExtResource("15_territory")]
+editor_description = "Hier sucht der Drache nach dem Gewürz."
+polygon = PackedVector2Array(18, 18, 174, 18, 174, 270, 18, 270)
+
+[node name="KitchenDragon" parent="." node_paths=PackedStringArray("territory") instance=ExtResource("16_kitchen_dragon")]
+position = Vector2(110, 190)
+territory = NodePath("../DragonArea")
+
+[node name="PracticeGate" parent="." instance=ExtResource("17_door")]
+position = Vector2(184, 144)
+channel = &"practice_gate"
+
+[node name="PracticeGuard" parent="." instance=ExtResource("18_palace_guard_left")]
+position = Vector2(164, 122)
+channel = &"practice_gate"
+
+[node name="Dais" parent="." instance=ExtResource("19_dais")]
+position = Vector2(320, 124)
+
+[node name="WatchArea" parent="." instance=ExtResource("15_territory")]
+editor_description = "Hier merkt der König im Halbschlaf, wer sich bewegt: auf dem Podest."
+polygon = PackedVector2Array(230, 38, 410, 38, 410, 128, 230, 128)
+
+[node name="ReleaseSpot" type="Marker2D" parent="."]
+position = Vector2(216, 196)
+
+[node name="King" parent="." node_paths=PackedStringArray("watch_area", "release_spot") instance=ExtResource("20_king")]
+position = Vector2(320, 106)
+watch_area = NodePath("../WatchArea")
+release_spot = NodePath("../ReleaseSpot")
+
+[node name="VaultDoor" parent="." instance=ExtResource("21_vault_door")]
+position = Vector2(420, 218)
+
+[node name="DragonLanding" type="Marker2D" parent="."]
+position = Vector2(300, 226)
+
+[editable path="SupplyChest"]

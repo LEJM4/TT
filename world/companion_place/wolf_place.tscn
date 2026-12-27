@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/companion_place/companion_place.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/test_art/capsule/wolf_basket.png" id="2"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="4"]
+[ext_resource type="Resource" path="res://data/dialogs/companion_place_wolf.tres" id="5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
+radius = 16.0
+
+[node name="WolfPlace" type="Node2D"]
+editor_description = "Der Korb des Wolfs (Z): Hier ruht er, wenn er nicht mitkommt. Leer, solange sein Fluch nicht gebrochen ist. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte des Bildes. Abschalten: Knoten löschen - er ist in der Zeitkapsel dann nicht zu sehen."
+script = ExtResource("1")
+companion_id = &"wolf"
+empty_dialog = ExtResource("5")
+
+[node name="Image" type="Sprite2D" parent="."]
+z_index = -5
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2")
+
+[node name="RestPoint" type="Marker2D" parent="."]
+position = Vector2(0, -2)
+
+[node name="Interactable" parent="." instance=ExtResource("3")]
+prompt_offset = Vector2(0, -22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("CircleShape2D_reach")
+
+[node name="TalkAction" parent="." instance=ExtResource("4")]

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/harbor/boulder.png" id="1_boulder"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(46, 16)
+
+[node name="BoulderHeap" type="StaticBody2D"]
+editor_description = "Der Vorrat des Zyklopen (L2c): ein Haufen Felsbrocken. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Back" type="Sprite2D" parent="."]
+position = Vector2(1, -24)
+rotation = 0.5
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_boulder")
+
+[node name="Left" type="Sprite2D" parent="."]
+position = Vector2(-13, -12)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_boulder")
+
+[node name="Right" type="Sprite2D" parent="."]
+position = Vector2(12, -11)
+rotation = 2.1
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("1_boulder")

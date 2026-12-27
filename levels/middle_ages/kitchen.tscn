@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://data/tiles/interior.tres" id="1_interior"]
+[ext_resource type="PackedScene" path="res://world/castle/hearth.tscn" id="2_hearth"]
+[ext_resource type="PackedScene" path="res://world/castle/cauldron.tscn" id="3_cauldron"]
+[ext_resource type="PackedScene" path="res://world/castle/pans.tscn" id="4_pans"]
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/window.png" id="5_window"]
+[ext_resource type="PackedScene" path="res://world/castle/spice_shelf.tscn" id="6_spice_shelf"]
+[ext_resource type="PackedScene" path="res://world/interior/cabinet.tscn" id="7_cabinet"]
+[ext_resource type="PackedScene" path="res://world/castle/kitchen_table.tscn" id="8_kitchen_table"]
+[ext_resource type="PackedScene" path="res://world/interior/dresser.tscn" id="9_dresser"]
+[ext_resource type="PackedScene" path="res://world/village/woodpile.tscn" id="10_woodpile"]
+[ext_resource type="PackedScene" path="res://world/village/crate_bread.tscn" id="11_crate_bread"]
+[ext_resource type="PackedScene" path="res://world/village/crate_carrot.tscn" id="12_crate_carrot"]
+[ext_resource type="PackedScene" path="res://world/village/crate_beet.tscn" id="13_crate_beet"]
+[ext_resource type="PackedScene" path="res://world/village/barrel_apple.tscn" id="14_barrel_apple"]
+[ext_resource type="PackedScene" path="res://world/village/barrel_fish.tscn" id="15_barrel_fish"]
+[ext_resource type="PackedScene" path="res://world/village/barrel_cabbage.tscn" id="16_barrel_cabbage"]
+[ext_resource type="PackedScene" path="res://world/village/chopping_block.tscn" id="17_chopping_block"]
+[ext_resource type="PackedScene" path="res://world/village/barrel_flour.tscn" id="18_barrel_flour"]
+[ext_resource type="PackedScene" path="res://world/castle/flour_sack.tscn" id="19_flour_sack"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="20_night_light"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/cook.tscn" id="21_cook"]
+[ext_resource type="Resource" path="res://data/dialogs/search_flour_empty.tres" id="22_search_flour_empty"]
+[ext_resource type="Resource" path="res://data/dialogs/search_flour.tres" id="23_search_flour"]
+[ext_resource type="Resource" path="res://data/items/spice.tres" id="24_spice"]
+[ext_resource type="PackedScene" path="res://world/search_spot/search_spot.tscn" id="25_search_spot"]
+[ext_resource type="Resource" path="res://data/dialogs/search_shelf.tres" id="26_search_shelf"]
+[ext_resource type="Resource" path="res://data/dialogs/search_cabinet.tres" id="27_search_cabinet"]
+[ext_resource type="Resource" path="res://data/dialogs/search_pot.tres" id="28_search_pot"]
+[ext_resource type="Resource" path="res://data/dialogs/search_fish.tres" id="29_search_fish"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="30_mission_condition"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="31_territory"]
+[ext_resource type="PackedScene" path="res://entities/creatures/baby_dragon/kitchen_dragon.tscn" id="32_kitchen_dragon"]
+[ext_resource type="Resource" path="res://data/effects/costume_puff.tres" id="33_costume_puff"]
+[ext_resource type="PackedScene" path="res://components/mission_gate/mission_gate.tscn" id="34_mission_gate"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="35_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(16, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_left"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_right"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outside"]
+size = Vector2(40, 8)
+
+[node name="Kitchen" instance=ExtResource("35_room")]
+editor_description = "Die Burgküche (L3c): Koch, Herd, Stellen zum Durchsuchen und der Babydrache am Fenster, der das Gewürz will. Begleiter warten draussen. Der Ausgang ist ein Durchgang im Level. Abschalten: Knoten löschen."
+y_sort_enabled = true
+room_id = "kitchen"
+title = "Burgküche"
+size = Vector2i(320, 192)
+companions_fit = false
+draw_floor = true
+show_grid = false
+floor_color = Color(0.078, 0.106, 0.106, 1)
+
+[node name="Floor" type="TileMapLayer" parent="."]
+editor_description = "Boden (L3b), gemalt mit dem TileSet data/tiles/interior.tres, Reiter Terrains. Abschalten: Knoten löschen."
+z_index = -10
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray(0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 12, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 5, 0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 7, 0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 9, 0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 10, 0, 0, 0, 0, 0, 14, 0, 0, 0, 2, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 2, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 2, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 2, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 2, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 2, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 2, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 2, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 2, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 2, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 3, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 3, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 3, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 3, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 3, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 3, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 3, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 3, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 3, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 3, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 4, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 4, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 4, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 4, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 4, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 4, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 4, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 4, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 4, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 4, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 5, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 5, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 5, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 5, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 5, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 5, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 5, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 5, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 5, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 5, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 6, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 6, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 6, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 6, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 6, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 6, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 6, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 6, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 6, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 6, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 7, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 7, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 7, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 7, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 7, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 7, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 7, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 7, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 7, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 7, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 8, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 8, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 8, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 8, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 8, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 8, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 8, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 8, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 8, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 8, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 9, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 9, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 9, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 9, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 9, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 9, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 9, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 9, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 9, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 9, 0, 10, 0, 0, 0, 6, 0, 13, 0, 0, 0, 9, 0, 11, 0, 0, 0, 0, 0, 14, 0, 0, 0, 10, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 10, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 10, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 10, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 10, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 10, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 10, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 10, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 10, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 10, 0, 10, 0, 0, 0, 5, 0, 13, 0, 0, 0, 10, 0, 11, 0, 0, 0, 2, 0, 14, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 11, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 11, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 11, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 11, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 11, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 11, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 11, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 11, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 11, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 12, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 12, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 12, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 12, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 12, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 12, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 12, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 12, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 12, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 12, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 13, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 13, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 13, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 13, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 13, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 13, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 13, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 13, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 13, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 13, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 14, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 14, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 14, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 14, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 14, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 14, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 14, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 14, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 14, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 14, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 15, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 15, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 15, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 15, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 15, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 15, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 15, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 15, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 15, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 15, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 16, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 16, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 16, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 16, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 16, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 16, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 16, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 16, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 16, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 16, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 17, 0, 1, 0, 0, 0, 1, 0, 12, 0, 0, 0, 17, 0, 2, 0, 0, 0, 1, 0, 13, 0, 0, 0, 17, 0, 3, 0, 0, 0, 1, 0, 13, 0, 0, 0, 17, 0, 4, 0, 0, 0, 1, 0, 13, 0, 0, 0, 17, 0, 5, 0, 0, 0, 1, 0, 13, 0, 0, 0, 17, 0, 6, 0, 0, 0, 1, 0, 13, 0, 0, 0, 17, 0, 7, 0, 0, 0, 1, 0, 13, 0, 0, 0, 17, 0, 8, 0, 0, 0, 1, 0, 13, 0, 0, 0, 17, 0, 9, 0, 0, 0, 1, 0, 13, 0, 0, 0, 17, 0, 10, 0, 0, 0, 1, 0, 14, 0, 0, 0, 18, 0, 1, 0, 0, 0, 2, 0, 12, 0, 0, 0, 18, 0, 2, 0, 0, 0, 2, 0, 13, 0, 0, 0, 18, 0, 3, 0, 0, 0, 2, 0, 13, 0, 0, 0, 18, 0, 4, 0, 0, 0, 2, 0, 13, 0, 0, 0, 18, 0, 5, 0, 0, 0, 2, 0, 13, 0, 0, 0, 18, 0, 6, 0, 0, 0, 2, 0, 13, 0, 0, 0, 18, 0, 7, 0, 0, 0, 2, 0, 13, 0, 0, 0, 18, 0, 8, 0, 0, 0, 2, 0, 13, 0, 0, 0, 18, 0, 9, 0, 0, 0, 2, 0, 13, 0, 0, 0, 18, 0, 10, 0, 0, 0, 2, 0, 14, 0, 0, 0)
+tile_set = ExtResource("1_interior")
+
+[node name="WallTiles" type="TileMapLayer" parent="."]
+editor_description = "Wände (L3b), gemalt mit dem TileSet data/tiles/interior.tres, Quelle Wände. Was fest ist, steht im Knoten Walls. Abschalten: Knoten löschen."
+z_index = -6
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 1, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 2, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 3, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 3, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 4, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 4, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 5, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 5, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 6, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 6, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 7, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 7, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 8, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 8, 0, 11, 0, 1, 0, 1, 0, 4, 0, 0, 0, 9, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 10, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 11, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 11, 0, 11, 0, 1, 0, 2, 0, 4, 0, 0, 0, 12, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 12, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 13, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 13, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 14, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 14, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 15, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 15, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 16, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 16, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 17, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 17, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 18, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 18, 0, 11, 0, 1, 0, 3, 0, 4, 0, 0, 0, 19, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 19, 0, 11, 0, 1, 0, 4, 0, 4, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 19, 0, 1, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 1, 0, 0, 0, 19, 0, 2, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 0, 1, 0, 0, 0, 19, 0, 3, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 4, 0, 1, 0, 0, 0, 1, 0, 0, 0, 19, 0, 4, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 5, 0, 1, 0, 0, 0, 1, 0, 0, 0, 19, 0, 5, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 6, 0, 1, 0, 0, 0, 1, 0, 0, 0, 19, 0, 6, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 7, 0, 1, 0, 0, 0, 1, 0, 0, 0, 19, 0, 7, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 8, 0, 1, 0, 0, 0, 1, 0, 0, 0, 19, 0, 8, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 9, 0, 1, 0, 0, 0, 1, 0, 0, 0, 19, 0, 9, 0, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 10, 0, 1, 0, 0, 0, 1, 0, 0, 0, 19, 0, 10, 0, 1, 0, 4, 0, 1, 0, 0, 0)
+tile_set = ExtResource("1_interior")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die festen Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 8)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 96)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(312, 96)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(72, 184)
+shape = SubResource("RectangleShape2D_bottom_left")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(248, 184)
+shape = SubResource("RectangleShape2D_bottom_right")
+
+[node name="Outside" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 200)
+shape = SubResource("RectangleShape2D_outside")
+
+[node name="Dark" type="Polygon2D" parent="Walls"]
+editor_description = "Dunkel rings um den Raum. Abschalten: Knoten löschen."
+color = Color(0.078, 0.106, 0.106, 1)
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 192, 0, 192)
+z_index = -12
+invert_enabled = true
+invert_border = 240.0
+
+[node name="Furniture" type="Node2D" parent="."]
+editor_description = "Herd, Kessel, Regale, Fässer. Alles lässt sich verschieben. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Hearth" parent="Furniture" instance=ExtResource("2_hearth")]
+position = Vector2(82, 66)
+
+[node name="Cauldron" parent="Furniture" instance=ExtResource("3_cauldron")]
+position = Vector2(140, 58)
+
+[node name="Pans" parent="Furniture" instance=ExtResource("4_pans")]
+position = Vector2(252, 27)
+
+[node name="Window" type="Sprite2D" parent="Furniture"]
+editor_description = "Fenster in der Rückwand: Hier sitzt der Babydrache. Abschalten: Knoten löschen."
+z_index = -5
+position = Vector2(192, 8)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_window")
+
+[node name="SpiceShelf" parent="Furniture" instance=ExtResource("6_spice_shelf")]
+position = Vector2(286, 50)
+
+[node name="Cabinet" parent="Furniture" instance=ExtResource("7_cabinet")]
+position = Vector2(228, 50)
+
+[node name="Table" parent="Furniture" instance=ExtResource("8_kitchen_table")]
+position = Vector2(196, 118)
+
+[node name="Dresser" parent="Furniture" instance=ExtResource("9_dresser")]
+position = Vector2(60, 120)
+
+[node name="Woodpile" parent="Furniture" instance=ExtResource("10_woodpile")]
+position = Vector2(32, 62)
+
+[node name="Bread" parent="Furniture" instance=ExtResource("11_crate_bread")]
+position = Vector2(28, 122)
+
+[node name="Carrots" parent="Furniture" instance=ExtResource("12_crate_carrot")]
+position = Vector2(28, 146)
+
+[node name="Beets" parent="Furniture" instance=ExtResource("13_crate_beet")]
+position = Vector2(46, 164)
+
+[node name="Apples" parent="Furniture" instance=ExtResource("14_barrel_apple")]
+position = Vector2(262, 166)
+
+[node name="FishBarrel" parent="Furniture" instance=ExtResource("15_barrel_fish")]
+position = Vector2(290, 154)
+
+[node name="Cabbage" parent="Furniture" instance=ExtResource("16_barrel_cabbage")]
+position = Vector2(242, 170)
+
+[node name="Block" parent="Furniture" instance=ExtResource("17_chopping_block")]
+position = Vector2(94, 160)
+
+[node name="Flour" parent="Furniture" instance=ExtResource("18_barrel_flour")]
+position = Vector2(266, 104)
+
+[node name="FlourSack" parent="Furniture" instance=ExtResource("19_flour_sack")]
+position = Vector2(288, 104)
+
+[node name="NightLight" parent="." instance=ExtResource("20_night_light")]
+editor_description = "Licht für Abend und Nacht. Abschalten: Knoten löschen."
+position = Vector2(160, 96)
+color = Color(1, 0.85, 0.6, 1)
+texture_scale = 2.0
+full_energy = 0.50
+
+[node name="Cook" parent="." instance=ExtResource("21_cook")]
+position = Vector2(112, 84)
+
+[node name="SearchSpots" type="Node2D" parent="."]
+editor_description = "Stellen zum Durchsuchen: Das Gewürz liegt im Mehl, solange man keins hat und der Koch es braucht. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Flour" parent="SearchSpots" instance=ExtResource("25_search_spot")]
+position = Vector2(288, 104)
+empty_dialog = ExtResource("22_search_flour_empty")
+found_dialog = ExtResource("23_search_flour")
+item = ExtResource("24_spice")
+
+[node name="Shelf" parent="SearchSpots" instance=ExtResource("25_search_spot")]
+position = Vector2(286, 56)
+empty_dialog = ExtResource("26_search_shelf")
+
+[node name="Cabinet" parent="SearchSpots" instance=ExtResource("25_search_spot")]
+position = Vector2(228, 56)
+empty_dialog = ExtResource("27_search_cabinet")
+
+[node name="Pot" parent="SearchSpots" instance=ExtResource("25_search_spot")]
+position = Vector2(140, 64)
+empty_dialog = ExtResource("28_search_pot")
+
+[node name="Fish" parent="SearchSpots" instance=ExtResource("25_search_spot")]
+position = Vector2(292, 152)
+empty_dialog = ExtResource("29_search_fish")
+
+[node name="Condition" parent="SearchSpots/Flour" instance=ExtResource("30_mission_condition")]
+mission_id = &"royal_dish"
+
+[node name="DragonArea" parent="." instance=ExtResource("31_territory")]
+editor_description = "Hier sucht der Babydrache nach dem Gewürz. Punkte ziehen, um es zu ändern."
+polygon = PackedVector2Array(18, 18, 302, 18, 302, 172, 18, 172)
+
+[node name="KitchenDragon" parent="." node_paths=PackedStringArray("territory") instance=ExtResource("32_kitchen_dragon")]
+position = Vector2(192, 24)
+territory = NodePath("../DragonArea")
+
+[node name="MissionGate" parent="KitchenDragon" instance=ExtResource("34_mission_gate")]
+show_when_met = false
+effect = ExtResource("33_costume_puff")
+
+[node name="Condition" parent="KitchenDragon/MissionGate"]
+mission_id = &"royal_dish"
+
+[editable path="KitchenDragon/MissionGate"]

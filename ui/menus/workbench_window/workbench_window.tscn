@@ -1,0 +1,242 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/workbench_window/workbench_window.gd" id="1_window"]
+[ext_resource type="Theme" path="res://ui/menus/menu_theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://ui/theme/wood_theme.tres" id="3_cells"]
+[ext_resource type="Script" path="res://ui/menus/item_grid/item_grid.gd" id="4_grid"]
+[ext_resource type="Texture2D" path="res://assets/test_art/ui/upgrade_star.png" id="5_star"]
+[ext_resource type="Texture2D" path="res://assets/test_art/ui/upgrade_arrow.png" id="6_arrow"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Ui/Theme/Theme Wood/nine_path_bg.png" id="7_bg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
+texture = ExtResource("7_bg")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_flash"]
+bg_color = Color(1, 0.93, 0.62, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 6.0
+expand_margin_top = 4.0
+expand_margin_right = 6.0
+expand_margin_bottom = 4.0
+anti_aliasing = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star_open"]
+atlas = ExtResource("5_star")
+region = Rect2(0, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star_done"]
+atlas = ExtResource("5_star")
+region = Rect2(11, 0, 11, 11)
+
+[node name="WorkbenchWindow" type="CanvasLayer"]
+process_mode = 3
+layer = 107
+script = ExtResource("1_window")
+star_open = SubResource("AtlasTexture_star_open")
+star_done = SubResource("AtlasTexture_star_done")
+done_texts = PackedStringArray("Klonk! %s ist fertig.", "Kling, klang! %s glänzt richtig.", "Noch ein Schlag, noch einer. %s sitzt!")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="Window" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.0
+offset_top = -100.0
+offset_right = 212.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Interior" type="PanelContainer" parent="Root/Window"]
+layout_mode = 2
+theme_type_variation = &"MenuInterior"
+
+[node name="Rows" type="VBoxContainer" parent="Root/Window/Interior"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="Root/Window/Interior/Rows"]
+layout_mode = 2
+theme_type_variation = &"MenuTitle"
+text = "Werkbank"
+horizontal_alignment = 1
+
+[node name="Sides" type="HBoxContainer" parent="Root/Window/Interior/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Things" type="Control" parent="Root/Window/Interior/Rows/Sides"]
+custom_minimum_size = Vector2(138, 138)
+layout_mode = 2
+theme = ExtResource("3_cells")
+script = ExtResource("4_grid")
+least_cells = 25
+
+[node name="Details" type="VBoxContainer" parent="Root/Window/Interior/Rows/Sides"]
+custom_minimum_size = Vector2(238, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Head" type="HBoxContainer" parent="Root/Window/Interior/Rows/Sides/Details"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Root/Window/Interior/Rows/Sides/Details/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MenuHeading"
+
+[node name="Stars" type="HBoxContainer" parent="Root/Window/Interior/Rows/Sides/Details/Head"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Star1" type="TextureRect" parent="Root/Window/Interior/Rows/Sides/Details/Head/Stars"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_star_open")
+stretch_mode = 3
+
+[node name="Star2" type="TextureRect" parent="Root/Window/Interior/Rows/Sides/Details/Head/Stars"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_star_open")
+stretch_mode = 3
+
+[node name="Star3" type="TextureRect" parent="Root/Window/Interior/Rows/Sides/Details/Head/Stars"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_star_open")
+stretch_mode = 3
+
+[node name="Cards" type="HBoxContainer" parent="Root/Window/Interior/Rows/Sides/Details"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Now" type="PanelContainer" parent="Root/Window/Interior/Rows/Sides/Details/Cards"]
+custom_minimum_size = Vector2(106, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_card")
+
+[node name="Rows" type="VBoxContainer" parent="Root/Window/Interior/Rows/Sides/Details/Cards/Now"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Root/Window/Interior/Rows/Sides/Details/Cards/Now/Rows"]
+layout_mode = 2
+theme_type_variation = &"MenuHeading"
+text = "Jetzt"
+
+[node name="Values" type="GridContainer" parent="Root/Window/Interior/Rows/Sides/Details/Cards/Now/Rows"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="Flash" type="Panel" parent="Root/Window/Interior/Rows/Sides/Details/Cards/Now"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_flash")
+
+[node name="Arrow" type="TextureRect" parent="Root/Window/Interior/Rows/Sides/Details/Cards"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 3
+
+[node name="Then" type="PanelContainer" parent="Root/Window/Interior/Rows/Sides/Details/Cards"]
+custom_minimum_size = Vector2(106, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_card")
+
+[node name="Rows" type="VBoxContainer" parent="Root/Window/Interior/Rows/Sides/Details/Cards/Then"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Root/Window/Interior/Rows/Sides/Details/Cards/Then/Rows"]
+layout_mode = 2
+theme_type_variation = &"MenuHeading"
+text = "Danach"
+
+[node name="Values" type="GridContainer" parent="Root/Window/Interior/Rows/Sides/Details/Cards/Then/Rows"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="Price" type="HBoxContainer" parent="Root/Window/Interior/Rows/Sides/Details"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Cost" type="Control" parent="Root/Window/Interior/Rows/Sides/Details/Price"]
+custom_minimum_size = Vector2(26, 39)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme = ExtResource("3_cells")
+script = ExtResource("4_grid")
+cell_step = Vector2i(44, 41)
+selectable = false
+
+[node name="Improve" type="Button" parent="Root/Window/Interior/Rows/Sides/Details/Price"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Verbessern"
+
+[node name="Bottom" type="HBoxContainer" parent="Root/Window/Interior/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Hint" type="Label" parent="Root/Window/Interior/Rows/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MenuInfo"
+text = "E oder Doppelklick: verbessern"
+clip_text = true
+
+[node name="Done" type="Button" parent="Root/Window/Interior/Rows/Bottom"]
+layout_mode = 2
+text = "Fertig"

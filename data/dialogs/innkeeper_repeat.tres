@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/innkeeper.tres" id="4_innkeeper"]
+
+[sub_resource type="Resource" id="Resource_jester"]
+script = ExtResource("2_line")
+id = &"jester"
+text = "Heute tritt in der Burg der Dorfnarr auf. Er sah traurig aus, als er hier vorbeikam."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_innkeeper")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_jester")])

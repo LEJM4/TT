@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OctopusSettings" format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/octopus/octopus_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+hidden_time = 1.2
+bubble_time = 0.7
+rise_time = 0.28
+aim_time = 0.9
+shots = 1
+shot_pause = 0.8
+sight = 210.0
+remove_delay = 0.5

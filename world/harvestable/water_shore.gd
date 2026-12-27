@@ -50,6 +50,49 @@ func harvest(actor: Node = null) -> bool:
 	return super(actor)
 
 
+## Die Stelle am Wasser, die point am nächsten liegt - für Tipps, die den Weg zum
+## Wasser zeigen (L1d). Ohne Wasser der Ort dieses Knotens.
+func closest_point(point: Vector2) -> Vector2:
+	var best := global_position
+	var best_distance := INF
+	if _interactable == null:
+		return best
+	for owner_id in _interactable.get_shape_owners():
+		var xform := _interactable.global_transform * _interactable.shape_owner_get_transform(owner_id)
+		for index in _interactable.shape_owner_get_shape_count(owner_id):
+			var shape := _interactable.shape_owner_get_shape(owner_id, index)
+			var candidate := xform * _closest_in_shape(shape, xform.affine_inverse() * point)
+			var distance := candidate.distance_squared_to(point)
+			if distance < best_distance:
+				best_distance = distance
+				best = candidate
+	return best
+
+
+# Der Punkt einer Form, der point am nächsten liegt; beides im Raster der Form.
+func _closest_in_shape(shape: Shape2D, point: Vector2) -> Vector2:
+	if shape is CircleShape2D:
+		return point.limit_length((shape as CircleShape2D).radius)
+	if shape is RectangleShape2D:
+		var half := (shape as RectangleShape2D).size * 0.5
+		return point.clamp(-half, half)
+	if shape is ConvexPolygonShape2D:
+		var points := (shape as ConvexPolygonShape2D).points
+		if Geometry2D.is_point_in_polygon(point, points):
+			return point
+		var best := Vector2.ZERO
+		var best_distance := INF
+		for index in points.size():
+			var candidate := Geometry2D.get_closest_point_to_segment(point, points[index], points[(index + 1) % points.size()])
+			var distance := candidate.distance_squared_to(point)
+			if distance < best_distance:
+				best_distance = distance
+				best = candidate
+		return best
+	# Andere Formen kommen als Wasser bisher nicht vor: die Mitte ihres Rechtecks.
+	return shape.get_rect().get_center()
+
+
 # Sucht alles Wasser im Level und legt seine Formen in das Interactable.
 func _build() -> void:
 	if _interactable == null or not is_inside_tree():

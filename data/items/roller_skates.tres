@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://items/equipment_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/roller_skates.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/roller_skates_fine.png" id="3_world"]
+
+[resource]
+script = ExtResource("1_item")
+slot = 3
+projectile_damage_bonus = 0.0
+armor = 0.0
+max_health_bonus = 0.0
+max_stamina_bonus = 60.0
+id = &"roller_skates"
+display_name = "Rollschuhe"
+category = 1
+icon = ExtResource("2_icon")
+world_image = ExtResource("3_world")
+world_pixel_density = 2
+max_stack = 1

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/rope/rope.gd" id="1_rope"]
+[ext_resource type="Texture2D" path="res://assets/test_art/harbor/rope.png" id="2_picture"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="3_hurtbox"]
+[ext_resource type="Script" path="res://world/rope/rope_hurtbox.gd" id="4_script"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="5_persistent"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rope"]
+size = Vector2(9, 22)
+
+[node name="Rope" type="Node2D"]
+editor_description = "Ein Seil, an dem etwas hängt (L2c): Ein Kunai schneidet es durch, ein Shuriken lässt es nur schaukeln. Wählen: cargo, eine HangingLoad. Ort: oben, wo es befestigt ist. Abschalten: Knoten löschen."
+script = ExtResource("1_rope")
+picture = ExtResource("2_picture")
+
+[node name="Hurtbox" parent="." instance=ExtResource("3_hurtbox")]
+position = Vector2(0, 10)
+collision_layer = 16
+script = ExtResource("4_script")
+feeds_attacker = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_rope")
+
+[node name="Persistent" parent="." instance=ExtResource("5_persistent")]

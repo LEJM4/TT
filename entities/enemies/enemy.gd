@@ -44,6 +44,8 @@ extends CharacterBody2D
 ##   CharacterView, LifeBar, HitFlash, DamageNumbers und die Effekte sind nur
 ##   fürs Auge. Aufblitzen zeigt nur Schaden, den er nimmt, nie seinen Angriff.
 ##
+## Steht in der Gruppe "enemies" (Z).
+##
 ## Abschalten: den Knoten aus dem Level löschen.
 
 ## Er hat eine Figur bemerkt - für das "!" über dem Kopf. Gesendet vom Zustand Alert.
@@ -107,6 +109,7 @@ func _ready() -> void:
 		_stunnable.recovered.connect(_on_recovered)
 	if brain != null:
 		brain.state_changed.connect(_on_state_changed)
+	add_to_group("enemies")
 	set_aware(false)
 
 
@@ -214,7 +217,8 @@ func face_point(point: Vector2) -> void:
 func look_for_target(aware := false) -> Node2D:
 	if perception == null:
 		return null
-	return perception.find_target(facing, aware, territory)
+	# Ein im laufenden Spiel gelöschtes Revier zählt wie keins (L2a).
+	return perception.find_target(facing, aware, territory if is_instance_valid(territory) else null)
 
 
 ## Bemerkt er diese Figur gerade noch - als Verfolger, also rundum? Mit Revier
@@ -233,7 +237,7 @@ func is_in_territory(point: Vector2) -> bool:
 	return territory == null or territory.contains(point)
 
 
-## Ist das noch ein Ziel - da, nicht tot und nicht unsichtbar?
+## Ist das noch ein Ziel - da, nicht tot, nicht unsichtbar und nicht in einem Versteck?
 func is_valid_target(node: Variant) -> bool:
 	if not is_instance_valid(node):
 		return false
@@ -242,7 +246,13 @@ func is_valid_target(node: Variant) -> bool:
 		return false
 	if other.get("is_dead") == true:
 		return false
-	return not other.is_in_group(Perception.INVISIBLE_GROUP)
+	return not Perception.is_out_of_sight(other)
+
+
+## Kann er einer Spielfigur gerade etwas tun (Z)? Danach fragt, wer Gefahr wittert
+## (DangerSense am Wolf). Wer schläft oder friedlich ist, sagt nein.
+func is_threat() -> bool:
+	return not is_dead
 
 
 ## Ist er gerade betäubt?

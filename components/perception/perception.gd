@@ -36,6 +36,10 @@ const DEBUG_ACTION := "debug_toggle_overlay"
 @export var stats: PerceptionStats
 ## Ansicht mit dem Zoom der Welt - aus ihr folgt die faire Grenze (M13).
 @export var view: ViewSettings
+## Auf diese Verkleidungen fällt sie herein (L3b), etwa "child": Wer sie trägt, wird nicht
+## bemerkt. Wen sie schon verfolgt, den erkennt sie trotzdem - Umziehen vor ihren Augen
+## hilft also nicht. Leer: Sie lässt sich nicht täuschen.
+@export var fooled_by: Array[StringName] = []
 ## Sichtkegel und Hörkreis zeigen - zum Testen in der Testkammer.
 @export var debug_draw := false
 ## Farbe des Kegels, solange die Figur niemanden bemerkt hat.
@@ -95,7 +99,9 @@ func find_target(facing: Vector2, aware := false, inside: Territory = null) -> N
 func can_perceive(target: Node2D, facing: Vector2, aware := false) -> bool:
 	if not is_instance_valid(target) or not target.is_inside_tree():
 		return false
-	if target.get("is_dead") == true or target.is_in_group(INVISIBLE_GROUP):
+	if target.get("is_dead") == true or is_out_of_sight(target):
+		return false
+	if not aware and is_fooled(target):
 		return false
 	var to := target.global_position - global_position
 	if not is_in_fair_view(to):
@@ -133,6 +139,19 @@ func fair_half_extent() -> Vector2:
 ## Anteil der Sichtweite, der gerade bleibt (T1): 1 am Tag, nachts night_sight_factor.
 func night_factor() -> float:
 	return lerpf(1.0, stats.night_sight_factor, _darkness)
+
+
+## Hält sie diese Figur für jemand anderen, weil sie verkleidet ist (L3b)?
+func is_fooled(target: Node) -> bool:
+	for costume_id in fooled_by:
+		if Disguise.is_dressed_as(target, costume_id):
+			return true
+	return false
+
+
+## Kann diese Figur gerade niemand bemerken - unsichtbar (M7) oder in einem Versteck (L3a)?
+static func is_out_of_sight(target: Node) -> bool:
+	return target.is_in_group(INVISIBLE_GROUP) or target.is_in_group(Hideable.GROUP)
 
 
 ## Ist der Weg von hier bis zum Punkt frei von Wänden und Blöcken?

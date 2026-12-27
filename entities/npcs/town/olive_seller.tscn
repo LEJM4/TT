@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/skins/olive_seller.tres" id="2_skin"]
+[ext_resource type="Resource" path="res://data/dialogs/olive_seller.tres" id="3_dialog"]
+[ext_resource type="Resource" path="res://data/dialogs/olive_seller_repeat.tres" id="4_repeat"]
+[ext_resource type="Script" path="res://entities/npcs/changing_npc.gd" id="5_script"]
+[ext_resource type="Resource" path="res://data/dialogs/olive_free.tres" id="6_later"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="7_condition"]
+
+[node name="OliveSeller" node_paths=PackedStringArray("condition") instance=ExtResource("1_base")]
+editor_description = "Olivenfrau auf dem Markt (L2a): erzählt vom Mann im Fass; ist der Zyklop zufrieden, freut sie sich über den freien Himmel (L2c). Abschalten: Knoten löschen."
+script = ExtResource("5_script")
+condition = NodePath("Condition")
+later_dialog = ExtResource("6_later")
+dialog = ExtResource("3_dialog")
+repeat_dialog = ExtResource("4_repeat")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("2_skin")
+
+[node name="Condition" parent="." instance=ExtResource("7_condition")]
+mission_id = &"cyclops"

@@ -1,0 +1,275 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="1_placeholder_view"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_temple_practice.tres" id="2_sign_temple_practice"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="3_sign_post"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="4_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://world/ammo_basket/ammo_basket.tscn" id="5_ammo_basket"]
+[ext_resource type="PackedScene" path="res://world/bronze_shield/shield_down_right.tscn" id="6_shield_down_right"]
+[ext_resource type="PackedScene" path="res://world/bell/bell.tscn" id="7_bell"]
+[ext_resource type="PackedScene" path="res://components/switch_cue/switch_cue.tscn" id="8_switch_cue"]
+[ext_resource type="PackedScene" path="res://world/door/door.tscn" id="9_door"]
+[ext_resource type="PackedScene" path="res://world/bronze_shield/shield_down_left.tscn" id="10_shield_down_left"]
+[ext_resource type="PackedScene" path="res://world/bronze_shield/shield_up_left.tscn" id="11_shield_up_left"]
+[ext_resource type="Resource" path="res://data/world/bell_timed.tres" id="12_bell_timed"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="13_territory"]
+[ext_resource type="PackedScene" path="res://entities/enemies/bronze_guard/bronze_guard.tscn" id="14_bronze_guard"]
+[ext_resource type="Resource" path="res://data/world/bell_noise.tres" id="15_bell_noise"]
+[ext_resource type="PackedScene" path="res://world/contest/throwing_contest.tscn" id="16_throwing_contest"]
+[ext_resource type="PackedScene" path="res://entities/npcs/hercules/hercules_rival.tscn" id="17_hercules_rival"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="18_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b"]
+size = Vector2(304, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16x112"]
+size = Vector2(16, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16x44"]
+size = Vector2(16, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x16"]
+size = Vector2(36, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32x16"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32x10"]
+size = Vector2(32, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16x156"]
+size = Vector2(16, 156)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48x16"]
+size = Vector2(48, 16)
+
+[node name="TemplePractice" instance=ExtResource("18_room")]
+editor_description = "Tempelhof der Testkammer (L2b): Links zwei Glocken, die nur über Bronzeschilde zu treffen sind, darunter ein Bronzewächter, der auf Lärm hört, rechts das Wettwerfen gegen Herkules. Eingang oben in der Halle. Abschalten: Raum und TempleEntrance in der Halle löschen."
+y_sort_enabled = true
+room_id = "temple_practice"
+title = "Tempelhof"
+size = Vector2i(640, 400)
+draw_floor = true
+floor_color = Color(0.93, 0.8, 0.62, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 8)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(152, 392)
+shape = SubResource("RectangleShape2D_b")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(488, 392)
+shape = SubResource("RectangleShape2D_b")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 200)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(632, 200)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlaceholderView" parent="Walls" instance=ExtResource("1_placeholder_view")]
+color = Color(0.62, 0.45, 0.3, 1)
+
+[node name="PracticeSign" parent="." instance=ExtResource("3_sign_post")]
+position = Vector2(276, 352)
+dialog = ExtResource("2_sign_temple_practice")
+
+[node name="UnlockRanged" parent="." instance=ExtResource("4_unlock_pickup")]
+position = Vector2(320, 330)
+unlock_id = &"ranged"
+
+[node name="Basket" parent="." instance=ExtResource("5_ammo_basket")]
+position = Vector2(168, 238)
+
+[node name="OneBounce" type="Node2D" parent="."]
+editor_description = "Einmal abprallen: Wirf von rechts auf den Schild, dann läutet die Glocke und das Gitter geht für immer auf. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Wall" type="StaticBody2D" parent="OneBounce"]
+editor_description = "Mauer. Abschalten: Knoten löschen."
+position = Vector2(92, 140)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OneBounce/Wall"]
+shape = SubResource("RectangleShape2D_16x112")
+
+[node name="PlaceholderView" parent="OneBounce/Wall" instance=ExtResource("1_placeholder_view")]
+color = Color(0.62, 0.45, 0.3, 1)
+
+[node name="Low" type="StaticBody2D" parent="OneBounce"]
+editor_description = "Niedrige Mauer: Würfe fliegen darüber. Abschalten: Knoten löschen."
+position = Vector2(92, 62)
+collision_mask = 0
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OneBounce/Low"]
+shape = SubResource("RectangleShape2D_16x44")
+
+[node name="PlaceholderView" parent="OneBounce/Low" instance=ExtResource("1_placeholder_view")]
+color = Color(0.8, 0.74, 0.62, 1)
+
+[node name="Shield" parent="OneBounce" instance=ExtResource("6_shield_down_right")]
+position = Vector2(60, 84)
+
+[node name="Bell" parent="OneBounce" instance=ExtResource("7_bell")]
+position = Vector2(60, 150)
+
+[node name="SwitchCue" parent="OneBounce/Bell" instance=ExtResource("8_switch_cue")]
+channel = &"practice_bell"
+
+[node name="Gate" parent="OneBounce" instance=ExtResource("9_door")]
+position = Vector2(60, 204)
+channel = &"practice_bell"
+
+[node name="GateLeft" type="StaticBody2D" parent="OneBounce"]
+editor_description = "Mauer. Abschalten: Knoten löschen."
+position = Vector2(34, 204)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OneBounce/GateLeft"]
+shape = SubResource("RectangleShape2D_36x16")
+
+[node name="PlaceholderView" parent="OneBounce/GateLeft" instance=ExtResource("1_placeholder_view")]
+color = Color(0.62, 0.45, 0.3, 1)
+
+[node name="GateRight" type="StaticBody2D" parent="OneBounce"]
+editor_description = "Mauer. Abschalten: Knoten löschen."
+position = Vector2(84, 204)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OneBounce/GateRight"]
+shape = SubResource("RectangleShape2D_32x16")
+
+[node name="PlaceholderView" parent="OneBounce/GateRight" instance=ExtResource("1_placeholder_view")]
+color = Color(0.62, 0.45, 0.3, 1)
+
+[node name="TwoBounces" type="Node2D" parent="."]
+editor_description = "Zweimal abprallen: erst der Schild rechts oben, dann der darunter. Das Gitter bleibt nur zwölf Sekunden offen. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Wall" type="StaticBody2D" parent="TwoBounces"]
+editor_description = "Mauer. Abschalten: Knoten löschen."
+position = Vector2(248, 140)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TwoBounces/Wall"]
+shape = SubResource("RectangleShape2D_16x112")
+
+[node name="PlaceholderView" parent="TwoBounces/Wall" instance=ExtResource("1_placeholder_view")]
+color = Color(0.62, 0.45, 0.3, 1)
+
+[node name="Low" type="StaticBody2D" parent="TwoBounces"]
+editor_description = "Niedrige Mauer: Würfe fliegen darüber. Abschalten: Knoten löschen."
+position = Vector2(248, 62)
+collision_mask = 0
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TwoBounces/Low"]
+shape = SubResource("RectangleShape2D_16x44")
+
+[node name="PlaceholderView" parent="TwoBounces/Low" instance=ExtResource("1_placeholder_view")]
+color = Color(0.8, 0.74, 0.62, 1)
+
+[node name="Stub" type="StaticBody2D" parent="TwoBounces"]
+editor_description = "Mauer. Abschalten: Knoten löschen."
+position = Vector2(272, 109)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TwoBounces/Stub"]
+shape = SubResource("RectangleShape2D_32x10")
+
+[node name="PlaceholderView" parent="TwoBounces/Stub" instance=ExtResource("1_placeholder_view")]
+color = Color(0.62, 0.45, 0.3, 1)
+
+[node name="ShieldTop" parent="TwoBounces" instance=ExtResource("10_shield_down_left")]
+position = Vector2(304, 84)
+
+[node name="ShieldBottom" parent="TwoBounces" instance=ExtResource("11_shield_up_left")]
+position = Vector2(304, 150)
+
+[node name="Bell" parent="TwoBounces" instance=ExtResource("7_bell")]
+position = Vector2(274, 150)
+settings = ExtResource("12_bell_timed")
+
+[node name="SwitchCue" parent="TwoBounces/Bell" instance=ExtResource("8_switch_cue")]
+channel = &"practice_timed"
+
+[node name="WallRight" type="StaticBody2D" parent="TwoBounces"]
+editor_description = "Mauer. Abschalten: Knoten löschen."
+position = Vector2(328, 118)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TwoBounces/WallRight"]
+shape = SubResource("RectangleShape2D_16x156")
+
+[node name="PlaceholderView" parent="TwoBounces/WallRight" instance=ExtResource("1_placeholder_view")]
+color = Color(0.62, 0.45, 0.3, 1)
+
+[node name="Gate" parent="TwoBounces" instance=ExtResource("9_door")]
+position = Vector2(296, 204)
+channel = &"practice_timed"
+
+[node name="GateLeft" type="StaticBody2D" parent="TwoBounces"]
+editor_description = "Mauer. Abschalten: Knoten löschen."
+position = Vector2(264, 204)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TwoBounces/GateLeft"]
+shape = SubResource("RectangleShape2D_48x16")
+
+[node name="PlaceholderView" parent="TwoBounces/GateLeft" instance=ExtResource("1_placeholder_view")]
+color = Color(0.62, 0.45, 0.3, 1)
+
+[node name="GateRight" type="StaticBody2D" parent="TwoBounces"]
+editor_description = "Mauer. Abschalten: Knoten löschen."
+position = Vector2(320, 204)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TwoBounces/GateRight"]
+shape = SubResource("RectangleShape2D_32x16")
+
+[node name="PlaceholderView" parent="TwoBounces/GateRight" instance=ExtResource("1_placeholder_view")]
+color = Color(0.62, 0.45, 0.3, 1)
+
+[node name="Guard" type="Node2D" parent="."]
+editor_description = "Der Bronzewächter auf seinem Posten: Vorn prallt alles ab. Läute die Glocke unten links, dann geht er nachsehen. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Territory" parent="Guard" instance=ExtResource("13_territory")]
+polygon = PackedVector2Array(16, 212, 250, 212, 250, 384, 16, 384)
+debug_draw = true
+
+[node name="BronzeGuard" parent="Guard" node_paths=PackedStringArray("territory") instance=ExtResource("14_bronze_guard")]
+position = Vector2(150, 300)
+territory = NodePath("../Territory")
+
+[node name="NoiseBell" parent="Guard" instance=ExtResource("7_bell")]
+position = Vector2(44, 366)
+settings = ExtResource("15_bell_noise")
+
+[node name="Contest" parent="." node_paths=PackedStringArray("hand") instance=ExtResource("16_throwing_contest")]
+position = Vector2(490, 250)
+hand = NodePath("../Hercules")
+
+[node name="Hercules" parent="." node_paths=PackedStringArray("contest") instance=ExtResource("17_hercules_rival")]
+position = Vector2(560, 262)
+contest = NodePath("../Contest")
+
+[editable path="OneBounce/Bell"]
+[editable path="TwoBounces/Bell"]

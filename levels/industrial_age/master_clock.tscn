@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/master_clock_room.png" id="1_master_clock_room"]
+[ext_resource type="PackedScene" path="res://world/pit/pit.tscn" id="2_pit"]
+[ext_resource type="PackedScene" path="res://world/clock_dial/clock_dial.tscn" id="3_clock_dial"]
+[ext_resource type="PackedScene" path="res://world/clock_dial/hour_hand.tscn" id="4_hour_hand"]
+[ext_resource type="PackedScene" path="res://world/clock_dial/minute_hand.tscn" id="5_minute_hand"]
+[ext_resource type="PackedScene" path="res://entities/enemies/timekeeper/timekeeper.tscn" id="6_timekeeper"]
+[ext_resource type="PackedScene" path="res://components/mission_gate/mission_gate.tscn" id="7_mission_gate"]
+[ext_resource type="PackedScene" path="res://world/clock_dial/dial_gate.tscn" id="8_dial_gate"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/great_gear.png" id="9_great_gear"]
+[ext_resource type="PackedScene" path="res://world/town_clock/town_clock.tscn" id="10_town_clock"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="11_mission_condition"]
+[ext_resource type="PackedScene" path="res://world/mission_area/mission_area.tscn" id="12_mission_area"]
+[ext_resource type="PackedScene" path="res://world/charge_post/charge_post.tscn" id="13_charge_post"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="14_night_light"]
+[ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="15_room_ambient"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="16_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12x352"]
+size = Vector2(12, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_312x84"]
+size = Vector2(312, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_152x12"]
+size = Vector2(152, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48x8"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80x28"]
+size = Vector2(80, 28)
+
+[node name="MasterClock" instance=ExtResource("16_room")]
+editor_description = "Unter dem Dach des Turms (L4c): das Zifferblatt der Mutteruhr, nach der alle Uhren gehen, in seiner Mitte der Taktgeber, dahinter das grösste Zahnrad. Die Regie des Kampfs (TimekeeperFight) liegt im Level. Begleiter warten draussen. Die Durchgänge liegen im Level. Abschalten: Raum und Durchgänge im Level löschen."
+y_sort_enabled = true
+room_id = "master_clock"
+title = "Mutteruhr"
+size = Vector2i(336, 352)
+companions_fit = false
+
+[node name="Image" type="Sprite2D" parent="."]
+editor_description = "Boden und Wände unter dem Dach des Turms, ohne das grosse Zifferblatt (Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt). Abschalten: Knoten löschen."
+z_index = -12
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_master_clock_room")
+centered = false
+
+[node name="Dark" type="Polygon2D" parent="."]
+editor_description = "Dunkel rings um den Raum. Abschalten: Knoten löschen."
+color = Color(0.09, 0.075, 0.105, 1)
+polygon = PackedVector2Array(0, 0, 336, 0, 336, 352, 0, 352)
+z_index = -13
+invert_enabled = true
+invert_border = 300.0
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die festen Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(6, 176)
+shape = SubResource("RectangleShape2D_12x352")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(330, 176)
+shape = SubResource("RectangleShape2D_12x352")
+
+[node name="Back" type="CollisionShape2D" parent="Walls"]
+position = Vector2(168, 42)
+shape = SubResource("RectangleShape2D_312x84")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(76, 346)
+shape = SubResource("RectangleShape2D_152x12")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(260, 346)
+shape = SubResource("RectangleShape2D_152x12")
+
+[node name="Sill" type="CollisionShape2D" parent="Walls"]
+position = Vector2(168, 358)
+shape = SubResource("RectangleShape2D_48x8")
+
+[node name="Pit" parent="." instance=ExtResource("2_pit")]
+editor_description = "Neben Brücke und Vorplatz geht es hinunter. Abschalten: Knoten löschen."
+fallback = NodePath("../Back")
+
+[node name="Back" type="Marker2D" parent="."]
+position = Vector2(168, 322)
+
+[node name="Hole1" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(12, 277, 154, 277, 154, 300, 12, 300)
+
+[node name="Hole2" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(182, 277, 324, 277, 324, 300, 182, 300)
+
+[node name="Hole3" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(12, 300, 92, 300, 92, 340, 12, 340)
+
+[node name="Hole4" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(244, 300, 324, 300, 324, 340, 244, 340)
+
+[node name="ClockDial" parent="." instance=ExtResource("3_clock_dial")]
+position = Vector2(168, 186)
+
+[node name="HourHand" parent="." instance=ExtResource("4_hour_hand")]
+position = Vector2(168, 186)
+hour = 5.92
+
+[node name="MinuteHand" parent="." instance=ExtResource("5_minute_hand")]
+position = Vector2(168, 186)
+hour = 11
+
+[node name="Timekeeper" parent="." node_paths=PackedStringArray("dial", "minute_hand", "hour_hand") instance=ExtResource("6_timekeeper")]
+position = Vector2(168, 190)
+dial = NodePath("../ClockDial")
+minute_hand = NodePath("../MinuteHand")
+hour_hand = NodePath("../HourHand")
+
+[node name="MissionGate" parent="Timekeeper" instance=ExtResource("7_mission_gate")]
+editor_description = "Nach Feierabend sitzt er auf der Bank in der Stadt. Abschalten: Knoten löschen."
+show_when_met = false
+
+[node name="Condition" parent="Timekeeper/MissionGate"]
+mission_id = &"mice"
+
+[node name="DialGate" parent="." instance=ExtResource("8_dial_gate")]
+position = Vector2(168, 275)
+
+[node name="GreatGear" type="Sprite2D" parent="."]
+editor_description = "Das grösste Zahnrad mit der Wohnung der Mäuse, vier Bilder: wie immer, eine Maus schaut heraus, Tür offen, leer. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+position = Vector2(238, 84)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_great_gear")
+centered = false
+offset = Vector2(-124, -146)
+hframes = 4
+
+[node name="GlassClock" parent="." instance=ExtResource("10_town_clock")]
+editor_description = "Die Zeiger der grossen Turmuhr, von hinten durch das Milchglas gesehen, also spiegelverkehrt. Abschalten: Knoten löschen."
+z_index = -10
+position = Vector2(92, 42)
+radius = 32.0
+is_mirrored = true
+widths = Vector2(2.2, 1.5)
+color = Color(0.36, 0.21, 0.19, 1)
+hub_color = Color(0.36, 0.21, 0.19, 1)
+
+[node name="Condition" parent="GlassClock" instance=ExtResource("11_mission_condition")]
+mission_id = &"mice"
+
+[node name="Climbed" parent="." instance=ExtResource("12_mission_area")]
+editor_description = "Wer hier steht, ist oben angekommen. Abschalten: Knoten löschen."
+position = Vector2(168, 318)
+event = &"tower_climbed"
+group = &"players"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Climbed"]
+shape = SubResource("RectangleShape2D_80x28")
+
+[node name="ChargePost" parent="." instance=ExtResource("13_charge_post")]
+position = Vector2(108, 318)
+
+[node name="Lights" type="Node2D" parent="."]
+editor_description = "Licht durch das Milchglas der Uhr und aus den Fenstern der Mäuse. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Glow" parent="Lights" instance=ExtResource("14_night_light")]
+position = Vector2(92, 42)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.4
+full_energy = 0.80
+
+[node name="Glow2" parent="Lights" instance=ExtResource("14_night_light")]
+position = Vector2(150, 150)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 3.4
+full_energy = 0.50
+
+[node name="Glow3" parent="Lights" instance=ExtResource("14_night_light")]
+position = Vector2(238, 50)
+color = Color(1, 0.72, 0.5, 1)
+texture_scale = 1.4
+full_energy = 0.60
+
+[node name="Glow4" parent="Lights" instance=ExtResource("14_night_light")]
+position = Vector2(168, 318)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.0
+full_energy = 0.45
+
+[node name="Glow5" parent="Lights" instance=ExtResource("14_night_light")]
+position = Vector2(200, 220)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 3.0
+full_energy = 0.35
+
+[node name="RoomAmbient" parent="." instance=ExtResource("15_room_ambient")]
+editor_description = "Im Uhrturm ist es immer gleich dunkel. Abschalten: Knoten löschen."
+color = Color(0.66, 0.62, 0.78, 1)
+darkness = 0.62
+
+[editable path="Pit"]
+[editable path="Timekeeper/MissionGate"]

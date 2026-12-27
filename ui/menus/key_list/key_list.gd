@@ -19,6 +19,8 @@ const ROWS := [
 	["Geschoss", [&"ammo_previous", &"ammo_next"]],
 	["Fähigkeiten", [&"ability_1", &"ability_2", &"ability_3"]],
 	["Bedienen", [&"interact"]],
+	["Verkleiden", [&"disguise"]],
+	["Heiltrank", [&"use_potion"]],
 	["Inventar", [&"inventory"]],
 	["Missionsliste", [&"mission_toggle"]],
 	["Missionsfenster", [&"mission_window"]],

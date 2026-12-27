@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BoulderStrikeSettings" format=3]
+
+[ext_resource type="Script" path="res://world/boulder/boulder_strike_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+damage = 20.0
+radius = 15.5
+flatness = 0.5
+strike_time = 0.12
+knockback = 26.0
+knockback_time = 0.18

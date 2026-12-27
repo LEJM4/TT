@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/throw_ride/throw_ride.gd" id="1_ride"]
+[ext_resource type="Resource" path="res://data/world/throw_ride.tres" id="2_settings"]
+[ext_resource type="Resource" path="res://data/effects/capsule_dust.tres" id="3_dust"]
+[ext_resource type="PackedScene" path="res://entities/npcs/extras/puppet/puppet.tscn" id="4_puppet"]
+
+[node name="ThrowRide" type="Node2D"]
+editor_description = "Ein Flug in hohem Bogen (L2c): Der Zyklop hebt einen hoch und wirft ihn an einen anderen Ort. Ort: die Füße des Werfers. Werte in data/world/throw_ride.tres. Abschalten: Knoten löschen - man wird nur versetzt."
+z_index = 46
+script = ExtResource("1_ride")
+settings = ExtResource("2_settings")
+dust = ExtResource("3_dust")
+
+[node name="Figure" parent="." instance=ExtResource("4_puppet")]
+visible = false

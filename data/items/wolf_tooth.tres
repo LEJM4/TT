@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://items/equipment_data.gd" id="1_item"]
 [ext_resource type="Texture2D" path="res://assets/test_art/items/wolf_tooth.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/wolf_tooth_fine.png" id="fine_world"]
 
 [resource]
 script = ExtResource("1_item")
@@ -13,4 +14,6 @@ id = &"wolf_tooth"
 display_name = "Wolfszahn"
 category = 1
 icon = ExtResource("2_icon")
+world_image = ExtResource("fine_world")
+world_pixel_density = 2
 max_stack = 1

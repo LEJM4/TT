@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/spark_lady.tres" id="4_spark_lady"]
+
+[sub_resource type="Resource" id="Resource_see_choice_1"]
+script = ExtResource("3_choice")
+text = "Hier, bitte."
+next = &"build"
+
+[sub_resource type="Resource" id="Resource_see_choice_2"]
+script = ExtResource("3_choice")
+text = "Noch nicht."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_see"]
+script = ExtResource("2_line")
+id = &"see"
+text = "Sechs Spulen, und du hast noch alle Haare! Gibst du sie mir?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_see_choice_1"), SubResource("Resource_see_choice_2")])
+
+[sub_resource type="Resource" id="Resource_build"]
+script = ExtResource("2_line")
+id = &"build"
+text = "Links herum wickeln ... oder rechts? Bzzzt! Rechts. Eindeutig rechts. So, fertig, zieh ihn an!"
+hand_in_mission = &"copper"
+
+[sub_resource type="Resource" id="Resource_use"]
+script = ExtResource("2_line")
+id = &"use"
+text = "Taste 3, und ein Blitz springt nach allen Seiten, vier Kacheln weit. Was Zahnräder hat, steht dann still."
+
+[sub_resource type="Resource" id="Resource_try"]
+script = ExtResource("2_line")
+id = &"try"
+text = "Probier ihn gleich hier im Hof! Such dir eine Stelle, an der du alle drei Maschinen zugleich erwischst."
+
+[sub_resource type="Resource" id="Resource_power"]
+script = ExtResource("2_line")
+id = &"power"
+text = "Ein Blitz kostet Energie. Die lädt sich langsam von selbst auf, an der Säule da drüben sofort."
+next = &"end"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Gut, aber leck nicht daran. Du wärst nicht die erste Person."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_spark_lady")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_see"), SubResource("Resource_build"), SubResource("Resource_use"), SubResource("Resource_try"), SubResource("Resource_power"), SubResource("Resource_later")])

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/mother.tres" id="4_mother"]
+
+[sub_resource type="Resource" id="Resource_news"]
+script = ExtResource("2_line")
+id = &"news"
+text = "Du riechst nach Druckerschwärze. Du kennst Fritzi! Geht es ihr gut? Hat sie ihre Mütze auf?"
+
+[sub_resource type="Resource" id="Resource_six"]
+script = ExtResource("2_line")
+id = &"six"
+text = "Ich würde ja gern zu ihr. Aber Feierabend ist um sechs, und sechs wird es hier einfach nicht mehr."
+
+[sub_resource type="Resource" id="Resource_rule"]
+script = ExtResource("2_line")
+id = &"rule"
+text = "Einfach gehen? Wer vor sechs geht, fliegt raus, sagt der Direktor. Und er selbst glaubt nur der Uhr."
+
+[sub_resource type="Resource" id="Resource_boss"]
+script = ExtResource("2_line")
+id = &"boss"
+text = "Rede mit ihm! Er sitzt hinter dem Presswerk. Das Rolltor ist in der Packhalle, unten rechts."
+
+[sub_resource type="Resource" id="Resource_card"]
+script = ExtResource("2_line")
+id = &"card"
+text = "Nimm meine Stechkarte, dann geht es auf. Und bring Fritzi das Brot! Sie vergisst sonst zu essen."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_mother")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_news"), SubResource("Resource_six"), SubResource("Resource_rule"), SubResource("Resource_boss"), SubResource("Resource_card")])

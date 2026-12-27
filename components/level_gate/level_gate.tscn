@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/level_gate/level_gate.gd" id="1_gate"]
+
+[node name="LevelGate" type="Node"]
+editor_description = "Zeigt seinen Elternknoten erst, wenn ein Level abgeschlossen ist - oder nur bis dahin (Z2). Abschalten: Knoten löschen."
+script = ExtResource("1_gate")

@@ -19,10 +19,15 @@ extends Camera2D
 ## Wird ihre Figur versetzt, etwa durch einen Durchgang in eine Höhle
 ## (player_teleported, A4), springt sie mit: Auch mit ROOM gleitet sie dann nicht,
 ## sondern nimmt den neuen Raum sofort.
+## In einer kurzen Szene blickt sie auf Wunsch auf einen Punkt der Welt statt auf ihre Figur
+## (camera_focus_changed, L3c), etwa zur Drachenmutter, solange die spricht; sie gleitet hin
+## und zurück wie bei der Vorausschau. Ein Sprung der Figur beendet das.
 ## Den Zoom nimmt sie aus der Ansicht data/world/view.tres (M13). Er vergrößert
 ## nur das Bild; die Welt rechnet weiter in Pixeln der Grafik. Bei Zoom 2 liegt
 ## das Raster auf halben Pixeln der Grafik. Ändert sich der Zoom im Spiel - F3 in
 ## der Testkammer -, folgt sie sofort.
+## In voller Auflösung (SharpView, A4b) ist das Raster feiner: die Bildpunkte des
+## Bildschirms. So steht die Figur beim Laufen ruhig in der Mitte.
 ## Alle übrigen Zahlen stehen in der Werte-Datei data/player/camera.tres.
 ##
 ## Abschalten: Knoten aus dem Level löschen - das Bild steht dann still.
@@ -44,6 +49,9 @@ var _has_room := false
 # Gleiten in einen neuen Raum (M18): von hier, noch so viele Sekunden.
 var _glide_from := Vector2.ZERO
 var _glide_left := 0.0
+# Blick auf einen Punkt der Welt, solange eine Szene es will (L3c).
+var _focus := Vector2.ZERO
+var _has_focus := false
 
 
 func _ready() -> void:
@@ -59,6 +67,7 @@ func _ready() -> void:
 	EventBus.camera_bounds_changed.connect(_on_camera_bounds_changed)
 	EventBus.room_changed.connect(_on_room_changed)
 	EventBus.player_teleported.connect(_on_player_teleported)
+	EventBus.camera_focus_changed.connect(_on_camera_focus_changed)
 
 
 func _physics_process(delta: float) -> void:
@@ -100,12 +109,16 @@ func _apply_zoom() -> void:
 		zoom = Vector2(factor, factor)
 
 
-# Rundet auf das Pixelraster des Bildes - bei Zoom 2 auf halbe Pixel der Grafik (M13).
+# Rundet auf das Pixelraster des Bildes - bei Zoom 2 auf halbe Pixel der Grafik (M13),
+# in voller Auflösung auf die Bildpunkte des Bildschirms (A4b).
 func _snap(point: Vector2) -> Vector2:
-	return (point * zoom).round() / zoom
+	var grid := zoom * get_viewport().get_stretch_transform().get_scale()
+	return (point * grid).round() / grid
 
 
 func _wanted_offset() -> Vector2:
+	if _has_focus:
+		return _focus - _target.global_position
 	# Weg von der Bildmitte zur Maus in Pixeln der Welt: bei Zoom 2 halb so lang wie auf dem Bild.
 	var from_center := (get_viewport().get_mouse_position() - get_viewport_rect().size * 0.5) / zoom
 	var wanted := (from_center * stats.mouse_look_factor).limit_length(stats.mouse_look_max)
@@ -168,3 +181,13 @@ func _on_player_teleported(player_id: int, _position: Vector2) -> void:
 		return
 	_glide_left = 0.0
 	_has_room = false
+	_has_focus = false
+	_look_offset = Vector2.ZERO
+
+
+# Eine Szene lenkt den Blick auf einen Punkt - oder gibt ihn wieder frei (L3c).
+func _on_camera_focus_changed(player_id: int, point: Vector2, is_on: bool) -> void:
+	if player_id != follow_player_id:
+		return
+	_focus = point
+	_has_focus = is_on

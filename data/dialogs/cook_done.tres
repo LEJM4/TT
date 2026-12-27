@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/cook.tres" id="4_cook"]
+
+[sub_resource type="Resource" id="Resource_gate"]
+script = ExtResource("2_line")
+id = &"gate"
+text = "Durch das grosse Tor im Hof geht es zum König. Im Frack, sonst lässt dich die Wache nicht hinein!"
+
+[sub_resource type="Resource" id="Resource_sleep"]
+script = ExtResource("2_line")
+id = &"sleep"
+text = "Und nach meiner Suppe ist noch jeder eingeschlafen. Das ist ein Lob. Glaube ich."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_cook")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_gate"), SubResource("Resource_sleep")])

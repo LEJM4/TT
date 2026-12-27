@@ -10,7 +10,8 @@ extends Node2D
 ## steht wieder von vorn. Eine neue Zeile erscheint unten, ältere rücken nach oben;
 ## mehr als max_rows Zeilen gibt es nicht, die älteste weicht.
 ## Passt etwas nicht mehr ins Inventar (rejected), steht dort rot "Inventar voll"
-## mit dem Symbol des Gegenstands.
+## mit dem Symbol des Gegenstands - oder "Mehr trägst du nicht", wenn die Figur davon schon
+## genug hat, etwa drei Heiltränke (Z2).
 ## Der Baustein schaut nur zu und entscheidet nichts. Er zeichnet in der Welt,
 ## mit dem Maßstab aus den Werten - so steht er fest über der Figur.
 ## Die Werte stehen in data/ui/loot_toast.tres.
@@ -104,13 +105,19 @@ func _add(item: ItemData, amount: int, full: bool) -> void:
 
 
 func _text_of(row: Dictionary) -> String:
-	if bool(row["full"]):
-		return settings.full_text
 	var item := row["item"] as ItemData
+	if bool(row["full"]):
+		return settings.limit_text if _has_enough_of(item) else settings.full_text
 	var item_name := item.display_name
 	if item_name.is_empty():
 		item_name = String(item.id)
 	return settings.line_format.format({"name": item_name, "count": int(row["count"])})
+
+
+# Trägt die Figur davon schon so viele, wie sie darf?
+func _has_enough_of(item: ItemData) -> bool:
+	var bag := get_parent().get_node_or_null("Inventory") as Inventory
+	return item.carry_limit > 0 and bag != null and bag.count(item) >= item.carry_limit
 
 
 func _alpha_of(row: Dictionary) -> float:

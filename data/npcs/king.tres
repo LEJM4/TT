@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KingSettings" format=3]
+
+[ext_resource type="Script" path="res://entities/npcs/king/king_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+eat_time = 3.0
+hungry_rate = 2.4
+eat_rate = 4.0
+sleep_rate = 0.9

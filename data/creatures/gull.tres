@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GroundThiefSettings" format=3]
+
+[ext_resource type="Script" path="res://entities/creatures/thief/ground_thief_settings.gd" id="1_settings"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://data/items/shuriken.tres" id="3_shuriken"]
+[ext_resource type="Resource" path="res://data/items/kunai.tres" id="4_kunai"]
+
+[resource]
+script = ExtResource("1_settings")
+patience = 7.0
+shy_tiles = 2.5
+wanted = Array[ExtResource("2_item")]([ExtResource("3_shuriken"), ExtResource("4_kunai")])
+steal_amount = 3
+min_amount = 1
+notice_tiles = 9.0
+lure_chance = 0.7
+windup_time = 0.8
+chase_time = 4.0
+miss_pause = 6.0
+grab_distance = 5.0
+roam_speed = 58.0
+swoop_speed = 96.0
+carry_speed = 62.0
+flee_speed = 118.0
+hover_height = 26.0
+bob_height = 2.5
+bob_rate = 0.9
+hover_min = 0.0
+hover_max = 0.8
+daze_time = 0.6
+rest_time = 14.0
+sulk_time = 30.0

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/boulder/boulder.gd" id="1_boulder"]
+[ext_resource type="Resource" path="res://data/world/flying_jug.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/props/pot.png" id="3_jug"]
+
+[node name="FlyingJug" type="Node2D"]
+editor_description = "Der Krug im Flug (L2b): ein Boulder mit anderem Bild. Wo er landet, stellt der ThrowingContest contest_jug.tscn hin."
+script = ExtResource("1_boulder")
+settings = ExtResource("2_settings")
+
+[node name="Rock" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_jug")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)

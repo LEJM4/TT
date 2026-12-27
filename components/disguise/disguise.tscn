@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/disguise/disguise.gd" id="1_disguise"]
+[ext_resource type="Resource" path="res://data/player/disguise.tres" id="2_settings"]
+
+[node name="Disguise" type="Node"]
+editor_description = "Lässt die Figur sich mit V verkleiden (L3b), sobald sie Verkleidungen im Inventar hat. Werte in data/player/disguise.tres. Abschalten: Knoten löschen."
+script = ExtResource("1_disguise")
+settings = ExtResource("2_settings")

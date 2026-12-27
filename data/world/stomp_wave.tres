@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShockwaveSettings" format=3]
+
+[ext_resource type="Script" path="res://world/shockwave/shockwave_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+damage = 20.0
+start_radius = 14.0
+end_radius = 56.0
+time = 0.45
+band = 11.0
+flatness = 0.5
+knockback = 38.0
+knockback_time = 0.22

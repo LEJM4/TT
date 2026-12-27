@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/npcs/porter/porter.gd" id="2_script"]
+[ext_resource type="Script" path="res://entities/npcs/dialog_stage.gd" id="3_stage"]
+[ext_resource type="Resource" path="res://data/skins/porter.tres" id="4_skin"]
+[ext_resource type="Resource" path="res://data/dialogs/porter_left.tres" id="5_dialog"]
+[ext_resource type="PackedScene" path="res://components/stunnable/stunnable.tscn" id="6_stunnable"]
+[ext_resource type="Resource" path="res://data/dialogs/porter_open.tres" id="d_open"]
+
+[sub_resource type="Resource" id="Resource_open"]
+script = ExtResource("3_stage")
+mission_id = &"factory_gate"
+need = 1
+objective = 0
+dialog = ExtResource("d_open")
+
+[node name="PorterLeft" instance=ExtResource("1_base")]
+editor_description = "Ein Pförtner am Fabriktor (L4a): ein Roboter, der die Schranke festhält. Der Stun hält ihn drei Sekunden an; stehen beide zugleich, geht sie auf - das prüft ein StillCue im Level. Abschalten: Knoten löschen."
+script = ExtResource("2_script")
+stages = Array[ExtResource("3_stage")]([SubResource("Resource_open")])
+dialog = ExtResource("5_dialog")
+repeat_dialog = ExtResource("5_dialog")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("4_skin")
+
+[node name="Stunnable" parent="." instance=ExtResource("6_stunnable")]
+paused_node = NodePath("../CharacterView")
+time_factor = 1.5

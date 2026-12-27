@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/hat_kid.tres" id="4_hat_kid"]
+[ext_resource type="Resource" path="res://data/loot/jester_hat.tres" id="5_jester_hat"]
+
+[sub_resource type="Resource" id="Resource_won"]
+script = ExtResource("2_line")
+id = &"won"
+text = "Dreimal! Du bist ja schneller als die Wachen. Na gut, versprochen ist versprochen: deine Mütze."
+reward = ExtResource("5_jester_hat")
+marks_done = true
+
+[sub_resource type="Resource" id="Resource_sorry"]
+script = ExtResource("2_line")
+id = &"sorry"
+text = "Sie klingelt sowieso so laut, dass mich jeder findet. Sag dem Narren, es tut mir leid."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_hat_kid")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_won"), SubResource("Resource_sorry")])

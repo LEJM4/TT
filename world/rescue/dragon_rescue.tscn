@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/rescue/dragon_rescue.gd" id="1"]
+[ext_resource type="Resource" path="res://data/world/dragon_rescue.tres" id="2"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_plead.tres" id="3"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_reunion.tres" id="4"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_captain.tres" id="5"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_thanks.tres" id="6"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_ride.tres" id="7"]
+[ext_resource type="PackedScene" path="res://entities/enemies/captain/captain.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://entities/npcs/extras/puppet/puppet.tscn" id="12"]
+[ext_resource type="Resource" path="res://data/skins/baby_dragon.tres" id="13"]
+[ext_resource type="Resource" path="res://data/skins/captain.tres" id="14"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_again.tres" id="15"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_approach"]
+radius = 52.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(124, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
+size = Vector2(40, 12)
+
+[node name="DragonRescue" type="Node2D"]
+editor_description = "Die Rettung der Drachenmutter (L3c), von der Bitte bis zum Heimflug. Ort: genau auf der Mutter. Wählen: dragon, posts (die drei Pfeiler) und destination, ein Marker2D im Dorf. Die Plätze unter Spots und der Blocker passen zu levels/middle_ages/vault.tscn. Werte in data/world/dragon_rescue.tres. Abschalten: Knoten löschen."
+y_sort_enabled = true
+script = ExtResource("1")
+settings = ExtResource("2")
+plead_dialog = ExtResource("3")
+reunion_dialog = ExtResource("4")
+captain_dialog = ExtResource("5")
+again_dialog = ExtResource("15")
+thanks_dialog = ExtResource("6")
+ride_dialog = ExtResource("7")
+captain_scene = ExtResource("8")
+
+[node name="Approach" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Approach"]
+position = Vector2(0, 14)
+shape = SubResource("CircleShape2D_approach")
+
+[node name="Interactable" parent="." instance=ExtResource("9")]
+prompt_offset = Vector2(0, -72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(6, -12)
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="TalkAction" parent="." instance=ExtResource("10")]
+
+[node name="Persistent" parent="." instance=ExtResource("11")]
+
+[node name="Blocker" type="StaticBody2D" parent="."]
+position = Vector2(0, 202)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker"]
+shape = SubResource("RectangleShape2D_blocker")
+disabled = true
+
+[node name="Spots" type="Node2D" parent="."]
+
+[node name="Door" type="Marker2D" parent="Spots"]
+position = Vector2(0, 206)
+
+[node name="KidSeat" type="Marker2D" parent="Spots"]
+position = Vector2(-34, 14)
+
+[node name="CaptainStop" type="Marker2D" parent="Spots"]
+position = Vector2(0, 84)
+
+[node name="LookMother" type="Marker2D" parent="Spots"]
+position = Vector2(0, 6)
+
+[node name="LookDoor" type="Marker2D" parent="Spots"]
+position = Vector2(0, 66)
+
+[node name="Kid" parent="." instance=ExtResource("12")]
+visible = false
+skin = ExtResource("13")
+start_facing = Vector2(0, -1)
+
+[node name="CaptainPuppet" parent="." instance=ExtResource("12")]
+visible = false
+skin = ExtResource("14")
+start_facing = Vector2(0, -1)

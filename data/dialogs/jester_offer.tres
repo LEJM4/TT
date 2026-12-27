@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/jester.tres" id="4_jester"]
+
+[sub_resource type="Resource" id="Resource_sad"]
+script = ExtResource("2_line")
+id = &"sad"
+text = "Geh weg. Heute gibt es nichts zu lachen. Heute gibt es nicht einmal einen Narren."
+
+[sub_resource type="Resource" id="Resource_hat"]
+script = ExtResource("2_line")
+id = &"hat"
+text = "Meine Mütze ist weg! Ein Kind hat sie mir vom Kopf stibitzt. Ohne Mütze kein Narr, ohne Narr kein Lachen."
+
+[sub_resource type="Resource" id="Resource_ask_choice_1"]
+script = ExtResource("3_choice")
+text = "Ich hole sie."
+next = &"accept"
+
+[sub_resource type="Resource" id="Resource_ask_choice_2"]
+script = ExtResource("3_choice")
+text = "Später."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_ask"]
+script = ExtResource("2_line")
+id = &"ask"
+text = "Jetzt rennt es damit draussen am Brunnen herum und spielt Fangen. Holst du sie mir zurück?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_ask_choice_1"), SubResource("Resource_ask_choice_2")])
+
+[sub_resource type="Resource" id="Resource_accept"]
+script = ExtResource("2_line")
+id = &"accept"
+text = "Wirklich? Aber lass dich nicht foppen! Das Kind ist flink, und mit Grossen spielt es nicht."
+next = &"end"
+start_mission = &"jester_hat"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Dann heule ich eben noch ein bisschen. Das geht auch ohne Mütze."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_jester")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_sad"), SubResource("Resource_hat"), SubResource("Resource_ask"), SubResource("Resource_accept"), SubResource("Resource_later")])

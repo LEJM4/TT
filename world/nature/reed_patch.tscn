@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nature/small/gras_big.png" id="1_image"]
+
+[node name="ReedPatch" type="Node2D"]
+editor_description = "Schilf (A4b): 4 kleine Bilder in einer Szene, 1 Pixel der Welt sind 10 Bildpunkte. Ohne Kollision. Steht nach seinem Fuß sortiert vor oder hinter den Figuren. Abschalten: Knoten löschen."
+
+[node name="Image1" type="Sprite2D" parent="."]
+position = Vector2(-9, -3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-66, -96)
+
+[node name="Image2" type="Sprite2D" parent="."]
+position = Vector2(5, -4)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-66, -96)
+
+[node name="Image3" type="Sprite2D" parent="."]
+position = Vector2(-3, 0)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-66, -96)
+
+[node name="Image4" type="Sprite2D" parent="."]
+position = Vector2(10, 1)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-66, -96)

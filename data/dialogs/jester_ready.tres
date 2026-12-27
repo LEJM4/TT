@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/jester.tres" id="4_jester"]
+
+[sub_resource type="Resource" id="Resource_see_choice_1"]
+script = ExtResource("3_choice")
+text = "Hier, bitte."
+next = &"thanks"
+
+[sub_resource type="Resource" id="Resource_see_choice_2"]
+script = ExtResource("3_choice")
+text = "Noch nicht."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_see"]
+script = ExtResource("2_line")
+id = &"see"
+text = "Dieses Klingeln kenne ich doch! Ist das etwa meine Mütze?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_see_choice_1"), SubResource("Resource_see_choice_2")])
+
+[sub_resource type="Resource" id="Resource_thanks"]
+script = ExtResource("2_line")
+id = &"thanks"
+text = "Meine Mütze! Der Tag hat wieder Schellen! Hier, ein paar Münzen. Ein Narr hat mehr, als man denkt."
+start_mission = &"castle_plan"
+hand_in_mission = &"jester_hat"
+
+[sub_resource type="Resource" id="Resource_secret"]
+script = ExtResource("2_line")
+id = &"secret"
+text = "Und ein Geheimnis dazu: Nachts weint etwas tief unten in der Schatzkammer. Es klingt gross. Und traurig."
+
+[sub_resource type="Resource" id="Resource_plan"]
+script = ExtResource("2_line")
+id = &"plan"
+text = "Den Weg dorthin zeigt der Burgplan. Er liegt in der Wachstube, im Steinhaus mit dem roten Schild."
+
+[sub_resource type="Resource" id="Resource_show"]
+script = ExtResource("2_line")
+id = &"show"
+text = "Um die Wachen kümmere ich mich. Alle zur Bühne! Heute gibt es eine Vorstellung!"
+next = &"end"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Noch nicht? Du hast ein Herz aus Stein. Aus sehr lustigem Stein."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_jester")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_see"), SubResource("Resource_thanks"), SubResource("Resource_secret"), SubResource("Resource_plan"), SubResource("Resource_show"), SubResource("Resource_later")])

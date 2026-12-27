@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/fisherman.tres" id="4_fisherman"]
+
+[sub_resource type="Resource" id="Resource_ships"]
+script = ExtResource("2_line")
+id = &"ships"
+text = "Seit heute früh fahren die Schiffe wieder! Und der Zyklop winkt jedem einzeln. Mit beiden Händen."
+
+[sub_resource type="Resource" id="Resource_gull"]
+script = ExtResource("2_line")
+id = &"gull"
+text = "Jetzt fehlt nur noch jemand, der der Möwe eine Brille aufsetzt."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_fisherman")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_ships"), SubResource("Resource_gull")])

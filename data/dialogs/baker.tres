@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/baker.tres" id="4_baker"]
+
+[sub_resource type="Resource" id="Resource_oven"]
+script = ExtResource("2_line")
+id = &"oven"
+text = "Die Brote müssen bis sechs im Ofen bleiben, so steht es im Rezept. Riechst du das? Elf Tage schon!"
+
+[sub_resource type="Resource" id="Resource_coal"]
+script = ExtResource("2_line")
+id = &"coal"
+text = "Innen sind sie noch gut. Innen sind sie nämlich Kohle, und Kohle wird nicht schlecht."
+marks_done = true
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_baker")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_oven"), SubResource("Resource_coal")])

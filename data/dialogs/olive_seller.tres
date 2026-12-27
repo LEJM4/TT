@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/olive_seller.tres" id="4_olive_seller"]
+
+[sub_resource type="Resource" id="Resource_olives"]
+script = ExtResource("2_line")
+id = &"olives"
+text = "Oliven, frische Oliven! Und wenn ein Brocken darauffällt: frisches Öl!"
+
+[sub_resource type="Resource" id="Resource_barrel"]
+script = ExtResource("2_line")
+id = &"barrel"
+text = "Der Alte im Fass? Der wohnt da. Er sagt, ein Haus sei ihm zu gross zum Putzen."
+marks_done = true
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_olive_seller")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_olives"), SubResource("Resource_barrel")])

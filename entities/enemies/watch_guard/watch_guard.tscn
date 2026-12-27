@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/enemies/watch_guard/watch_guard.gd" id="2_guard"]
+[ext_resource type="Resource" path="res://data/enemies/watch_guard.tres" id="3_stats"]
+[ext_resource type="Resource" path="res://data/enemies/watch_guard_perception.tres" id="4_perception"]
+[ext_resource type="Resource" path="res://data/skins/castle_guard.tres" id="5_skin"]
+[ext_resource type="Script" path="res://entities/enemies/states/route_state.gd" id="6_route"]
+[ext_resource type="Script" path="res://entities/enemies/attacks/enemy_catch_attack.gd" id="7_catch"]
+[ext_resource type="Resource" path="res://data/enemies/watch_guard_attack.tres" id="8_attack"]
+[ext_resource type="PackedScene" path="res://components/catcher/catcher.tscn" id="9_catcher"]
+[ext_resource type="Resource" path="res://data/dialogs/watch_guard_caught.tres" id="10_caught"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="11_navigator"]
+[ext_resource type="Resource" path="res://data/enemies/castle_guard_health.tres" id="12_health"]
+[ext_resource type="Resource" path="res://data/loot/castle_guard.tres" id="13_loot"]
+
+[node name="WatchGuard" instance=ExtResource("1_base")]
+editor_description = "Wache auf ihrer Runde (L3b): Sie packt, wen sie erwischt, und setzt ihn bei release_spot ab. route: Knoten mit Marker2D als Kindern. Wer schleicht, sich versteckt oder als Kind verkleidet ist, kommt vorbei. Abschalten: Knoten löschen."
+collision_mask = 131
+script = ExtResource("2_guard")
+stats = ExtResource("3_stats")
+
+[node name="Perception" parent="."]
+stats = ExtResource("4_perception")
+fooled_by = Array[StringName]([&"child"])
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("5_skin")
+
+[node name="Health" parent="."]
+stats = ExtResource("12_health")
+
+[node name="LootDropper" parent="."]
+table = ExtResource("13_loot")
+
+[node name="LifeBar" parent="."]
+visible = false
+
+[node name="Patrol" parent="Brain"]
+script = ExtResource("6_route")
+display_name = "Runde"
+
+[node name="Catch" type="Node" parent="Attacks"]
+script = ExtResource("7_catch")
+stats = ExtResource("8_attack")
+weapon_name = "Catcher"
+
+[node name="Catcher" parent="." instance=ExtResource("9_catcher")]
+dialog = ExtResource("10_caught")
+
+[node name="Navigator" parent="." instance=ExtResource("11_navigator")]

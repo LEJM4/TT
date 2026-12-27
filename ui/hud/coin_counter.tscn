@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/coin_counter.gd" id="1_counter"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="2_coin"]
+[ext_resource type="Theme" path="res://ui/theme/wood_theme.tres" id="3_theme"]
+
+[node name="CoinCounter" type="Control"]
+editor_description = "Münzen der Spielfigur (L3a), nur zu sehen, wenn sie welche hat. Abschalten: Knoten löschen."
+layout_mode = 3
+anchors_preset = 0
+offset_right = 44.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_counter")
+item = ExtResource("2_coin")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="."]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 44.0
+offset_bottom = 13.0
+theme_type_variation = &"CountLabel"
+text = "12"
+vertical_alignment = 1

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/paper_boy.tres" id="4_paper_boy"]
+
+[sub_resource type="Resource" id="Resource_fun_choice_1"]
+script = ExtResource("3_choice")
+text = "Her damit!"
+next = &"go"
+
+[sub_resource type="Resource" id="Resource_fun_choice_2"]
+script = ExtResource("3_choice")
+text = "Ein andermal."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_fun"]
+script = ExtResource("2_line")
+id = &"fun"
+text = "Lust auf eine Runde, nur zum Spass? Die Leute freuen sich über jede Zeitung. Zum Heizen."
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_fun_choice_1"), SubResource("Resource_fun_choice_2")])
+
+[sub_resource type="Resource" id="Resource_go"]
+script = ExtResource("2_line")
+id = &"go"
+text = "Los geht es! Ich zähle die Fenster, die noch ganz sind."
+next = &"end"
+action = &"paper_round"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Gut, dann übe ich hier das Herumstehen."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_paper_boy")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_fun"), SubResource("Resource_go"), SubResource("Resource_later")])

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/smoke_puff.png" id="1_puff"]
+
+[sub_resource type="Curve" id="Curve_size"]
+_data = [Vector2(0, 0.256), 0.0, 1.2, 0, 0, Vector2(1, 0.800), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.12, 0.6, 1)
+colors = PackedColorArray(0.94, 0.95, 0.96, 0, 0.94, 0.95, 0.96, 0.75, 0.94, 0.95, 0.96, 0.42, 0.94, 0.95, 0.96, 0)
+
+[node name="Steam" type="CPUParticles2D"]
+editor_description = "Dampf aus einem Gully oder von der Lok (L4a). Rein fürs Auge. Abschalten: Knoten löschen."
+z_index = 30
+amount = 8
+lifetime = 2.6
+preprocess = 2.6
+texture = ExtResource("1_puff")
+emission_shape = 1
+emission_sphere_radius = 2.0
+direction = Vector2(0.25, -1)
+spread = 9.0
+gravity = Vector2(3.5, -1.5)
+initial_velocity_min = 10.4
+initial_velocity_max = 15.6
+angular_velocity_min = -12.0
+angular_velocity_max = 12.0
+angle_max = 40.0
+scale_amount_min = 0.42
+scale_amount_max = 0.56
+scale_amount_curve = SubResource("Curve_size")
+color_ramp = SubResource("Gradient_fade")

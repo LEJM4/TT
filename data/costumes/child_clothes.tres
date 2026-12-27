@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CostumeData" format=3]
+
+[ext_resource type="Script" path="res://items/costume_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/child_clothes.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/child_clothes_fine.png" id="3_world"]
+[ext_resource type="Resource" path="res://data/skins/costume_child.tres" id="4_skin"]
+
+[resource]
+script = ExtResource("1_item")
+costume_id = &"child"
+skin = ExtResource("4_skin")
+id = &"child_clothes"
+display_name = "Kinderkleider"
+category = 4
+icon = ExtResource("2_icon")
+world_image = ExtResource("3_world")
+world_pixel_density = 2
+max_stack = 1

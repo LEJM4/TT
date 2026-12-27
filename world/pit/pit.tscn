@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pit/pit.gd" id="1_pit"]
+[ext_resource type="Resource" path="res://data/world/pit.tres" id="2_settings"]
+
+[node name="Pit" type="Node2D"]
+editor_description = "Abgrund (L4c): Wer hineintritt, fällt und steht gleich darauf wieder am Rand. Wo es hinuntergeht, sagen CollisionPolygon2D unter Holes. Zahnräder tragen hinüber, der Dash auch. Werte in data/world/pit.tres. Abschalten: Knoten löschen."
+script = ExtResource("1_pit")
+settings = ExtResource("2_settings")
+
+[node name="Holes" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false

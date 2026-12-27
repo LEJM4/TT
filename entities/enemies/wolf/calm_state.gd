@@ -7,13 +7,15 @@ extends EnemyState
 ## evade_speed; ab calm_tiles streift er wieder. Sitzt er in einer Ecke fest, bleibt
 ## er stehen und blickt sie an. Er bemerkt niemanden, greift nie an und ist nicht zu
 ## treffen - das regelt der Wolf selbst. Ohne Revier streift er um seinen Startpunkt.
+## Ist sein Fluch gebrochen (Z), weicht er nicht mehr aus: Kommt eine Spielfigur näher als
+## calm_tiles, bleibt er stehen und sieht sie an - so lässt er sich ansprechen.
 ## Werte in WolfSettings (data/enemies/wolf.tres). Der Anzeigename zeigt, was er tut:
-## "Friedlich" oder "Ausweichen".
+## "Friedlich", "Ausweichen" oder "Zutraulich".
 
-enum Mode { WANDER, EVADE }
+enum Mode { WANDER, EVADE, TAME }
 
 ## Anzeigenamen der Arten, in der Reihenfolge von Mode.
-const MODE_NAMES: Array[String] = ["Friedlich", "Ausweichen"]
+const MODE_NAMES: Array[String] = ["Friedlich", "Ausweichen", "Zutraulich"]
 ## Richtungen, die er beim Ausweichen probiert, in Grad zur Richtung weg von der Figur.
 const EVADE_ANGLES: Array[float] = [0.0, 35.0, -35.0, 70.0, -70.0, 105.0, -105.0, 140.0, -140.0]
 ## So weit schaut er beim Ausweichen voraus, in Pixeln.
@@ -54,11 +56,17 @@ func physics_update(delta: float) -> void:
 		var distance := enemy.global_position.distance_to(threat.global_position)
 		var keep := ViewSettings.tiles(settings.keep_away_tiles)
 		var calm := ViewSettings.tiles(maxf(settings.calm_tiles, settings.keep_away_tiles))
-		if distance < keep or (_mode == Mode.EVADE and distance < calm):
+		if _wolf.is_tame():
+			if distance < calm:
+				_set_mode(Mode.TAME)
+				enemy.stop()
+				enemy.face_point(threat.global_position)
+				return
+		elif distance < keep or (_mode == Mode.EVADE and distance < calm):
 			_set_mode(Mode.EVADE)
 			_evade(threat)
 			return
-	if _mode == Mode.EVADE:
+	if _mode != Mode.WANDER:
 		_set_mode(Mode.WANDER)
 		_has_point = false
 		_wait_left = settings.wander_wait_min

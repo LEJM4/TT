@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="HintList" format=3]
+
+[ext_resource type="Script" path="res://hints/hint_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://hints/hint_data.gd" id="2_hint"]
+[ext_resource type="PackedScene" path="res://world/capsule/capsule_console.tscn" id="3_console"]
+[ext_resource type="PackedScene" path="res://world/storage_chest/storage_chest.tscn" id="4_chest"]
+[ext_resource type="PackedScene" path="res://world/companion_place/bear_place.tscn" id="5_place"]
+[ext_resource type="PackedScene" path="res://world/workbench/workbench.tscn" id="6_workbench"]
+[ext_resource type="PackedScene" path="res://entities/npcs/capsule_trader/capsule_trader.tscn" id="7_trader"]
+
+[sub_resource type="Resource" id="Resource_workbench"]
+script = ExtResource("2_hint")
+id = &"workbench"
+text = "Der Bär blickt {richtung}. An dem Tuch hängt ein Zettel! Der war vorhin noch nicht da."
+target_scene = ExtResource("6_workbench")
+
+[sub_resource type="Resource" id="Resource_trader"]
+script = ExtResource("2_hint")
+id = &"trader"
+text = "Der Bär schnuppert {richtung}. Es riecht nach Feigen, und jemand klimpert mit Münzen."
+target_scene = ExtResource("7_trader")
+
+[sub_resource type="Resource" id="Resource_console"]
+script = ExtResource("2_hint")
+id = &"console"
+text = "Der Bär schnuppert {richtung}. Am Kristall wählst du die nächste Reise, auch zurück in alte Zeiten."
+target_scene = ExtResource("3_console")
+
+[sub_resource type="Resource" id="Resource_chest"]
+script = ExtResource("2_hint")
+id = &"chest"
+text = "Brumm! In die Kiste {richtung} kannst du legen, was du nicht mitnehmen willst."
+target_scene = ExtResource("4_chest")
+
+[sub_resource type="Resource" id="Resource_place"]
+script = ExtResource("2_hint")
+id = &"place"
+text = "Der Bär blickt {richtung} zu seinem Kissen. Mit E schickst du ihn schlafen, wenn du allein reisen willst."
+target_scene = ExtResource("5_place")
+
+[resource]
+script = ExtResource("1_list")
+hints = Array[ExtResource("2_hint")]([SubResource("Resource_workbench"), SubResource("Resource_trader"), SubResource("Resource_console"), SubResource("Resource_chest"), SubResource("Resource_place")])

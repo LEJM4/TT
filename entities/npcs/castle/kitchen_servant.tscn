@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1"]
+[ext_resource type="Resource" path="res://data/skins/servant.tres" id="2"]
+[ext_resource type="Resource" path="res://data/dialogs/kitchen_closed.tres" id="3"]
+[ext_resource type="PackedScene" path="res://components/mission_gate/mission_gate.tscn" id="4"]
+[ext_resource type="Resource" path="res://data/effects/costume_puff.tres" id="5"]
+
+[node name="KitchenServant" instance=ExtResource("1")]
+editor_description = "Diener vor der Küchentür (L3c): Er steht im Weg, bis der Burgplan gefunden ist (Mission castle_plan, Kind MissionGate); danach steht er vor der Bühne. Abschalten: Knoten löschen."
+dialog = ExtResource("3")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("2")
+
+[node name="MissionGate" parent="." instance=ExtResource("4")]
+show_when_met = false
+effect = ExtResource("5")
+
+[node name="Condition" parent="MissionGate"]
+mission_id = &"castle_plan"
+
+[editable path="MissionGate"]

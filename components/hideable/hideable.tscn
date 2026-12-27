@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/hideable/hideable.gd" id="1_hideable"]
+[ext_resource type="Resource" path="res://data/player/hide.tres" id="2_settings"]
+
+[node name="Hideable" type="Node"]
+script = ExtResource("1_hideable")
+settings = ExtResource("2_settings")

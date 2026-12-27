@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/guardhouse.png" id="1_image"]
+[ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="3_light"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(35, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(88, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
+size = Vector2(86, 24)
+
+[node name="Guardhouse" type="StaticBody2D"]
+editor_description = "Wachhaus aus Stein mit offener Tür und rotem Schild (L3b): darin die Wachstube. In der Tür ist Platz für einen Durchgang (world/passage/), 18 Pixel breit. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="."]
+position = Vector2(-27, -22)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Right" type="CollisionShape2D" parent="."]
+position = Vector2(27, -22)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Back" type="CollisionShape2D" parent="."]
+position = Vector2(0, -27)
+shape = SubResource("RectangleShape2D_back")
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-94, -150)
+
+[node name="SeeThrough" parent="." instance=ExtResource("2_see_through")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
+position = Vector2(0, -58)
+shape = SubResource("RectangleShape2D_behind")
+
+[node name="TorchLeft" parent="." instance=ExtResource("3_light")]
+position = Vector2(-22, -29)
+color = Color(1, 0.72, 0.4, 1)
+texture_scale = 0.8
+full_energy = 0.8
+flicker = 0.12
+
+[node name="TorchRight" parent="." instance=ExtResource("3_light")]
+position = Vector2(22, -29)
+color = Color(1, 0.72, 0.4, 1)
+texture_scale = 0.8
+full_energy = 0.8
+flicker = 0.12

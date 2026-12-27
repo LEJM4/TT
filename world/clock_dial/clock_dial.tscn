@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/clock_dial/clock_dial.gd" id="1_dial"]
+[ext_resource type="Resource" path="res://data/world/clock_dial.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/dial_lit.png" id="3_lit"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/dial_dark.png" id="4_dark"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="5_hitbox"]
+[ext_resource type="Resource" path="res://data/effects/dial_strike.tres" id="6_strike"]
+
+[node name="ClockDial" type="Node2D"]
+z_index = -6
+editor_description = "Das grosse Zifferblatt am Boden (L4c), 232 x 166 Pixel ohne Rand: zwölf Felder leuchten auf und schlagen ein. Der Rand ringsum ist fest, bei der Sechs ist er offen. Werte in data/world/clock_dial.tres. Zwischenbilder von Claude, dunkel und erleuchtet, 2 Bildpunkte = 1 Pixel der Welt. Ort: seine Mitte. Abschalten: Knoten löschen."
+script = ExtResource("1_dial")
+settings = ExtResource("2_settings")
+radius = Vector2(116, 83)
+lit_picture = ExtResource("3_lit")
+hitbox_scene = ExtResource("5_hitbox")
+strike_effect = ExtResource("6_strike")
+
+[node name="Picture" type="Sprite2D" parent="."]
+z_index = -2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_dark")
+
+[node name="Rim" type="StaticBody2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Rim"]
+polygon = PackedVector2Array(-17.0, 82.1, -33.9, 79.4, -50.1, 74.9, -65.1, 68.7, -78.7, 61.0, -90.6, 51.9, -100.4, 41.6, -107.9, 30.4, -113.1, 18.6, -115.7, 6.3, -115.7, -6.1, -113.1, -18.4, -108.0, -30.2, -100.5, -41.4, -90.7, -51.7, -79.0, -60.8, -65.4, -68.6, -50.4, -74.8, -34.2, -79.3, -17.3, -82.1, -0.0, -83.0, 17.3, -82.1, 34.2, -79.3, 50.4, -74.8, 65.4, -68.6, 79.0, -60.8, 90.7, -51.7, 100.5, -41.4, 108.0, -30.2, 113.1, -18.4, 115.7, -6.1, 115.7, 6.3, 113.1, 18.6, 107.9, 30.4, 100.4, 41.6, 90.6, 51.9, 78.7, 61.0, 65.1, 68.7, 50.1, 74.9, 33.9, 79.4, 17.0, 82.1, 18.2, 90.0, 36.3, 87.0, 53.5, 82.1, 69.6, 75.3, 84.2, 66.8, 96.8, 56.9, 107.3, 45.6, 115.4, 33.4, 120.8, 20.4, 123.6, 6.9, 123.7, -6.7, 120.9, -20.1, 115.5, -33.2, 107.4, -45.4, 97.0, -56.7, 84.4, -66.7, 69.9, -75.2, 53.8, -82.0, 36.6, -87.0, 18.5, -90.0, -0.0, -91.0, -18.5, -90.0, -36.6, -87.0, -53.8, -82.0, -69.9, -75.2, -84.4, -66.7, -97.0, -56.7, -107.4, -45.4, -115.5, -33.2, -120.9, -20.1, -123.7, -6.7, -123.6, 6.9, -120.8, 20.4, -115.4, 33.4, -107.3, 45.6, -96.8, 56.9, -84.2, 66.8, -69.6, 75.3, -53.5, 82.1, -36.3, 87.0, -18.2, 90.0)

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/king.tres" id="4_king"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/captain.tres" id="5_captain"]
+
+[sub_resource type="Resource" id="Resource_soup"]
+script = ExtResource("2_line")
+id = &"soup"
+text = "Ist das etwa meine Lieblingssuppe? Mit dem guten Gewürz? Her damit, her damit, her damit!"
+
+[sub_resource type="Resource" id="Resource_captain"]
+script = ExtResource("2_line")
+id = &"captain"
+speaker = ExtResource("5_captain")
+text = "Er isst! Das dauert. Dann schaue ich mal schnell aus dem Fenster zum Narren. Psst, kein Wort!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_king")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_soup"), SubResource("Resource_captain")])

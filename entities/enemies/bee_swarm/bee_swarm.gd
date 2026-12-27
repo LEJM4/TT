@@ -30,8 +30,6 @@ signal dispersing
 const TILE := 16.0
 ## Gruppe der Spielfiguren.
 const PLAYERS_GROUP := "players"
-## Gruppe unsichtbarer Figuren.
-const INVISIBLE_GROUP := "invisible"
 ## So oft schreibt er seine Zeile in die Debug-Anzeige, in Sekunden.
 const REPORT_INTERVAL := 0.25
 
@@ -129,7 +127,7 @@ func _physics_process(delta: float) -> void:
 		disperse()
 		return
 	var too_far := has_reached and to_target.length() > stats.lose_tiles * TILE
-	if too_far or target.is_in_group(INVISIBLE_GROUP):
+	if too_far or Perception.is_out_of_sight(target):
 		_lost += delta
 		if _lost >= stats.lose_time:
 			disperse()

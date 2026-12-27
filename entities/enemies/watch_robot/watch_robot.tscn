@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/ranged_enemy.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/enemies/watch_robot.tres" id="2_stats"]
+[ext_resource type="Resource" path="res://data/enemies/watch_robot_perception.tres" id="3_perception"]
+[ext_resource type="Resource" path="res://data/skins/watch_robot.tres" id="4_skin"]
+[ext_resource type="Resource" path="res://data/enemies/watch_robot_health.tres" id="5_health"]
+[ext_resource type="Resource" path="res://data/enemies/watch_robot_shot.tres" id="6_shot"]
+[ext_resource type="Resource" path="res://data/loot/watch_robot.tres" id="7_loot"]
+[ext_resource type="Resource" path="res://data/enemies/watch_robot_attack.tres" id="8_attack"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="9_navigator"]
+[ext_resource type="Resource" path="res://data/effects/shout_halt.tres" id="10_halt"]
+
+[node name="WatchRobot" instance=ExtResource("1_base")]
+editor_description = "Wachroboter der Fabrik (L4b): geht Streife (patrol_tiles), ruft HALT und schiesst mit Nieten - 10 Schaden, 30 Leben. Der Stun hält ihn zwei Sekunden an; eine Presse macht ihn platt. Zwischenbild von Claude. Abschalten: Knoten löschen."
+stats = ExtResource("2_stats")
+
+[node name="Perception" parent="."]
+stats = ExtResource("3_perception")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("4_skin")
+
+[node name="Health" parent="."]
+stats = ExtResource("5_health")
+
+[node name="LootDropper" parent="."]
+table = ExtResource("7_loot")
+
+[node name="AlertEmote" parent="."]
+effect = ExtResource("10_halt")
+
+[node name="Ranged" parent="Attacks"]
+stats = ExtResource("8_attack")
+
+[node name="RangedAttack" parent="."]
+stats = ExtResource("6_shot")
+
+[node name="Navigator" parent="." instance=ExtResource("9_navigator")]

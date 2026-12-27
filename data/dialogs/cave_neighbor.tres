@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/citizen.tres" id="4_citizen"]
+
+[sub_resource type="Resource" id="Resource_cave"]
+script = ExtResource("2_line")
+id = &"cave"
+text = "Siehst du die kleine Höhle da? Zugenagelt, und das ist auch gut so."
+
+[sub_resource type="Resource" id="Resource_snore"]
+script = ExtResource("2_line")
+id = &"snore"
+text = "Nachts schnarcht da drin etwas. Und zwar dreistimmig!"
+marks_done = true
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_citizen")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_cave"), SubResource("Resource_snore")])

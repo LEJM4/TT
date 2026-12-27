@@ -7,9 +7,12 @@ extends Resource
 ## FX/Particle/Wood.png; jeder Splitter zeigt eins davon, zufällig gewählt.
 ## Die Splitter springen hoch, fallen, drehen sich und verblassen.
 ## Beispiele: data/effects/debris_crate.tres, debris_rock.tres.
+## Seit A4c kann das Blatt feiner sein als die Welt (pixel_density).
 
 ## Streifen mit den Bruchstücken nebeneinander.
 @export var texture: Texture2D
+## Bildpunkte je Pixel der Welt (A4c): 1 wie im Paket, 2 für die feinen Blätter.
+@export_range(1, 20) var pixel_density := 1
 ## Anzahl der Bruchstücke im Streifen.
 @export_range(1, 32) var piece_count := 6
 ## So viele Splitter fliegen.
@@ -28,7 +31,7 @@ extends Resource
 @export var damping := 30.0
 ## Höchstes Drehtempo, in Grad je Sekunde, in beide Richtungen.
 @export var spin := 360.0
-## Kleinste Größe eines Splitters; 1 ist die Größe im Blatt.
+## Kleinste Größe eines Splitters; 1 ist die Größe im Paket.
 @export var scale_min := 0.6
 ## Größte Größe eines Splitters.
 @export var scale_max := 0.9

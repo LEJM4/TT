@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/door/door.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/skins/temple_bars_32.tres" id="2_skin"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bars"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_doorway"]
+size = Vector2(30, 16)
+
+[node name="TempleBars32" instance=ExtResource("1_base")]
+editor_description = "Bronzegitter im Tempel (L2b), 32 Pixel breit: ein Door. Es folgt dem Kanal channel, etwa einer Glocke; offen liegt es im Boden. Zwischenbild von Claude. Ort: Mitte der Unterkante, 4 Pixel darüber. Abschalten: Knoten löschen."
+channel = &"temple_gate"
+
+[node name="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bars")
+
+[node name="PropView" parent="."]
+skin = ExtResource("2_skin")
+
+[node name="CollisionShape2D" parent="DoorwaySensor"]
+shape = SubResource("RectangleShape2D_doorway")

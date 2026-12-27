@@ -16,7 +16,9 @@ extends NavigationAgent2D
 ## etwas früher als erreicht, sonst könnte er um ihn kreisen.
 ## Wandert das Ziel - die verfolgte Figur läuft weiter -, sucht er erst nach
 ## repath_distance einen neuen Weg; ändert sich die Fläche, sofort. Führt kein Weg
-## hin, etwa über den Fluss, geht die Figur so nah heran, wie es geht.
+## hin, etwa über den Fluss, geht die Figur so nah heran, wie es geht. Tritt sie
+## stuck_time lang auf der Stelle - jemand hat sie vom Weg geschoben, und nun hängt sie an
+## einer Ecke -, sucht er den Weg von dort neu (L3c).
 ## Ohne Fläche im Level - kein LevelNavigation, keine Räume oder noch nicht
 ## gerechnet - oder mit enabled aus liefert er das Ziel selbst: Die Figur geht
 ## geradewegs, wie vor N1.
@@ -37,10 +39,19 @@ extends NavigationAgent2D
 @export var exact := true
 ## Werte-Datei; dieselbe wie bei LevelNavigation.
 @export var settings: NavigationSettings
+## Kommt die Figur so lange nicht vom Fleck, obwohl sie gehen will, sucht er den Weg neu,
+## in Sekunden (L3c).
+@export_range(0.1, 10.0, 0.1) var stuck_time := 0.6
 
 ## Abstand, den die Figur zu Hindernissen braucht: halber Körper plus margin.
 var clearance := 0.0
 
+## Weniger als das gilt als nicht vom Fleck gekommen, in Pixeln.
+const STUCK_DISTANCE := 1.5
+
+# Wo die Figur zuletzt vorangekommen ist, und wie lange sie seitdem dort gehen will.
+var _stuck_place := Vector2.INF
+var _stuck_for := 0.0
 # Gilt target_position noch? Nach einem Sprung oder einer neuen Fläche nicht mehr.
 var _has_target := false
 # Die Fläche des Levels, die er nach seiner Karte fragt.
@@ -69,6 +80,8 @@ func next_point(target: Vector2) -> Vector2:
 	_use_class_map()
 	if not has_area():
 		return target
+	if _is_stuck():
+		_has_target = false
 	var repath := settings.repath_distance
 	if not _has_target or target.distance_squared_to(target_position) > repath * repath:
 		target_position = target
@@ -101,6 +114,22 @@ func has_area() -> bool:
 ## Vergisst den Weg, etwa nachdem die Figur gesprungen ist.
 func reset() -> void:
 	_has_target = false
+
+
+# Will die Figur gehen und kommt nicht voran? Gezählt wird nur, solange sie nach dem Weg fragt.
+func _is_stuck() -> bool:
+	var body := get_parent() as Node2D
+	if body == null:
+		return false
+	if body.global_position.distance_to(_stuck_place) > STUCK_DISTANCE:
+		_stuck_place = body.global_position
+		_stuck_for = 0.0
+		return false
+	_stuck_for += get_physics_process_delta_time()
+	if _stuck_for < stuck_time:
+		return false
+	_stuck_for = 0.0
+	return true
 
 
 # Geht auf der Karte seiner Größenklasse; ohne LevelNavigation auf der des Levels.

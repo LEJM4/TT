@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/potion_belt/potion_belt.gd" id="1_belt"]
+[ext_resource type="Resource" path="res://data/player/potion_belt.tres" id="2_settings"]
+
+[node name="PotionBelt" type="Node"]
+editor_description = "Q trinkt einen Trank aus dem Inventar (Z2). Werte in data/player/potion_belt.tres. Abschalten: Knoten löschen."
+script = ExtResource("1_belt")
+settings = ExtResource("2_settings")

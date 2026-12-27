@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1"]
+[ext_resource type="Script" path="res://entities/npcs/changing_npc.gd" id="2"]
+[ext_resource type="Resource" path="res://data/skins/captain.tres" id="3"]
+[ext_resource type="Resource" path="res://data/dialogs/captain_stairs.tres" id="4"]
+[ext_resource type="Resource" path="res://data/dialogs/captain_window.tres" id="5"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://components/spot_mover/spot_mover.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://components/mission_gate/mission_gate.tscn" id="8"]
+[ext_resource type="Resource" path="res://data/effects/costume_puff.tres" id="9"]
+
+[node name="CaptainStairs" node_paths=PackedStringArray("condition") instance=ExtResource("1")]
+editor_description = "Der Hauptmann vor der Kellertreppe (L3c). Isst der König, geht er zum Fenster und schaut dem Narren zu: im Raum am Kind SpotMover den Platz spot wählen. Ist die Schatzkammer offen, ist er weg (Kind MissionGate) - dann kommt er dorthin. Abschalten: Knoten löschen."
+script = ExtResource("2")
+condition = NodePath("SpotMover/Condition")
+later_dialog = ExtResource("5")
+dialog = ExtResource("4")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("3")
+
+[node name="Navigator" parent="." instance=ExtResource("6")]
+
+[node name="SpotMover" parent="." instance=ExtResource("7")]
+
+[node name="Condition" parent="SpotMover"]
+mission_id = &"royal_key"
+objective = 0
+
+[node name="MissionGate" parent="." instance=ExtResource("8")]
+show_when_met = false
+effect = ExtResource("9")
+
+[node name="Condition" parent="MissionGate"]
+mission_id = &"free_dragon"
+objective = 0
+
+[editable path="SpotMover"]
+[editable path="MissionGate"]

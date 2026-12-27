@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/king.tres" id="4_king"]
+
+[sub_resource type="Resource" id="Resource_caught"]
+script = ExtResource("2_line")
+id = &"caught"
+text = "He! Da hat sich doch etwas bewegt! Zurück an die Tür, hier wird geschlafen!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_king")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_caught")])

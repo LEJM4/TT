@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SteamVentSettings" format=3]
+
+[ext_resource type="Script" path="res://world/steam_vent/steam_vent_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+rest_time = 1.5
+warn_time = 0.7
+blow_time = 1.1
+damage = 10.0
+hit_interval = 0.7
+push_distance = 24.0
+push_time = 0.16

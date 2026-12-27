@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/flight_noise/flight_noise.gd" id="1_noise"]
+
+[node name="FlightNoise" type="Node"]
+script = ExtResource("1_noise")

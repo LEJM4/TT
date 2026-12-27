@@ -1,0 +1,330 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/temple/temple_rooms.png" id="1_temple_rooms"]
+[ext_resource type="PackedScene" path="res://world/temple/wall_side_76.tscn" id="2_wall_side_76"]
+[ext_resource type="PackedScene" path="res://world/temple/parapet_side_44.tscn" id="3_parapet_side_44"]
+[ext_resource type="PackedScene" path="res://world/bronze_shield/shield_down_right.tscn" id="4_shield_down_right"]
+[ext_resource type="PackedScene" path="res://world/bell/bell.tscn" id="5_bell"]
+[ext_resource type="PackedScene" path="res://components/switch_cue/switch_cue.tscn" id="6_switch_cue"]
+[ext_resource type="PackedScene" path="res://world/temple/wall_front_28.tscn" id="7_wall_front_28"]
+[ext_resource type="PackedScene" path="res://world/bronze_shield/shield_down_left.tscn" id="8_shield_down_left"]
+[ext_resource type="PackedScene" path="res://world/bronze_shield/shield_up_left.tscn" id="9_shield_up_left"]
+[ext_resource type="PackedScene" path="res://world/temple/temple_bars_32.tscn" id="10_temple_bars_32"]
+[ext_resource type="PackedScene" path="res://world/ammo_basket/ammo_basket.tscn" id="11_ammo_basket"]
+[ext_resource type="PackedScene" path="res://world/time_anchor/time_anchor.tscn" id="12_time_anchor"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="13_territory"]
+[ext_resource type="PackedScene" path="res://entities/enemies/bronze_guard/bronze_guard.tscn" id="14_bronze_guard"]
+[ext_resource type="Resource" path="res://data/world/bell_noise.tres" id="15_bell_noise"]
+[ext_resource type="PackedScene" path="res://world/temple/column.tscn" id="16_column"]
+[ext_resource type="PackedScene" path="res://world/chest/chest_small.tscn" id="17_chest_small"]
+[ext_resource type="Resource" path="res://data/loot/temple_chest.tres" id="18_temple_chest"]
+[ext_resource type="PackedScene" path="res://world/temple/owl_idol.tscn" id="19_owl_idol"]
+[ext_resource type="PackedScene" path="res://world/temple/candle.tscn" id="20_candle"]
+[ext_resource type="PackedScene" path="res://world/temple/wall_side_52.tscn" id="21_wall_side_52"]
+[ext_resource type="PackedScene" path="res://world/temple/temple_bars_48.tscn" id="22_temple_bars_48"]
+[ext_resource type="PackedScene" path="res://world/temple/wall_front_104.tscn" id="23_wall_front_104"]
+[ext_resource type="PackedScene" path="res://world/temple/wall_front_80.tscn" id="24_wall_front_80"]
+[ext_resource type="PackedScene" path="res://world/temple/wall_side_68.tscn" id="25_wall_side_68"]
+[ext_resource type="PackedScene" path="res://world/temple/parapet_side_64.tscn" id="26_parapet_side_64"]
+[ext_resource type="PackedScene" path="res://world/temple/wall_front_20.tscn" id="27_wall_front_20"]
+[ext_resource type="Resource" path="res://data/world/bell_timed.tres" id="28_bell_timed"]
+[ext_resource type="PackedScene" path="res://world/castle/torch.tscn" id="29_torch"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="30_night_light"]
+[ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="31_room_ambient"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="32_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16x624"]
+size = Vector2(16, 624)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_256x40"]
+size = Vector2(256, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_109x56"]
+size = Vector2(109, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_109x16"]
+size = Vector2(109, 16)
+
+[node name="OwlTemple" instance=ExtResource("32_room")]
+editor_description = "Der Tempel der Eule von innen (L2b): unten die Vorhalle, darüber die Halle der Wächter, oben die Kammer der Eule. Begleiter warten draussen. Der Ausgang ist ein Durchgang im Level. Abschalten: Raum und Durchgang im Level löschen."
+y_sort_enabled = true
+room_id = "owl_temple"
+title = "Tempel der Eule"
+size = Vector2i(288, 624)
+companions_fit = false
+
+[node name="Image" type="Sprite2D" parent="."]
+editor_description = "Boden und Wände der drei Räume (Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt). Mauern, Schilde, Glocken und Säulen stehen einzeln darauf. Abschalten: Knoten löschen."
+z_index = -12
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_temple_rooms")
+centered = false
+
+[node name="Dark" type="Polygon2D" parent="."]
+editor_description = "Dunkel rings um den Tempel. Abschalten: Knoten löschen."
+color = Color(0.078, 0.066, 0.106, 1)
+polygon = PackedVector2Array(0, 0, 288, 0, 288, 624, 0, 624)
+z_index = -13
+invert_enabled = true
+invert_border = 300.0
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die festen Wände rings um die drei Räume. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 312)
+shape = SubResource("RectangleShape2D_16x624")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(280, 312)
+shape = SubResource("RectangleShape2D_16x624")
+
+[node name="Back" type="CollisionShape2D" parent="Walls"]
+position = Vector2(144, 20)
+shape = SubResource("RectangleShape2D_256x40")
+
+[node name="UpperLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(70.5, 252)
+shape = SubResource("RectangleShape2D_109x56")
+
+[node name="UpperRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(217.5, 252)
+shape = SubResource("RectangleShape2D_109x56")
+
+[node name="LowerLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(70.5, 460)
+shape = SubResource("RectangleShape2D_109x56")
+
+[node name="LowerRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(217.5, 460)
+shape = SubResource("RectangleShape2D_109x56")
+
+[node name="FrontLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(70.5, 616)
+shape = SubResource("RectangleShape2D_109x16")
+
+[node name="FrontRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(217.5, 616)
+shape = SubResource("RectangleShape2D_109x16")
+
+[node name="Hall" type="Node2D" parent="."]
+editor_description = "Vorhalle: zwei Glocken hinter Mauern, nur über Bronzeschilde zu treffen. Jede öffnet eins der beiden Gitter, und zwar für immer. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="WallLeft" parent="Hall" instance=ExtResource("2_wall_side_76")]
+position = Vector2(88, 608)
+
+[node name="ParapetLeft" parent="Hall" instance=ExtResource("3_parapet_side_44")]
+position = Vector2(88, 532)
+
+[node name="ShieldLeft" parent="Hall" instance=ExtResource("4_shield_down_right")]
+position = Vector2(62, 528)
+
+[node name="BellLeft" parent="Hall" instance=ExtResource("5_bell")]
+position = Vector2(62, 592)
+
+[node name="SwitchCue" parent="Hall/BellLeft" instance=ExtResource("6_switch_cue")]
+channel = &"temple_left"
+
+[node name="WallRight" parent="Hall" instance=ExtResource("2_wall_side_76")]
+position = Vector2(200, 608)
+
+[node name="ParapetRight" parent="Hall" instance=ExtResource("3_parapet_side_44")]
+position = Vector2(200, 532)
+
+[node name="Stub" parent="Hall" instance=ExtResource("7_wall_front_28")]
+position = Vector2(222, 556)
+
+[node name="ShieldTop" parent="Hall" instance=ExtResource("8_shield_down_left")]
+position = Vector2(252, 528)
+
+[node name="ShieldBottom" parent="Hall" instance=ExtResource("9_shield_up_left")]
+position = Vector2(252, 588)
+
+[node name="BellRight" parent="Hall" instance=ExtResource("5_bell")]
+position = Vector2(222, 588)
+
+[node name="SwitchCue" parent="Hall/BellRight" instance=ExtResource("6_switch_cue")]
+channel = &"temple_right"
+
+[node name="BarsFront" parent="Hall" instance=ExtResource("10_temple_bars_32")]
+position = Vector2(144, 482)
+channel = &"temple_left"
+
+[node name="BarsBack" parent="Hall" instance=ExtResource("10_temple_bars_32")]
+position = Vector2(144, 454)
+channel = &"temple_right"
+
+[node name="Basket" parent="Hall" instance=ExtResource("11_ammo_basket")]
+position = Vector2(112, 598)
+
+[node name="TimeAnchor" parent="Hall" instance=ExtResource("12_time_anchor")]
+editor_description = "Zeitanker in der Vorhalle: Nach einem Tod im Tempel geht es hier weiter. Abschalten: Knoten löschen."
+position = Vector2(178, 592)
+
+[node name="GuardHall" type="Node2D" parent="."]
+editor_description = "Halle der Wächter: Einer steht vor dem Durchgang. Die Glocke links lockt ihn weg. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Territory" parent="GuardHall" instance=ExtResource("13_territory")]
+editor_description = "Nur hier bemerkt und verfolgt der Wächter jemanden, und nur Lärm von hier lockt ihn an. Punkte ziehen, um es zu ändern."
+polygon = PackedVector2Array(16, 280, 272, 280, 272, 432, 16, 432)
+
+[node name="Guard" parent="GuardHall" node_paths=PackedStringArray("territory") instance=ExtResource("14_bronze_guard")]
+position = Vector2(144, 300)
+territory = NodePath("../Territory")
+
+[node name="Condition" parent="GuardHall/Guard"]
+mission_id = &"owl_eye"
+
+[node name="NoiseBell" parent="GuardHall" instance=ExtResource("5_bell")]
+position = Vector2(46, 402)
+settings = ExtResource("15_bell_noise")
+
+[node name="Column" parent="GuardHall" instance=ExtResource("16_column")]
+position = Vector2(96, 356)
+
+[node name="Column2" parent="GuardHall" instance=ExtResource("16_column")]
+position = Vector2(192, 356)
+
+[node name="Chest" parent="GuardHall" instance=ExtResource("17_chest_small")]
+editor_description = "Truhe in der Halle der Wächter: Bronze und Münzen. Abschalten: Knoten löschen."
+position = Vector2(250, 414)
+
+[node name="LootDropper" parent="GuardHall/Chest"]
+table = ExtResource("18_temple_chest")
+
+[node name="OwlChamber" type="Node2D" parent="."]
+editor_description = "Kammer der Eule: Die Glocke rechts öffnet das Gitter vor der Eule nur für zwölf Sekunden - und lockt die beiden Wächter weg. Zu treffen ist sie nur über den Schild. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Owl" parent="OwlChamber" instance=ExtResource("19_owl_idol")]
+position = Vector2(144, 58)
+
+[node name="SwitchCue" parent="OwlChamber/Owl" instance=ExtResource("6_switch_cue")]
+editor_description = "Ist das Auge weg, bleibt das Gitter offen: Niemand wird eingesperrt. Abschalten: Knoten löschen."
+channel = &"temple_owl"
+
+[node name="Candle" parent="OwlChamber" instance=ExtResource("20_candle")]
+position = Vector2(84, 54)
+
+[node name="NicheLeft" parent="OwlChamber" instance=ExtResource("21_wall_side_52")]
+position = Vector2(116, 92)
+
+[node name="NicheRight" parent="OwlChamber" instance=ExtResource("21_wall_side_52")]
+position = Vector2(172, 92)
+
+[node name="Bars" parent="OwlChamber" instance=ExtResource("22_temple_bars_48")]
+position = Vector2(144, 88)
+channel = &"temple_owl"
+
+[node name="Cover" parent="OwlChamber" instance=ExtResource("23_wall_front_104")]
+editor_description = "Die Mauer in der Mitte: Dahinter sehen einen die Wächter nicht. Abschalten: Knoten löschen."
+position = Vector2(144, 162)
+
+[node name="WallTop" parent="OwlChamber" instance=ExtResource("24_wall_front_80")]
+position = Vector2(232, 92)
+
+[node name="WallSide" parent="OwlChamber" instance=ExtResource("25_wall_side_68")]
+position = Vector2(208, 160)
+
+[node name="ParapetSide" parent="OwlChamber" instance=ExtResource("26_parapet_side_64")]
+position = Vector2(208, 224)
+
+[node name="Stub" parent="OwlChamber" instance=ExtResource("27_wall_front_20")]
+position = Vector2(226, 162)
+
+[node name="Shield" parent="OwlChamber" instance=ExtResource("9_shield_up_left")]
+position = Vector2(248, 200)
+
+[node name="Bell" parent="OwlChamber" instance=ExtResource("5_bell")]
+position = Vector2(248, 142)
+settings = ExtResource("28_bell_timed")
+
+[node name="SwitchCue" parent="OwlChamber/Bell" instance=ExtResource("6_switch_cue")]
+channel = &"temple_owl"
+
+[node name="Territory" parent="OwlChamber" instance=ExtResource("13_territory")]
+editor_description = "Nur hier bemerken und verfolgen die beiden Wächter jemanden, und nur Lärm von hier lockt sie an."
+polygon = PackedVector2Array(16, 40, 272, 40, 272, 224, 16, 224)
+
+[node name="GuardLeft" parent="OwlChamber" node_paths=PackedStringArray("territory") instance=ExtResource("14_bronze_guard")]
+position = Vector2(100, 108)
+territory = NodePath("../Territory")
+
+[node name="Condition" parent="OwlChamber/GuardLeft"]
+mission_id = &"owl_eye"
+
+[node name="GuardRight" parent="OwlChamber" node_paths=PackedStringArray("territory") instance=ExtResource("14_bronze_guard")]
+position = Vector2(188, 108)
+territory = NodePath("../Territory")
+
+[node name="Condition" parent="OwlChamber/GuardRight"]
+mission_id = &"owl_eye"
+
+[node name="Column" parent="OwlChamber" instance=ExtResource("16_column")]
+position = Vector2(44, 58)
+
+[node name="Column2" parent="OwlChamber" instance=ExtResource("16_column")]
+position = Vector2(244, 58)
+
+[node name="Basket" parent="OwlChamber" instance=ExtResource("11_ammo_basket")]
+position = Vector2(40, 210)
+
+[node name="Lights" type="Node2D" parent="."]
+editor_description = "Fackeln an den Wänden. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Torch" parent="Lights" instance=ExtResource("29_torch")]
+position = Vector2(56, 30)
+
+[node name="Torch2" parent="Lights" instance=ExtResource("29_torch")]
+position = Vector2(232, 30)
+
+[node name="Torch3" parent="Lights" instance=ExtResource("29_torch")]
+position = Vector2(56, 270)
+
+[node name="Torch4" parent="Lights" instance=ExtResource("29_torch")]
+position = Vector2(232, 270)
+
+[node name="Torch5" parent="Lights" instance=ExtResource("29_torch")]
+position = Vector2(56, 478)
+
+[node name="Torch6" parent="Lights" instance=ExtResource("29_torch")]
+position = Vector2(232, 478)
+
+[node name="NightLight" parent="Lights" instance=ExtResource("30_night_light")]
+editor_description = "Schwaches Licht in der Mitte des Raums. Abschalten: Knoten löschen."
+position = Vector2(144, 540)
+color = Color(1, 0.86, 0.66, 1)
+texture_scale = 2.0
+full_energy = 0.28
+
+[node name="NightLight2" parent="Lights" instance=ExtResource("30_night_light")]
+editor_description = "Schwaches Licht in der Mitte des Raums. Abschalten: Knoten löschen."
+position = Vector2(144, 350)
+color = Color(1, 0.86, 0.66, 1)
+texture_scale = 2.0
+full_energy = 0.28
+
+[node name="NightLight3" parent="Lights" instance=ExtResource("30_night_light")]
+editor_description = "Schwaches Licht in der Mitte des Raums. Abschalten: Knoten löschen."
+position = Vector2(144, 150)
+color = Color(1, 0.86, 0.66, 1)
+texture_scale = 2.2
+full_energy = 0.28
+
+[node name="RoomAmbient" parent="." instance=ExtResource("31_room_ambient")]
+editor_description = "Im Tempel ist es immer gleich dunkel. Abschalten: Knoten löschen."
+color = Color(0.62, 0.58, 0.74, 1)
+darkness = 0.8
+
+[editable path="Hall/BellLeft"]
+[editable path="Hall/BellRight"]
+[editable path="GuardHall/Guard"]
+[editable path="GuardHall/Chest"]
+[editable path="OwlChamber/Owl"]
+[editable path="OwlChamber/Bell"]
+[editable path="OwlChamber/GuardLeft"]
+[editable path="OwlChamber/GuardRight"]

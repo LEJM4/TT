@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PaperRoundSettings" format=3]
+
+[ext_resource type="Script" path="res://world/paper_round/paper_round_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+title = "Zeitungen"
+time_limit = 45.0
+spare = 4
+empty_time = 1.2

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/parcel/parcel_line.gd" id="1_line"]
+[ext_resource type="Resource" path="res://data/world/parcel_line.tres" id="2_settings"]
+[ext_resource type="PackedScene" path="res://world/parcel/parcel.tscn" id="3_parcel"]
+
+[node name="ParcelLine" type="Node2D"]
+editor_description = "Legt immer neue Pakete auf ein Förderband (L4b): Bei belt das Band wählen, bei end einen Marker an der Klappe, in der sie verschwinden. Ohne end kreisen sie. Abschalten: Knoten löschen."
+y_sort_enabled = true
+script = ExtResource("1_line")
+settings = ExtResource("2_settings")
+parcel_scene = ExtResource("3_parcel")

@@ -56,7 +56,19 @@ extends Node2D
 ##                   Felsbogen ArchA und ArchB, offen zum Höhlenmenschen hin, auf der
 ##                   Ebene "enemy" wie die Steine der Halle: Gegner sehen darüber hinweg.
 ##                   Wer geradewegs läuft, bleibt darin hängen. Das Schild ParcoursSign
-##                   erklärt es
+##                   erklärt es.
+##                   Seit A4b oben links in der Halle, zwischen Baum und Busch, der Durchgang
+##                   NatureEntrance in die Naturecke NatureMeadow (nature_meadow.tscn), zurück
+##                   über NatureExit: alle Bilder aus assets/nature/ im Original neben den
+##                   Figuren, dazu zwei Beerenbüsche zum Ernten und zwei Statisten
+##                   Seit Z oben in der Halle rechts der Durchgang CapsuleEntrance in den
+##                   Kapselraum CapsulePractice (capsule_practice.tscn), zurück über
+##                   CapsuleExit: Lagerkiste mit eigenem Inhalt, Kristall mit der Zeitkarte,
+##                   Kissen und Korb der Begleiter, zwei zahme Tiere zum Anschließen.
+##                   Seit L2a oben in der Halle, links neben dem Kapselraum, der Durchgang
+##                   HarborEntrance in den Hafenhof HarborPractice (harbor_practice.tscn),
+##                   zurück über HarborExit: Korb, drei Zielscheiben, eine Krabbe, drei
+##                   Schafe mit Pferch, Möwe mit Nest, ein Teich und ein Brockenwerfer
 ##   Walls, Blocks   feste Körper auf der Ebene "world"; ihre Flächen malt PlaceholderView.
 ##                   Die rechte Wand hat seit M18 einen Durchgang zum Ostraum (y 256 bis 288),
 ##                   die untere seit T2 eine Lücke zur Wolfswiese (x 400 bis 448)
@@ -115,6 +127,8 @@ extends Node2D
 ##                   Räumen gelten die des Raums (M18) - seit M20 nur mit der
 ##                   Einstellung ROOM, sonst folgt sie frei; den Zoom liest sie aus
 ##                   data/world/view.tres (M13)
+##   SharpView       zeichnet in der vollen Auflösung des Fensters (A4b); in den Leveln
+##                   steckt er im LevelFrame
 ##   RoomWatcher     merkt, in welchem Raum die Figur ist (M18)
 ##   PlayerTeleporter  versetzt die Figur durch die Durchgänge, mit Überblendung (A4)
 ##   DebugKeys       Test-Tasten F2, F4, Bild auf, Bild ab, Ende und die Debug-Zeile
@@ -129,6 +143,7 @@ extends Node2D
 ##                   damit es Tasten vor ihm hört
 ##   MissionWindow   das Fenster auf M mit allen Missionen (seit der Nachbesserung von
 ##                   L1a; vorher das Fenster mit Karte und Missionen aus M20b)
+##   TimeMapWindow, StorageWindow  Zeitkarte und Lagerfenster (Z) für den Kapselraum
 ##   PauseMenu       das Pausenmenü auf Esc (M20)
 ## Alles außer Walls und Blocks lässt sich einzeln löschen, die Kammer läuft weiter.
 ## Neue Level bauen nicht auf dieser Kammer auf, sondern auf levels/level.gd mit

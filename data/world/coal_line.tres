@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ParcelLineSettings" format=3]
+
+[ext_resource type="Script" path="res://world/parcel/parcel_line_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+interval = 1.3
+limit = 3
+head_start = 4.0
+spread = 8.0
+kinds = 2
+fade_time = 0.15

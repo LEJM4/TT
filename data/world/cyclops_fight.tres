@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CyclopsFightSettings" format=3]
+
+[ext_resource type="Script" path="res://world/cyclops_fight/cyclops_fight_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+rounds = 3
+fit_pause = 1.0
+shake_time = 1.0
+see_pause = 2.0
+glasses_distance = Vector2(52, 96)
+camera_share = Vector2(0.4, 0.1)
+empty_time = 2.0
+walk_out_time = 1.1

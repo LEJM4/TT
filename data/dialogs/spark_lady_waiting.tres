@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/spark_lady.tres" id="4_spark_lady"]
+
+[sub_resource type="Resource" id="Resource_where"]
+script = ExtResource("2_line")
+id = &"where"
+text = "Sechs Kupferspulen, oben auf dem Schrottplatz. Der Eingang ist an der grossen Strasse."
+
+[sub_resource type="Resource" id="Resource_red"]
+script = ExtResource("2_line")
+id = &"red"
+text = "Und wenn der Boden rot wird: laufen! Nicht nach oben schauen. Laufen!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_spark_lady")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_where"), SubResource("Resource_red")])

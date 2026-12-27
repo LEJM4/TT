@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/monument.png" id="1_image"]
+[ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
+[ext_resource type="Script" path="res://world/sign_post/sign_post.gd" id="3_sign"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="4_interactable"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="5_talk_action"]
+[ext_resource type="Resource" path="res://data/dialogs/monument.tres" id="6_dialog"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot_1"]
+size = Vector2(72, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
+size = Vector2(70, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(76, 34)
+
+[node name="Monument" type="StaticBody2D"]
+editor_description = "Das Denkmal (L4a): ein Ninja, ein Bär und ein befreiter Drache. E liest die Inschrift vor. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+script = ExtResource("3_sign")
+dialog = ExtResource("6_dialog")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_foot_1")
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-84, -232)
+
+[node name="SeeThrough" parent="." instance=ExtResource("2_see_through")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
+position = Vector2(0, -62)
+shape = SubResource("RectangleShape2D_behind")
+
+[node name="Interactable" parent="." instance=ExtResource("4_interactable")]
+prompt_offset = Vector2(0, -34)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="TalkAction" parent="." instance=ExtResource("5_talk_action")]

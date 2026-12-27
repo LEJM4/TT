@@ -10,8 +10,11 @@ extends CanvasLayer
 ## Nummer übernehmen sie wieder.
 ##
 ## Teile in hud.tscn: EnergyOrb, Hearts, StaminaBar, unten BottomBar mit AbilityBar
-## und AmmoSlot und seit T1 unten rechts DayClock - Sonne oder Mond. Jedes Teil lässt
-## sich einzeln löschen.
+## und AmmoSlot und seit T1 unten rechts DayClock - Sonne oder Mond -, seit L3a neben der
+## Ausdauer CoinCounter - die Münzen -, seit L3b oben rechts ChallengePanel, solange
+## ein Wettspiel läuft; seit L2b oben in der Mitte ContestPanel, solange ein Wettkampf läuft, und
+## seit L2c oben rechts BossPanel für einen großen Kampf; seit Z2 unten neben dem Geschoss
+## PotionSlot - die Heiltränke. Jedes Teil lässt sich einzeln löschen.
 ## Das HUD liegt auf Bildebene 90: unter der Debug-Anzeige (100), dem
 ## Inventarfenster (105) und dem Fadenkreuz (110).
 ##

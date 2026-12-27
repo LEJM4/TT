@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/skins/innkeeper.tres" id="2_skin"]
+[ext_resource type="Resource" path="res://data/dialogs/baker.tres" id="3_dialog"]
+[ext_resource type="Resource" path="res://data/dialogs/baker_repeat.tres" id="4_repeat"]
+[ext_resource type="Script" path="res://entities/npcs/dialog_stage.gd" id="3_stage"]
+[ext_resource type="Resource" path="res://data/dialogs/baker_six.tres" id="d_baker_six"]
+[ext_resource type="Script" path="res://entities/npcs/staged_npc.gd" id="2_script"]
+
+[sub_resource type="Resource" id="Resource_six"]
+script = ExtResource("3_stage")
+mission_id = &"mice"
+need = 3
+dialog = ExtResource("d_baker_six")
+is_news = true
+
+[node name="Baker" instance=ExtResource("1_base")]
+editor_description = "Der Bäcker vor seinem Laden (L4a): Seine Brote müssen bis sechs im Ofen bleiben. Abschalten: Knoten löschen."
+script = ExtResource("2_script")
+stages = Array[ExtResource("3_stage")]([SubResource("Resource_six")])
+dialog = ExtResource("3_dialog")
+repeat_dialog = ExtResource("4_repeat")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("2_skin")

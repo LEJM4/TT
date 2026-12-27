@@ -1,0 +1,310 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/clock_tower_room.png" id="1_clock_tower_room"]
+[ext_resource type="PackedScene" path="res://world/pit/pit.tscn" id="2_pit"]
+[ext_resource type="PackedScene" path="res://world/gear_wheel/gear_large.tscn" id="3_gear_large"]
+[ext_resource type="PackedScene" path="res://world/gear_wheel/gear_medium.tscn" id="4_gear_medium"]
+[ext_resource type="PackedScene" path="res://world/gear_wheel/gear_small.tscn" id="5_gear_small"]
+[ext_resource type="PackedScene" path="res://world/pendulum/pendulum.tscn" id="6_pendulum"]
+[ext_resource type="PackedScene" path="res://world/pendulum/pendulum_beam.tscn" id="7_pendulum_beam"]
+[ext_resource type="Resource" path="res://data/world/pendulum_short.tres" id="8_pendulum_short"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_clock_tower.tres" id="9_sign_clock_tower"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="10_sign_post"]
+[ext_resource type="PackedScene" path="res://world/charge_post/charge_post.tscn" id="11_charge_post"]
+[ext_resource type="PackedScene" path="res://world/chest/chest_small.tscn" id="12_chest_small"]
+[ext_resource type="Resource" path="res://data/loot/tower_chest.tres" id="13_tower_chest"]
+[ext_resource type="PackedScene" path="res://world/time_anchor/time_anchor.tscn" id="14_time_anchor"]
+[ext_resource type="PackedScene" path="res://world/clock_tower/tiny_sign.tscn" id="15_tiny_sign"]
+[ext_resource type="PackedScene" path="res://entities/npcs/city/pigeon.tscn" id="16_pigeon"]
+[ext_resource type="PackedScene" path="res://world/clock_tower/chain_lift.tscn" id="17_chain_lift"]
+[ext_resource type="PackedScene" path="res://world/lever/lever.tscn" id="18_lever"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="19_night_light"]
+[ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="20_room_ambient"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="21_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12x724"]
+size = Vector2(12, 724)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_140x64"]
+size = Vector2(140, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32x34"]
+size = Vector2(32, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_152x12"]
+size = Vector2(152, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48x8"]
+size = Vector2(48, 8)
+
+[node name="ClockTower" instance=ExtResource("21_room")]
+editor_description = "Der Uhrturm von innen (L4c): Zahnräder und Pendel über einem Abgrund, oben der Aufzug zurück und die Treppe zur Mutteruhr. Begleiter warten draussen. Die Durchgänge liegen im Level. Abschalten: Raum und Durchgänge im Level löschen."
+y_sort_enabled = true
+room_id = "clock_tower"
+title = "Uhrturm"
+size = Vector2i(336, 724)
+companions_fit = false
+
+[node name="Image" type="Sprite2D" parent="."]
+editor_description = "Böden, Stege, Wände und der Abgrund mit dem Räderwerk (Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt). Zahnräder, Pendel und alles andere stehen einzeln darauf. Abschalten: Knoten löschen."
+z_index = -12
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_clock_tower_room")
+centered = false
+
+[node name="Dark" type="Polygon2D" parent="."]
+editor_description = "Dunkel rings um den Raum. Abschalten: Knoten löschen."
+color = Color(0.09, 0.075, 0.105, 1)
+polygon = PackedVector2Array(0, 0, 336, 0, 336, 724, 0, 724)
+z_index = -13
+invert_enabled = true
+invert_border = 300.0
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die festen Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(6, 362)
+shape = SubResource("RectangleShape2D_12x724")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(330, 362)
+shape = SubResource("RectangleShape2D_12x724")
+
+[node name="BackLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(82, 32)
+shape = SubResource("RectangleShape2D_140x64")
+
+[node name="BackRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(254, 32)
+shape = SubResource("RectangleShape2D_140x64")
+
+[node name="BehindStairs" type="CollisionShape2D" parent="Walls"]
+position = Vector2(168, 17)
+shape = SubResource("RectangleShape2D_32x34")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(76, 718)
+shape = SubResource("RectangleShape2D_152x12")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(260, 718)
+shape = SubResource("RectangleShape2D_152x12")
+
+[node name="Sill" type="CollisionShape2D" parent="Walls"]
+position = Vector2(168, 730)
+shape = SubResource("RectangleShape2D_48x8")
+
+[node name="Pit" parent="." instance=ExtResource("2_pit")]
+editor_description = "Der Schacht des Turms: Wer von einem Zahnrad oder Steg fällt, steht gleich wieder oben. Abschalten: Knoten löschen."
+fallback = NodePath("../Back")
+
+[node name="Back" type="Marker2D" parent="."]
+position = Vector2(168, 660)
+
+[node name="Hole1" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(12, 176, 52, 176, 52, 304, 12, 304)
+
+[node name="Hole2" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(78, 176, 324, 176, 324, 282, 78, 282)
+
+[node name="Hole3" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(78, 282, 122, 282, 122, 304, 78, 304)
+
+[node name="Hole4" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(162, 282, 324, 282, 324, 312, 162, 312)
+
+[node name="Hole5" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(80, 304, 122, 304, 122, 312, 80, 312)
+
+[node name="Hole6" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(80, 312, 324, 312, 324, 336, 80, 336)
+
+[node name="Hole7" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(56, 336, 228, 336, 228, 400, 56, 400)
+
+[node name="Hole8" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(56, 400, 240, 400, 240, 404, 56, 404)
+
+[node name="Hole9" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(266, 400, 324, 400, 324, 492, 266, 492)
+
+[node name="Hole10" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(12, 404, 240, 404, 240, 492, 12, 492)
+
+[node name="Hole11" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(12, 492, 232, 492, 232, 532, 12, 532)
+
+[node name="Hole12" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(12, 532, 214, 532, 214, 560, 12, 560)
+
+[node name="Hole13" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(12, 560, 232, 560, 232, 564, 12, 564)
+
+[node name="Hole14" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(12, 564, 324, 564, 324, 580, 12, 580)
+
+[node name="Hole15" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(12, 580, 154, 580, 154, 596, 12, 596)
+
+[node name="Hole16" type="CollisionPolygon2D" parent="Pit/Holes"]
+polygon = PackedVector2Array(182, 580, 324, 580, 324, 596, 182, 596)
+
+[node name="Gears" type="Node2D" parent="."]
+editor_description = "Die Zahnräder: unten ein grosses, oben drei, die ineinandergreifen. Ein Blitz hält eine ganze Reihe an. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="GearA" parent="Gears" instance=ExtResource("3_gear_large")]
+position = Vector2(168, 546)
+clockwise = false
+
+[node name="GearB" parent="Gears" instance=ExtResource("4_gear_medium")]
+position = Vector2(192, 372)
+
+[node name="GearC" parent="Gears" instance=ExtResource("5_gear_small")]
+position = Vector2(142, 352)
+driver = NodePath("../GearB")
+start_angle = 22.8
+
+[node name="GearD" parent="Gears" instance=ExtResource("4_gear_medium")]
+position = Vector2(92, 372)
+driver = NodePath("../GearC")
+start_angle = -34.2
+
+[node name="Pendulums" type="Node2D" parent="."]
+editor_description = "Drei Pendel über den Stegen, die beiden oberen schwingen gegeneinander. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="PendulumA" parent="Pendulums" instance=ExtResource("6_pendulum")]
+position = Vector2(253, 446)
+
+[node name="BeamA" parent="Pendulums" instance=ExtResource("7_pendulum_beam")]
+position = Vector2(253, 323)
+
+[node name="PendulumB" parent="Pendulums" instance=ExtResource("6_pendulum")]
+position = Vector2(65, 268)
+settings = ExtResource("8_pendulum_short")
+
+[node name="BeamB" parent="Pendulums" instance=ExtResource("7_pendulum_beam")]
+position = Vector2(65, 195)
+
+[node name="PendulumC" parent="Pendulums" instance=ExtResource("6_pendulum")]
+position = Vector2(65, 216)
+settings = ExtResource("8_pendulum_short")
+start_share = 0.5
+
+[node name="BeamC" parent="Pendulums" instance=ExtResource("7_pendulum_beam")]
+position = Vector2(65, 143)
+
+[node name="SignTower" parent="." instance=ExtResource("10_sign_post")]
+position = Vector2(118, 676)
+dialog = ExtResource("9_sign_clock_tower")
+
+[node name="ChargePost" parent="." instance=ExtResource("11_charge_post")]
+position = Vector2(304, 354)
+
+[node name="ChestPad" type="Node2D" parent="."]
+editor_description = "Ein Stück Boden mitten im Schacht, mit einer Truhe: Dorthin kommt nur, wer den Dash benutzt. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Chest" parent="ChestPad" instance=ExtResource("12_chest_small")]
+position = Vector2(142, 287)
+
+[node name="LootDropper" parent="ChestPad/Chest"]
+table = ExtResource("13_tower_chest")
+
+[node name="TimeAnchor" parent="." instance=ExtResource("14_time_anchor")]
+position = Vector2(226, 112)
+
+[node name="TinySign" parent="." instance=ExtResource("15_tiny_sign")]
+position = Vector2(200, 71)
+
+[node name="Pigeon" parent="." instance=ExtResource("16_pigeon")]
+position = Vector2(70, 82)
+
+[node name="Lift" type="Node2D" parent="."]
+editor_description = "Der Kettenaufzug: Der Hebel oben öffnet beide Gitter, danach geht es in einem Zug hinauf und hinunter. Die Durchgänge liegen im Level. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Top" parent="Lift" instance=ExtResource("17_chain_lift")]
+position = Vector2(294, 104)
+
+[node name="Bottom" parent="Lift" instance=ExtResource("17_chain_lift")]
+position = Vector2(294, 640)
+
+[node name="Lever" parent="Lift" instance=ExtResource("18_lever")]
+position = Vector2(262, 98)
+channel = &"tower_lift"
+
+[node name="Lights" type="Node2D" parent="."]
+editor_description = "Licht aus den Fenstern und von den Rädern. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Glow" parent="Lights" instance=ExtResource("19_night_light")]
+position = Vector2(61, 34)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.8
+full_energy = 0.60
+
+[node name="Glow2" parent="Lights" instance=ExtResource("19_night_light")]
+position = Vector2(272, 34)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.8
+full_energy = 0.60
+
+[node name="Glow3" parent="Lights" instance=ExtResource("19_night_light")]
+position = Vector2(168, 650)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 3.2
+full_energy = 0.50
+
+[node name="Glow4" parent="Lights" instance=ExtResource("19_night_light")]
+position = Vector2(168, 546)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.8
+full_energy = 0.30
+
+[node name="Glow5" parent="Lights" instance=ExtResource("19_night_light")]
+position = Vector2(278, 528)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.0
+full_energy = 0.40
+
+[node name="Glow6" parent="Lights" instance=ExtResource("19_night_light")]
+position = Vector2(284, 368)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.0
+full_energy = 0.45
+
+[node name="Glow7" parent="Lights" instance=ExtResource("19_night_light")]
+position = Vector2(142, 362)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.2
+full_energy = 0.35
+
+[node name="Glow8" parent="Lights" instance=ExtResource("19_night_light")]
+position = Vector2(40, 350)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.6
+full_energy = 0.40
+
+[node name="Glow9" parent="Lights" instance=ExtResource("19_night_light")]
+position = Vector2(142, 300)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.0
+full_energy = 0.50
+
+[node name="Glow10" parent="Lights" instance=ExtResource("19_night_light")]
+position = Vector2(168, 118)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 3.2
+full_energy = 0.50
+
+[node name="RoomAmbient" parent="." instance=ExtResource("20_room_ambient")]
+editor_description = "Im Uhrturm ist es immer gleich dunkel. Abschalten: Knoten löschen."
+color = Color(0.66, 0.6, 0.72, 1)
+darkness = 0.62
+
+[editable path="Pit"]
+[editable path="ChestPad/Chest"]

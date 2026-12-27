@@ -55,6 +55,6 @@ icon = ExtResource("6_haste")
 
 [resource]
 script = ExtResource("1_settings")
-unlocks = Array[ExtResource("2_info")]([SubResource("Resource_dash"), SubResource("Resource_melee"), SubResource("Resource_ranged"), SubResource("Resource_sneak"), SubResource("Resource_stun"), SubResource("Resource_invisibility"), SubResource("Resource_haste")])
+unlocks = Array[ExtResource("2_info")]([SubResource("Resource_dash"), SubResource("Resource_ranged"), SubResource("Resource_melee"), SubResource("Resource_sneak"), SubResource("Resource_stun"), SubResource("Resource_invisibility"), SubResource("Resource_haste")])
 notice_kind = "Neu freigeschaltet"
 notice_all = "Alles"

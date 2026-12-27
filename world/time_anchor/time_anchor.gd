@@ -13,6 +13,7 @@ extends StaticBody2D
 ## den Anker, der Rückkehrpunkt ist (get_spawn_position); er findet ihn in der
 ## Gruppe "time_anchors". Die Kennung des Ankers ist sein Pfad im Level, etwa
 ## "TimeAnchor" - wer ihn umbenennt, verliert ihn als Rückkehrpunkt.
+## Mit activate_on_event wird er auch ohne E zum Rückkehrpunkt (L3b), so der in der Burg.
 ## Er liegt als fester Körper auf "world": Figuren und Geschosse halten an ihm.
 ##
 ## Abschalten: Knoten löschen - die Figur erwacht an den Startpunkten.
@@ -35,6 +36,9 @@ const HEALTH_NAME := "Health"
 @export var saved_time := 1.2
 ## So weit steigt der Text dabei, in Pixeln.
 @export var saved_rise := 4.0
+## Wird von selbst zum Rückkehrpunkt, sobald dieses Ereignis für Missionen eintritt (L3b),
+## etwa "castle_arrived" - ohne zu heilen und ohne zu speichern. Leer: nur mit E.
+@export var activate_on_event: StringName = &""
 
 ## Ist er der Rückkehrpunkt? Unter diesem Namen liest PropView den Zustand.
 var is_on := false
@@ -56,6 +60,8 @@ func _ready() -> void:
 		_label.visible = false
 	EventBus.respawn_changed.connect(_on_respawn_changed)
 	EventBus.game_saved.connect(_on_game_saved)
+	if activate_on_event != &"":
+		EventBus.mission_event.connect(_on_mission_event)
 	var state := _game_state()
 	is_on = state != null and state.call("is_respawn", get_level_id(), get_anchor_id())
 	state_changed.emit(is_on)
@@ -97,6 +103,12 @@ func rest(actor: Node) -> void:
 
 func _on_interacted(actor: Node) -> void:
 	rest(actor)
+
+
+func _on_mission_event(event: StringName, _amount: int) -> void:
+	var state := _game_state()
+	if event == activate_on_event and state != null:
+		state.call("set_respawn", get_level_id(), get_anchor_id())
 
 
 func _refill(actor: Node) -> void:

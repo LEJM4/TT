@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/octopus/octopus.gd" id="1_octopus"]
+[ext_resource type="Resource" path="res://data/enemies/octopus.tres" id="2_stats"]
+[ext_resource type="Script" path="res://entities/enemies/octopus/octopus_view.gd" id="3_view"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Monster/RedOctopus/SpriteSheet.png" id="4_sheet"]
+[ext_resource type="Texture2D" path="res://assets/test_art/sea/ripple.png" id="5_ripple"]
+[ext_resource type="Texture2D" path="res://assets/test_art/sea/bubbles.png" id="6_bubbles"]
+[ext_resource type="PackedScene" path="res://components/health/health.tscn" id="7_health"]
+[ext_resource type="Resource" path="res://data/enemies/octopus_health.tres" id="8_health_stats"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="9_hurtbox"]
+[ext_resource type="PackedScene" path="res://components/hit_flash/hit_flash.tscn" id="10_flash"]
+[ext_resource type="PackedScene" path="res://components/damage_numbers/damage_numbers.tscn" id="11_numbers"]
+[ext_resource type="PackedScene" path="res://components/ranged_attack/ranged_attack.tscn" id="12_ranged"]
+[ext_resource type="PackedScene" path="res://entities/projectile/projectile.tscn" id="13_projectile"]
+[ext_resource type="Resource" path="res://data/enemies/octopus_ink.tres" id="14_ink"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="15_cue"]
+[ext_resource type="Resource" path="res://data/effects/hit.tres" id="16_hit"]
+[ext_resource type="Resource" path="res://data/effects/splash_small.tres" id="17_splash"]
+[ext_resource type="Resource" path="res://data/effects/ink_splat.tres" id="18_splat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(16, 16)
+
+[node name="Octopus" type="CharacterBody2D"]
+editor_description = "Tintenfisch (L2c): taucht an seinen Plätzen auf (spots), spuckt Tinte und taucht wieder ab. 12 Leben, 5 Schaden. Werte in data/enemies/octopus.tres. Abschalten: Knoten löschen."
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_octopus")
+stats = ExtResource("2_stats")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="View" type="Node2D" parent="."]
+script = ExtResource("3_view")
+sheet = ExtResource("4_sheet")
+ripple_sheet = ExtResource("5_ripple")
+bubble_sheet = ExtResource("6_bubbles")
+
+[node name="Health" parent="." instance=ExtResource("7_health")]
+stats = ExtResource("8_health_stats")
+
+[node name="Hurtbox" parent="." instance=ExtResource("9_hurtbox")]
+position = Vector2(0, -4)
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HitFlash" parent="." instance=ExtResource("10_flash")]
+
+[node name="DamageNumbers" parent="." instance=ExtResource("11_numbers")]
+
+[node name="RangedAttack" parent="." instance=ExtResource("12_ranged")]
+position = Vector2(0, -4)
+stats = ExtResource("14_ink")
+projectile_scene = ExtResource("13_projectile")
+target_mask = 8
+supply_name = ""
+ammo_name = ""
+
+[node name="HitEffect" parent="." instance=ExtResource("15_cue")]
+position = Vector2(0, -4)
+effect = ExtResource("16_hit")
+source_name = "Hurtbox"
+signal_name = "hit_received"
+use_direction = true
+
+[node name="SurfaceSplash" parent="." instance=ExtResource("15_cue")]
+effect = ExtResource("17_splash")
+signal_name = "surfaced"
+follow = false
+
+[node name="DiveSplash" parent="." instance=ExtResource("15_cue")]
+effect = ExtResource("17_splash")
+signal_name = "dived"
+follow = false
+
+[node name="DeathEffect" parent="." instance=ExtResource("15_cue")]
+effect = ExtResource("18_splat")
+source_name = "Health"
+signal_name = "died"
+follow = false

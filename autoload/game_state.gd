@@ -12,7 +12,8 @@ extends Node
 ## complete_level() macht ihn zum neuen Portalstand, leave_level() verwirft ihn.
 ## active() liefert den Stand, der gerade gilt: im Lauf den Levelstand, sonst
 ## den Portalstand. Ein Stand ist ein Dictionary:
-##   players    je Spielfigur ("1", "2" ...) Inventar und Ausrüstung
+##   players    je Spielfigur ("1", "2" ...) Inventar, Ausrüstung und seit Z2, was sie an
+##              der Werkbank verbessert hat, etwa {"upgrades": {"iron_sword": 1}}
 ##   objects    je Level und Ding der Welt ein kleiner Eintrag, etwa {"open": true}
 ##   missions   je Level und Mission ihr Stand (M17), etwa
 ##              {"state": "active", "progress": [1, 0]}; ohne Eintrag ist sie
@@ -25,6 +26,14 @@ extends Node
 ##   flags      Merker für das ganze Spiel (T2), etwa ["werewolf_curse_broken"]:
 ##              Was einmal geschehen ist, gilt in jedem Level - der Fluch des
 ##              Werwolfs ist gebrochen
+##   chosen     je Spielfigur der Begleiter, den sie mitnimmt (Z), etwa {"1": "wolf"};
+##              ein leerer Name heißt: keinen. Ohne Eintrag nimmt die erste Figur den
+##              mit, der sich zuerst angeschlossen hat
+##   storages   je Lagerkiste ihr Inhalt (Z), etwa {"capsule": [...]} - Plätze wie im
+##              Inventar; die Kiste gehört allen Spielfiguren
+##   newcomers  nur im Levelstand (Z): wer sich in diesem Lauf angeschlossen hat und
+##              welcher Figur er folgt, etwa {"wolf": 1}. Bis zum Ende des Levels kommt
+##              er mit, auch neben dem gewählten; der Abschluss nimmt das nicht mit
 ##   day_time   nur im Levelstand (T1): die Uhrzeit des Laufs in Sekunden ab dem
 ##              Morgen, abgelegt von der DayNightClock; fehlt sie, beginnt der Lauf
 ##              am Morgen. Der Abschluss nimmt sie nicht in den Portalstand mit -
@@ -59,6 +68,12 @@ extends Node
 ## EventBus.companion_join_requested. Wie alles im Stand gilt es im Lauf erst im
 ## Levelstand: Tod und Beenden behalten es, ein Abbruch verwirft es, der Abschluss
 ## nimmt den Begleiter mit in die Zeitkapsel und in jedes weitere Level.
+## Begleiter wählen (Z): Mitnehmen kann jede Spielfigur einen; die anderen warten in der
+## Zeitkapsel an ihrem Platz. Wer mitkommt, sagen get_companion_of() und get_party();
+## wählen tut nur choose_companion() - wer wählen will, bittet darum mit
+## EventBus.companion_choice_requested. Zwei Figuren können nicht denselben mitnehmen.
+## Lagerkisten (Z): Was darin liegt, sagt get_storage(); schreiben tut nur die Kiste
+## selbst (StorageChest) mit set_storage().
 ## Merker (T2): Ob etwas geschehen ist, sagt has_flag(); setzen tut nur set_flag() -
 ## wer einen Merker setzen will, etwa der besiegte Werwolf, bittet darum mit
 ## EventBus.flag_requested. Wie alles im Stand gilt er im Lauf erst im Levelstand:
@@ -86,6 +101,8 @@ const UNLOCKS_PATH := "res://data/unlocks/unlocks.tres"
 const EPOCHS_PATH := "res://data/world/epochs.tres"
 ## Werte-Datei mit allen Begleitern (L1a).
 const COMPANIONS_PATH := "res://data/companions/companions.tres"
+## Diese Spielfigur nimmt den ersten Begleiter mit, solange sie noch nie gewählt hat (Z).
+const FIRST_PLAYER := 1
 
 ## Portalstand: der Fortschritt, gesichert im Portal, bevor das Level begann.
 var portal := {}
@@ -113,6 +130,7 @@ func _init() -> void:
 func _ready() -> void:
 	EventBus.unlock_requested.connect(_on_unlock_requested)
 	EventBus.companion_join_requested.connect(_on_companion_join_requested)
+	EventBus.companion_choice_requested.connect(_on_companion_choice_requested)
 	EventBus.flag_requested.connect(_on_flag_requested)
 
 
@@ -181,6 +199,8 @@ func complete_level() -> bool:
 	portal = level.duplicate(true)
 	# Die Uhrzeit gehört nur zum Lauf (T1): Die nächste Reise beginnt am Morgen.
 	portal.erase("day_time")
+	# Wer neu dabei ist, bekommt jetzt seinen Platz in der Zeitkapsel (Z).
+	portal.erase("newcomers")
 	_end_run(done, "complete")
 	EventBus.save_requested.emit("Level abgeschlossen")
 	return true
@@ -194,6 +214,39 @@ func leave_level() -> bool:
 	_end_run(current_level, "leave")
 	EventBus.save_requested.emit("Level verlassen")
 	return true
+
+
+## Zum Prüfen (Admin-Fenster, 27.12.2026): macht alles bereit, um dieses Level von vorn zu spielen, als
+## käme man zum ersten Mal dorthin. Jede Epoche davor gilt als abgeschlossen, mit ihren Freischaltungen
+## und Begleitern; läuft gerade eine davon, zählt, was die Figur dabeihat. Das Level selbst vergisst
+## seinen Stand, und was erst dort oder später frei wird, ist wieder gesperrt. Ist es keine Epoche,
+## endet nur der laufende Lauf.
+func prepare_level(level_id: String) -> void:
+	var settings := _get_epoch_settings()
+	var target := settings.index_of_level(level_id) if settings != null else -1
+	var running := settings.index_of_level(current_level) if settings != null else -1
+	if has_run():
+		if running >= 0 and running < target:
+			complete_level()
+		else:
+			leave_level()
+	if target < 0:
+		return
+	for index in settings.epochs.size():
+		var epoch := settings.epochs[index]
+		if epoch == null:
+			continue
+		if index < target:
+			if not is_level_completed(epoch.level_id):
+				begin_level(epoch.level_id)
+				complete_level()
+			continue
+		for unlock_id in epoch.unlocks:
+			_list(portal, "unlocks").erase(String(unlock_id))
+		_list(portal, "completed").erase(epoch.level_id)
+		_dict(portal, "missions").erase(epoch.level_id)
+		_dict(portal, "objects").erase(epoch.level_id)
+	EventBus.unlocks_changed.emit(&"", "prepare")
 
 
 ## Ist das Level abgeschlossen?
@@ -366,8 +419,78 @@ func join_companion(companion_id: StringName, player_id := 1, position := Vector
 	if has_companion(companion_id):
 		return false
 	_list(active(), "companions").append(String(companion_id))
+	if has_run():
+		# Bis zum Ende des Levels kommt er mit, wen die Figur auch gewählt hat (Z).
+		_dict(active(), "newcomers")[String(companion_id)] = player_id
 	EventBus.companion_joined.emit(player_id, companion_id, position)
 	EventBus.notice_requested.emit(settings.notice_kind, info.title)
+	return true
+
+
+## Der Begleiter, den diese Spielfigur mitnimmt (Z), etwa "bear"; leer: keinen. Hat sie
+## noch nie gewählt, ist es bei der ersten Figur der, der sich zuerst angeschlossen hat -
+## bei jeder anderen keiner.
+func get_companion_of(player_id: int) -> StringName:
+	var chosen := _dict(active(), "chosen")
+	if chosen.has(str(player_id)):
+		var companion_id := StringName(_text(chosen[str(player_id)]))
+		return companion_id if has_companion(companion_id) else &""
+	if player_id != FIRST_PLAYER:
+		return &""
+	for companion_id in get_companions():
+		if not chosen.values().has(companion_id):
+			return StringName(companion_id)
+	return &""
+
+
+## Wer gerade mitkommt (Z): je Begleiter die Nummer der Spielfigur, der er folgt, etwa
+## {"bear": 1} - die gewählten und wer sich in diesem Lauf angeschlossen hat. player_ids
+## sind die Nummern der Figuren im Level.
+func get_party(player_ids: Array[int]) -> Dictionary:
+	var party := {}
+	if player_ids.is_empty():
+		return party
+	for player_id in player_ids:
+		var companion_id := String(get_companion_of(player_id))
+		if not companion_id.is_empty() and not party.has(companion_id):
+			party[companion_id] = player_id
+	var newcomers: Variant = active().get("newcomers")
+	if newcomers is Dictionary:
+		for companion_id: String in newcomers:
+			if party.has(companion_id) or not has_companion(StringName(companion_id)):
+				continue
+			var leader := int((newcomers as Dictionary)[companion_id])
+			party[companion_id] = leader if player_ids.has(leader) else player_ids[0]
+	return party
+
+
+## Diese Spielfigur nimmt ab jetzt companion_id mit (Z); leer: keinen. Folgte er einer
+## anderen Figur, geht die danach allein. Meldet companion_choice_changed und einen
+## Hinweis oben in der Mitte. Liefert false, wenn er sich noch nicht angeschlossen hat
+## oder sich nichts ändert.
+func choose_companion(player_id: int, companion_id: StringName) -> bool:
+	if companion_id != &"" and not has_companion(companion_id):
+		push_warning("GameState: Der Begleiter \"%s\" hat sich noch nicht angeschlossen." % companion_id)
+		return false
+	var before := get_party([player_id])
+	var chosen := _dict(active(), "chosen")
+	var newcomers: Variant = active().get("newcomers")
+	if newcomers is Dictionary:
+		# Wer wählt, für den zählt nur noch die Wahl.
+		for other: String in (newcomers as Dictionary).keys():
+			if int((newcomers as Dictionary)[other]) == player_id or other == String(companion_id):
+				(newcomers as Dictionary).erase(other)
+	if companion_id != &"":
+		for key: String in chosen:
+			if key != str(player_id) and _text(chosen[key]) == String(companion_id):
+				chosen[key] = ""
+	chosen[str(player_id)] = String(companion_id)
+	if get_party([player_id]) == before:
+		return false
+	EventBus.companion_choice_changed.emit(player_id, companion_id)
+	var settings := _get_companion_settings()
+	if settings != null:
+		EventBus.notice_requested.emit(settings.choice_kind, settings.choice_text(companion_id))
 	return true
 
 
@@ -388,12 +511,34 @@ func set_flag(flag_id: StringName) -> bool:
 	return true
 
 
+## So heißt "keiner" bei der Wahl des Begleiters (Z), aus COMPANIONS_PATH.
+func get_nobody_text() -> String:
+	var settings := _get_companion_settings()
+	return settings.nobody if settings != null else ""
+
+
 ## Der Eintrag eines Begleiters aus COMPANIONS_PATH (L1a); null, wenn es ihn nicht gibt.
 func get_companion_info(companion_id: StringName) -> CompanionInfo:
 	var settings := _get_companion_settings()
 	if settings == null:
 		return null
 	return settings.find(companion_id)
+
+
+## Der Inhalt einer Lagerkiste (Z), als Kopie: je belegtem Platz {"slot", "item",
+## "count"}, wie Inventory.get_saved_state(); leer, wenn nichts darin liegt.
+func get_storage(storage_id: StringName) -> Array:
+	var data: Variant = _dict(active(), "storages").get(String(storage_id))
+	if not data is Array:
+		return []
+	return (data as Array).duplicate(true)
+
+
+## Merkt sich den Inhalt einer Lagerkiste (Z); das tut nur die Kiste selbst.
+func set_storage(storage_id: StringName, data: Array) -> void:
+	if storage_id == &"":
+		return
+	_dict(active(), "storages")[String(storage_id)] = data.duplicate(true)
 
 
 ## Die Epochen in der Reihenfolge der Reise (M21), aus EPOCHS_PATH - etwa für das
@@ -541,6 +686,10 @@ func _on_companion_join_requested(player_id: int, companion_id: StringName, posi
 	join_companion(companion_id, player_id, position)
 
 
+func _on_companion_choice_requested(player_id: int, companion_id: StringName) -> void:
+	choose_companion(player_id, companion_id)
+
+
 func _on_flag_requested(flag_id: StringName) -> void:
 	set_flag(flag_id)
 
@@ -576,6 +725,11 @@ func _grant_epoch_unlocks(level_id: String) -> void:
 			continue
 		_list(level, "unlocks").append(String(unlock_id))
 		EventBus.unlocks_changed.emit(unlock_id, "epoch")
+	# Wer sich in dieser Epoche anschließt, kommt auch mit, wenn man sie beim Prüfen überspringt (27.12.2026).
+	for companion_id in epoch.companions:
+		var friends := _list(level, "companions")
+		if companion_id != &"" and not friends.has(String(companion_id)):
+			friends.append(String(companion_id))
 
 
 # Läuft gerade ein Level oder die Zeitkapsel? Daran erkennt die Spielzeit, dass
@@ -643,7 +797,7 @@ func _end_run(level_id: String, event: String) -> void:
 
 
 func _empty_state() -> Dictionary:
-	return {"players": {}, "objects": {}, "missions": {}, "completed": [], "unlocks": [], "companions": [], "flags": []}
+	return {"players": {}, "objects": {}, "missions": {}, "completed": [], "unlocks": [], "companions": [], "flags": [], "chosen": {}, "storages": {}}
 
 
 # Das Dictionary unter key; legt es an, wenn es fehlt.

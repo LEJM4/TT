@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/village/house_gable.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/jester_hat_fine.png" id="2_sign"]
+[ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="3_see_through"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(15, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(46, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
+size = Vector2(42, 12)
+
+[node name="JesterHouse" type="StaticBody2D"]
+editor_description = "Die Hütte des Dorfnarren von aussen (L3b): das Haus mit Giebel aus dem Dorf, darüber ein Schild mit der Narrenmütze. Die Tür ist offen; darin ist Platz für einen Durchgang (world/passage/), 14 Pixel breit. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="."]
+position = Vector2(-15.5, -16)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Right" type="CollisionShape2D" parent="."]
+position = Vector2(15.5, -16)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Back" type="CollisionShape2D" parent="."]
+position = Vector2(0, -23)
+shape = SubResource("RectangleShape2D_back")
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-48, -94)
+
+[node name="Sign" type="Sprite2D" parent="."]
+position = Vector2(0, -23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_sign")
+
+[node name="SeeThrough" parent="." instance=ExtResource("3_see_through")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
+position = Vector2(0, -38)
+shape = SubResource("RectangleShape2D_behind")

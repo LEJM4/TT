@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/shockwave/shockwave.gd" id="1_wave"]
+[ext_resource type="Resource" path="res://data/world/stomp_wave.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/cyclops/stomp_wave.png" id="3_sheet"]
+
+[node name="Shockwave" type="Node2D"]
+editor_description = "Welle am Boden (L2c), etwa wenn der Zyklop aufstampft: burst() lässt sie los. Werte in data/world/stomp_wave.tres. Abschalten: Knoten löschen."
+script = ExtResource("1_wave")
+settings = ExtResource("2_settings")
+sheet = ExtResource("3_sheet")

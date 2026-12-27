@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/npcs/extras/puppet/puppet.gd" id="1_puppet"]
+[ext_resource type="PackedScene" path="res://components/character_view/character_view.tscn" id="2_character_view"]
+[ext_resource type="Resource" path="res://data/skins/villager_bald.tres" id="3_skin"]
+
+[node name="Puppet" type="Node2D"]
+editor_description = "Figur für kurze Szenen oder Zuschauer (L3b): steht da, geht und schaut nur, wenn man es ihr sagt. Skin und Blickrichtung hier einstellen, mit hop_every hüpft sie ab und zu. Abschalten: Knoten löschen."
+script = ExtResource("1_puppet")
+
+[node name="CharacterView" parent="." instance=ExtResource("2_character_view")]
+skin = ExtResource("3_skin")

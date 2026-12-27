@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PotionData" format=3]
+
+[ext_resource type="Script" path="res://items/potion_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Items/Potion/LifePot.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Items/Potion/LifePot.png" id="fine_world"]
+
+[resource]
+script = ExtResource("1_item")
+heal = 40.0
+effect_text = "heilt zwei Herzen"
+id = &"healing_potion"
+display_name = "Heiltrank"
+category = 2
+icon = ExtResource("2_icon")
+world_image = ExtResource("fine_world")
+world_pixel_density = 2
+max_stack = 3
+carry_limit = 3

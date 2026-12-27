@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/strip_view/strip_view.gd" id="1_strip"]
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/gravel.png" id="2_gravel"]
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/rails.png" id="3_rails"]
+
+[node name="RailTrack" type="Node2D"]
+editor_description = "Gleis auf Schotter (L4a), flach auf dem Boden: bei Gravel und Rails dieselbe Länge (length) wählen. Ort: linke obere Ecke. Abschalten: Knoten löschen."
+z_index = -6
+
+[node name="Gravel" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(0, -3)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_gravel")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 56)
+script = ExtResource("1_strip")
+
+[node name="Rails" type="Sprite2D" parent="."]
+texture_repeat = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_rails")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 44)
+script = ExtResource("1_strip")

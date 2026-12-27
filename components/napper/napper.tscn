@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/napper/napper.gd" id="1_napper"]
+[ext_resource type="Resource" path="res://data/npcs/king_nap.tres" id="2_settings"]
+
+[node name="Napper" type="Node2D"]
+editor_description = "Ein leichter Schläfer (L3c): schläft, regt sich, schaut kurz - und ertappt, wer sich dabei in seinem Gebiet area bewegt. Abschalten: Knoten löschen."
+script = ExtResource("1_napper")
+settings = ExtResource("2_settings")

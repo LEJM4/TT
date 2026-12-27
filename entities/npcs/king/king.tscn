@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/npcs/king/king.gd" id="1"]
+[ext_resource type="Resource" path="res://data/npcs/king.tres" id="2"]
+[ext_resource type="Resource" path="res://data/items/royal_soup.tres" id="3"]
+[ext_resource type="Resource" path="res://data/items/vault_key.tres" id="4"]
+[ext_resource type="Resource" path="res://data/dialogs/king_stranger.tres" id="5"]
+[ext_resource type="Resource" path="res://data/dialogs/king_hungry.tres" id="6"]
+[ext_resource type="Resource" path="res://data/dialogs/king_serve.tres" id="7"]
+[ext_resource type="Resource" path="res://data/dialogs/king_full.tres" id="8"]
+[ext_resource type="Resource" path="res://data/dialogs/king_asleep.tres" id="9"]
+[ext_resource type="Resource" path="res://data/dialogs/king_caught.tres" id="10"]
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/throne.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/test_art/characters/king.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/royal_table.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/key_stand.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/vault_key_fine.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Items/Food/Noodle.png" id="16"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://components/napper/napper.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://components/catcher/catcher.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="23"]
+[ext_resource type="Resource" path="res://data/effects/emote_sleep.tres" id="24"]
+[ext_resource type="Resource" path="res://data/effects/emote_search.tres" id="25"]
+[ext_resource type="Resource" path="res://data/effects/emote_alert.tres" id="26"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
+size = Vector2(110, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_throne"]
+size = Vector2(46, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stand"]
+size = Vector2(10, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_serve"]
+size = Vector2(116, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_key_reach"]
+size = Vector2(30, 26)
+
+[node name="King" type="StaticBody2D"]
+editor_description = "Der König auf seinem Thron, mit Tafel und Schlüssel (L3c). Ein Diener bringt ihm dish (E an der Tafel), dann schläft er ein und wacht immer wieder kurz auf; neben dem Thron liegt key_item. Im Raum wählen: watch_area, ein Territory um das Podest, und release_spot, ein Marker2D an der Tür. Werte in data/npcs/king.tres und king_nap.tres. Bilder gezeichnet von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Tafel, unten. Abschalten: Knoten löschen."
+y_sort_enabled = true
+collision_mask = 0
+script = ExtResource("1")
+settings = ExtResource("2")
+dish = ExtResource("3")
+key_item = ExtResource("4")
+stranger_dialog = ExtResource("5")
+hungry_dialog = ExtResource("6")
+serve_dialog = ExtResource("7")
+full_dialog = ExtResource("8")
+asleep_dialog = ExtResource("9")
+
+[node name="Table" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_table")
+
+[node name="ThroneBody" type="CollisionShape2D" parent="."]
+position = Vector2(0, -33)
+shape = SubResource("RectangleShape2D_throne")
+
+[node name="StandBody" type="CollisionShape2D" parent="."]
+position = Vector2(-42, -35)
+shape = SubResource("RectangleShape2D_stand")
+
+[node name="Throne" type="Sprite2D" parent="."]
+position = Vector2(0, -27)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-44, -114)
+
+[node name="View" type="Sprite2D" parent="."]
+position = Vector2(0, -26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-30, -56)
+hframes = 8
+
+[node name="TableImage" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-112, -76)
+
+[node name="Bowl" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, 0.1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16")
+offset = Vector2(0, -44)
+
+[node name="KeyStand" type="Sprite2D" parent="."]
+position = Vector2(-42, -32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-14, -40)
+
+[node name="Key" type="Sprite2D" parent="."]
+position = Vector2(-42, -31.9)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15")
+offset = Vector2(0, -42)
+
+[node name="Interactable" parent="." instance=ExtResource("17")]
+prompt_offset = Vector2(0, -58)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_serve")
+
+[node name="KeyReach" parent="." instance=ExtResource("17")]
+position = Vector2(-42, -35)
+focus_priority = 1
+prompt_offset = Vector2(0, -26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KeyReach"]
+position = Vector2(-6, 2)
+shape = SubResource("RectangleShape2D_key_reach")
+
+[node name="TalkAction" parent="." instance=ExtResource("18")]
+
+[node name="Napper" parent="." instance=ExtResource("19")]
+position = Vector2(0, -40)
+costume_id = &"servant"
+
+[node name="Catcher" parent="." instance=ExtResource("20")]
+dialog = ExtResource("10")
+pause = 0.5
+
+[node name="Persistent" parent="." instance=ExtResource("21")]
+save_signal = "progress_changed"
+
+[node name="ServedCue" parent="." instance=ExtResource("22")]
+event = &"king_served"
+source_name = ""
+signal_name = "served"
+
+[node name="KeyCue" parent="." instance=ExtResource("22")]
+event = &"king_key_taken"
+source_name = ""
+signal_name = "key_taken"
+
+[node name="SleepEmote" parent="." instance=ExtResource("23")]
+position = Vector2(25, -20)
+effect = ExtResource("24")
+source_name = "Napper"
+signal_name = "fell_asleep"
+stop_signal_name = "stirred"
+
+[node name="StirEmote" parent="." instance=ExtResource("23")]
+position = Vector2(25, -20)
+effect = ExtResource("25")
+source_name = "Napper"
+signal_name = "stirred"
+stop_signal_name = "woke_up"
+
+[node name="AwakeEmote" parent="." instance=ExtResource("23")]
+position = Vector2(25, -20)
+effect = ExtResource("26")
+source_name = "Napper"
+signal_name = "woke_up"
+stop_signal_name = "fell_asleep"

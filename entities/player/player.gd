@@ -1,5 +1,5 @@
 extends CharacterBody2D
-## Player - die Spielfigur (M2: Bewegung, M4: Zielen und Nahkampf, M5: Dash, M6: Fernkampf, M7: Fähigkeiten, A1: Bild, M11a: Inventar, M8: Interaktion, M9: Aufsammeln, M11: Ausrüstung, M13: Schleichen für Gegner, M15: Blick im Gespräch, M16: Spielstand, M19: Freischaltungen, 05.12.2026: Blick in Laufrichtung, 12.12.2026: Rückstoß).
+## Player - die Spielfigur (M2: Bewegung, M4: Zielen und Nahkampf, M5: Dash, M6: Fernkampf, M7: Fähigkeiten, A1: Bild, M11a: Inventar, M8: Interaktion, M9: Aufsammeln, M11: Ausrüstung, M13: Schleichen für Gegner, M15: Blick im Gespräch, M16: Spielstand, M19: Freischaltungen, 05.12.2026: Blick in Laufrichtung, 12.12.2026: Rückstoß, Z2: Verbesserungen und Heiltrank).
 ##
 ## Die Figur führt nur Absichten aus. Woher sie kommen, bestimmt das Kind
 ## "PlayerInput" (ein IntentSource): Tasten, später Gamepad oder Netz.
@@ -22,7 +22,9 @@ extends CharacterBody2D
 ## holt - Truhe, Ernte, Belohnung -, kommt direkt hinein; über ihrem Kopf steht kurz,
 ## was dazukam (05.12.2026, Kinder Collector und LootToast).
 ## Was sie angelegt hat - Waffe, Fernkampf, Rüstung, Anhänger -, verwaltet ihr Kind
-## Equipment; es ändert die Werte von Schwert, Geschossen und Leben (M11).
+## Equipment; es ändert die Werte von Schwert, Geschossen und Leben (M11). Was davon an der
+## Werkbank besser geworden ist, merkt sich ihr Kind Upgrades; Q trinkt einen Heiltrank aus
+## dem Inventar, das macht ihr Kind PotionBelt (beide Z2).
 ## Inventar und Ausrüstung holt ihr Kind PlayerProgress beim Erscheinen aus dem
 ## Spielstand und schreibt jede Änderung dorthin zurück (M16).
 ## Dash, Fernkampf, Schleichen und Fähigkeiten wirken erst, wenn sie
@@ -53,9 +55,12 @@ extends CharacterBody2D
 ##   LootToast     Beute-Einblendung - ohne: Beute kommt ins Inventar, nur ohne Zeile über dem Kopf (05.12.2026).
 ##   TalkFacing    Blick im Gespräch - ohne: Sie behält im Gespräch ihre Blickrichtung (M15).
 ##   Equipment     Ausrüstung   - ohne: Sie kämpft mit ihren Grundwerten (M11).
+##   Upgrades      Verbesserungen - ohne: Alles hat seine einfachen Werte, die Werkbank bietet nichts an (Z2).
+##   PotionBelt    Heiltrank    - ohne: Q bewirkt nichts (Z2).
 ##   PlayerProgress Spielstand  - ohne: Sie beginnt jedes Mal mit dem Startinhalt (M16).
 ##   Unlocks       Freischaltungen - ohne: Dash, Nahkampf, Fernkampf, Schleichen und alle Fähigkeiten sind frei (M19, M21).
 ##   DebugPowers   Freiflug, Unverwundbarkeit - nur im Debug-Build; ohne: Einfg und Entf bewirken nichts (G2).
+##   AdminMode     Admin-Modus auf P - nur im Debug-Build; ohne: P bewirkt nichts (27.12.2026).
 ##
 ## Stirbt die Figur, bleibt sie stehen und meldet es über den EventBus
 ## (player_died); ihr Bild zeigt den Tod, der Platzhalter wird grau.

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/cyclops_glass.tres" id="4_cyclops_glass"]
+
+[sub_resource type="Resource" id="Resource_sorry"]
+script = ExtResource("2_line")
+id = &"sorry"
+text = "Vierzig Brocken habe ich geworfen, auf Schiffe! Dabei wollte ich nur meine Schafe beschützen."
+
+[sub_resource type="Resource" id="Resource_luck"]
+script = ExtResource("2_line")
+id = &"luck"
+text = "Ein Glück, dass ich nie treffe. Hier, mein Kiesel. Der war mir immer zu klein zum Werfen."
+
+[sub_resource type="Resource" id="Resource_offer"]
+script = ExtResource("2_line")
+id = &"offer"
+text = "Willst du nach Hause? Sag nur ein Wort! Ich werfe sehr weit. Und jetzt sehe ich sogar, wohin."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_cyclops_glass")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_sorry"), SubResource("Resource_luck"), SubResource("Resource_offer")])

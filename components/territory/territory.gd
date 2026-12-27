@@ -98,6 +98,12 @@ func center() -> Vector2:
 	return sum / _world_points.size()
 
 
+## Das Rechteck um das Revier, in Weltkoordinaten (L2a).
+func get_bounds() -> Rect2:
+	_refresh_points()
+	return _bounds
+
+
 ## Das Revier, in dem der Punkt liegt; null, wenn keins.
 static func find_at(tree: SceneTree, world_point: Vector2) -> Territory:
 	if tree == null:

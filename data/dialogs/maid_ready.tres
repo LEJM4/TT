@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/maid.tres" id="4_maid"]
+
+[sub_resource type="Resource" id="Resource_see_choice_1"]
+script = ExtResource("3_choice")
+text = "Hier, bitte."
+next = &"thanks"
+
+[sub_resource type="Resource" id="Resource_see_choice_2"]
+script = ExtResource("3_choice")
+text = "Noch nicht."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_see"]
+script = ExtResource("2_line")
+id = &"see"
+text = "Fisch und Getreide, und alles so frisch! Gibst du es mir?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_see_choice_1"), SubResource("Resource_see_choice_2")])
+
+[sub_resource type="Resource" id="Resource_thanks"]
+script = ExtResource("2_line")
+id = &"thanks"
+text = "Danke! Nimm dieses Gewürz dafür. Der Koch sucht es seit Wochen, heb es gut auf."
+hand_in_mission = &"errand"
+
+[sub_resource type="Resource" id="Resource_news_choice_1"]
+script = ExtResource("3_choice")
+text = "Ja."
+next = &"plan"
+
+[sub_resource type="Resource" id="Resource_news"]
+script = ExtResource("2_line")
+id = &"news"
+text = "Und weisst du was? Heute tritt in der Burg der Dorfnarr auf, auf der grossen Bühne! Kommst du mit?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_news_choice_1")])
+
+[sub_resource type="Resource" id="Resource_plan"]
+script = ExtResource("2_line")
+id = &"plan"
+text = "Fein! Nur lassen die Wachen keine Fremden hinein. Mein Wagen steht oben an der Strasse zur Burg."
+
+[sub_resource type="Resource" id="Resource_hide"]
+script = ExtResource("2_line")
+id = &"hide"
+text = "Versteck dich darin unter den Säcken. Den Rest mache ich!"
+next = &"end"
+start_mission = &"castle"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Na, so lange halten sie sich auch nicht. Vor allem der Fisch!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_maid")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_see"), SubResource("Resource_thanks"), SubResource("Resource_news"), SubResource("Resource_plan"), SubResource("Resource_hide"), SubResource("Resource_later")])

@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/philosopher.tres" id="4_philosopher"]
+[ext_resource type="Resource" path="res://data/loot/philosopher_lantern.tres" id="5_philosopher_lantern"]
+
+[sub_resource type="Resource" id="Resource_again"]
+script = ExtResource("2_line")
+id = &"again"
+text = "Ach, du wieder. Gut, von vorn!"
+
+[sub_resource type="Resource" id="Resource_neck_choice_1"]
+script = ExtResource("3_choice")
+text = "Ein Schwan"
+next = &"wrong"
+
+[sub_resource type="Resource" id="Resource_neck_choice_2"]
+script = ExtResource("3_choice")
+text = "Ein Krug"
+next = &"hole"
+
+[sub_resource type="Resource" id="Resource_neck_choice_3"]
+script = ExtResource("3_choice")
+text = "Ein Zyklop"
+next = &"wrong"
+
+[sub_resource type="Resource" id="Resource_neck"]
+script = ExtResource("2_line")
+id = &"neck"
+text = "Ich habe einen Hals, aber keinen Kopf. Einen Bauch, aber nie Hunger. Was bin ich?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_neck_choice_1"), SubResource("Resource_neck_choice_2"), SubResource("Resource_neck_choice_3")])
+
+[sub_resource type="Resource" id="Resource_hole_choice_1"]
+script = ExtResource("3_choice")
+text = "Ein Loch"
+next = &"columns"
+
+[sub_resource type="Resource" id="Resource_hole_choice_2"]
+script = ExtResource("3_choice")
+text = "Der Hunger"
+next = &"wrong"
+
+[sub_resource type="Resource" id="Resource_hole_choice_3"]
+script = ExtResource("3_choice")
+text = "Ein Berg"
+next = &"wrong"
+
+[sub_resource type="Resource" id="Resource_hole"]
+script = ExtResource("2_line")
+id = &"hole"
+text = "Hm, stimmt. Je mehr du davon wegnimmst, desto grösser wird es. Was ist das?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_hole_choice_1"), SubResource("Resource_hole_choice_2"), SubResource("Resource_hole_choice_3")])
+
+[sub_resource type="Resource" id="Resource_columns_choice_1"]
+script = ExtResource("3_choice")
+text = "Vier"
+next = &"wrong"
+
+[sub_resource type="Resource" id="Resource_columns_choice_2"]
+script = ExtResource("3_choice")
+text = "Sechs"
+next = &"win"
+
+[sub_resource type="Resource" id="Resource_columns_choice_3"]
+script = ExtResource("3_choice")
+text = "Acht"
+next = &"wrong"
+
+[sub_resource type="Resource" id="Resource_columns"]
+script = ExtResource("2_line")
+id = &"columns"
+text = "Auch richtig. Jetzt ohne Raten: Wie viele Säulen stehen vorn am Tempel der Eule?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_columns_choice_1"), SubResource("Resource_columns_choice_2"), SubResource("Resource_columns_choice_3")])
+
+[sub_resource type="Resource" id="Resource_win"]
+script = ExtResource("2_line")
+id = &"win"
+text = "Sechs. Du hast nachgezählt, statt zu raten! So jemanden suche ich seit Jahren."
+reward = ExtResource("5_philosopher_lantern")
+
+[sub_resource type="Resource" id="Resource_lantern"]
+script = ExtResource("2_line")
+id = &"lantern"
+text = "Mit dieser Laterne nämlich, am helllichten Tag. Jetzt brauche ich sie nicht mehr. Nimm sie."
+
+[sub_resource type="Resource" id="Resource_wear"]
+script = ExtResource("2_line")
+id = &"wear"
+text = "Leg sie als Anhänger an, dann siehst du nachts und in Höhlen weiter. Und jetzt: Besetzt!"
+next = &"end"
+
+[sub_resource type="Resource" id="Resource_wrong"]
+script = ExtResource("2_line")
+id = &"wrong"
+text = "Falsch! Denk nach, dann komm wieder. Ich bin ja da. Ich bin immer da."
+next = &"end"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_philosopher")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_again"), SubResource("Resource_neck"), SubResource("Resource_hole"), SubResource("Resource_columns"), SubResource("Resource_win"), SubResource("Resource_lantern"), SubResource("Resource_wear"), SubResource("Resource_wrong")])

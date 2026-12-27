@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/harbor_trader.tres" id="4_harbor_trader"]
+
+[sub_resource type="Resource" id="Resource_splash"]
+script = ExtResource("2_line")
+id = &"splash"
+text = "Platsch! Und es schwimmt sogar! Also, fast überall. Steig ein, ich rudere dich hinüber."
+
+[sub_resource type="Resource" id="Resource_warn_choice_1"]
+script = ExtResource("3_choice")
+text = "Ab zur Insel!"
+next = &"go"
+
+[sub_resource type="Resource" id="Resource_warn_choice_2"]
+script = ExtResource("3_choice")
+text = "Moment noch."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_warn"]
+script = ExtResource("2_line")
+id = &"warn"
+text = "Aber er wirft nach allem, was sich bewegt, und im Wasser sind Tintenfische. Bist du bereit?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_warn_choice_1"), SubResource("Resource_warn_choice_2")])
+
+[sub_resource type="Resource" id="Resource_go"]
+script = ExtResource("2_line")
+id = &"go"
+text = "Festhalten! Und wenn ich schreie, dann hat das einen guten Grund."
+next = &"end"
+action = &"ferry_start"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Lass dir Zeit. Ich halte so lange das Boot fest. Und die Feigen."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_harbor_trader")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_splash"), SubResource("Resource_warn"), SubResource("Resource_go"), SubResource("Resource_later")])

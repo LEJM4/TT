@@ -11,8 +11,10 @@ extends Node
 ## entschieden wird; später bestimmt hier der Gastgeber des Spiels.
 ## Die Werte gibt der Baustein an die Geschwister weiter: MeleeAttack schlägt mit
 ## den Werten der Waffe, ohne Waffe mit seinen eigenen; RangedAttack bekommt den
-## Schadens-Bonus, Health Rüstung und mehr Leben. Fehlt ein Geschwister, wirkt
-## nur dieser Teil nicht.
+## Schadens-Bonus, Health Rüstung und mehr Leben, Stamina mehr Ausdauer (Z2), Energy mehr Energie (L4c), NightLight mehr
+## Reichweite (L2a). Fehlt ein Geschwister, wirkt nur dieser Teil nicht.
+## Hat die Figur etwas an der Werkbank verbessert (Geschwister Upgrades, Z2), zählen die
+## besseren Werte.
 ## Für den Spielstand (M16) liefert get_saved_state() das Angelegte als einfache
 ## Werte, apply_saved_state() legt es wieder an; das macht PlayerProgress.
 ##
@@ -32,6 +34,10 @@ var _items := {}
 @onready var _melee := get_parent().get_node_or_null("MeleeAttack") as MeleeAttack
 @onready var _ranged := get_parent().get_node_or_null("RangedAttack") as RangedAttack
 @onready var _health := get_parent().get_node_or_null("Health") as Health
+@onready var _stamina := get_parent().get_node_or_null("Stamina") as Stamina
+@onready var _energy := get_parent().get_node_or_null("Energy") as Supply
+@onready var _light := get_parent().get_node_or_null("NightLight") as NightLight
+@onready var _upgrades := get_parent().get_node_or_null("Upgrades") as Upgrades
 
 
 func _ready() -> void:
@@ -39,6 +45,8 @@ func _ready() -> void:
 		for item in stats.start_items:
 			if item != null:
 				_items[item.slot] = item
+	if _upgrades != null:
+		_upgrades.changed.connect(_on_upgraded)
 	_apply()
 
 
@@ -116,9 +124,22 @@ func _slot_key(slot: int) -> String:
 	return String(names[slot]).to_lower()
 
 
+# An der Werkbank wurde etwas besser (Z2): Angelegtes wirkt sofort so.
+func _on_upgraded(_item: ItemData, _level: int) -> void:
+	_apply()
+
+
+# Das Angelegte auf diesem Platz mit den Werten seiner Stufe (Z2).
+func _improved(slot: int) -> EquipmentData:
+	var item := get_item(slot)
+	if item == null or not is_instance_valid(_upgrades):
+		return item
+	return _upgrades.improve(item) as EquipmentData
+
+
 # Gibt die Werte alles Angelegten an die Geschwister weiter.
 func _apply() -> void:
-	var weapon := get_item(EquipmentData.Slot.WEAPON)
+	var weapon := _improved(EquipmentData.Slot.WEAPON)
 	if _melee != null:
 		if weapon != null:
 			_melee.set_stats(weapon.melee)
@@ -127,15 +148,27 @@ func _apply() -> void:
 	var projectile_bonus := 0.0
 	var armor := 0.0
 	var health_bonus := 0.0
-	for value in _items.values():
-		var item := value as EquipmentData
+	var stamina_bonus := 0.0
+	var energy_bonus := 0.0
+	var light_bonus := 0.0
+	for slot: int in _items:
+		var item := _improved(slot)
 		if item == null:
 			continue
 		projectile_bonus += item.projectile_damage_bonus
 		armor += item.armor
 		health_bonus += item.max_health_bonus
+		stamina_bonus += item.max_stamina_bonus
+		energy_bonus += item.max_energy_bonus
+		light_bonus += item.light_bonus
 	if _ranged != null:
 		_ranged.damage_bonus = projectile_bonus
 	if _health != null:
 		_health.armor = armor
 		_health.set_bonus_maximum(health_bonus)
+	if _stamina != null:
+		_stamina.set_bonus_maximum(stamina_bonus)
+	if _energy != null:
+		_energy.set_bonus_maximum(energy_bonus)
+	if _light != null:
+		_light.set_reach_bonus(light_bonus)

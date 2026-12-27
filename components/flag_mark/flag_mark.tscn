@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/flag_mark/flag_mark.gd" id="1_mark"]
+
+[node name="FlagMark" type="Node"]
+editor_description = "Setzt einen Merker fürs ganze Spiel, sobald sein Elternding signal_name sendet (L4c). Abschalten: Knoten löschen."
+script = ExtResource("1_mark")

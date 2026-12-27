@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/harbor_trader.tres" id="4_harbor_trader"]
+
+[sub_resource type="Resource" id="Resource_calm_choice_1"]
+script = ExtResource("3_choice")
+text = "Zurück in die Stadt."
+next = &"go"
+
+[sub_resource type="Resource" id="Resource_calm_choice_2"]
+script = ExtResource("3_choice")
+text = "Noch nicht."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_calm"]
+script = ExtResource("2_line")
+id = &"calm"
+text = "Hast du das gesehen? Er hat mir gewinkt! Mit einem Felsen in der Hand, aber er hat gewinkt."
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_calm_choice_1"), SubResource("Resource_calm_choice_2")])
+
+[sub_resource type="Resource" id="Resource_go"]
+script = ExtResource("2_line")
+id = &"go"
+text = "Alle Mann an Bord! Also, du und ich und die Feigen."
+next = &"end"
+action = &"ferry_start"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Lass dir Zeit. Hier ist es ja richtig schön, wenn nichts vom Himmel fällt."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_harbor_trader")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_calm"), SubResource("Resource_go"), SubResource("Resource_later")])

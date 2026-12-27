@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MagnetCraneSettings" format=3]
+
+[ext_resource type="Script" path="res://world/crane/magnet_crane_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+speed = 70.0
+lead_time = 0.3
+home_speed = 30.0
+aim_distance = 9.0
+aim_time = 0.85
+track_share = 0.35
+fall_time = 0.17
+damage = 10.0
+radius = 16.0
+flatness = 0.5
+strike_time = 0.12
+knockback = 22.0
+knockback_time = 0.18
+noise_tiles = 5.0
+rest_time = 0.9
+lower_time = 0.5
+lift_time = 0.7
+high = 40.0
+low = 20.0
+beam_height = 84.0

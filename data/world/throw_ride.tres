@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ThrowRideSettings" format=3]
+
+[ext_resource type="Script" path="res://world/throw_ride/throw_ride_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+hold_time = 0.9
+hold_height = 42.0
+rise_time = 0.75
+rise_height = 210.0
+rise_distance = 90.0
+fall_height = 150.0
+fall_time = 0.6
+fall_delay = 0.3
+lie_time = 0.5
+spin = 2.2

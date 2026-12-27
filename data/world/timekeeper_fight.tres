@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TimekeeperFightSettings" format=3]
+
+[ext_resource type="Script" path="res://world/timekeeper_fight/timekeeper_fight_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+rounds = 3
+times = Array[Vector2i]([Vector2i(17, 57), Vector2i(17, 59), Vector2i(18, 0)])
+start_time = Vector2i(17, 55)
+wind_time = 1.1
+slow_time = 2.0
+listen_time = 1.9
+gong_time = 0.75
+gongs = 3
+cuckoo_time = 0.9
+camera_share = Vector2(0.3, 0.5)
+call_shift = 30.0
+enter_share = 0.84
+empty_time = 2.0

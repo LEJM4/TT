@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="HintList" format=3]
+
+[ext_resource type="Script" path="res://hints/hint_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://hints/hint_data.gd" id="2_hint"]
+[ext_resource type="PackedScene" path="res://entities/enemies/wolf/wolf.tscn" id="3_wolf"]
+[ext_resource type="PackedScene" path="res://entities/enemies/caveman.tscn" id="4_caveman"]
+[ext_resource type="Resource" path="res://data/items/gold_key.tres" id="5_gold_key"]
+[ext_resource type="PackedScene" path="res://world/chest/chest_big.tscn" id="6_chest_big"]
+[ext_resource type="PackedScene" path="res://world/time_capsule/time_capsule.tscn" id="7_capsule"]
+[ext_resource type="PackedScene" path="res://entities/npcs/gatherer.tscn" id="8_hall_gatherer"]
+[ext_resource type="PackedScene" path="res://world/destructible/tree.tscn" id="9_tree"]
+
+[sub_resource type="Resource" id="Resource_werewolf"]
+script = ExtResource("2_hint")
+id = &"werewolf"
+text = "Der Bär schnuppert {richtung} und knurrt. Nachts jagt dort ein Werwolf - geh ihm aus dem Weg, bis es hell wird."
+target_scene = ExtResource("3_wolf")
+phases = Array[StringName]([&"dusk", &"night"])
+unless_flag = &"test_werewolf_curse_broken"
+same_room = true
+
+[sub_resource type="Resource" id="Resource_caveman"]
+script = ExtResource("2_hint")
+id = &"caveman"
+text = "Der Bär schnuppert {richtung}. Dort streift ein Höhlenmensch umher."
+target_scene = ExtResource("4_caveman")
+mission = &"caveman"
+
+[sub_resource type="Resource" id="Resource_gold_key"]
+script = ExtResource("2_hint")
+id = &"gold_key"
+text = "Die grosse Truhe ist verschlossen. Vielleicht liegt irgendwo ein goldener Schlüssel."
+mission = &"big_chest"
+without_item = ExtResource("5_gold_key")
+
+[sub_resource type="Resource" id="Resource_big_chest"]
+script = ExtResource("2_hint")
+id = &"big_chest"
+text = "Du hast einen goldenen Schlüssel. Der Bär schnuppert {richtung}: Dort steht die grosse Truhe."
+target_scene = ExtResource("6_chest_big")
+mission = &"big_chest"
+with_item = ExtResource("5_gold_key")
+
+[sub_resource type="Resource" id="Resource_return"]
+script = ExtResource("2_hint")
+id = &"return"
+text = "Der Bär will aufbrechen und schnuppert {richtung}. Dort steht die Zeitkapsel."
+target_scene = ExtResource("7_capsule")
+mission = &"cave_riddle"
+objective = 2
+in_order = true
+
+[sub_resource type="Resource" id="Resource_board"]
+script = ExtResource("2_hint")
+id = &"board"
+text = "Alles ist bereit! Der Bär schnuppert {richtung}: Steigt in die Zeitkapsel."
+target_scene = ExtResource("7_capsule")
+when_all_done = true
+
+[sub_resource type="Resource" id="Resource_branches_ready"]
+script = ExtResource("2_hint")
+id = &"branches_ready"
+text = "Du hast genug Äste. Der Bär schnuppert {richtung}: Dort wartet die Sammlerin."
+target_scene = ExtResource("8_hall_gatherer")
+mission = &"branches"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_branches"]
+script = ExtResource("2_hint")
+id = &"branches"
+text = "Der Bär schnuppert {richtung}. Dort steht ein Baum, aus dem Äste fallen, wenn du ihn schlägst."
+target_scene = ExtResource("9_tree")
+mission = &"branches"
+
+[sub_resource type="Resource" id="Resource_branches_offer"]
+script = ExtResource("2_hint")
+id = &"branches_offer"
+text = "Der Bär schnuppert {richtung}. Dort steht eine Sammlerin, die Hilfe braucht."
+target_scene = ExtResource("8_hall_gatherer")
+mission = &"branches"
+mission_state = 2
+
+[sub_resource type="Resource" id="Resource_tip_test"]
+script = ExtResource("2_hint")
+id = &"tip_test"
+text = "Brumm! Sieh mich an und drück E, dann verrate ich dir noch mehr."
+announce = false
+
+[resource]
+script = ExtResource("1_list")
+hints = Array[ExtResource("2_hint")]([SubResource("Resource_werewolf"), SubResource("Resource_caveman"), SubResource("Resource_gold_key"), SubResource("Resource_big_chest"), SubResource("Resource_return"), SubResource("Resource_board"), SubResource("Resource_branches_ready"), SubResource("Resource_branches"), SubResource("Resource_branches_offer"), SubResource("Resource_tip_test")])

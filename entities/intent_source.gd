@@ -33,3 +33,7 @@ var wants_ability := -1
 var wants_ammo_cycle := 0
 ## Will die Figur etwas mit E bedienen? Nur in dem Physik-Schritt wahr, in dem der Wunsch kam (M8).
 var wants_interact := false
+## Will die Figur sich verkleiden oder umziehen? Nur in dem Physik-Schritt wahr, in dem der Wunsch kam (L3b).
+var wants_disguise := false
+## Will die Figur einen Trank trinken? Nur in dem Physik-Schritt wahr, in dem der Wunsch kam (Z2).
+var wants_potion := false

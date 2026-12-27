@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/smog/smog.gd" id="1_smog"]
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/smog_cloud.png" id="2_cloud"]
+
+[node name="Smog" type="Node2D"]
+editor_description = "Dunst, der langsam über die Stadt zieht (L4a). Ort: linke obere Ecke, Größe in area. Rein fürs Auge. Abschalten: Knoten löschen."
+script = ExtResource("1_smog")
+cloud = ExtResource("2_cloud")

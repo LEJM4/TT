@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/npcs/hercules/contest_rival.gd" id="2_rival"]
+[ext_resource type="Resource" path="res://data/skins/hercules.tres" id="3_skin"]
+[ext_resource type="Resource" path="res://data/dialogs/hercules_invite.tres" id="4_invite"]
+[ext_resource type="Resource" path="res://data/dialogs/hercules_rematch.tres" id="5_rematch"]
+[ext_resource type="Resource" path="res://data/dialogs/hercules_again.tres" id="6_again"]
+[ext_resource type="Resource" path="res://data/dialogs/hercules_won.tres" id="7_won"]
+[ext_resource type="Resource" path="res://data/dialogs/hercules_lost.tres" id="8_lost"]
+[ext_resource type="Resource" path="res://data/dialogs/hercules_fun_won.tres" id="9_fun_won"]
+[ext_resource type="Resource" path="res://data/dialogs/hercules_fun_lost.tres" id="10_fun_lost"]
+[ext_resource type="Resource" path="res://data/effects/emote_boast.tres" id="11_boast"]
+
+[node name="HerculesRival" instance=ExtResource("1_base")]
+editor_description = "Herkules im Stadion (L2b): lädt zum Wettwerfen ein und wirft mit. contest: der ThrowingContest daneben; dessen hand zeigt auf ihn. Abschalten: Knoten löschen."
+script = ExtResource("2_rival")
+boast_emote = ExtResource("11_boast")
+again_dialog = ExtResource("6_again")
+won_dialog = ExtResource("7_won")
+lost_dialog = ExtResource("8_lost")
+fun_won_dialog = ExtResource("9_fun_won")
+fun_lost_dialog = ExtResource("10_fun_lost")
+dialog = ExtResource("4_invite")
+repeat_dialog = ExtResource("5_rematch")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("3_skin")

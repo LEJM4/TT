@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/parcel_stack_a.png" id="1_image"]
+[ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(37, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
+size = Vector2(28, 16)
+
+[node name="ParcelStackA" type="StaticBody2D"]
+editor_description = "Ein hoher Stapel Pakete (L4b), 38 x 41 Pixel. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-38, -82)
+
+[node name="SeeThrough" parent="." instance=ExtResource("2_see_through")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_behind")

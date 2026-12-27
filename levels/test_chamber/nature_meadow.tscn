@@ -1,0 +1,228 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="1_room"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_view"]
+[ext_resource type="PackedScene" path="res://entities/npcs/extras/wanderer/wanderer.tscn" id="3_wanderer"]
+[ext_resource type="Resource" path="res://data/skins/caveman.tres" id="4_skin_caveman"]
+[ext_resource type="Resource" path="res://data/skins/cave_lion2.tres" id="5_skin_cave_lion2"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="6_sign_post"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_nature.tres" id="7_sign"]
+[ext_resource type="PackedScene" path="res://world/nature/oak_big.tscn" id="8_oak_big"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_normal_1.tscn" id="9_tree_normal_1"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_skinny.tscn" id="10_tree_skinny"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_small.tscn" id="11_tree_small"]
+[ext_resource type="PackedScene" path="res://world/nature/bush.tscn" id="12_bush"]
+[ext_resource type="PackedScene" path="res://world/nature/bush_2.tscn" id="13_bush_2"]
+[ext_resource type="PackedScene" path="res://world/nature/bush_3.tscn" id="14_bush_3"]
+[ext_resource type="PackedScene" path="res://world/harvestable/berry_bush.tscn" id="15_berry_bush"]
+[ext_resource type="PackedScene" path="res://world/nature/stone_big.tscn" id="16_stone_big"]
+[ext_resource type="PackedScene" path="res://world/nature/stone_1.tscn" id="17_stone_1"]
+[ext_resource type="PackedScene" path="res://world/nature/stone_4.tscn" id="18_stone_4"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_stump.tscn" id="19_tree_stump"]
+[ext_resource type="PackedScene" path="res://world/nature/mushroom_group.tscn" id="20_mushroom_group"]
+[ext_resource type="PackedScene" path="res://world/nature/mushroom_group_red.tscn" id="21_mushroom_group_red"]
+[ext_resource type="PackedScene" path="res://world/nature/mushroom_red_single.tscn" id="22_mushroom_red_single"]
+[ext_resource type="PackedScene" path="res://world/nature/fern.tscn" id="23_fern"]
+[ext_resource type="PackedScene" path="res://world/nature/gras_big.tscn" id="24_gras_big"]
+[ext_resource type="PackedScene" path="res://world/nature/gras.tscn" id="25_gras"]
+[ext_resource type="PackedScene" path="res://world/nature/flower_blue_single.tscn" id="26_flower_blue_single"]
+[ext_resource type="PackedScene" path="res://world/nature/bush_small.tscn" id="27_bush_small"]
+[ext_resource type="PackedScene" path="res://world/nature/stone_2.tscn" id="28_stone_2"]
+[ext_resource type="PackedScene" path="res://world/nature/stone_3.tscn" id="29_stone_3"]
+[ext_resource type="PackedScene" path="res://world/nature/gras_patch.tscn" id="30_gras_patch"]
+[ext_resource type="PackedScene" path="res://world/nature/gras_patch_2.tscn" id="31_gras_patch_2"]
+[ext_resource type="PackedScene" path="res://world/nature/flower_patch.tscn" id="32_flower_patch"]
+[ext_resource type="PackedScene" path="res://world/nature/reed_patch.tscn" id="33_reed_patch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(16, 288)
+
+[node name="NatureMeadow" instance=ExtResource("1_room")]
+editor_description = "Naturecke der Testkammer (A4b): alle Bilder aus assets/nature/ im Original neben den Figuren - zum Beurteilen von Größe, Kollision und Reihenfolge. Die Bäume werden durchsichtig, wenn jemand dahinter steht; BerryBushA und BerryBushB lassen sich mit E ernten; zwei Statisten zeigen die Größe der Figuren. Eingang oben links in der Halle. Abschalten: Raum und NatureEntrance in der Halle löschen."
+y_sort_enabled = true
+room_id = "nature_meadow"
+title = "Naturecke"
+size = Vector2i(480, 320)
+draw_floor = true
+floor_color = Color(0.678, 0.737, 0.227, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="MeadowWalls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="MeadowWalls"]
+position = Vector2(240, 8)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="MeadowWalls"]
+position = Vector2(240, 312)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="MeadowWalls"]
+position = Vector2(8, 160)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Right" type="CollisionShape2D" parent="MeadowWalls"]
+position = Vector2(472, 160)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="PlaceholderView" parent="MeadowWalls" instance=ExtResource("2_view")]
+color = Color(0.4, 0.46, 0.38, 1)
+
+[node name="Nature" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Oak" parent="Nature" instance=ExtResource("8_oak_big")]
+position = Vector2(372, 138)
+
+[node name="TreeA" parent="Nature" instance=ExtResource("9_tree_normal_1")]
+position = Vector2(104, 128)
+
+[node name="TreeSkinny" parent="Nature" instance=ExtResource("10_tree_skinny")]
+position = Vector2(176, 112)
+
+[node name="TreeSmall" parent="Nature" instance=ExtResource("11_tree_small")]
+position = Vector2(246, 116)
+
+[node name="TreeB" parent="Nature" instance=ExtResource("9_tree_normal_1")]
+position = Vector2(424, 262)
+
+[node name="TreeSmallB" parent="Nature" instance=ExtResource("11_tree_small")]
+position = Vector2(56, 270)
+
+[node name="BushA" parent="Nature" instance=ExtResource("12_bush")]
+position = Vector2(52, 166)
+
+[node name="BushB" parent="Nature" instance=ExtResource("13_bush_2")]
+position = Vector2(74, 176)
+
+[node name="BushC" parent="Nature" instance=ExtResource("14_bush_3")]
+position = Vector2(152, 158)
+
+[node name="BerryBushA" parent="." instance=ExtResource("15_berry_bush")]
+position = Vector2(196, 164)
+
+[node name="BerryBushB" parent="." instance=ExtResource("15_berry_bush")]
+position = Vector2(222, 172)
+
+[node name="StoneBig" parent="Nature" instance=ExtResource("16_stone_big")]
+position = Vector2(296, 168)
+
+[node name="StoneA" parent="Nature" instance=ExtResource("17_stone_1")]
+position = Vector2(316, 176)
+
+[node name="PebbleC" parent="Nature" instance=ExtResource("18_stone_4")]
+position = Vector2(282, 178)
+
+[node name="Stump" parent="Nature" instance=ExtResource("19_tree_stump")]
+position = Vector2(326, 212)
+
+[node name="MushroomsA" parent="Nature" instance=ExtResource("20_mushroom_group")]
+position = Vector2(344, 218)
+
+[node name="MushroomsRedA" parent="Nature" instance=ExtResource("21_mushroom_group_red")]
+position = Vector2(340, 150)
+
+[node name="MushroomRedA" parent="Nature" instance=ExtResource("22_mushroom_red_single")]
+position = Vector2(400, 150)
+
+[node name="MushroomsRedB" parent="Nature" instance=ExtResource("21_mushroom_group_red")]
+position = Vector2(410, 158)
+
+[node name="FernA" parent="Nature" instance=ExtResource("23_fern")]
+position = Vector2(112, 222)
+
+[node name="FernB" parent="Nature" instance=ExtResource("23_fern")]
+position = Vector2(446, 176)
+
+[node name="GrassHighA" parent="Nature" instance=ExtResource("24_gras_big")]
+position = Vector2(152, 232)
+
+[node name="GrassHighB" parent="Nature" instance=ExtResource("24_gras_big")]
+position = Vector2(164, 226)
+
+[node name="GrassHighC" parent="Nature" instance=ExtResource("24_gras_big")]
+position = Vector2(352, 268)
+
+[node name="GrassA" parent="Nature" instance=ExtResource("25_gras")]
+position = Vector2(132, 176)
+
+[node name="GrassB" parent="Nature" instance=ExtResource("25_gras")]
+position = Vector2(180, 200)
+
+[node name="GrassC" parent="Nature" instance=ExtResource("25_gras")]
+position = Vector2(204, 238)
+
+[node name="GrassD" parent="Nature" instance=ExtResource("25_gras")]
+position = Vector2(268, 214)
+
+[node name="GrassE" parent="Nature" instance=ExtResource("25_gras")]
+position = Vector2(300, 240)
+
+[node name="GrassF" parent="Nature" instance=ExtResource("25_gras")]
+position = Vector2(88, 206)
+
+[node name="GrassG" parent="Nature" instance=ExtResource("25_gras")]
+position = Vector2(380, 212)
+
+[node name="GrassH" parent="Nature" instance=ExtResource("25_gras")]
+position = Vector2(264, 146)
+
+[node name="GrassI" parent="Nature" instance=ExtResource("25_gras")]
+position = Vector2(310, 120)
+
+[node name="FlowerA" parent="Nature" instance=ExtResource("26_flower_blue_single")]
+position = Vector2(168, 184)
+
+[node name="FlowerB" parent="Nature" instance=ExtResource("26_flower_blue_single")]
+position = Vector2(176, 190)
+
+[node name="FlowerC" parent="Nature" instance=ExtResource("26_flower_blue_single")]
+position = Vector2(286, 222)
+
+[node name="FlowerD" parent="Nature" instance=ExtResource("26_flower_blue_single")]
+position = Vector2(94, 250)
+
+[node name="FlowerE" parent="Nature" instance=ExtResource("26_flower_blue_single")]
+position = Vector2(392, 230)
+
+[node name="BushSmallA" parent="Nature" instance=ExtResource("27_bush_small")]
+position = Vector2(128, 262)
+
+[node name="BushSmallB" parent="Nature" instance=ExtResource("27_bush_small")]
+position = Vector2(312, 276)
+
+[node name="PebbleA" parent="Nature" instance=ExtResource("28_stone_2")]
+position = Vector2(206, 256)
+
+[node name="PebbleB" parent="Nature" instance=ExtResource("29_stone_3")]
+position = Vector2(366, 238)
+
+[node name="Sign" parent="." instance=ExtResource("6_sign_post")]
+position = Vector2(272, 264)
+dialog = ExtResource("7_sign")
+
+[node name="WalkerA" parent="." instance=ExtResource("3_wanderer")]
+position = Vector2(214, 214)
+skin = ExtResource("4_skin_caveman")
+roam_radius = 30.0
+
+[node name="WalkerB" parent="." instance=ExtResource("3_wanderer")]
+position = Vector2(350, 194)
+skin = ExtResource("5_skin_cave_lion2")
+roam_radius = 18.0
+
+[node name="GrassPatchA" parent="Nature" instance=ExtResource("30_gras_patch")]
+position = Vector2(150, 232)
+
+[node name="GrassPatchWide" parent="Nature" instance=ExtResource("31_gras_patch_2")]
+position = Vector2(330, 250)
+
+[node name="FlowerPatch" parent="Nature" instance=ExtResource("32_flower_patch")]
+position = Vector2(250, 262)
+
+[node name="Reed" parent="Nature" instance=ExtResource("33_reed_patch")]
+position = Vector2(210, 286)

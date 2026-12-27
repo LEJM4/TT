@@ -4,12 +4,14 @@
 [ext_resource type="Script" path="res://components/ranged_attack/ranged_stats.gd" id="2_shot"]
 [ext_resource type="Script" path="res://entities/projectile/projectile_skin.gd" id="3_skin"]
 [ext_resource type="Texture2D" path="res://assets/ninja_adventure/Items/Projectile/Shuriken.png" id="4_icon"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/FX/Projectile/Shuriken.png" id="5_flight"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/FX/Projectile/Shuriken.png" id="fine_flight"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Items/Projectile/Shuriken.png" id="fine_world"]
 
 [sub_resource type="Resource" id="Resource_skin"]
 script = ExtResource("3_skin")
-texture = ExtResource("5_flight")
-frame_size = Vector2i(16, 16)
+texture = ExtResource("fine_flight")
+pixel_density = 2
+frame_size = Vector2i(32, 32)
 frame_count = 2
 fps = 12.0
 spin = 720.0
@@ -23,9 +25,11 @@ explosion_damage = 0.0
 projectile_speed = 200.0
 max_distance = 200.0
 spawn_distance = 8.0
+bounces = 3
 cooldown = 0.4
 cost = 1.0
 skin = SubResource("Resource_skin")
+leaves_behind = "res://data/items/shuriken.tres"
 
 [resource]
 script = ExtResource("1_item")
@@ -33,5 +37,7 @@ id = &"shuriken"
 display_name = "Shuriken"
 category = 2
 icon = ExtResource("4_icon")
+world_image = ExtResource("fine_world")
+world_pixel_density = 2
 max_stack = 30
 shot = SubResource("Resource_shot")

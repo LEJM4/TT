@@ -1,0 +1,527 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/packing_hall.png" id="1_packing_hall"]
+[ext_resource type="PackedScene" path="res://world/conveyor/conveyor_belt.tscn" id="2_conveyor_belt"]
+[ext_resource type="PackedScene" path="res://world/conveyor/flap_start.tscn" id="3_flap_start"]
+[ext_resource type="PackedScene" path="res://world/conveyor/flap_returns.tscn" id="4_flap_returns"]
+[ext_resource type="PackedScene" path="res://world/parcel/parcel_line.tscn" id="5_parcel_line"]
+[ext_resource type="PackedScene" path="res://components/send_back/send_back.tscn" id="6_send_back"]
+[ext_resource type="PackedScene" path="res://world/conveyor/flap_plain.tscn" id="7_flap_plain"]
+[ext_resource type="PackedScene" path="res://world/factory/lost_shelf.tscn" id="8_lost_shelf"]
+[ext_resource type="PackedScene" path="res://world/chest/chest_small.tscn" id="9_chest_small"]
+[ext_resource type="Resource" path="res://data/loot/factory_chest.tres" id="10_factory_chest"]
+[ext_resource type="PackedScene" path="res://world/factory/parcel_stack_b.tscn" id="11_parcel_stack_b"]
+[ext_resource type="PackedScene" path="res://world/factory/parcel_stack_a.tscn" id="12_parcel_stack_a"]
+[ext_resource type="PackedScene" path="res://world/conveyor/conveyor_belt_fast.tscn" id="13_conveyor_belt_fast"]
+[ext_resource type="PackedScene" path="res://world/machine/machine_motor.tscn" id="14_machine_motor"]
+[ext_resource type="PackedScene" path="res://world/conveyor/flap_wall.tscn" id="15_flap_wall"]
+[ext_resource type="PackedScene" path="res://world/charge_post/charge_post.tscn" id="16_charge_post"]
+[ext_resource type="PackedScene" path="res://world/press/stamp.tscn" id="17_stamp"]
+[ext_resource type="Resource" path="res://data/world/parcel_ring.tres" id="18_parcel_ring"]
+[ext_resource type="PackedScene" path="res://world/conveyor/flap_coal.tscn" id="19_flap_coal"]
+[ext_resource type="PackedScene" path="res://world/factory/coal_hopper.tscn" id="20_coal_hopper"]
+[ext_resource type="Resource" path="res://data/world/coal_line.tres" id="21_coal_line"]
+[ext_resource type="PackedScene" path="res://world/parcel/coal_lump.tscn" id="22_coal_lump"]
+[ext_resource type="PackedScene" path="res://world/city/coal_heap.tscn" id="23_coal_heap"]
+[ext_resource type="PackedScene" path="res://world/factory/wheelbarrow.tscn" id="24_wheelbarrow"]
+[ext_resource type="PackedScene" path="res://world/factory/roller_door.tscn" id="25_roller_door"]
+[ext_resource type="PackedScene" path="res://world/factory/time_clock.tscn" id="26_time_clock"]
+[ext_resource type="PackedScene" path="res://entities/npcs/city/speaker_hall.tscn" id="27_speaker_hall"]
+[ext_resource type="PackedScene" path="res://world/time_anchor/time_anchor.tscn" id="28_time_anchor"]
+[ext_resource type="PackedScene" path="res://world/factory/packing_table.tscn" id="29_packing_table"]
+[ext_resource type="PackedScene" path="res://entities/npcs/city/packer.tscn" id="30_packer"]
+[ext_resource type="PackedScene" path="res://world/mission_area/mission_area.tscn" id="31_mission_area"]
+[ext_resource type="Resource" path="res://data/items/punch_card.tres" id="32_punch_card"]
+[ext_resource type="PackedScene" path="res://world/lost_item/lost_item.tscn" id="33_lost_item"]
+[ext_resource type="PackedScene" path="res://components/mission_gate/mission_gate.tscn" id="34_mission_gate"]
+[ext_resource type="PackedScene" path="res://world/factory/hall_lamp.tscn" id="35_hall_lamp"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="36_night_light"]
+[ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="37_room_ambient"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="38_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12x504"]
+size = Vector2(12, 504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_422x48"]
+size = Vector2(422, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_46x48"]
+size = Vector2(46, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x20"]
+size = Vector2(36, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_34x48"]
+size = Vector2(34, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_418x48"]
+size = Vector2(418, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40x48"]
+size = Vector2(40, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24x48"]
+size = Vector2(24, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44x20"]
+size = Vector2(44, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_248x12"]
+size = Vector2(248, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48x8"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18x48"]
+size = Vector2(18, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_klappe"]
+size = Vector2(12, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40x28"]
+size = Vector2(40, 28)
+
+[node name="PackingHall" instance=ExtResource("38_room")]
+editor_description = "Die Packhalle (L4b): vier Förderbänder, ein Stempel, der Packer und das Rolltor zum Presswerk. Begleiter warten draußen. Die Durchgänge liegen im Level. Abschalten: Raum und Durchgänge im Level löschen."
+y_sort_enabled = true
+room_id = "packing_hall"
+title = "Packhalle"
+size = Vector2i(528, 504)
+companions_fit = false
+
+[node name="Image" type="Sprite2D" parent="."]
+editor_description = "Boden und Wände (Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt). Alles andere steht einzeln darauf. Abschalten: Knoten löschen."
+z_index = -12
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_packing_hall")
+centered = false
+
+[node name="Dark" type="Polygon2D" parent="."]
+editor_description = "Dunkel rings um den Raum. Abschalten: Knoten löschen."
+color = Color(0.09, 0.075, 0.105, 1)
+polygon = PackedVector2Array(0, 0, 528, 0, 528, 504, 0, 504)
+z_index = -13
+invert_enabled = true
+invert_border = 300.0
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die festen Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(6, 252)
+shape = SubResource("RectangleShape2D_12x504")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(522, 252)
+shape = SubResource("RectangleShape2D_12x504")
+
+[node name="BackLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(223, 24)
+shape = SubResource("RectangleShape2D_422x48")
+
+[node name="BackRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(493, 24)
+shape = SubResource("RectangleShape2D_46x48")
+
+[node name="BehindFlap" type="CollisionShape2D" parent="Walls"]
+position = Vector2(452, 10)
+shape = SubResource("RectangleShape2D_36x20")
+
+[node name="MiddleLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(29, 240)
+shape = SubResource("RectangleShape2D_34x48")
+
+[node name="Middle" type="CollisionShape2D" parent="Walls"]
+position = Vector2(307, 240)
+shape = SubResource("RectangleShape2D_418x48")
+
+[node name="PressLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(428, 364)
+shape = SubResource("RectangleShape2D_40x48")
+
+[node name="PressRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(504, 364)
+shape = SubResource("RectangleShape2D_24x48")
+
+[node name="PressBack" type="CollisionShape2D" parent="Walls"]
+position = Vector2(470, 350)
+shape = SubResource("RectangleShape2D_44x20")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(124, 498)
+shape = SubResource("RectangleShape2D_248x12")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(404, 498)
+shape = SubResource("RectangleShape2D_248x12")
+
+[node name="Sill" type="CollisionShape2D" parent="Walls"]
+position = Vector2(264, 510)
+shape = SubResource("RectangleShape2D_48x8")
+
+[node name="LostFence" type="CollisionShape2D" parent="Walls"]
+position = Vector2(175, 408)
+shape = SubResource("RectangleShape2D_18x48")
+
+[node name="BeltOne" type="Node2D" parent="."]
+editor_description = "Band 1 mit Paketen: Vorn steigt man auf, hinten ab, bevor die Klappe für Retouren kommt. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Belt" parent="BeltOne" instance=ExtResource("2_conveyor_belt")]
+position = Vector2(60, 368)
+length = 300.0
+gaps_back = Array[Vector2]([Vector2(252, 288)])
+gaps_front = Array[Vector2]([Vector2(172, 236)])
+
+[node name="FlapStart" parent="BeltOne" instance=ExtResource("3_flap_start")]
+position = Vector2(36, 390)
+
+[node name="FlapReturns" parent="BeltOne" instance=ExtResource("4_flap_returns")]
+position = Vector2(384, 390)
+
+[node name="ParcelLine" parent="BeltOne" instance=ExtResource("5_parcel_line")]
+position = Vector2(66, 368)
+belt = NodePath("../Belt")
+end = NodePath("../End")
+
+[node name="End" type="Marker2D" parent="BeltOne"]
+position = Vector2(356, 368)
+
+[node name="ReturnsArea" type="Area2D" parent="BeltOne"]
+editor_description = "Wer hier ankommt, geht als Retoure zurück. Abschalten: Knoten löschen."
+position = Vector2(354, 368)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BeltOne/ReturnsArea"]
+shape = SubResource("RectangleShape2D_klappe")
+
+[node name="SendBack" parent="BeltOne/ReturnsArea" instance=ExtResource("6_send_back")]
+target = NodePath("../../../LostAndFound/ReturnsSpot")
+signal_name = &"body_entered"
+
+[node name="LostAndFound" type="Node2D" parent="."]
+editor_description = "Hier landen Retouren. Auf halbem Weg liegt das Fach der Fundsachen mit einer Truhe: Nur wer einmal zurückgeschickt wurde, kommt dort vorbei. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Belt" parent="LostAndFound" instance=ExtResource("2_conveyor_belt")]
+position = Vector2(60, 448)
+length = 120.0
+gaps_back = Array[Vector2]([Vector2(48, 88)])
+
+[node name="Flap" parent="LostAndFound" instance=ExtResource("7_flap_plain")]
+position = Vector2(36, 470)
+
+[node name="ReturnsSpot" type="Marker2D" parent="LostAndFound"]
+position = Vector2(72, 448)
+
+[node name="Shelf" parent="LostAndFound" instance=ExtResource("8_lost_shelf")]
+position = Vector2(86, 430)
+
+[node name="Chest" parent="LostAndFound" instance=ExtResource("9_chest_small")]
+position = Vector2(136, 404)
+
+[node name="LootDropper" parent="LostAndFound/Chest"]
+table = ExtResource("10_factory_chest")
+
+[node name="FenceA" parent="LostAndFound" instance=ExtResource("11_parcel_stack_b")]
+position = Vector2(172, 408)
+
+[node name="FenceB" parent="LostAndFound" instance=ExtResource("12_parcel_stack_a")]
+position = Vector2(174, 431)
+
+[node name="BeltTwo" type="Node2D" parent="."]
+editor_description = "Band 2 läuft einem entgegen, zu schnell zum Dagegenlaufen. Steht sein Motor, steht auch das Band. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Belt" parent="BeltTwo" instance=ExtResource("13_conveyor_belt_fast")]
+position = Vector2(72, 158)
+direction = 3
+length = 162.0
+motor = NodePath("../Motor")
+
+[node name="Motor" parent="BeltTwo" instance=ExtResource("14_machine_motor")]
+position = Vector2(116, 316)
+
+[node name="WallFlap" parent="BeltTwo" instance=ExtResource("15_flap_wall")]
+position = Vector2(72, 264)
+
+[node name="ChargePost" parent="BeltTwo" instance=ExtResource("16_charge_post")]
+position = Vector2(186, 290)
+
+[node name="BeltThree" type="Node2D" parent="."]
+editor_description = "Band 3 fährt im Kreis, gegen den Uhrzeiger. Der Stempel darüber tut nicht weh, schickt aber zurück. In der Mitte steht eine Truhe. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="BeltLeft" parent="BeltThree" instance=ExtResource("2_conveyor_belt")]
+position = Vector2(216, 52)
+direction = 3
+length = 132.0
+gaps_back = Array[Vector2]([Vector2(56, 106)])
+gaps_front = Array[Vector2]([Vector2(0, 32)])
+closed_start = true
+
+[node name="BeltBottom" parent="BeltThree" instance=ExtResource("2_conveyor_belt")]
+position = Vector2(200, 200)
+direction = 0
+length = 144.0
+gaps_back = Array[Vector2]([Vector2(0, 32)])
+closed_start = true
+
+[node name="BeltRight" parent="BeltThree" instance=ExtResource("2_conveyor_belt")]
+position = Vector2(360, 216)
+direction = 2
+length = 132.0
+gaps_back = Array[Vector2]([Vector2(100, 132)])
+gaps_front = Array[Vector2]([Vector2(24, 64)])
+closed_start = true
+
+[node name="BeltTop" parent="BeltThree" instance=ExtResource("2_conveyor_belt")]
+position = Vector2(376, 68)
+direction = 1
+length = 144.0
+gaps_front = Array[Vector2]([Vector2(38, 78), Vector2(112, 144)])
+closed_start = true
+
+[node name="Stamp" parent="BeltThree" instance=ExtResource("17_stamp")]
+position = Vector2(288, 200)
+
+[node name="SendBack" parent="BeltThree/Stamp" instance=ExtResource("6_send_back")]
+target = NodePath("../../../LostAndFound/ReturnsSpot")
+
+[node name="ParcelRing" parent="BeltThree" instance=ExtResource("5_parcel_line")]
+position = Vector2(320, 68)
+settings = ExtResource("18_parcel_ring")
+belt = NodePath("../BeltTop")
+
+[node name="Chest" parent="BeltThree" instance=ExtResource("9_chest_small")]
+position = Vector2(254, 112)
+
+[node name="LootDropper" parent="BeltThree/Chest"]
+table = ExtResource("10_factory_chest")
+
+[node name="BeltFour" type="Node2D" parent="."]
+editor_description = "Band 4 fährt Kohle hinüber ins Kesselhaus - und jeden, der daraufsteht. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Belt" parent="BeltFour" instance=ExtResource("2_conveyor_belt")]
+position = Vector2(452, 184)
+direction = 2
+length = 136.0
+gaps_back = Array[Vector2]([Vector2(62, 104)])
+closed_start = true
+
+[node name="Flap" parent="BeltFour" instance=ExtResource("19_flap_coal")]
+position = Vector2(452, 48)
+
+[node name="Hopper" parent="BeltFour" instance=ExtResource("20_coal_hopper")]
+position = Vector2(452, 208)
+
+[node name="CoalLine" parent="BeltFour" instance=ExtResource("5_parcel_line")]
+position = Vector2(452, 176)
+settings = ExtResource("21_coal_line")
+parcel_scene = ExtResource("22_coal_lump")
+belt = NodePath("../Belt")
+end = NodePath("../End")
+
+[node name="End" type="Marker2D" parent="BeltFour"]
+position = Vector2(452, 54)
+
+[node name="CoalHeap" parent="BeltFour" instance=ExtResource("23_coal_heap")]
+position = Vector2(488, 206)
+
+[node name="Wheelbarrow" parent="BeltFour" instance=ExtResource("24_wheelbarrow")]
+position = Vector2(404, 204)
+
+[node name="PressDoor" type="Node2D" parent="."]
+editor_description = "Das Rolltor zum Presswerk mit der Stechuhr. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Door" parent="PressDoor" instance=ExtResource("25_roller_door")]
+position = Vector2(470, 388)
+
+[node name="TimeClock" parent="PressDoor" instance=ExtResource("26_time_clock")]
+position = Vector2(428, 390)
+
+[node name="Speaker" parent="." instance=ExtResource("27_speaker_hall")]
+position = Vector2(216, 478)
+
+[node name="TimeAnchor" parent="." instance=ExtResource("28_time_anchor")]
+position = Vector2(324, 452)
+
+[node name="PackingCorner" type="Node2D" parent="."]
+editor_description = "Der Packer an seinem Tisch. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Table" parent="PackingCorner" instance=ExtResource("29_packing_table")]
+position = Vector2(458, 328)
+
+[node name="Packer" parent="PackingCorner" instance=ExtResource("30_packer")]
+position = Vector2(404, 314)
+start_facing = Vector2(-1, 0)
+
+[node name="StackA" parent="PackingCorner" instance=ExtResource("12_parcel_stack_a")]
+position = Vector2(496, 284)
+
+[node name="StackB" parent="PackingCorner" instance=ExtResource("11_parcel_stack_b")]
+position = Vector2(462, 280)
+
+[node name="Stacks" type="Node2D" parent="."]
+editor_description = "Pakete, die niemand mehr zählt. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Stack" parent="Stacks" instance=ExtResource("12_parcel_stack_a")]
+position = Vector2(34, 80)
+
+[node name="Stack2" parent="Stacks" instance=ExtResource("11_parcel_stack_b")]
+position = Vector2(72, 70)
+
+[node name="Stack3" parent="Stacks" instance=ExtResource("11_parcel_stack_b")]
+position = Vector2(30, 124)
+
+[node name="Stack4" parent="Stacks" instance=ExtResource("12_parcel_stack_a")]
+position = Vector2(154, 76)
+
+[node name="Stack5" parent="Stacks" instance=ExtResource("11_parcel_stack_b")]
+position = Vector2(118, 68)
+
+[node name="Stack6" parent="Stacks" instance=ExtResource("12_parcel_stack_a")]
+position = Vector2(496, 78)
+
+[node name="Stack7" parent="Stacks" instance=ExtResource("11_parcel_stack_b")]
+position = Vector2(498, 104)
+
+[node name="Stack8" parent="Stacks" instance=ExtResource("11_parcel_stack_b")]
+position = Vector2(398, 70)
+
+[node name="Stack9" parent="Stacks" instance=ExtResource("12_parcel_stack_a")]
+position = Vector2(36, 300)
+
+[node name="Stack10" parent="Stacks" instance=ExtResource("11_parcel_stack_b")]
+position = Vector2(30, 322)
+
+[node name="Stack11" parent="Stacks" instance=ExtResource("11_parcel_stack_b")]
+position = Vector2(498, 488)
+
+[node name="Stack12" parent="Stacks" instance=ExtResource("12_parcel_stack_a")]
+position = Vector2(462, 488)
+
+[node name="Stack13" parent="Stacks" instance=ExtResource("11_parcel_stack_b")]
+position = Vector2(420, 486)
+
+[node name="EnteredArea" parent="." instance=ExtResource("31_mission_area")]
+editor_description = "Hier zählt die Packhalle als betreten. Abschalten: Knoten löschen."
+position = Vector2(264, 466)
+event = &"packing_entered"
+group = &"players"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnteredArea"]
+shape = SubResource("RectangleShape2D_40x28")
+
+[node name="LostCard" parent="." instance=ExtResource("33_lost_item")]
+editor_description = "Ist die Stechkarte verloren gegangen, liegt sie hier vor der Stechuhr, bis sie darin steckt. Abschalten: Knoten löschen."
+position = Vector2(430, 412)
+item = ExtResource("32_punch_card")
+after_mission = &"find_mother"
+until_mission = &"director"
+
+[node name="MissionGate" parent="LostCard" instance=ExtResource("34_mission_gate")]
+show_when_met = false
+wait_for_talk = false
+
+[node name="Condition" parent="LostCard/MissionGate"]
+mission_id = &"director"
+objective = 0
+
+[node name="Lights" type="Node2D" parent="."]
+editor_description = "Lampen und Fensterlicht. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Lamp" parent="Lights" instance=ExtResource("35_hall_lamp")]
+position = Vector2(108, 44)
+
+[node name="Lamp2" parent="Lights" instance=ExtResource("35_hall_lamp")]
+position = Vector2(254, 262)
+
+[node name="Lamp3" parent="Lights" instance=ExtResource("35_hall_lamp")]
+position = Vector2(352, 262)
+
+[node name="Lamp4" parent="Lights" instance=ExtResource("35_hall_lamp")]
+position = Vector2(346, 44)
+
+[node name="Lamp5" parent="Lights" instance=ExtResource("35_hall_lamp")]
+position = Vector2(204, 44)
+
+[node name="Glow" parent="Lights" instance=ExtResource("36_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(39, 30)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.6
+full_energy = 0.55
+
+[node name="Glow2" parent="Lights" instance=ExtResource("36_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(145, 30)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.6
+full_energy = 0.55
+
+[node name="Glow3" parent="Lights" instance=ExtResource("36_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(399, 30)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.6
+full_energy = 0.55
+
+[node name="Glow4" parent="Lights" instance=ExtResource("36_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(499, 30)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.6
+full_energy = 0.55
+
+[node name="Glow5" parent="Lights" instance=ExtResource("36_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(304, 250)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.6
+full_energy = 0.55
+
+[node name="Glow6" parent="Lights" instance=ExtResource("36_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(494, 250)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.6
+full_energy = 0.55
+
+[node name="Glow7" parent="Lights" instance=ExtResource("36_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(264, 440)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.4
+full_energy = 0.35
+
+[node name="Glow8" parent="Lights" instance=ExtResource("36_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(120, 420)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.4
+full_energy = 0.35
+
+[node name="Glow9" parent="Lights" instance=ExtResource("36_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(430, 430)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.4
+full_energy = 0.35
+
+[node name="RoomAmbient" parent="." instance=ExtResource("37_room_ambient")]
+editor_description = "In der Fabrik ist es immer gleich dunkel, die Lampen leuchten auch am Tag. Abschalten: Knoten löschen."
+color = Color(0.72, 0.64, 0.7, 1)
+darkness = 0.62
+
+[editable path="LostAndFound/Chest"]
+[editable path="BeltThree/Chest"]
+[editable path="LostCard/MissionGate"]

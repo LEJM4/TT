@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/sign_post.tres" id="3_speaker"]
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("2_line")
+id = &"line1"
+text = "Übungsraum für die Zeitkapsel: Lagerkiste, Zeitkarte und die Plätze der Begleiter."
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("2_line")
+id = &"line2"
+text = "Zwei zahme Tiere warten hier. Sprich sie an, dann schliessen sie sich an - nur in der Testkammer."
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("2_line")
+id = &"line3"
+text = "Danach mit E am Kissen oder am Korb: einen mitnehmen oder schlafen schicken."
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("2_line")
+id = &"line4"
+text = "Der Wolf wittert Gegner. Nimm ihn mit zur Wolfswiese oder zum Affenhain und achte auf die Sprechblase."
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("2_line")
+id = &"line5"
+text = "Der Händler zeigt hier alles, was er je verkauft. An der Werkbank wird es noch besser."
+
+[sub_resource type="Resource" id="Resource_6"]
+script = ExtResource("2_line")
+id = &"line6"
+text = "Pos1 gibt dir Münzen, Bronze, Wolle und Heiltränke. Q trinkt einen - wenn dir Herzen fehlen."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("3_speaker")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5"), SubResource("Resource_6")])

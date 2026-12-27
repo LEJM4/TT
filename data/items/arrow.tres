@@ -4,11 +4,13 @@
 [ext_resource type="Script" path="res://components/ranged_attack/ranged_stats.gd" id="2_shot"]
 [ext_resource type="Script" path="res://entities/projectile/projectile_skin.gd" id="3_skin"]
 [ext_resource type="Texture2D" path="res://assets/ninja_adventure/Items/Projectile/Arrow.png" id="4_icon"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/FX/Projectile/Arrow.png" id="5_flight"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/FX/Projectile/Arrow.png" id="fine_flight"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Items/Projectile/Arrow.png" id="fine_world"]
 
 [sub_resource type="Resource" id="Resource_skin"]
 script = ExtResource("3_skin")
-texture = ExtResource("5_flight")
+texture = ExtResource("fine_flight")
+pixel_density = 2
 frame_size = Vector2i(0, 0)
 frame_count = 1
 fps = 1.0
@@ -26,6 +28,7 @@ spawn_distance = 8.0
 cooldown = 0.5
 cost = 1.0
 skin = SubResource("Resource_skin")
+leaves_behind = "res://data/items/arrow.tres"
 
 [resource]
 script = ExtResource("1_item")
@@ -33,5 +36,7 @@ id = &"arrow"
 display_name = "Pfeil"
 category = 2
 icon = ExtResource("4_icon")
+world_image = ExtResource("fine_world")
+world_pixel_density = 2
 max_stack = 99
 shot = SubResource("Resource_shot")

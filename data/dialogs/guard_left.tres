@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/guard.tres" id="4_guard"]
+
+[sub_resource type="Resource" id="Resource_stop"]
+script = ExtResource("2_line")
+id = &"stop"
+text = "Halt! Fremde haben in der Burg nichts zu suchen. Befehl des Königs!"
+marks_done = true
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_guard")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_stop")])

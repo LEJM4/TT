@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TagSettings" format=3]
+
+[ext_resource type="Script" path="res://entities/npcs/tag_kid/tag_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+catches = 3
+time_limit = 45.0
+head_start = 1.2
+catch_distance = 14.0
+safe_time = 1.4
+run_speed = 116.0
+burst_speed = 160.0
+run_time = 3.4
+tired_speed = 58.0
+tired_time = 1.6
+decide_time = 0.7
+play_speed = 62.0
+play_pause = 1.2
+notice_distance = 40.0

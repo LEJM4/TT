@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/cyclops.tres" id="4_cyclops"]
+
+[sub_resource type="Resource" id="Resource_halt"]
+script = ExtResource("2_line")
+id = &"halt"
+text = "HALT! Wer da? Ich höre dich! Ich höre alles!"
+
+[sub_resource type="Resource" id="Resource_monster"]
+script = ExtResource("2_line")
+id = &"monster"
+text = "Schon wieder ein Seeungeheuer! Erst schwimmen sie vorbei, und jetzt gehen sie schon an Land!"
+
+[sub_resource type="Resource" id="Resource_sheep"]
+script = ExtResource("2_line")
+id = &"sheep"
+text = "Weg von meinen Schafen! Ich treffe immer! Also, fast immer. Also, irgendwann bestimmt."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_cyclops")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_halt"), SubResource("Resource_monster"), SubResource("Resource_sheep")])

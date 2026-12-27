@@ -1,11 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://world/great_oak/great_oak.gd" id="1_oak"]
-[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_view"]
 [ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="3_interactable"]
 [ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="4_talk_action"]
 [ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="5_condition"]
 [ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="6_persistent"]
+[ext_resource type="Texture2D" path="res://assets/nature/trees/oak_big.png" id="7_image"]
+[ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="8_see_through"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/FX/Particle/Leaf.png" id="9_leaf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_trunk"]
 size = Vector2(24, 12)
@@ -13,9 +15,18 @@ size = Vector2(24, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_front"]
 size = Vector2(14, 16)
 
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_crown"]
+points = PackedVector2Array(-45, -36.5, -44, -51, -23.5, -66, -5, -76, 6, -76, 24.5, -66, 44, -51, 47, -36.5, 19, -20, -31, -20)
+
 [sub_resource type="Gradient" id="Gradient_fade"]
 offsets = PackedFloat32Array(0, 0.7, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_leaf"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
 
 [node name="GreatOak" type="StaticBody2D"]
 collision_mask = 0
@@ -25,14 +36,16 @@ script = ExtResource("1_oak")
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_trunk")
 
-[node name="PlaceholderView" parent="." instance=ExtResource("2_view")]
-color = Color(0.42, 0.29, 0.19, 1)
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("7_image")
+centered = false
+offset = Vector2(-508, -917)
 
-[node name="Canopy" type="Polygon2D" parent="."]
-z_index = 10
-position = Vector2(0, -40)
-color = Color(0.2, 0.46, 0.2, 0.85)
-polygon = PackedVector2Array(44, 0, 31, 24, 0, 34, -31, 24, -44, 0, -31, -24, 0, -34, 31, -24)
+[node name="SeeThrough" parent="." instance=ExtResource("8_see_through")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
+shape = SubResource("ConvexPolygonShape2D_crown")
 
 [node name="FrontZone" type="Area2D" parent="."]
 collision_layer = 0
@@ -60,43 +73,55 @@ position = Vector2(-30, -14)
 
 [node name="LeavesFew" type="CPUParticles2D" parent="."]
 z_index = 11
-position = Vector2(0, -40)
+material = SubResource("CanvasItemMaterial_leaf")
+position = Vector2(0, -48)
 emitting = false
 amount = 8
+texture = ExtResource("9_leaf")
 lifetime = 1.4
 one_shot = true
 explosiveness = 0.5
 emission_shape = 3
-emission_rect_extents = Vector2(30, 14)
+emission_rect_extents = Vector2(32, 16)
 direction = Vector2(0, 1)
 spread = 40.0
 gravity = Vector2(0, 50)
 initial_velocity_min = 8.0
 initial_velocity_max = 24.0
-scale_amount_min = 2.0
-scale_amount_max = 3.0
-color = Color(0.36, 0.62, 0.26, 1)
+angular_velocity_min = -160.0
+angular_velocity_max = 160.0
+angle_max = 360.0
+scale_amount_min = 0.22
+scale_amount_max = 0.32
+color = Color(0.78, 0.95, 0.72, 1)
 color_ramp = SubResource("Gradient_fade")
+anim_offset_max = 1.0
 
 [node name="LeavesMany" type="CPUParticles2D" parent="."]
 z_index = 11
-position = Vector2(0, -40)
+material = SubResource("CanvasItemMaterial_leaf")
+position = Vector2(0, -48)
 emitting = false
 amount = 40
+texture = ExtResource("9_leaf")
 lifetime = 1.6
 one_shot = true
 explosiveness = 0.3
 emission_shape = 3
-emission_rect_extents = Vector2(40, 20)
+emission_rect_extents = Vector2(42, 22)
 direction = Vector2(0, 1)
 spread = 50.0
 gravity = Vector2(0, 50)
 initial_velocity_min = 8.0
 initial_velocity_max = 30.0
-scale_amount_min = 2.0
-scale_amount_max = 3.0
-color = Color(0.36, 0.62, 0.26, 1)
+angular_velocity_min = -160.0
+angular_velocity_max = 160.0
+angle_max = 360.0
+scale_amount_min = 0.22
+scale_amount_max = 0.32
+color = Color(0.78, 0.95, 0.72, 1)
 color_ramp = SubResource("Gradient_fade")
+anim_offset_max = 1.0
 
 [node name="Persistent" parent="." instance=ExtResource("6_persistent")]
 save_signal = "progress_changed"

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/spark_lady.tres" id="4_spark_lady"]
+
+[sub_resource type="Resource" id="Resource_guests"]
+script = ExtResource("2_line")
+id = &"guests"
+text = "Du bringst Besuch mit? Wie nett! Wie viele denn? Eins, zwei ... SIEBEN Mäuse?! In meinem Hof?"
+
+[sub_resource type="Resource" id="Resource_town"]
+script = ExtResource("2_line")
+id = &"town"
+text = "Sieben Mäuse halten eine ganze Stadt an! Das schaffe ich nicht mal mit zwei Kilometern Kabel."
+
+[sub_resource type="Resource" id="Resource_home"]
+script = ExtResource("2_line")
+id = &"home"
+text = "Na los, hinein mit euch! Vorn beim Fahrersitz ist es warm, und da dreht sich seit Jahren kein Rad mehr."
+
+[sub_resource type="Resource" id="Resource_rule"]
+script = ExtResource("2_line")
+id = &"rule"
+text = "Es gibt nur eine Regel: Kabel sind keine Spaghetti! So. Und jetzt blinke ich dem Turm. Schau hin!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_spark_lady")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_guests"), SubResource("Resource_town"), SubResource("Resource_home"), SubResource("Resource_rule")])

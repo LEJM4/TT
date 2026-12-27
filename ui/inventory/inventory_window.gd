@@ -4,8 +4,10 @@ extends CanvasLayer
 ## Tab öffnet und schließt es, Esc schließt es. Es zeigt die Plätze aus dem
 ## Inventory der Spielfigur mit player_id als Raster, links ihre vier
 ## Ausrüstungsplätze aus dem Baustein Equipment und unten Name, Art und Werte des
-## gewählten Gegenstands. Ein Klick wählt; ein Doppelklick legt Ausrüstung an
-## oder ab. Das Fenster entscheidet nichts: Es fragt bei Equipment an.
+## gewählten Gegenstands - was die Figur an der Werkbank verbessert hat, mit seiner Stufe
+## (Baustein Upgrades, Z2). Ein Klick wählt; ein Doppelklick legt Ausrüstung an oder ab und
+## trinkt einen Heiltrank, das geht hier auch mit Q (Z2). Das Fenster entscheidet nichts: Es
+## fragt bei Equipment und PotionBelt an.
 ## Solange es offen ist, meldet es das über den EventBus (menu_changed): Die Figur
 ## bleibt stehen, die Welt läuft weiter. Aussehen: ui/theme/wood_theme.tres.
 ##
@@ -21,12 +23,22 @@ const CELL_STEP := 28
 const EQUIP_STEP := 30
 ## Hinweis, solange nichts gewählt ist.
 const HINT_NOTHING := "Klick: wählen, Doppelklick: anlegen"
+## Hinweis, wenn ein Trank gewählt ist (Z2).
+const HINT_POTION := "Doppelklick oder Q: trinken"
+## Warum ein Trank zubleibt, je Grund des PotionBelt (Z2).
+const REFUSED_TEXTS := {
+	&"full": "Dein Leben ist schon voll",
+	&"busy": "Nicht so hastig!",
+	&"none": "Du hast keinen Heiltrank",
+}
 
 ## Nummer des Spielers, dessen Inventar das Fenster zeigt.
 @export var player_id := 1
 
+var _player: Node
 var _inventory: Inventory
 var _equipment: Equipment
+var _belt: PotionBelt
 var _slot_cells: Array[Panel] = []
 var _equip_cells: Array[Panel] = []
 # Was gewählt ist: "slot" (Platz im Inventar), "equip" (Ausrüstungsplatz) oder "".
@@ -54,6 +66,9 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif is_open() and event.is_action_pressed("pause"):
 		close()
+		get_viewport().set_input_as_handled()
+	elif is_open() and _belt != null and event.is_action_pressed("use_potion"):
+		_drink()
 		get_viewport().set_input_as_handled()
 
 
@@ -93,10 +108,18 @@ func close() -> void:
 func _bind() -> void:
 	var inventory: Inventory = null
 	var equipment: Equipment = null
-	var player := _find_player()
-	if player != null:
-		inventory = player.get_node_or_null("Inventory") as Inventory
-		equipment = player.get_node_or_null("Equipment") as Equipment
+	var belt: PotionBelt = null
+	_player = _find_player()
+	if _player != null:
+		inventory = _player.get_node_or_null("Inventory") as Inventory
+		equipment = _player.get_node_or_null("Equipment") as Equipment
+		belt = _player.get_node_or_null(PotionBelt.NODE_NAME) as PotionBelt
+	if belt != _belt:
+		if is_instance_valid(_belt) and _belt.refused.is_connected(_on_potion_refused):
+			_belt.refused.disconnect(_on_potion_refused)
+		_belt = belt
+		if _belt != null:
+			_belt.refused.connect(_on_potion_refused)
 	if inventory != _inventory or _slot_cells.is_empty():
 		if is_instance_valid(_inventory) and _inventory.changed.is_connected(_refresh):
 			_inventory.changed.disconnect(_refresh)
@@ -201,9 +224,13 @@ func _select(kind: String, index: int) -> void:
 	_refresh()
 
 
-# Doppelklick: Ausrüstung anlegen oder ablegen - entscheiden tut Equipment.
+# Doppelklick: Ausrüstung anlegen oder ablegen - entscheiden tut Equipment. Ein Trank wird
+# getrunken (Z2).
 func _use(kind: String, index: int) -> void:
 	_select(kind, index)
+	if kind == "slot" and _slot_item(index) is PotionData:
+		_drink()
+		return
 	if _equipment == null:
 		return
 	if kind == "slot":
@@ -218,6 +245,17 @@ func _use(kind: String, index: int) -> void:
 		if not _equipment.unequip(index):
 			_message = "Kein Platz im Inventar"
 	_refresh()
+
+
+func _drink() -> void:
+	_message = ""
+	if _belt != null:
+		_belt.drink()
+	_refresh()
+
+
+func _on_potion_refused(reason: StringName) -> void:
+	_message = REFUSED_TEXTS.get(reason, "")
 
 
 func _refresh() -> void:
@@ -257,31 +295,17 @@ func _show_info() -> void:
 		_info_text.text = ""
 		_info_hint.text = _message if not _message.is_empty() else HINT_NOTHING
 		return
-	_info_name.text = item.display_name
-	_info_text.text = _describe(item)
+	var shown := Upgrades.shown(_player, item)
+	_info_name.text = shown.display_name
+	_info_text.text = ItemText.describe(shown)
 	if not _message.is_empty():
 		_info_hint.text = _message
+	elif item is PotionData and _belt != null:
+		_info_hint.text = HINT_POTION
 	elif item is EquipmentData:
 		_info_hint.text = "Doppelklick: ablegen" if _selected_kind == "equip" else "Doppelklick: anlegen"
 	else:
 		_info_hint.text = "Anzahl %d" % _slot_count(_selected_index)
-
-
-# Art und Werte als eine Zeile.
-func _describe(item: ItemData) -> String:
-	if item is EquipmentData:
-		var gear := item as EquipmentData
-		var values := gear.describe()
-		if values.is_empty():
-			return gear.get_slot_name()
-		return "%s - %s" % [gear.get_slot_name(), values]
-	var kind := ItemData.CATEGORY_NAMES[item.category]
-	var ammo := item as AmmoData
-	if ammo != null and ammo.shot != null:
-		if ammo.shot.damage > 0.0:
-			return "%s - Geschoss, Schaden %d" % [kind, roundi(ammo.shot.damage)]
-		return "%s - Geschoss, Explosion %d" % [kind, roundi(ammo.shot.explosion_damage)]
-	return kind
 
 
 func _selected_item() -> ItemData:

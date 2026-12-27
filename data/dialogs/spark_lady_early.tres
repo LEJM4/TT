@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/spark_lady.tres" id="4_spark_lady"]
+
+[sub_resource type="Resource" id="Resource_bites"]
+script = ExtResource("2_line")
+id = &"bites"
+text = "Nicht anfassen, das beisst! Das da auch. Und das hier ist mein Frühstück, das beisst nur ein bisschen."
+
+[sub_resource type="Resource" id="Resource_busy"]
+script = ExtResource("2_line")
+id = &"busy"
+text = "Du willst wissen, was los ist? Frag Fritzi oben am Fabriktor! Ich habe beide Hände voll Strom."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_spark_lady")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_bites"), SubResource("Resource_busy")])

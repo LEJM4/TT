@@ -16,6 +16,25 @@ const UNKNOWN_CHARACTERS: Array[String] = ["ß", "„", "–", "…"]
 @export var notice_kind := "Neuer Begleiter"
 
 
+@export_group("Wahl in der Zeitkapsel (Z)")
+## Erste Zeile des Hinweises, wenn eine Figur einen anderen Begleiter wählt.
+@export var choice_kind := "Begleiter"
+## Zweite Zeile, wenn sie einen mitnimmt; %s ist sein Name.
+@export var choice_with := "%s kommt mit"
+## Zweite Zeile, wenn sie keinen mitnimmt.
+@export var choice_alone := "Niemand kommt mit"
+## So heißt "keiner" auf der Zeitkarte.
+@export var nobody := "niemand"
+
+
+## Der Hinweis zur Wahl dieses Begleiters (Z); leer: keiner kommt mit.
+func choice_text(companion_id: StringName) -> String:
+	var info := find(companion_id)
+	if info == null:
+		return choice_alone
+	return choice_with % info.title if choice_with.contains("%s") else choice_with
+
+
 ## Der Begleiter mit dieser Kennung; null, wenn es ihn nicht gibt.
 func find(companion_id: StringName) -> CompanionInfo:
 	if companion_id == &"":
@@ -47,7 +66,8 @@ func check() -> PackedStringArray:
 		for character in UNKNOWN_CHARACTERS:
 			if info.title.contains(character):
 				problems.append("\"%s\" enthält \"%s\" - das kennt die Schrift nicht." % [info.id, character])
-	for character in UNKNOWN_CHARACTERS:
-		if notice_kind.contains(character):
-			problems.append("Der Hinweis enthält \"%s\" - das kennt die Schrift nicht." % character)
+	for text: String in [notice_kind, choice_kind, choice_with, choice_alone, nobody]:
+		for character in UNKNOWN_CHARACTERS:
+			if text.contains(character):
+				problems.append("Der Hinweis \"%s\" enthält \"%s\" - das kennt die Schrift nicht." % [text, character])
 	return problems

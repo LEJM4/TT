@@ -8,7 +8,8 @@ extends Area2D
 ## take(), so viel ins Inventar passt; der Rest bleibt liegen. Ist nichts mehr
 ## übrig, verschwindet der Pickup.
 ## Das Bild ist das Symbol des Gegenstands (Kind "Icon"), bei mehr als einem
-## Stück mit Zahl (Kind "Icon/Count"); darunter ein kleiner Schatten.
+## Stück mit Zahl (Kind "Icon/Count"); darunter ein kleiner Schatten. Hat der
+## Gegenstand ein feineres Bild für den Boden (world_image, A4c), zeigt er das.
 ## Er liegt auf der Ebene "pickup". Von Hand ins Level gelegt, liegt er gleich
 ## bereit - dann im Inspektor item und amount wählen. Was von einem solchen
 ## Pickup schon aufgesammelt ist, merkt sich sein Kind "Persistent" im
@@ -38,6 +39,7 @@ var _from := Vector2.ZERO
 var _to := Vector2.ZERO
 var _clock := 0.0
 var _icon_rest := Vector2.ZERO
+var _count_rest := Vector2.ZERO
 
 @onready var _icon := get_node_or_null("Icon") as Sprite2D
 @onready var _count := get_node_or_null("Icon/Count") as Label
@@ -46,6 +48,8 @@ var _icon_rest := Vector2.ZERO
 func _ready() -> void:
 	if _icon != null:
 		_icon_rest = _icon.position
+	if _count != null:
+		_count_rest = _count.position
 	_show_item()
 
 
@@ -53,7 +57,7 @@ func _process(delta: float) -> void:
 	if not _landed or _icon == null or bob_height <= 0.0:
 		return
 	_clock += delta
-	_icon.position.y = _icon_rest.y - roundf((sin(_clock * 4.0) + 1.0) * 0.5 * bob_height)
+	_icon.position.y = _icon_rest.y - (sin(_clock * 4.0) + 1.0) * 0.5 * bob_height
 
 
 func _draw() -> void:
@@ -125,11 +129,20 @@ func _land() -> void:
 
 
 func _show_item() -> void:
+	var density := 1.0
 	if _icon != null and item != null:
-		_icon.texture = item.icon
+		var picture := item.icon
+		if item.world_image != null:
+			picture = item.world_image
+			density = float(maxi(item.world_pixel_density, 1))
+		_icon.texture = picture
+		_icon.scale = Vector2.ONE / density
 		# Mittig, auch bei Symbolen, die nicht 16 x 16 groß sind (M11).
-		if item.icon != null:
-			_icon.offset = -(item.icon.get_size() / 2.0).floor()
+		if picture != null:
+			_icon.offset = -(picture.get_size() / (2.0 * density)).floor() * density
 	if _count != null:
+		# Die Zahl hängt am Bild; sie bleibt gleich groß und an ihrem Platz.
+		_count.scale = Vector2.ONE * density
+		_count.position = _count_rest * density
 		_count.text = str(amount)
 		_count.visible = amount > 1

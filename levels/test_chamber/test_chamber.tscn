@@ -53,6 +53,7 @@
 [ext_resource type="PackedScene" path="res://ui/menus/mission_window/mission_window.tscn" id="53_mission_window"]
 [ext_resource type="PackedScene" path="res://world/passage/passage.tscn" id="54_passage"]
 [ext_resource type="PackedScene" path="res://entities/player/player_teleporter.tscn" id="55_teleporter"]
+[ext_resource type="PackedScene" path="res://hints/hint_guide.tscn" id="l1d_hint_guide"]
 [ext_resource type="PackedScene" path="res://entities/companions/companion_spawner.tscn" id="56_companion_spawner"]
 [ext_resource type="PackedScene" path="res://world/great_oak/great_oak.tscn" id="57_great_oak"]
 [ext_resource type="PackedScene" path="res://world/beehive/beehive.tscn" id="58_beehive"]
@@ -84,6 +85,36 @@
 [ext_resource type="PackedScene" path="res://entities/npcs/extras/wanderer/wanderer.tscn" id="84_wanderer"]
 [ext_resource type="Resource" path="res://data/skins/caveman.tres" id="85_skin_caveman"]
 [ext_resource type="Resource" path="res://data/skins/cave_lion2.tres" id="86_skin_cave_lion2"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/nature_meadow.tscn" id="87_nature_meadow"]
+[ext_resource type="PackedScene" path="res://world/view/sharp_view.tscn" id="88_sharp_view"]
+[ext_resource type="PackedScene" path="res://world/nature/bush.tscn" id="89_bush"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_small.tscn" id="90_tree_small"]
+[ext_resource type="PackedScene" path="res://world/nature/gras_big.tscn" id="91_gras_big"]
+[ext_resource type="PackedScene" path="res://world/nature/stone_big.tscn" id="90_stone_big"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_normal_1.tscn" id="91_tree_normal_1"]
+[ext_resource type="Texture2D" path="res://assets/test_art/cave/cave_sign_1.png" id="92_painting"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/village_yard.tscn" id="93_village_yard"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/castle_practice.tscn" id="94_castle_practice"]
+[ext_resource type="PackedScene" path="res://levels/middle_ages/guardroom.tscn" id="95_guardroom"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/treasury_practice.tscn" id="96_treasury_practice"]
+[ext_resource type="PackedScene" path="res://levels/middle_ages/vault.tscn" id="97_vault"]
+[ext_resource type="PackedScene" path="res://world/castle/stairs_down.tscn" id="98_stairs"]
+[ext_resource type="PackedScene" path="res://world/rescue/dragon_rescue.tscn" id="99_rescue"]
+[ext_resource type="PackedScene" path="res://ui/menus/admin_window/admin_window.tscn" id="100_admin_window"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/capsule_practice.tscn" id="z_capsule_practice"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/harbor_practice.tscn" id="l2a_harbor_practice"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/temple_practice.tscn" id="l2b_temple_practice"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/island_practice.tscn" id="l2c_island_practice"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/sea_practice.tscn" id="l2c_sea_practice"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/works_practice.tscn" id="l4a_works_practice"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/factory_practice.tscn" id="l4b_factory_practice"]
+[ext_resource type="PackedScene" path="res://levels/test_chamber/clockwork_practice.tscn" id="l4c_clockwork_practice"]
+[ext_resource type="PackedScene" path="res://world/timekeeper_fight/timekeeper_fight.tscn" id="l4c_fight"]
+[ext_resource type="PackedScene" path="res://entities/creatures/mouse_family/mouse_family.tscn" id="l4c_mice"]
+[ext_resource type="PackedScene" path="res://ui/menus/time_map/time_map_window.tscn" id="z_time_map"]
+[ext_resource type="PackedScene" path="res://ui/menus/storage_window/storage_window.tscn" id="z_storage"]
+[ext_resource type="PackedScene" path="res://ui/menus/workbench_window/workbench_window.tscn" id="z2_workbench"]
+[ext_resource type="PackedScene" path="res://ui/menus/shop_window/shop_window.tscn" id="z2_shop"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(960, 16)
@@ -154,6 +185,12 @@ size = Vector2(320, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_east_side"]
 size = Vector2(16, 160)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stairs"]
+size = Vector2(18, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vault_door"]
+size = Vector2(36, 10)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_passage"]
 size = Vector2(32, 16)
 
@@ -172,14 +209,8 @@ size = Vector2(16, 240)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_meadow_bottom"]
 size = Vector2(480, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_boar_rock"]
-size = Vector2(20, 12)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_grove_side"]
 size = Vector2(16, 208)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_monkey_trunk"]
-size = Vector2(12, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_parcours_horizontal"]
 size = Vector2(480, 16)
@@ -350,6 +381,7 @@ shape = SubResource("RectangleShape2D_passage")
 [node name="TestSign" parent="Rooms/TestCave" instance=ExtResource("59_cave_sign")]
 position = Vector2(64, 14)
 dialog = ExtResource("60_cave_sign_dialog")
+painting = ExtResource("92_painting")
 
 [node name="CaveVisit" parent="Rooms/TestCave" instance=ExtResource("61_mission_area")]
 position = Vector2(160, 96)
@@ -410,25 +442,11 @@ polygon = PackedVector2Array(16, 8, 240, 8, 240, 216, 16, 216)
 debug_draw = true
 debug_line_color = Color(0.95, 0.75, 0.25, 0.7)
 
-[node name="BoarRockA" type="StaticBody2D" parent="Rooms/WolfMeadow"]
+[node name="BoarRockA" parent="Rooms/WolfMeadow" instance=ExtResource("90_stone_big")]
 position = Vector2(72, 184)
-collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/WolfMeadow/BoarRockA"]
-shape = SubResource("RectangleShape2D_boar_rock")
-
-[node name="PlaceholderView" parent="Rooms/WolfMeadow/BoarRockA" instance=ExtResource("2_view")]
-color = Color(0.45, 0.42, 0.38, 1)
-
-[node name="BoarRockB" type="StaticBody2D" parent="Rooms/WolfMeadow"]
+[node name="BoarRockB" parent="Rooms/WolfMeadow" instance=ExtResource("90_stone_big")]
 position = Vector2(200, 128)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/WolfMeadow/BoarRockB"]
-shape = SubResource("RectangleShape2D_boar_rock")
-
-[node name="PlaceholderView" parent="Rooms/WolfMeadow/BoarRockB" instance=ExtResource("2_view")]
-color = Color(0.45, 0.42, 0.38, 1)
 
 [node name="WildBoar" parent="Rooms/WolfMeadow" node_paths=PackedStringArray("territory") instance=ExtResource("74_wild_boar")]
 position = Vector2(104, 152)
@@ -485,42 +503,14 @@ arrival_offset = Vector2(0, -32)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MonkeyGrove/GroveExit"]
 shape = SubResource("RectangleShape2D_passage")
 
-[node name="MonkeyTree" type="StaticBody2D" parent="Rooms/MonkeyGrove"]
-position = Vector2(160, 100)
-collision_mask = 0
+[node name="MonkeyTree" parent="Rooms/MonkeyGrove" instance=ExtResource("91_tree_normal_1")]
+position = Vector2(160, 96)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MonkeyGrove/MonkeyTree"]
-position = Vector2(0, -5)
-shape = SubResource("RectangleShape2D_monkey_trunk")
-
-[node name="PlaceholderView" parent="Rooms/MonkeyGrove/MonkeyTree" instance=ExtResource("2_view")]
-color = Color(0.42, 0.29, 0.19, 1)
-
-[node name="Canopy" type="Polygon2D" parent="Rooms/MonkeyGrove/MonkeyTree"]
-z_index = 10
-position = Vector2(0, -30)
-color = Color(0.2, 0.46, 0.2, 0.85)
-polygon = PackedVector2Array(24, 0, 17, 13, 0, 18, -17, 13, -24, 0, -17, -13, 0, -18, 17, -13)
-
-[node name="GroveRockA" type="StaticBody2D" parent="Rooms/MonkeyGrove"]
+[node name="GroveRockA" parent="Rooms/MonkeyGrove" instance=ExtResource("90_stone_big")]
 position = Vector2(100, 112)
-collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MonkeyGrove/GroveRockA"]
-shape = SubResource("RectangleShape2D_boar_rock")
-
-[node name="PlaceholderView" parent="Rooms/MonkeyGrove/GroveRockA" instance=ExtResource("2_view")]
-color = Color(0.45, 0.42, 0.38, 1)
-
-[node name="GroveRockB" type="StaticBody2D" parent="Rooms/MonkeyGrove"]
+[node name="GroveRockB" parent="Rooms/MonkeyGrove" instance=ExtResource("90_stone_big")]
 position = Vector2(224, 120)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MonkeyGrove/GroveRockB"]
-shape = SubResource("RectangleShape2D_boar_rock")
-
-[node name="PlaceholderView" parent="Rooms/MonkeyGrove/GroveRockB" instance=ExtResource("2_view")]
-color = Color(0.45, 0.42, 0.38, 1)
 
 [node name="Monkey" parent="Rooms/MonkeyGrove" instance=ExtResource("75_monkey")]
 position = Vector2(160, 112)
@@ -638,6 +628,322 @@ skin = ExtResource("86_skin_cave_lion2")
 roam_radius = 40.0
 sleep_spot = NodePath("../../Camp/SleepSpotB")
 sleep_look_at = NodePath("../../Camp/Campfire")
+
+[node name="NatureEntrance" parent="Rooms/MainRoom" instance=ExtResource("54_passage")]
+position = Vector2(64, 40)
+target = NodePath("../../NatureMeadow/NatureExit")
+arrival_offset = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MainRoom/NatureEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="EntranceTree" parent="Rooms/MainRoom" instance=ExtResource("90_tree_small")]
+position = Vector2(32, 56)
+
+[node name="EntranceBush" parent="Rooms/MainRoom" instance=ExtResource("89_bush")]
+position = Vector2(94, 44)
+
+[node name="EntranceGrass" parent="Rooms/MainRoom" instance=ExtResource("91_gras_big")]
+position = Vector2(46, 62)
+
+[node name="NatureMeadow" parent="Rooms" instance=ExtResource("87_nature_meadow")]
+position = Vector2(256, 1536)
+
+[node name="NatureExit" parent="Rooms/NatureMeadow" instance=ExtResource("54_passage")]
+position = Vector2(240, 296)
+target = NodePath("../../MainRoom/NatureEntrance")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/NatureMeadow/NatureExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="VillageEntrance" parent="Rooms/MainRoom" instance=ExtResource("54_passage")]
+position = Vector2(336, 40)
+target = NodePath("../../VillageYard/VillageExit")
+arrival_offset = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MainRoom/VillageEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="VillageYard" parent="Rooms" instance=ExtResource("93_village_yard")]
+position = Vector2(960, 1536)
+
+[node name="VillageExit" parent="Rooms/VillageYard" instance=ExtResource("54_passage")]
+position = Vector2(240, 280)
+target = NodePath("../../MainRoom/VillageEntrance")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/VillageYard/VillageExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="CastleEntrance" parent="Rooms/VillageYard" instance=ExtResource("54_passage")]
+position = Vector2(424, 250)
+target = NodePath("../../CastlePractice/PracticeExit")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/VillageYard/CastleEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="CastlePractice" parent="Rooms" instance=ExtResource("94_castle_practice")]
+position = Vector2(1680, 1536)
+
+[node name="PracticeExit" parent="Rooms/CastlePractice" instance=ExtResource("54_passage")]
+position = Vector2(24, 128)
+target = NodePath("../../VillageYard/CastleEntrance")
+arrival_offset = Vector2(34, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/CastlePractice/PracticeExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="GuardroomEntrance" parent="Rooms/CastlePractice" instance=ExtResource("54_passage")]
+position = Vector2(456, 128)
+target = NodePath("../../Guardroom/GuardroomExit")
+arrival_offset = Vector2(-34, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/CastlePractice/GuardroomEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="Guardroom" parent="Rooms" instance=ExtResource("95_guardroom")]
+position = Vector2(2480, 1536)
+
+[node name="GuardroomExit" parent="Rooms/Guardroom" instance=ExtResource("54_passage")]
+position = Vector2(144, 174)
+target = NodePath("../../CastlePractice/GuardroomEntrance")
+arrival_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Guardroom/GuardroomExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="TreasuryStairs" parent="Rooms/CastlePractice" instance=ExtResource("98_stairs")]
+position = Vector2(430, 52)
+
+[node name="TreasuryEntrance" parent="Rooms/CastlePractice" instance=ExtResource("54_passage")]
+position = Vector2(430, 36)
+target = NodePath("../../TreasuryPractice/PracticeExit")
+arrival_offset = Vector2(0, 34)
+show_placeholder = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/CastlePractice/TreasuryEntrance"]
+shape = SubResource("RectangleShape2D_stairs")
+
+[node name="TreasuryPractice" parent="Rooms" instance=ExtResource("96_treasury_practice")]
+position = Vector2(1680, 2080)
+
+[node name="PracticeExit" parent="Rooms/TreasuryPractice" instance=ExtResource("54_passage")]
+position = Vector2(44, 46)
+target = NodePath("../../CastlePractice/TreasuryEntrance")
+arrival_offset = Vector2(0, 36)
+show_placeholder = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/TreasuryPractice/PracticeExit"]
+shape = SubResource("RectangleShape2D_stairs")
+
+[node name="VaultEntrance" parent="Rooms/TreasuryPractice" instance=ExtResource("54_passage")]
+position = Vector2(420, 204)
+target = NodePath("../../Vault/VaultExit")
+arrival_offset = Vector2(0, 34)
+show_placeholder = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/TreasuryPractice/VaultEntrance"]
+shape = SubResource("RectangleShape2D_vault_door")
+
+[node name="Vault" parent="Rooms" instance=ExtResource("97_vault")]
+position = Vector2(2480, 2080)
+
+[node name="VaultExit" parent="Rooms/Vault" instance=ExtResource("54_passage")]
+position = Vector2(192, 316)
+target = NodePath("../../TreasuryPractice/VaultEntrance")
+arrival_offset = Vector2(0, -30)
+show_placeholder = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Vault/VaultExit"]
+shape = SubResource("RectangleShape2D_vault_door")
+
+[node name="Rescue" parent="Rooms/Vault" node_paths=PackedStringArray("dragon", "posts", "destination") instance=ExtResource("99_rescue")]
+position = Vector2(192, 104)
+dragon = NodePath("../MotherDragon")
+posts = [NodePath("../PostLeft"), NodePath("../PostRight"), NodePath("../PostFront")]
+destination = NodePath("../../TreasuryPractice/DragonLanding")
+
+[node name="CapsuleEntrance" parent="Rooms/MainRoom" instance=ExtResource("54_passage")]
+position = Vector2(720, 40)
+target = NodePath("../../CapsulePractice/CapsuleExit")
+arrival_offset = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MainRoom/CapsuleEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="CapsulePractice" parent="Rooms" instance=ExtResource("z_capsule_practice")]
+position = Vector2(960, 2080)
+
+[node name="CapsuleExit" parent="Rooms/CapsulePractice" instance=ExtResource("54_passage")]
+position = Vector2(160, 166)
+target = NodePath("../../MainRoom/CapsuleEntrance")
+arrival_offset = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/CapsulePractice/CapsuleExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="HarborEntrance" parent="Rooms/MainRoom" instance=ExtResource("54_passage")]
+position = Vector2(560, 40)
+target = NodePath("../../HarborPractice/HarborExit")
+arrival_offset = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MainRoom/HarborEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="HarborPractice" parent="Rooms" instance=ExtResource("l2a_harbor_practice")]
+position = Vector2(256, 2080)
+
+[node name="HarborExit" parent="Rooms/HarborPractice" instance=ExtResource("54_passage")]
+position = Vector2(320, 392)
+target = NodePath("../../MainRoom/HarborEntrance")
+arrival_offset = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/HarborPractice/HarborExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="TempleEntrance" parent="Rooms/MainRoom" instance=ExtResource("54_passage")]
+position = Vector2(640, 40)
+target = NodePath("../../TemplePractice/TempleExit")
+arrival_offset = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MainRoom/TempleEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="TemplePractice" parent="Rooms" instance=ExtResource("l2b_temple_practice")]
+position = Vector2(1200, 2560)
+
+[node name="TempleExit" parent="Rooms/TemplePractice" instance=ExtResource("54_passage")]
+position = Vector2(320, 392)
+target = NodePath("../../MainRoom/TempleEntrance")
+arrival_offset = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/TemplePractice/TempleExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="IslandEntrance" parent="Rooms/MainRoom" instance=ExtResource("54_passage")]
+position = Vector2(480, 40)
+target = NodePath("../../IslandPractice/IslandExit")
+arrival_offset = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MainRoom/IslandEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="IslandPractice" parent="Rooms" instance=ExtResource("l2c_island_practice")]
+position = Vector2(256, 2720)
+
+[node name="IslandExit" parent="Rooms/IslandPractice" instance=ExtResource("54_passage")]
+position = Vector2(320, 392)
+target = NodePath("../../MainRoom/IslandEntrance")
+arrival_offset = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/IslandPractice/IslandExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="Ferryman" parent="Rooms/IslandPractice" node_paths=PackedStringArray("crossing")]
+crossing = NodePath("../../SeaPractice/SeaCrossing")
+
+[node name="SeaPractice" parent="Rooms" instance=ExtResource("l2c_sea_practice")]
+position = Vector2(1300, 3200)
+
+[node name="SeaCrossing" parent="Rooms/SeaPractice" node_paths=PackedStringArray("arrival", "home")]
+arrival = NodePath("../../IslandPractice/FerryArrival")
+home = NodePath("../../IslandPractice/FerryArrival")
+
+[node name="WorksEntrance" parent="Rooms/MainRoom" instance=ExtResource("54_passage")]
+position = Vector2(408, 40)
+target = NodePath("../../WorksPractice/WorksExit")
+arrival_offset = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/MainRoom/WorksEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="WorksPractice" parent="Rooms" instance=ExtResource("l4a_works_practice")]
+position = Vector2(256, 3520)
+
+[node name="WorksExit" parent="Rooms/WorksPractice" instance=ExtResource("54_passage")]
+position = Vector2(352, 424)
+target = NodePath("../../MainRoom/WorksEntrance")
+arrival_offset = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/WorksPractice/WorksExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="FactoryEntrance" parent="Rooms/WorksPractice" instance=ExtResource("54_passage")]
+position = Vector2(648, 402)
+target = NodePath("../../FactoryPractice/FactoryExit")
+arrival_offset = Vector2(0, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/WorksPractice/FactoryEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="FactoryPractice" parent="Rooms" instance=ExtResource("l4b_factory_practice")]
+position = Vector2(1240, 3760)
+
+[node name="FactoryExit" parent="Rooms/FactoryPractice" instance=ExtResource("54_passage")]
+position = Vector2(400, 460)
+target = NodePath("../../WorksPractice/FactoryEntrance")
+arrival_offset = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/FactoryPractice/FactoryExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="ClockworkEntrance" parent="Rooms/FactoryPractice" instance=ExtResource("54_passage")]
+position = Vector2(580, 460)
+target = NodePath("../../ClockworkPractice/ClockworkExit")
+arrival_offset = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/FactoryPractice/ClockworkEntrance"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="ClockworkPractice" parent="Rooms" instance=ExtResource("l4c_clockwork_practice")]
+position = Vector2(2240, 3760)
+
+[node name="ClockworkExit" parent="Rooms/ClockworkPractice" instance=ExtResource("54_passage")]
+position = Vector2(400, 460)
+target = NodePath("../../FactoryPractice/ClockworkEntrance")
+arrival_offset = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/ClockworkPractice/ClockworkExit"]
+shape = SubResource("RectangleShape2D_passage")
+
+[node name="TimekeeperFight" parent="Rooms/ClockworkPractice" node_paths=PackedStringArray("timekeeper", "gear", "family") instance=ExtResource("l4c_fight")]
+timekeeper = NodePath("../MasterClock/Timekeeper")
+gear = NodePath("../MasterClock/GreatGear")
+family = NodePath("../../../MouseFamily")
+
+[node name="LookGear" type="Marker2D" parent="Rooms/ClockworkPractice/TimekeeperFight/Spots"]
+position = Vector2(600, 140)
+
+[node name="LookFamily" type="Marker2D" parent="Rooms/ClockworkPractice/TimekeeperFight/Spots"]
+position = Vector2(590, 214)
+
+[node name="GearDoor" type="Marker2D" parent="Rooms/ClockworkPractice/TimekeeperFight/Spots"]
+position = Vector2(630, 138)
+
+[node name="Line1" type="Marker2D" parent="Rooms/ClockworkPractice/TimekeeperFight/Spots"]
+position = Vector2(612, 194)
+
+[node name="Line2" type="Marker2D" parent="Rooms/ClockworkPractice/TimekeeperFight/Spots"]
+position = Vector2(622, 206)
+
+[node name="Line3" type="Marker2D" parent="Rooms/ClockworkPractice/TimekeeperFight/Spots"]
+position = Vector2(629, 218)
+
+[node name="Line4" type="Marker2D" parent="Rooms/ClockworkPractice/TimekeeperFight/Spots"]
+position = Vector2(632, 231)
+
+[node name="Line5" type="Marker2D" parent="Rooms/ClockworkPractice/TimekeeperFight/Spots"]
+position = Vector2(631, 244)
+
+[node name="Line6" type="Marker2D" parent="Rooms/ClockworkPractice/TimekeeperFight/Spots"]
+position = Vector2(626, 257)
+
+[node name="Line7" type="Marker2D" parent="Rooms/ClockworkPractice/TimekeeperFight/Spots"]
+position = Vector2(616, 270)
+
+[node name="MouseFamily" parent="." instance=ExtResource("l4c_mice")]
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=547463599]
 collision_mask = 0
@@ -1064,6 +1370,8 @@ y_sort_enabled = true
 [node name="PlayerCamera" parent="." instance=ExtResource("5_camera")]
 position = Vector2(240, 135)
 
+[node name="SharpView" parent="." instance=ExtResource("88_sharp_view")]
+
 [node name="RoomWatcher" parent="." instance=ExtResource("48_room_watcher")]
 
 [node name="PlayerTeleporter" parent="." instance=ExtResource("55_teleporter")]
@@ -1072,13 +1380,15 @@ position = Vector2(240, 135)
 
 [node name="DayNightView" parent="." instance=ExtResource("65_day_night_view")]
 
+[node name="HintGuide" parent="." instance=ExtResource("l1d_hint_guide")]
+
 [node name="DebugKeys" parent="." instance=ExtResource("49_debug_keys")]
 
 [node name="Crosshair" parent="." instance=ExtResource("8_crosshair")]
 
 [node name="DebugOverlay" parent="." unique_id=2130183334 instance=ExtResource("3_overlay")]
 show_mouse = false
-hidden_keys = PackedStringArray("Kamera", "Raumzeit", "S1 Tempo", "S1 Ausdauer", "S1 Leben", "S1 Dash", "S1 Energie", "S1 Fähigkeiten", "S1 Geschoss", "Shaman", "Hunter", "Gatherer", "ClanShaman", "ClanHunter", "ClanGatherer", "ParcoursCavemanA", "ParcoursCavemanB")
+hidden_keys = PackedStringArray("Kamera", "Raumzeit", "S1 Tempo", "S1 Ausdauer", "S1 Leben", "S1 Dash", "S1 Energie", "S1 Fähigkeiten", "S1 Geschoss", "Shaman", "Hunter", "Gatherer", "ClanShaman", "ClanHunter", "ClanGatherer", "ParcoursCavemanA", "ParcoursCavemanB", "CapsuleTrader")
 
 [node name="InventoryWindow" parent="." instance=ExtResource("27_inventory_window")]
 
@@ -1090,4 +1400,28 @@ hidden_keys = PackedStringArray("Kamera", "Raumzeit", "S1 Tempo", "S1 Ausdauer",
 
 [node name="MissionWindow" parent="." instance=ExtResource("53_mission_window")]
 
+[node name="TimeMapWindow" parent="." instance=ExtResource("z_time_map")]
+
+[node name="StorageWindow" parent="." instance=ExtResource("z_storage")]
+
+[node name="WorkbenchWindow" parent="." instance=ExtResource("z2_workbench")]
+
+[node name="ShopWindow" parent="." instance=ExtResource("z2_shop")]
+
+[node name="AdminWindow" parent="." instance=ExtResource("100_admin_window")]
+
 [node name="PauseMenu" parent="." instance=ExtResource("51_pause_menu")]
+
+[editable path="Rooms/WolfMeadow/Wolf"]
+[editable path="Rooms/WolfMeadow/WildBoar"]
+[editable path="Rooms/MonkeyGrove/Monkey"]
+[editable path="Rooms/Parcours/ParcoursCavemanA"]
+[editable path="Rooms/Parcours/ParcoursCavemanB"]
+[editable path="DummyD"]
+[editable path="InteractionCorner/LeverGate"]
+[editable path="InteractionCorner/PlateGate"]
+[editable path="Caveman"]
+[editable path="StoneThrower"]
+[editable path="Rooms/IslandPractice"]
+[editable path="Rooms/SeaPractice"]
+[editable path="Rooms/ClockworkPractice/TimekeeperFight"]

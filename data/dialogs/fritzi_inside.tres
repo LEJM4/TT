@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/fritzi.tres" id="4_fritzi"]
+
+[sub_resource type="Resource" id="Resource_hall"]
+script = ExtResource("2_line")
+id = &"hall"
+text = "Die Packhalle ist offen! Hörst du die Förderbänder? Mama sagt, die ruhen sich nie aus. Wie Oma."
+
+[sub_resource type="Resource" id="Resource_mama"]
+script = ExtResource("2_line")
+id = &"mama"
+text = "Mama schaufelt Kohle im Kesselhaus. Das ist die Halle links, aber deren Tor geht nur von innen auf."
+
+[sub_resource type="Resource" id="Resource_band"]
+script = ExtResource("2_line")
+id = &"band"
+text = "Die Kohle fährt aber von hier hinüber, ganz hinten auf Band vier! Vielleicht passt du auch drauf?"
+
+[sub_resource type="Resource" id="Resource_stay"]
+script = ExtResource("2_line")
+id = &"stay"
+text = "Ich bleibe hier und behalte die Uhr im Auge. Wenn es sechs wird, schreie ich ganz laut."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_fritzi")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_hall"), SubResource("Resource_mama"), SubResource("Resource_band"), SubResource("Resource_stay")])

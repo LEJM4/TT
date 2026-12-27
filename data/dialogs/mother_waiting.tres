@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/mother.tres" id="4_mother"]
+
+[sub_resource type="Resource" id="Resource_lever"]
+script = ExtResource("2_line")
+id = &"lever"
+text = "Der Hebel dort unten öffnet das Tor zum Hof. Dann musst du nicht mehr mit der Kohle reisen."
+
+[sub_resource type="Resource" id="Resource_press"]
+script = ExtResource("2_line")
+id = &"press"
+text = "Karte in die Stechuhr, dann ins Presswerk. Und trödle nicht unter den Pressen, die trödeln auch nicht."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_mother")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_lever"), SubResource("Resource_press")])

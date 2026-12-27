@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/npcs/staged_npc.gd" id="2_script"]
+[ext_resource type="Script" path="res://entities/npcs/dialog_stage.gd" id="3_stage"]
+[ext_resource type="Resource" path="res://data/skins/inventor.tres" id="4_skin"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="5_navigator"]
+[ext_resource type="PackedScene" path="res://components/run_up/run_up.tscn" id="6_run_up"]
+[ext_resource type="PackedScene" path="res://components/spot_mover/spot_mover.tscn" id="7_mover"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="8_mission_cue"]
+[ext_resource type="PackedScene" path="res://components/look_cue/look_cue.tscn" id="9_look_cue"]
+[ext_resource type="Resource" path="res://data/dialogs/inventor_offer.tres" id="d_offer"]
+[ext_resource type="Resource" path="res://data/dialogs/inventor_waiting.tres" id="d_waiting"]
+[ext_resource type="Resource" path="res://data/dialogs/inventor_ready.tres" id="d_ready"]
+[ext_resource type="Resource" path="res://data/dialogs/inventor_yard.tres" id="d_yard"]
+[ext_resource type="Resource" path="res://data/dialogs/inventor_suspicion.tres" id="d_suspicion"]
+[ext_resource type="Resource" path="res://data/dialogs/inventor_repeat.tres" id="d_repeat"]
+[ext_resource type="Resource" path="res://data/dialogs/inventor_parts.tres" id="d_parts"]
+[ext_resource type="Resource" path="res://data/dialogs/inventor_glasses.tres" id="d_glasses"]
+[ext_resource type="Resource" path="res://data/dialogs/inventor_boat.tres" id="d_boat"]
+[ext_resource type="Resource" path="res://data/dialogs/inventor_proud.tres" id="d_proud"]
+
+[sub_resource type="Resource" id="Resource_offer"]
+script = ExtResource("3_stage")
+need = 0
+dialog = ExtResource("d_offer")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_waiting"]
+script = ExtResource("3_stage")
+mission_id = &"gears"
+need = 1
+dialog = ExtResource("d_waiting")
+
+[sub_resource type="Resource" id="Resource_ready"]
+script = ExtResource("3_stage")
+mission_id = &"gears"
+need = 2
+dialog = ExtResource("d_ready")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_yard"]
+script = ExtResource("3_stage")
+mission_id = &"gears"
+need = 3
+dialog = ExtResource("d_yard")
+
+[sub_resource type="Resource" id="Resource_suspicion"]
+script = ExtResource("3_stage")
+mission_id = &"targets"
+need = 3
+dialog = ExtResource("d_suspicion")
+is_news = true
+done_event = &"suspicion_heard"
+
+[sub_resource type="Resource" id="Resource_repeat"]
+script = ExtResource("3_stage")
+mission_id = &"suspicion"
+need = 3
+dialog = ExtResource("d_repeat")
+
+[sub_resource type="Resource" id="Resource_parts"]
+script = ExtResource("3_stage")
+mission_id = &"glasses"
+need = 1
+dialog = ExtResource("d_parts")
+
+[sub_resource type="Resource" id="Resource_glasses"]
+script = ExtResource("3_stage")
+mission_id = &"glasses"
+need = 2
+dialog = ExtResource("d_glasses")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_boat"]
+script = ExtResource("3_stage")
+mission_id = &"glasses"
+need = 3
+dialog = ExtResource("d_boat")
+
+[sub_resource type="Resource" id="Resource_proud"]
+script = ExtResource("3_stage")
+mission_id = &"cyclops"
+need = 3
+dialog = ExtResource("d_proud")
+
+[node name="Inventor" instance=ExtResource("1_base")]
+editor_description = "Erfinderin (L2a): führt durch die Antike. Beim ersten Betreten kommt sie angelaufen (Kind RunUp, im Level start wählen); hat sie ihre Zahnräder, geht sie zur Werkstatt (Kind SpotMover, im Level spot wählen). Was sie sagt, steht in den Stufen (stages). Beim Verdacht blickt die Kamera zur Insel, am Ende zu dem Zyklopen, der dort winkt (Kinder LookCue und LookCueProud, im Level target wählen). Abschalten: Knoten löschen."
+script = ExtResource("2_script")
+stages = Array[ExtResource("3_stage")]([SubResource("Resource_offer"), SubResource("Resource_waiting"), SubResource("Resource_ready"), SubResource("Resource_yard"), SubResource("Resource_suspicion"), SubResource("Resource_repeat"), SubResource("Resource_parts"), SubResource("Resource_glasses"), SubResource("Resource_boat"), SubResource("Resource_proud")])
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("4_skin")
+
+[node name="Navigator" parent="." instance=ExtResource("5_navigator")]
+
+[node name="RunUp" parent="." instance=ExtResource("6_run_up")]
+
+[node name="Condition" parent="RunUp"]
+mission_id = &"find_inventor"
+
+[node name="SpotMover" parent="." instance=ExtResource("7_mover")]
+
+[node name="Condition" parent="SpotMover"]
+mission_id = &"gears"
+
+[node name="MissionCue" parent="." instance=ExtResource("8_mission_cue")]
+event = &"inventor_met"
+source_name = ""
+signal_name = "talk_started"
+
+[node name="LookCue" parent="." instance=ExtResource("9_look_cue")]
+lines = Array[StringName]([&"look", &"miss"])
+
+[node name="LookCueProud" parent="." instance=ExtResource("9_look_cue")]
+lines = Array[StringName]([&"tube"])
+
+[editable path="RunUp"]
+[editable path="SpotMover"]

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/sign_post.tres" id="4_sign_post"]
+
+[sub_resource type="Resource" id="Resource_title"]
+script = ExtResource("2_line")
+id = &"title"
+text = "Hafenhof: Was du wirfst, bleibt liegen. Lauf darüber, dann hast du es wieder."
+
+[sub_resource type="Resource" id="Resource_range"]
+script = ExtResource("2_line")
+id = &"range"
+text = "Links stehen drei Zielscheiben, eine fährt. Der Korb füllt dich mit E auf zehn auf."
+
+[sub_resource type="Resource" id="Resource_sheep"]
+script = ExtResource("2_line")
+id = &"sheep"
+text = "Die Schafe rennen vor Lärm davon. Wirf dicht an ihnen vorbei und treib sie in den Pferch!"
+
+[sub_resource type="Resource" id="Resource_gull"]
+script = ExtResource("2_line")
+id = &"gull"
+text = "Lass nichts zu lange liegen: Die Möwe oben rechts holt es in ihr Nest."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_sign_post")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_title"), SubResource("Resource_range"), SubResource("Resource_sheep"), SubResource("Resource_gull")])

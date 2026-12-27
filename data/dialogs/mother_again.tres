@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/mother_dragon.tres" id="4_mother_dragon"]
+
+[sub_resource type="Resource" id="Resource_again"]
+script = ExtResource("2_line")
+id = &"again"
+text = "Du bist wieder da! Gib nicht auf: Stell dich vor einen Pfeiler, und spring zur Seite, wenn er losrennt!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_mother_dragon")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_again")])

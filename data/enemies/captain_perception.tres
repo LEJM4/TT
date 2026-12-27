@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PerceptionStats" format=3]
+
+[ext_resource type="Script" path="res://components/perception/perception_stats.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+sight_tiles = 24.0
+sight_angle = 360.0
+track_tiles = 40.0
+occluder_mask = 0
+hearing_tiles = 24.0
+silent_speed = 10.0
+sneak_factor = 1.0
+night_sight_factor = 1.0

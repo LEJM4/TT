@@ -52,6 +52,11 @@ func wants_sleep() -> bool:
 	return _sleep_gate != null and _sleep_gate.is_active()
 
 
+## Im Schlaf tut er niemandem etwas (Z).
+func is_threat() -> bool:
+	return super() and not is_sleeping
+
+
 ## Im Schlaf bemerkt er niemanden - auch nicht im Augenblick, bevor er sich hinlegt.
 func look_for_target(aware := false) -> Node2D:
 	if is_sleeping and not _waking:

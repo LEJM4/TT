@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Backgrounds/Tilesets/tileset_camp.png" id="1_camp"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/FX/Particle/Fire.png" id="2_fire"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/props/campfire_pit.png" id="1_camp"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/FX/Particle/Fire.png" id="2_fire"]
 [ext_resource type="PackedScene" path="res://components/day_phase_gate/day_phase_gate.tscn" id="3_gate"]
 [ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="4_light"]
 
@@ -10,19 +10,23 @@ size = Vector2(26, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fire_1"]
 atlas = ExtResource("2_fire")
-region = Rect2(24, 0, 12, 12)
+region = Rect2(32, 0, 16, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fire_2"]
 atlas = ExtResource("2_fire")
-region = Rect2(36, 0, 12, 12)
+region = Rect2(48, 0, 16, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fire_3"]
 atlas = ExtResource("2_fire")
-region = Rect2(48, 0, 12, 12)
+region = Rect2(64, 0, 16, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fire_4"]
 atlas = ExtResource("2_fire")
-region = Rect2(60, 0, 12, 12)
+region = Rect2(80, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_5"]
+atlas = ExtResource("2_fire")
+region = Rect2(96, 0, 16, 24)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fire"]
 animations = [{
@@ -35,6 +39,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fire_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_5")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fire_4")
@@ -62,10 +72,10 @@ position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_ring")
 
 [node name="Pit" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_camp")
-offset = Vector2(0, -8)
-region_enabled = true
-region_rect = Rect2(192, 80, 32, 32)
+centered = false
+offset = Vector2(-32, -48)
 
 [node name="Flames" type="Node2D" parent="."]
 
@@ -75,6 +85,7 @@ phases = Array[StringName]([&"dawn", &"dusk", &"night"])
 [node name="Left" type="AnimatedSprite2D" parent="Flames"]
 material = SubResource("CanvasItemMaterial_unshaded")
 position = Vector2(-5, -13)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_fire")
 autoplay = "default"
 frame = 2
@@ -83,6 +94,7 @@ flip_h = true
 [node name="Right" type="AnimatedSprite2D" parent="Flames"]
 material = SubResource("CanvasItemMaterial_unshaded")
 position = Vector2(5, -14)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_fire")
 autoplay = "default"
 frame = 4
@@ -90,6 +102,7 @@ frame = 4
 [node name="Top" type="AnimatedSprite2D" parent="Flames"]
 material = SubResource("CanvasItemMaterial_unshaded")
 position = Vector2(0, -19)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_fire")
 autoplay = "default"
 

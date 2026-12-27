@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/closing_time/closing_time.gd" id="1_closing"]
+[ext_resource type="Resource" path="res://data/world/closing_time.tres" id="2_settings"]
+[ext_resource type="Resource" path="res://data/effects/gong_ring.tres" id="3_gong"]
+[ext_resource type="Resource" path="res://data/effects/word_dong.tres" id="3_word"]
+[ext_resource type="Resource" path="res://data/effects/emote_heart.tres" id="4_hearts"]
+[ext_resource type="Resource" path="res://data/effects/shout_six.tres" id="5_shout"]
+[ext_resource type="Resource" path="res://data/effects/paper_flutter.tres" id="6_papers"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="7_condition"]
+
+[node name="ClosingTime" type="Node2D"]
+editor_description = "Feierabend (L4c): Die Uhr schlägt sechs, und alle gehen nach Hause. Wer mitspielt, steht unter Cast, die Wege unter Walks, die Blicke unter Spots. Werte in data/world/closing_time.tres. Abschalten: Knoten löschen."
+y_sort_enabled = true
+script = ExtResource("1_closing")
+settings = ExtResource("2_settings")
+gong = ExtResource("3_gong")
+gong_word = ExtResource("3_word")
+hearts = ExtResource("4_hearts")
+shout = ExtResource("5_shout")
+papers = ExtResource("6_papers")
+
+[node name="Home" parent="." instance=ExtResource("7_condition")]
+
+[node name="Done" parent="." instance=ExtResource("7_condition")]
+
+[node name="Spots" type="Node2D" parent="."]
+
+[node name="Walks" type="Node2D" parent="."]
+
+[node name="Cast" type="Node2D" parent="."]
+y_sort_enabled = true

@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/tram_home.png" id="1_image"]
+[ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
+[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="g_glow"]
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/tram_home_glow.png" id="g_image"]
+[ext_resource type="PackedScene" path="res://world/city/house_smoke.tscn" id="3_smoke"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot_1"]
+size = Vector2(116, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
+size = Vector2(112, 46)
+
+[node name="TramHome" type="StaticBody2D"]
+editor_description = "Frau Funkes alte Straßenbahn, aufgebockt auf Ziegeln (L4a), 124 x 76 Pixel. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_foot_1")
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-124, -152)
+
+[node name="WindowGlow" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_unshaded")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("g_image")
+centered = false
+offset = Vector2(-124, -152)
+script = ExtResource("g_glow")
+
+[node name="SeeThrough" parent="." instance=ExtResource("2_see_through")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_behind")
+
+[node name="HouseSmoke" parent="." instance=ExtResource("3_smoke")]
+position = Vector2(31.5, -75)

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/ammo_basket/ammo_basket.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/items/kunai.tres" id="2_kunai"]
+[ext_resource type="Texture2D" path="res://assets/test_art/harbor/kunai_basket.png" id="3_image"]
+
+[node name="KunaiBasket" instance=ExtResource("1_base")]
+editor_description = "Korb voller Kunai (L2c): E füllt den Vorrat auf fünf auf. Sonst wie der Korb mit den Shuriken. Zwischenbild von Claude. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+ammo = ExtResource("2_kunai")
+fill_up_to = 5
+
+[node name="Image" parent="."]
+texture = ExtResource("3_image")
+offset = Vector2(-20, -46)

@@ -1,9 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://abilities/stun/stun.gd" id="1_stun"]
+[ext_resource type="Resource" path="res://data/effects/stun_burst.tres" id="2_burst"]
+[ext_resource type="Resource" path="res://data/effects/stun_sparks.tres" id="3_sparks"]
 
 [node name="Stun" type="Node"]
 script = ExtResource("1_stun")
+burst = ExtResource("2_burst")
+sparks = ExtResource("3_sparks")
 unlock_id = &"stun"
 
 [node name="Pulse" type="Node2D" parent="."]

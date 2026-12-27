@@ -11,11 +11,18 @@ extends Resource
 ## Pflicht ist nur "idle". Fehlt eine andere Animation, nimmt CharacterView
 ## Ersatz: beim Dash Laufen, beim Laufen Stehen, beim Tod Stehen mit
 ## defeated_tint; ohne Hieb-, Wurf- oder Treffer-Bild bleibt das laufende Bild.
+##
+## Feine Bilder (A4b): Die Figuren im Spiel haben doppelt so viele Bildpunkte wie im
+## Paket und sind auf dem Bildschirm gleich groß - pixel_density 2, die Blätter liegen
+## in assets/ninja_adventure_fine/. Gemacht werden sie mit tools/refine_sprites.py.
 
 @export_group("Bild")
-## Größe eines Einzelbilds in Pixeln, für alle Animationen dieses Skins.
+## Bildpunkte je Pixel der Welt (A4b): 1 wie im Paket, 2 doppelt so fein. frame_size,
+## offset und shadow_center zählen in Bildpunkten.
+@export_range(1, 20) var pixel_density := 1
+## Größe eines Einzelbilds in Bildpunkten, für alle Animationen dieses Skins.
 @export var frame_size := Vector2i(16, 16)
-## Lage der Bildmitte zur Mitte der Figur, in Pixeln. Negatives y hebt das Bild an.
+## Lage der Bildmitte zur Mitte der Figur, in Bildpunkten. Negatives y hebt das Bild an.
 @export var offset := Vector2i.ZERO
 ## Färbung im Tod, wenn der Skin keine Animation "dead" hat. Weiß: unverändert.
 @export var defeated_tint := Color(0.45, 0.45, 0.5)
@@ -32,7 +39,7 @@ extends Resource
 @export_group("Schatten")
 ## Bild des Schattens unter der Figur. Leer: kein Schatten.
 @export var shadow: Texture2D
-## Lage der Schattenmitte zur Mitte der Figur, in Pixeln.
+## Lage der Schattenmitte zur Mitte der Figur, in Bildpunkten.
 @export var shadow_center := Vector2i.ZERO
 
 @export_group("Animationen")

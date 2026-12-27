@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/director.tres" id="4_director"]
+
+[sub_resource type="Resource" id="Resource_ticks"]
+script = ExtResource("2_line")
+id = &"ticks"
+text = "Alle Uhren hier habe ich nach dem Turm gestellt. Nur die am Tresor läuft noch. Die hört nicht auf mich."
+
+[sub_resource type="Resource" id="Resource_six"]
+script = ExtResource("2_line")
+id = &"six"
+text = "Punkt sechs, sonst bleibt er zu. Wie man das macht? Keine Ahnung. Ich mache immer nur fünf vor sechs."
+
+[sub_resource type="Resource" id="Resource_door"]
+script = ExtResource("2_line")
+id = &"door"
+text = "Und meine Tür steht jetzt offen, sagen Sie? Wunderbar! Dann gehe ich sofort. Um sechs."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_director")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_ticks"), SubResource("Resource_six"), SubResource("Resource_door")])

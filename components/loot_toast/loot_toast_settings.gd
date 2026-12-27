@@ -11,6 +11,8 @@ extends Resource
 @export var line_format := "{name} {count}x"
 ## Text, wenn ein Gegenstand nicht mehr ins Inventar passt.
 @export var full_text := "Inventar voll"
+## Text, wenn die Figur davon schon so viele trägt, wie sie darf, etwa drei Heiltränke (Z2).
+@export var limit_text := "Mehr trägst du nicht"
 ## Schriftgröße in Pixeln; die Schrift des Pakets bleibt bei 9 scharf.
 @export var font_size := 9
 ## Farbe des Textes.

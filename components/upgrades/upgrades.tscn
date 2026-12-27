@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/upgrades/upgrades.gd" id="1_upgrades"]
+[ext_resource type="Resource" path="res://data/upgrades/catalog.tres" id="2_catalog"]
+
+[node name="Upgrades" type="Node"]
+editor_description = "Merkt sich, was die Figur an der Werkbank verbessert hat (Z2). Was sich verbessern lässt, steht in data/upgrades/catalog.tres. Abschalten: Knoten löschen."
+script = ExtResource("1_upgrades")
+catalog = ExtResource("2_catalog")

@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="view"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="sign"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_capsule_practice.tres" id="sign_text"]
+[ext_resource type="PackedScene" path="res://world/storage_chest/storage_chest.tscn" id="chest"]
+[ext_resource type="PackedScene" path="res://world/capsule/capsule_console.tscn" id="console"]
+[ext_resource type="PackedScene" path="res://world/companion_place/bear_place.tscn" id="bear_place"]
+[ext_resource type="PackedScene" path="res://world/companion_place/wolf_place.tscn" id="wolf_place"]
+[ext_resource type="PackedScene" path="res://components/companion_offer/companion_offer.tscn" id="offer"]
+[ext_resource type="PackedScene" path="res://components/character_view/character_view.tscn" id="character"]
+[ext_resource type="Resource" path="res://data/skins/bear.tres" id="bear_skin"]
+[ext_resource type="Resource" path="res://data/skins/wolf.tres" id="wolf_skin"]
+[ext_resource type="Resource" path="res://data/dialogs/practice_bear.tres" id="bear_text"]
+[ext_resource type="Resource" path="res://data/dialogs/practice_wolf.tres" id="wolf_text"]
+[ext_resource type="PackedScene" path="res://world/workbench/workbench.tscn" id="workbench"]
+[ext_resource type="PackedScene" path="res://entities/npcs/capsule_trader/capsule_trader.tscn" id="trader"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 192)
+
+[node name="CapsulePractice" instance=ExtResource("room")]
+editor_description = "Übungsraum der Testkammer (Z): Lagerkiste mit eigenem Inhalt, Kristall mit der Zeitkarte - von hier reist man nicht, es läuft ja schon ein Level -, die Plätze der Begleiter und zwei zahme Tiere. Seit Z2 auch Werkbank und Laden; der Händler zeigt hier alles, was er je verkauft. Eingesetzt in test_chamber.tscn. Abschalten: Knoten löschen."
+y_sort_enabled = true
+room_id = "capsule_practice"
+title = "Kapselraum"
+size = Vector2i(320, 192)
+draw_floor = true
+floor_color = Color(0.26, 0.31, 0.42, 1)
+grid_color = Color(1, 1, 1, 0.05)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 8)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 184)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 96)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(312, 96)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlaceholderView" parent="Walls" instance=ExtResource("view")]
+color = Color(0.45, 0.52, 0.64, 1)
+
+[node name="PracticeSign" parent="." instance=ExtResource("sign")]
+position = Vector2(122, 146)
+dialog = ExtResource("sign_text")
+
+[node name="StorageChest" parent="." instance=ExtResource("chest")]
+position = Vector2(56, 64)
+storage_id = &"test"
+
+[node name="Workbench" parent="." instance=ExtResource("workbench")]
+position = Vector2(56, 134)
+bench_id = &"test"
+
+[node name="CapsuleTrader" parent="." instance=ExtResource("trader")]
+position = Vector2(108, 58)
+shop_id = &"test"
+shows_everything = true
+
+[node name="TimeConsole" parent="." instance=ExtResource("console")]
+position = Vector2(160, 72)
+
+[node name="BearPlace" parent="." instance=ExtResource("bear_place")]
+position = Vector2(266, 56)
+
+[node name="WolfPlace" parent="." instance=ExtResource("wolf_place")]
+position = Vector2(266, 112)
+
+[node name="TameBear" type="Node2D" parent="."]
+editor_description = "Ein zahmes Tier zum Üben (Z): E und Ja - es schließt sich an, und dieses hier verschwindet. Abschalten: Knoten löschen."
+position = Vector2(214, 150)
+
+[node name="CharacterView" parent="TameBear" instance=ExtResource("character")]
+skin = ExtResource("bear_skin")
+
+[node name="CompanionOffer" parent="TameBear" instance=ExtResource("offer")]
+companion_id = &"bear"
+dialog = ExtResource("bear_text")
+
+[node name="TameWolf" type="Node2D" parent="."]
+editor_description = "Ein zahmes Tier zum Üben (Z): E und Ja - es schließt sich an, und dieses hier verschwindet. Abschalten: Knoten löschen."
+position = Vector2(246, 150)
+
+[node name="CharacterView" parent="TameWolf" instance=ExtResource("character")]
+skin = ExtResource("wolf_skin")
+
+[node name="CompanionOffer" parent="TameWolf" instance=ExtResource("offer")]
+companion_id = &"wolf"
+dialog = ExtResource("wolf_text")

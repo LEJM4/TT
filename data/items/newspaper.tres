@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="AmmoData" format=3]
+
+[ext_resource type="Script" path="res://items/ammo_data.gd" id="1_item"]
+[ext_resource type="Script" path="res://components/ranged_attack/ranged_stats.gd" id="2_shot"]
+[ext_resource type="Script" path="res://entities/projectile/projectile_skin.gd" id="3_skin"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/newspaper.png" id="4_icon"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/newspaper_fine.png" id="5_world"]
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/newspaper_flight.png" id="6_flight"]
+
+[sub_resource type="Resource" id="Resource_skin"]
+script = ExtResource("3_skin")
+texture = ExtResource("6_flight")
+pixel_density = 2
+frame_size = Vector2i(28, 12)
+frame_count = 1
+fps = 1.0
+spin = 540.0
+
+[sub_resource type="Resource" id="Resource_shot"]
+script = ExtResource("2_shot")
+damage = 1.0
+pierce = 1
+projectile_speed = 190.0
+max_distance = 130.0
+spawn_distance = 8.0
+cooldown = 0.35
+cost = 1.0
+skin = SubResource("Resource_skin")
+
+[resource]
+script = ExtResource("1_item")
+id = &"newspaper"
+display_name = "Zeitung"
+category = 2
+icon = ExtResource("4_icon")
+world_image = ExtResource("5_world")
+world_pixel_density = 2
+max_stack = 20
+shot = SubResource("Resource_shot")

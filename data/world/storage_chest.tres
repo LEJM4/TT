@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InventoryStats" format=3]
+
+[ext_resource type="Script" path="res://components/inventory/inventory_stats.gd" id="1_stats"]
+[ext_resource type="Script" path="res://components/inventory/item_stack.gd" id="2_stack"]
+
+[resource]
+script = ExtResource("1_stats")
+slot_count = 36
+respects_carry_limit = false
+start_items = Array[ExtResource("2_stack")]([])

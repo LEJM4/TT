@@ -2,36 +2,46 @@
 
 [ext_resource type="Script" path="res://levels/epoch_settings.gd" id="1_settings"]
 [ext_resource type="Script" path="res://levels/epoch_info.gd" id="2_epoch"]
+[ext_resource type="Texture2D" path="res://assets/test_art/ui/epoch_stone_age.png" id="3_stone_age"]
+[ext_resource type="Texture2D" path="res://assets/test_art/ui/epoch_antiquity.png" id="4_antiquity"]
+[ext_resource type="Texture2D" path="res://assets/test_art/ui/epoch_middle_ages.png" id="5_middle_ages"]
+[ext_resource type="Texture2D" path="res://assets/test_art/ui/epoch_industrial_age.png" id="6_industrial_age"]
+[ext_resource type="Texture2D" path="res://assets/test_art/ui/epoch_future.png" id="7_future"]
 
 [sub_resource type="Resource" id="Resource_stone_age"]
 script = ExtResource("2_epoch")
 id = &"stone_age"
 title = "Steinzeit"
 title_after = "der Steinzeit"
+icon = ExtResource("3_stone_age")
 level_id = "stone_age"
 unlocks = Array[StringName]([&"dash"])
+companions = Array[StringName]([&"bear"])
 
 [sub_resource type="Resource" id="Resource_antiquity"]
 script = ExtResource("2_epoch")
 id = &"antiquity"
 title = "Antike"
 title_after = "der Antike"
+icon = ExtResource("4_antiquity")
 level_id = "antiquity"
-unlocks = Array[StringName]([&"melee"])
+unlocks = Array[StringName]([&"ranged"])
 
 [sub_resource type="Resource" id="Resource_middle_ages"]
 script = ExtResource("2_epoch")
 id = &"middle_ages"
 title = "Mittelalter"
 title_after = "dem Mittelalter"
+icon = ExtResource("5_middle_ages")
 level_id = "middle_ages"
-unlocks = Array[StringName]([&"ranged", &"sneak"])
+unlocks = Array[StringName]([&"melee", &"sneak"])
 
 [sub_resource type="Resource" id="Resource_industrial_age"]
 script = ExtResource("2_epoch")
 id = &"industrial_age"
 title = "Industriezeit"
 title_after = "der Industriezeit"
+icon = ExtResource("6_industrial_age")
 level_id = "industrial_age"
 unlocks = Array[StringName]([&"stun"])
 
@@ -40,6 +50,7 @@ script = ExtResource("2_epoch")
 id = &"future"
 title = "Zukunft"
 title_after = "der Zukunft"
+icon = ExtResource("7_future")
 level_id = "future"
 unlocks = Array[StringName]([&"invisibility", &"haste"])
 

@@ -15,7 +15,7 @@ extends Harvestable
 ## bestellt über den EventBus seinen Schwarm (enemy_requested mit swarm_scene) - mit
 ## der Richtung des letzten Treffers, damit der Schwarm zum Angreifer fliegt, auch wenn
 ## der aus der Ferne geworfen hat. Der Rest des Stocks bleibt stehen und hält weiter
-## auf; der Platzhalter wird dunkel.
+## auf; sein Bild (Kind "Image", A4c) wird dunkel, ohne Bild der Platzhalter.
 ## Geerntet und zerstört merkt sich sein Kind Persistent im Spielstand: Nach Tod,
 ## Neustart und Laden ist er weiter leer oder zerstört - ohne Beute, Splitter und
 ## Schwarm. Ein Abbruch der Reise stellt ihn wieder her.
@@ -35,6 +35,8 @@ signal hive_changed
 @export var swarm_offset := Vector2(0.0, -6.0)
 ## Farbe des Platzhalters, wenn der Stock zerstört ist.
 @export var broken_color := Color(0.4, 0.28, 0.14, 1.0)
+## Tönung des Bilds (Kind "Image", A4c), wenn der Stock zerstört ist.
+@export var broken_tint := Color(0.5, 0.42, 0.4, 1.0)
 
 ## Ist der Stock zerstört?
 var is_destroyed := false
@@ -45,10 +47,14 @@ var _hit_direction := Vector2.ZERO
 @onready var _hurtbox := get_node_or_null("Hurtbox") as Hurtbox
 @onready var _colony := get_node_or_null("BeeColony") as BeeColony
 @onready var _placeholder := get_node_or_null("PlaceholderView") as CanvasItem
+@onready var _image := get_node_or_null("Image") as CanvasItem
 
 
 func _ready() -> void:
 	super()
+	# Mit Bild (A4c) braucht es den Platzhalter nicht.
+	if _image != null and _placeholder != null:
+		_placeholder.visible = false
 	harvested.connect(_on_harvested)
 	if _health != null:
 		_health.died.connect(_on_died)
@@ -112,6 +118,8 @@ func _break(fresh: bool) -> void:
 	if _placeholder != null:
 		_placeholder.set("color", broken_color)
 		_placeholder.queue_redraw()
+	if _image != null:
+		_image.modulate = broken_tint
 	if _colony != null:
 		_colony.scatter()
 	if not fresh:

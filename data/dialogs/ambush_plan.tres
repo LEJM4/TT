@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/castle_plan.tres" id="4_castle_plan"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/footsteps.tres" id="5_footsteps"]
+
+[sub_resource type="Resource" id="Resource_read"]
+script = ExtResource("2_line")
+id = &"read"
+text = "Küche, Thronsaal, Wachstube ... und ganz unten, hinter einer dicken Tür: die Schatzkammer!"
+
+[sub_resource type="Resource" id="Resource_steps"]
+script = ExtResource("2_line")
+id = &"steps"
+speaker = ExtResource("5_footsteps")
+text = "Tapp, tapp, tapp. Schritte! Da kommt jemand. Schnell, ins leere Fass!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_castle_plan")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_read"), SubResource("Resource_steps")])

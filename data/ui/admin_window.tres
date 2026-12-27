@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AdminWindowSettings" format=3]
+
+[ext_resource type="Script" path="res://ui/menus/admin_window/admin_window_settings.gd" id="1_settings"]
+[ext_resource type="Resource" path="res://data/loot/debug_items.tres" id="2_items"]
+
+[resource]
+script = ExtResource("1_settings")
+time_lapse = 4.0
+hidden_levels = Array[String](["future", "test_field"])
+test_items = ExtResource("2_items")
+defeat_damage = 9999.0
+defeat_time = 15.0
+goal_offset = Vector2(0, 16)

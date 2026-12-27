@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/priestess.tres" id="4_priestess"]
+
+[sub_resource type="Resource" id="Resource_bells"]
+script = ExtResource("2_line")
+id = &"bells"
+text = "Triffst du eine Glocke, geht ein Gitter auf. Kommst du nicht heran, wirf auf den Schild daneben."
+
+[sub_resource type="Resource" id="Resource_plates"]
+script = ExtResource("2_line")
+id = &"plates"
+text = "Siehst du runde Bronzeplatten im Boden? Von dort haben wir früher die Glocken geläutet."
+
+[sub_resource type="Resource" id="Resource_back"]
+script = ExtResource("2_line")
+id = &"back"
+text = "Und lauf den Wächtern nicht vor die Nase. Hinten haben sie keinen Schild!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_priestess")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_bells"), SubResource("Resource_plates"), SubResource("Resource_back")])

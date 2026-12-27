@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="1_placeholder_view"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_factory_practice.tres" id="2_sign_factory_practice"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="3_sign_post"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="4_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://world/charge_post/charge_post.tscn" id="5_charge_post"]
+[ext_resource type="PackedScene" path="res://world/conveyor/conveyor_belt.tscn" id="6_conveyor_belt"]
+[ext_resource type="PackedScene" path="res://world/conveyor/flap_start.tscn" id="7_flap_start"]
+[ext_resource type="PackedScene" path="res://world/conveyor/flap_returns.tscn" id="8_flap_returns"]
+[ext_resource type="PackedScene" path="res://world/parcel/parcel_line.tscn" id="9_parcel_line"]
+[ext_resource type="PackedScene" path="res://components/send_back/send_back.tscn" id="10_send_back"]
+[ext_resource type="PackedScene" path="res://world/conveyor/conveyor_belt_fast.tscn" id="11_conveyor_belt_fast"]
+[ext_resource type="PackedScene" path="res://world/machine/machine_motor.tscn" id="12_machine_motor"]
+[ext_resource type="PackedScene" path="res://world/press/stamp.tscn" id="13_stamp"]
+[ext_resource type="Resource" path="res://data/world/parcel_ring.tres" id="14_parcel_ring"]
+[ext_resource type="PackedScene" path="res://world/steam_vent/steam_vent.tscn" id="15_steam_vent"]
+[ext_resource type="Resource" path="res://data/world/steam_vent_steady.tres" id="16_steam_vent_steady"]
+[ext_resource type="PackedScene" path="res://world/press/press.tscn" id="17_press"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="18_territory"]
+[ext_resource type="PackedScene" path="res://entities/enemies/watch_robot/watch_robot.tscn" id="19_watch_robot"]
+[ext_resource type="PackedScene" path="res://world/temple/temple_bars_48.tscn" id="20_temple_bars_48"]
+[ext_resource type="PackedScene" path="res://world/chest/chest_small.tscn" id="21_chest_small"]
+[ext_resource type="PackedScene" path="res://world/time_lock/time_lock.tscn" id="22_time_lock"]
+[ext_resource type="PackedScene" path="res://components/switch_cue/switch_cue.tscn" id="23_switch_cue"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="24_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(800, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(8, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_klappe"]
+size = Vector2(12, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_244x8"]
+size = Vector2(244, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_204x8"]
+size = Vector2(204, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_104x8"]
+size = Vector2(104, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8x4"]
+size = Vector2(8, 4)
+
+[node name="FactoryPractice" instance=ExtResource("24_room")]
+editor_description = "Werkhalle der Testkammer (L4b): Förderbänder mit Paketen, schnelles Band mit Motor, Ring mit Stempel, Dampf, Pressen, ein Wachroboter und ein Zeitschloss. Eingang unten rechts im Werkhof. Abschalten: Raum und FactoryEntrance im Werkhof löschen."
+y_sort_enabled = true
+room_id = "factory_practice"
+title = "Werkhalle"
+size = Vector2i(800, 480)
+draw_floor = true
+floor_color = Color(0.46, 0.44, 0.47, 1)
+grid_color = Color(0, 0, 0, 0.06)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(400, 12)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(400, 476)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4, 240)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(796, 240)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlaceholderView" parent="Walls" instance=ExtResource("1_placeholder_view")]
+color = Color(0.38, 0.3, 0.32, 1)
+
+[node name="PracticeSign" parent="." instance=ExtResource("3_sign_post")]
+position = Vector2(330, 430)
+dialog = ExtResource("2_sign_factory_practice")
+
+[node name="UnlockStun" parent="." instance=ExtResource("4_unlock_pickup")]
+position = Vector2(400, 400)
+unlock_id = &"stun"
+
+[node name="ChargePost" parent="." instance=ExtResource("5_charge_post")]
+position = Vector2(450, 430)
+
+[node name="ParcelBelt" type="Node2D" parent="."]
+editor_description = "Ein Band mit Paketen: vorn auf, hinten herunter, bevor die Klappe kommt. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Belt" parent="ParcelBelt" instance=ExtResource("6_conveyor_belt")]
+position = Vector2(56, 88)
+length = 200.0
+gaps_back = Array[Vector2]([Vector2(150, 190)])
+gaps_front = Array[Vector2]([Vector2(64, 124)])
+
+[node name="FlapStart" parent="ParcelBelt" instance=ExtResource("7_flap_start")]
+position = Vector2(32, 110)
+
+[node name="FlapReturns" parent="ParcelBelt" instance=ExtResource("8_flap_returns")]
+position = Vector2(280, 110)
+
+[node name="ParcelLine" parent="ParcelBelt" instance=ExtResource("9_parcel_line")]
+position = Vector2(62, 88)
+belt = NodePath("../Belt")
+end = NodePath("../End")
+
+[node name="End" type="Marker2D" parent="ParcelBelt"]
+position = Vector2(252, 88)
+
+[node name="ReturnsArea" type="Area2D" parent="ParcelBelt"]
+editor_description = "Wer hier ankommt, geht als Retoure zurück. Abschalten: Knoten löschen."
+position = Vector2(250, 88)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParcelBelt/ReturnsArea"]
+shape = SubResource("RectangleShape2D_klappe")
+
+[node name="SendBack" parent="ParcelBelt/ReturnsArea" instance=ExtResource("10_send_back")]
+target = NodePath("../../ReturnsSpot")
+signal_name = &"body_entered"
+
+[node name="ReturnsSpot" type="Marker2D" parent="ParcelBelt"]
+position = Vector2(150, 134)
+
+[node name="FastBelt" type="Node2D" parent="."]
+editor_description = "Ein schnelles Band: Dagegen läuft niemand an. Der Motor daneben lässt sich anhalten. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Belt" parent="FastBelt" instance=ExtResource("11_conveyor_belt_fast")]
+position = Vector2(64, 170)
+direction = 3
+length = 150.0
+motor = NodePath("../Motor")
+
+[node name="Motor" parent="FastBelt" instance=ExtResource("12_machine_motor")]
+position = Vector2(104, 330)
+
+[node name="Ring" type="Node2D" parent="."]
+editor_description = "Vier Bänder im Kreis. Der Stempel tut nicht weh, schickt aber zurück. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="BeltTop" parent="Ring" instance=ExtResource("6_conveyor_belt")]
+position = Vector2(200, 186)
+direction = 0
+length = 128.0
+gaps_front = Array[Vector2]([Vector2(0, 32)])
+closed_start = true
+
+[node name="BeltRight" parent="Ring" instance=ExtResource("6_conveyor_belt")]
+position = Vector2(344, 170)
+direction = 3
+length = 120.0
+gaps_back = Array[Vector2]([Vector2(0, 32)])
+gaps_front = Array[Vector2]([Vector2(60, 100)])
+closed_start = true
+
+[node name="BeltBottom" parent="Ring" instance=ExtResource("6_conveyor_belt")]
+position = Vector2(360, 306)
+direction = 1
+length = 128.0
+gaps_back = Array[Vector2]([Vector2(96, 128)])
+gaps_front = Array[Vector2]([Vector2(30, 70)])
+closed_start = true
+
+[node name="BeltLeft" parent="Ring" instance=ExtResource("6_conveyor_belt")]
+position = Vector2(216, 322)
+direction = 2
+length = 120.0
+gaps_front = Array[Vector2]([Vector2(88, 120)])
+closed_start = true
+
+[node name="Stamp" parent="Ring" instance=ExtResource("13_stamp")]
+position = Vector2(272, 186)
+
+[node name="SendBack" parent="Ring/Stamp" instance=ExtResource("10_send_back")]
+target = NodePath("../../RingSpot")
+
+[node name="RingSpot" type="Marker2D" parent="Ring"]
+position = Vector2(280, 350)
+
+[node name="ParcelRing" parent="Ring" instance=ExtResource("9_parcel_line")]
+position = Vector2(300, 306)
+settings = ExtResource("14_parcel_ring")
+belt = NodePath("../BeltBottom")
+
+[node name="Steam" type="Node2D" parent="."]
+editor_description = "Drei Düsen im Takt, eine ohne Pause. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="SteamWall" type="StaticBody2D" parent="Steam"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(518, 104)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Steam/SteamWall"]
+shape = SubResource("RectangleShape2D_244x8")
+
+[node name="PlaceholderView" parent="Steam/SteamWall" instance=ExtResource("1_placeholder_view")]
+color = Color(0.38, 0.3, 0.32, 1)
+
+[node name="Vent1" parent="Steam" instance=ExtResource("15_steam_vent")]
+position = Vector2(420, 46)
+start_offset = 0.0
+
+[node name="Vent2" parent="Steam" instance=ExtResource("15_steam_vent")]
+position = Vector2(470, 46)
+start_offset = 0.8
+
+[node name="Vent3" parent="Steam" instance=ExtResource("15_steam_vent")]
+position = Vector2(520, 46)
+start_offset = 1.6
+
+[node name="VentSteady" parent="Steam" instance=ExtResource("15_steam_vent")]
+position = Vector2(590, 46)
+settings = ExtResource("16_steam_vent_steady")
+
+[node name="Presses" type="Node2D" parent="."]
+editor_description = "Zwei Pressen im Gang und eine über einem Band. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="PressWall" type="StaticBody2D" parent="Presses"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(498, 210)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Presses/PressWall"]
+shape = SubResource("RectangleShape2D_204x8")
+
+[node name="PlaceholderView" parent="Presses/PressWall" instance=ExtResource("1_placeholder_view")]
+color = Color(0.38, 0.3, 0.32, 1)
+
+[node name="PressA" parent="Presses" instance=ExtResource("17_press")]
+position = Vector2(440, 186)
+
+[node name="PressB" parent="Presses" instance=ExtResource("17_press")]
+position = Vector2(520, 186)
+start_offset = 1.3
+
+[node name="Belt" parent="Presses" instance=ExtResource("6_conveyor_belt")]
+position = Vector2(420, 290)
+length = 180.0
+has_rails = false
+
+[node name="PressC" parent="Presses" instance=ExtResource("17_press")]
+position = Vector2(520, 290)
+
+[node name="Watch" type="Node2D" parent="."]
+editor_description = "Hier geht ein Wachroboter Streife. Die Fläche ist sein Revier. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Territory" parent="Watch" instance=ExtResource("18_territory")]
+polygon = PackedVector2Array(630, 120, 784, 120, 784, 300, 630, 300)
+debug_draw = true
+
+[node name="WatchRobot" parent="Watch" node_paths=PackedStringArray("territory") instance=ExtResource("19_watch_robot")]
+position = Vector2(740, 140)
+patrol_tiles = Vector2(0, 8)
+territory = NodePath("../Territory")
+
+[node name="LockCorner" type="Node2D" parent="."]
+editor_description = "Ein Zeitschloss: Steht der Zeiger auf der Sechs still, geht das Gitter auf und bleibt auf. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="NicheTop" type="StaticBody2D" parent="LockCorner"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(740, 332)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LockCorner/NicheTop"]
+shape = SubResource("RectangleShape2D_104x8")
+
+[node name="PlaceholderView" parent="LockCorner/NicheTop" instance=ExtResource("1_placeholder_view")]
+color = Color(0.38, 0.3, 0.32, 1)
+
+[node name="NicheBottom" type="StaticBody2D" parent="LockCorner"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(740, 396)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LockCorner/NicheBottom"]
+shape = SubResource("RectangleShape2D_104x8")
+
+[node name="PlaceholderView" parent="LockCorner/NicheBottom" instance=ExtResource("1_placeholder_view")]
+color = Color(0.38, 0.3, 0.32, 1)
+
+[node name="Bars" parent="LockCorner" instance=ExtResource("20_temple_bars_48")]
+position = Vector2(692, 364)
+rotation = 1.5707964
+channel = &"factory_lock"
+
+[node name="NicheSideTop" type="StaticBody2D" parent="LockCorner"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(692, 338)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LockCorner/NicheSideTop"]
+shape = SubResource("RectangleShape2D_8x4")
+
+[node name="PlaceholderView" parent="LockCorner/NicheSideTop" instance=ExtResource("1_placeholder_view")]
+color = Color(0.38, 0.3, 0.32, 1)
+
+[node name="Chest" parent="LockCorner" instance=ExtResource("21_chest_small")]
+position = Vector2(760, 366)
+
+[node name="TimeLock" parent="LockCorner" instance=ExtResource("22_time_lock")]
+position = Vector2(640, 350)
+
+[node name="SwitchCue" parent="LockCorner/TimeLock" instance=ExtResource("23_switch_cue")]
+channel = &"factory_lock"

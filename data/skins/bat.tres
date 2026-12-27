@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://components/character_view/character_skin.gd" id="1_skin"]
 [ext_resource type="Script" path="res://components/character_view/skin_animation.gd" id="2_animation"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Actor/Character/Shadow.png" id="3_shadow"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Actor/Monster/BlueBat/SpriteSheet.png" id="4_sheet"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Character/Shadow.png" id="3_shadow"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Monster/BlueBat/SpriteSheet.png" id="4_sheet"]
 
 [sub_resource type="Resource" id="Resource_idle"]
 script = ExtResource("2_animation")
@@ -27,11 +27,12 @@ loop = true
 
 [resource]
 script = ExtResource("1_skin")
-frame_size = Vector2i(16, 16)
-offset = Vector2i(0, -12)
+pixel_density = 2
+frame_size = Vector2i(32, 32)
+offset = Vector2i(0, -24)
 defeated_tint = Color(0.45, 0.45, 0.5, 1)
 walk_reference_speed = 60.0
 shadow = ExtResource("3_shadow")
-shadow_center = Vector2i(0, 5)
+shadow_center = Vector2i(0, 11)
 idle = SubResource("Resource_idle")
 walk = SubResource("Resource_walk")

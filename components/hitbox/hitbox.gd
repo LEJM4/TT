@@ -69,6 +69,14 @@ func deactivate() -> void:
 	is_active = false
 
 
+## Vergisst, wen sie getroffen hat - bis auf except (L2b). So trifft ein Geschoss, das von
+## einem Schild abgeprallt ist, alle noch einmal, nur nicht gleich wieder denselben Schild.
+func renew(except: Hurtbox) -> void:
+	_last_hit.clear()
+	if except != null:
+		_last_hit[except.get_instance_id()] = _clock
+
+
 func _physics_process(delta: float) -> void:
 	if not is_active:
 		return

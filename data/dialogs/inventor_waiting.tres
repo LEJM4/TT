@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/inventor.tres" id="4_inventor"]
+
+[sub_resource type="Resource" id="Resource_where"]
+script = ExtResource("2_line")
+id = &"where"
+text = "Sechs grosse Zahnräder, alle hier am Strand. Sie glitzern in der Sonne, du kannst sie nicht übersehen."
+
+[sub_resource type="Resource" id="Resource_crabs"]
+script = ExtResource("2_line")
+id = &"crabs"
+text = "Die Krabben sind langsamer als du. Lauf einfach um sie herum!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_inventor")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_where"), SubResource("Resource_crabs")])

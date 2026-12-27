@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/workbench/workbench.gd" id="1_bench"]
+[ext_resource type="Resource" path="res://data/dialogs/workbench_note.tres" id="2_note"]
+[ext_resource type="Resource" path="res://data/effects/spark.tres" id="3_spark"]
+[ext_resource type="Texture2D" path="res://assets/test_art/capsule/workbench.png" id="4_open"]
+[ext_resource type="Texture2D" path="res://assets/test_art/capsule/workbench_cloth.png" id="5_cloth"]
+[ext_resource type="Texture2D" path="res://assets/test_art/capsule/workbench_note.png" id="6_note"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="7_light"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="8_interactable"]
+[ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="9_talk"]
+[ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="10_persistent"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(54, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("5_cloth")
+region = Rect2(0, 0, 176, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("5_cloth")
+region = Rect2(176, 0, 176, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("5_cloth")
+region = Rect2(352, 0, 176, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("5_cloth")
+region = Rect2(528, 0, 176, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("5_cloth")
+region = Rect2(704, 0, 176, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("5_cloth")
+region = Rect2(880, 0, 176, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
+atlas = ExtResource("5_cloth")
+region = Rect2(1056, 0, 176, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
+atlas = ExtResource("5_cloth")
+region = Rect2(1232, 0, 176, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cloth"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0")
+}],
+"loop": true,
+"name": &"covered",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7")
+}],
+"loop": false,
+"name": &"fall",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(54, 16)
+
+[node name="Workbench" type="StaticBody2D"]
+editor_description = "Die Werkbank (Z2). Ort: Mitte der Unterkante. Das erste E zieht das Tuch weg, danach öffnet E das Werkbankfenster. Was sich verbessern lässt, steht in data/upgrades/. Zwischenbilder von Claude, 2 Bildpunkte = 1 Pixel der Welt. Abschalten: Knoten löschen - was schon besser ist, bleibt es."
+collision_mask = 0
+script = ExtResource("1_bench")
+note = ExtResource("2_note")
+effect = ExtResource("3_spark")
+effect_offset = Vector2(7, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Open" type="Node2D" parent="."]
+visible = false
+
+[node name="Image" type="Sprite2D" parent="Open"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_open")
+centered = false
+offset = Vector2(-56, -92)
+
+[node name="NightLight" parent="Open" instance=ExtResource("7_light")]
+position = Vector2(12, -26)
+color = Color(1, 0.78, 0.46, 1)
+texture_scale = 0.75
+full_energy = 0.4
+
+[node name="Cloth" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_cloth")
+animation = &"covered"
+centered = false
+offset = Vector2(-70, -122)
+
+[node name="Note" type="Sprite2D" parent="."]
+position = Vector2(-9, -19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_note")
+
+[node name="Interactable" parent="." instance=ExtResource("8_interactable")]
+position = Vector2(0, -1)
+prompt_offset = Vector2(0, -44)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="TalkAction" parent="." instance=ExtResource("9_talk")]
+
+[node name="Persistent" parent="." instance=ExtResource("10_persistent")]
+save_signal = "uncovered"

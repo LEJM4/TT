@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/boulder/boulder_thrower.gd" id="1_thrower"]
+[ext_resource type="PackedScene" path="res://world/boulder/boulder.tscn" id="2_boulder"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Character/Shadow.png" id="3_shadow"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Boss/DemonCyclop/Idle.png" id="4_idle"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Boss/DemonCyclop/Hit.png" id="5_throw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
+atlas = ExtResource("4_idle")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
+atlas = ExtResource("4_idle")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
+atlas = ExtResource("4_idle")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
+atlas = ExtResource("4_idle")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_4"]
+atlas = ExtResource("4_idle")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_throw_0"]
+atlas = ExtResource("5_throw")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_throw_1"]
+atlas = ExtResource("5_throw")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_throw_2"]
+atlas = ExtResource("5_throw")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cyclops"]
+animations = [{
+"frames": [{
+"duration": 1,
+"texture": SubResource("AtlasTexture_idle_0")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_idle_1")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_idle_2")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_idle_3")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_idle_4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2,
+"texture": SubResource("AtlasTexture_throw_1")
+}, {
+"duration": 2,
+"texture": SubResource("AtlasTexture_throw_2")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_throw_1")
+}],
+"loop": false,
+"name": &"throw",
+"speed": 6.0
+}]
+
+[node name="CyclopsThrower" type="Node2D"]
+editor_description = "Der Zyklop auf seiner Insel, aus der Ferne (L2a): holt aus und wirft Felsbrocken ins Gebiet zone. Der erste saust beim Betreten des Levels nach greeting; blickt jemand über show_cue herüber, fliegt einer nach show_target. Nur Kulisse. Ort: seine Füße. Abschalten: Knoten löschen."
+script = ExtResource("1_thrower")
+boulder_scene = ExtResource("2_boulder")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(1.5, 1.1)
+texture = ExtResource("3_shadow")
+
+[node name="Figure" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_cyclops")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -34)

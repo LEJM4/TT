@@ -18,6 +18,9 @@ extends CharacterBody2D
 ## Dialogfenster das Gespräch greeting über das Kind TalkAction - die Figur blickt
 ## dabei zu ihm (TalkFacing). Solange er auf sie zuläuft, steht sie still
 ## (EventBus.menu_changed, wie bei einem offenen Fenster).
+## Kommt er nicht mit, ruht er an seinem Platz (Z, rest_at) - in der Zeitkapsel auf seinem
+## Kissen (CompanionPlace): Er geht hin, legt sich hin, und bald steht "zZ" über ihm. Wer
+## mitkommt, entscheidet GameState; schicken tut ihn der CompanionSpawner.
 ## Die Werte stehen in einer CompanionStats-Datei, etwa data/companions/bear.tres.
 ## Er liegt auf der Kollisions-Ebene 9 "companion": Niemand stößt an ihn, eine
 ## MissionArea kann ihn erkennen. Er selbst hält an "world" und "water" an.
@@ -30,6 +33,9 @@ extends CharacterBody2D
 ##   TalkAction       Begrüßung  - ohne: Er begrüßt nicht und folgt gleich.
 ##   Navigator        Wegfindung - ohne: Er geht geradewegs und springt, wenn er
 ##                    hängen bleibt, wie vor N1.
+##   HintGiver        Tipps      - nur am Bären (L1d): E neben ihm fragt ihn um Rat.
+##   DangerSense      Wittern    - nur am Wolf (Z): Er spürt Gegner, bevor man sie sieht.
+##   SleepEmote       "zZ"       - ohne: Man sieht ihm nicht an, dass er schläft (Z).
 ## Ein Bild aus einem Skin bekommt er später mit dem Baustein CharacterView als
 ## Kind (components/character_view/) - der liest facing und das Tempo.
 ##
@@ -38,9 +44,13 @@ extends CharacterBody2D
 
 ## Er hat seine Figur begrüßt und folgt ihr jetzt.
 signal greeted(player_id: int)
+## Er schläft an seinem Platz ein (Z) - für das "zZ" über ihm.
+signal fell_asleep
+## Er ist aufgewacht und steht auf (Z).
+signal woke_up
 
 ## Was er gerade tut.
-enum Mode { FOLLOW, GREET }
+enum Mode { FOLLOW, GREET, REST }
 
 ## Abstand des Richtungspunkts von der Mitte, in Pixeln - nur beim Platzhalter.
 const FACING_DOT_DISTANCE := 9.0
@@ -54,10 +64,20 @@ const SPOT_OFFSETS: Array[Vector2] = [
 ]
 ## Langsamer als so viele Pixel pro Sekunde gilt er beim Gehen als festgehalten.
 const STUCK_SPEED := 8.0
+## Kommt er so viele Pixel nicht weg, obwohl er gehen will, hängt er fest - auch wenn er hin
+## und her läuft, etwa vor einer Engstelle, durch die nur die Figur passt (L2c).
+const STUCK_REACH := 14.0
+## Ist auch neben der Figur kein Platz, etwa auf einem schmalen Steg, wartet er, bis sie so
+## viele Pixel weitergegangen ist (L2c).
+const WAIT_REACH := 24.0
 ## So viele Sekunden wartet er nach der Bitte um das Gespräch auf das Dialogfenster.
 const TALK_WAIT := 2.0
 ## So nah am Platz für die Begrüßung gilt er als angekommen, in Pixeln.
 const GREET_ARRIVAL := 3.0
+## So nah an seinem Platz legt er sich hin, in Pixeln (Z).
+const REST_ARRIVAL := 1.5
+## So viele Sekunden liegt er, bis er schläft (Z).
+const SLEEP_DELAY := 2.5
 
 ## Werte-Datei mit Tempo und Abständen.
 @export var stats: CompanionStats
@@ -74,9 +94,21 @@ var leader_id := 1
 var mode := Mode.FOLLOW
 ## Blickrichtung - ein CharacterView liest sie.
 var facing := Vector2.DOWN
+## Dorthin blickt er im Stehen statt zu seiner Figur, etwa während er einen Tipp gibt
+## (HintGiver, L1d). ZERO: wieder zu ihr.
+var look_direction := Vector2.ZERO
+## Hier ruht er, wenn er nicht mitkommt (Z).
+var rest_point := Vector2.ZERO
 
 var _walking := false
+var _rest_time := 0.0
+var _asleep := false
+# Seine Figur ist in einem Raum, in den er nicht passt (L3b): Er wartet davor.
+var _waiting := false
 var _stuck_time := 0.0
+var _stuck_place := Vector2.INF
+# Hier stand die Figur, als er aufgab.
+var _gave_up_at := Vector2.INF
 var _greet_time := 0.0
 var _talk_pending := false
 var _talking := false
@@ -104,8 +136,13 @@ func _exit_tree() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if mode == Mode.REST:
+		_rest_step(delta)
+		move_and_slide()
+		_report()
+		return
 	var leader := _leader()
-	if leader == null:
+	if leader == null or _waiting:
 		_brake(delta)
 		move_and_slide()
 		_report()
@@ -124,8 +161,36 @@ func _physics_process(delta: float) -> void:
 
 ## Folgt ab jetzt der Spielfigur player_id.
 func follow(player_id: int) -> void:
+	_wake_up()
 	leader_id = player_id
 	mode = Mode.FOLLOW
+	_walking = false
+	_waiting = false
+	_stuck_time = 0.0
+
+
+## Geht an seinen Platz und ruht dort, bis er wieder jemandem folgt (Z). at_once: Er liegt
+## gleich da und schläft schon - beim Betreten der Zeitkapsel.
+func rest_at(point: Vector2, at_once := false) -> void:
+	_unlock_leader()
+	rest_point = point
+	mode = Mode.REST
+	look_direction = Vector2.ZERO
+	_talk_pending = false
+	_waiting = false
+	_stuck_time = 0.0
+	_rest_time = 0.0
+	if not at_once:
+		return
+	global_position = point
+	velocity = Vector2.ZERO
+	_turn(Vector2.DOWN)
+	_rest_time = SLEEP_DELAY
+
+
+## Ruht er an seinem Platz oder ist er auf dem Weg dorthin (Z)?
+func is_resting() -> bool:
+	return mode == Mode.REST
 
 
 ## Läuft zur Spielfigur player_id und begrüßt sie; bis dahin steht sie still.
@@ -185,6 +250,11 @@ func _follow_step(leader: Node2D, to_leader: Vector2, distance: float, delta: fl
 		place_near(leader.global_position)
 		_walking = false
 		return
+	if leader.global_position.distance_to(_gave_up_at) < WAIT_REACH:
+		_walking = false
+		_brake(delta)
+		return
+	_gave_up_at = Vector2.INF
 	if _walking and distance < stats.stop_distance:
 		_walking = false
 	elif not _walking and distance > stats.follow_distance:
@@ -195,6 +265,37 @@ func _follow_step(leader: Node2D, to_leader: Vector2, distance: float, delta: fl
 	var speed := stats.run_speed if distance > stats.run_distance else stats.walk_speed
 	var way := _way_to(leader.global_position, to_leader)
 	velocity = velocity.move_toward(way.normalized() * speed, stats.acceleration * delta)
+
+
+# An seinen Platz gehen, sich hinlegen, einschlafen (Z).
+func _rest_step(delta: float) -> void:
+	var to_spot := rest_point - global_position
+	if to_spot.length() <= REST_ARRIVAL:
+		velocity = Vector2.ZERO
+		_turn(Vector2.DOWN)
+		_rest_time += delta
+		if _rest_time >= SLEEP_DELAY and not _asleep:
+			_asleep = true
+			fell_asleep.emit()
+		return
+	_rest_time = 0.0
+	_stuck_time = _stuck_time + delta if get_real_velocity().length() < STUCK_SPEED else 0.0
+	if _stuck_time > stats.stuck_time:
+		# Kein Weg dorthin: Er springt auf seinen Platz.
+		global_position = rest_point
+		return
+	var speed := minf(stats.walk_speed, to_spot.length() / maxf(delta, 0.001))
+	var way := _way_to(rest_point, to_spot)
+	velocity = velocity.move_toward(way.normalized() * speed, stats.acceleration * delta)
+	_turn(to_spot)
+
+
+func _wake_up() -> void:
+	_rest_time = 0.0
+	if not _asleep:
+		return
+	_asleep = false
+	woke_up.emit()
 
 
 func _greet_step(leader: Node2D, _to_leader: Vector2, distance: float, delta: float) -> void:
@@ -266,21 +367,41 @@ func _on_talk_wait_over() -> void:
 
 
 func _on_player_teleported(player_id: int, at: Vector2) -> void:
+	if mode == Mode.REST:
+		return
 	var leader := _leader()
 	if leader == null or leader.get("player_id") != player_id:
+		return
+	_waiting = not _fits_in(at)
+	if _waiting:
+		_walking = false
 		return
 	place_near(at)
 	_walking = false
 
 
+# Passt er in den Raum an diesem Ort? In kleine Räume geht die Figur allein (L3b).
+func _fits_in(point: Vector2) -> bool:
+	for node in get_tree().get_nodes_in_group(&"rooms"):
+		var room := node as Room
+		if room != null and room.contains(point):
+			return room.companions_fit
+	return true
+
+
 func _check_stuck(leader: Node2D, delta: float) -> void:
-	if mode != Mode.FOLLOW or not _walking or get_real_velocity().length() > STUCK_SPEED:
+	if mode != Mode.FOLLOW or not _walking or global_position.distance_to(_stuck_place) > STUCK_REACH:
+		_stuck_place = global_position
 		_stuck_time = 0.0
 		return
 	_stuck_time += delta
 	if _stuck_time > stats.stuck_time:
-		place_near(leader.global_position)
 		_walking = false
+		_stuck_time = 0.0
+		if find_free_spot(leader.global_position) == leader.global_position:
+			_gave_up_at = leader.global_position
+		else:
+			place_near(leader.global_position)
 
 
 # Richtung zum Ziel: mit Navigator der nächste Punkt des Weges, sonst geradewegs.
@@ -297,11 +418,11 @@ func _brake(delta: float) -> void:
 	velocity = velocity.move_toward(Vector2.ZERO, stats.friction * delta)
 
 
-# Blickt in Laufrichtung; im Stehen zur Figur.
+# Blickt in Laufrichtung; im Stehen zur Figur oder dorthin, wo look_direction hinzeigt.
 func _turn(to_leader: Vector2) -> void:
 	var look := velocity
 	if look.length() < 5.0:
-		look = to_leader
+		look = look_direction if look_direction != Vector2.ZERO else to_leader
 	if look.length() < 0.5:
 		return
 	var new_facing := look.normalized()
@@ -344,6 +465,8 @@ func _unlock_leader() -> void:
 
 func _report() -> void:
 	var text := ("begrüßt S%d" % leader_id) if mode == Mode.GREET else ("folgt S%d" % leader_id)
+	if mode == Mode.REST:
+		text = "ruht"
 	if text == _last_report:
 		return
 	_last_report = text

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/step_view/step_view.gd" id="1_view"]
+
+[node name="StepView" type="Sprite2D"]
+editor_description = "Zeigt ein Ding mit einer kurzen Bildfolge zwischen aus und an (L4a), etwa eine Schranke. Rein fürs Auge. Abschalten: Knoten löschen."
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_view")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SheepSettings" format=3]
+
+[ext_resource type="Script" path="res://entities/creatures/sheep/sheep_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+stroll_speed = 14.0
+stroll_distance = 22.0
+graze_min = 2.0
+graze_max = 6.0
+startle_time = 0.16
+hop_height = 5.0
+run_speed = 84.0
+run_tiles = 4.5
+calm_time = 0.8
+gate_tiles = 5.0
+gate_angle = 80.0

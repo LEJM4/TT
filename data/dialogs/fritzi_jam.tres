@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/fritzi.tres" id="4_fritzi"]
+
+[sub_resource type="Resource" id="Resource_open"]
+script = ExtResource("2_line")
+id = &"open"
+text = "Sie ist offen! Schnell, schnell ... und hinein mit dem Stapel! So, die geht nie wieder zu."
+
+[sub_resource type="Resource" id="Resource_first"]
+script = ExtResource("2_line")
+id = &"first"
+text = "Du zuerst! Ich bin nicht feige. Ich bin nur gern hinter dir."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_fritzi")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_open"), SubResource("Resource_first")])

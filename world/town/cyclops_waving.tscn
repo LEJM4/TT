@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/cyclops/waving.png" id="1_sheet"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Character/Shadow.png" id="2_shadow"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wave"]
+animations = [{
+"frames": [{
+"duration": 2,
+"texture": SubResource("AtlasTexture_0")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_5")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_3")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_4")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_3")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_4")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_3")
+}, {
+"duration": 1,
+"texture": SubResource("AtlasTexture_4")
+}],
+"loop": true,
+"name": &"wave",
+"speed": 5.0
+}]
+
+[node name="CyclopsWaving" type="Node2D"]
+editor_description = "Der Zyklop aus der Ferne, wenn er Freunde gefunden hat (L2c): Er trägt seine Brille und winkt den Schiffen mit beiden Händen. Nur Kulisse. Ort: seine Füße. Abschalten: Knoten löschen."
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(1.5, 1.1)
+texture = ExtResource("2_shadow")
+
+[node name="Figure" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_wave")
+animation = &"wave"
+autoplay = "wave"
+offset = Vector2(1, -35)

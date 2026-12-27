@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PendulumSettings" format=3]
+
+[ext_resource type="Script" path="res://world/pendulum/pendulum_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+swing_time = 2.6
+reach = 52.0
+rod = 120.0
+clearance = 3.0
+damage = 10.0
+push = 34.0
+push_time = 0.2

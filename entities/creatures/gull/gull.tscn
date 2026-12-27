@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/creatures/gull/gull.gd" id="1_gull"]
+[ext_resource type="Resource" path="res://data/creatures/gull.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/animals/gull.png" id="4_sheet"]
+[ext_resource type="PackedScene" path="res://components/health/health.tscn" id="5_health"]
+[ext_resource type="Resource" path="res://data/creatures/untouchable_health.tres" id="6_health_stats"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="7_hurtbox"]
+[ext_resource type="PackedScene" path="res://components/hit_flash/hit_flash.tscn" id="8_flash"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="9_cue"]
+[ext_resource type="Resource" path="res://data/effects/hit.tres" id="10_hit"]
+[ext_resource type="Resource" path="res://data/effects/emote_alert.tres" id="11_alert"]
+[ext_resource type="Resource" path="res://data/effects/stun.tres" id="12_stun"]
+[ext_resource type="PackedScene" path="res://components/day_phase_gate/day_phase_gate.tscn" id="13_gate"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("4_sheet")
+region = Rect2(0, 0, 48, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("4_sheet")
+region = Rect2(48, 0, 48, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("4_sheet")
+region = Rect2(96, 0, 48, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("4_sheet")
+region = Rect2(144, 0, 48, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("4_sheet")
+region = Rect2(192, 0, 48, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gull"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4")
+}],
+"loop": true,
+"name": &"sit",
+"speed": 1.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 9.0
+
+[node name="Gull" type="Node2D"]
+editor_description = "Möwe (L2a): stibitzt Wurfsterne und Kunai, die eine Weile am Boden liegen, und trägt sie in ihr Nest. Ein Treffer, und sie lässt alles fallen; verletzen kann man sie nicht. Im Level einstellen: territory (wo sie sucht) und nest. Werte in data/creatures/gull.tres. Abschalten: Knoten löschen."
+z_index = 5
+script = ExtResource("1_gull")
+settings = ExtResource("2_settings")
+
+[node name="CharacterView" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -2)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_gull")
+animation = &"sit"
+
+[node name="Loot" type="Sprite2D" parent="."]
+visible = false
+
+[node name="Health" parent="." instance=ExtResource("5_health")]
+stats = ExtResource("6_health_stats")
+
+[node name="Hurtbox" parent="." instance=ExtResource("7_hurtbox")]
+collision_layer = 16
+feeds_attacker = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_hurt")
+
+[node name="HitFlash" parent="." instance=ExtResource("8_flash")]
+
+[node name="HitEffect" parent="." instance=ExtResource("9_cue")]
+effect = ExtResource("10_hit")
+source_name = "Hurtbox"
+signal_name = "hit_received"
+use_direction = true
+
+[node name="AlertEmote" parent="." instance=ExtResource("9_cue")]
+position = Vector2(0, -24)
+effect = ExtResource("11_alert")
+source_name = ""
+signal_name = "noticed"
+
+[node name="DazeEffect" parent="." instance=ExtResource("9_cue")]
+position = Vector2(0, -10)
+effect = ExtResource("12_stun")
+source_name = ""
+signal_name = "dropped"
+
+[node name="DayGate" parent="." instance=ExtResource("13_gate")]
+phases = Array[StringName]([&"dawn", &"day", &"dusk"])
+stop_when_away = false
+hide_when_away = false

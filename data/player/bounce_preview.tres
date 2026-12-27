@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BouncePreviewSettings" format=3]
+
+[ext_resource type="Script" path="res://components/bounce_preview/bounce_preview_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+dot_size = 1.0
+dot_gap = 6.0
+dot_speed = 12.0
+dot_color = Color(1, 0.98, 0.9, 1)
+outline_color = Color(0.1, 0.1, 0.12, 0.75)
+ring_radius = 7.0
+ring_color = Color(1, 0.85, 0.35, 1)
+wall_mask = 1
+half_width = 1.5

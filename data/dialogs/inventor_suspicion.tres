@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/inventor.tres" id="4_inventor"]
+
+[sub_resource type="Resource" id="Resource_good"]
+script = ExtResource("2_line")
+id = &"good"
+text = "Drei Treffer! Weisst du, wer nie trifft? Der Zyklop. Ich habe mitgezählt."
+
+[sub_resource type="Resource" id="Resource_look"]
+script = ExtResource("2_line")
+id = &"look"
+text = "Vierzig Brocken in drei Wochen, und kein einziges Schiff getroffen. Schau selbst!"
+
+[sub_resource type="Resource" id="Resource_miss"]
+script = ExtResource("2_line")
+id = &"miss"
+text = "Wieder daneben! Und zwar um das halbe Meer."
+
+[sub_resource type="Resource" id="Resource_idea"]
+script = ExtResource("2_line")
+id = &"idea"
+text = "Ich glaube, der ist gar nicht böse. Der sieht einfach schlecht!"
+
+[sub_resource type="Resource" id="Resource_glasses"]
+script = ExtResource("2_line")
+id = &"glasses"
+text = "Also baue ich ihm eine Brille. Ein Glas reicht, er hat ja nur ein Auge."
+
+[sub_resource type="Resource" id="Resource_parts"]
+script = ExtResource("2_line")
+id = &"parts"
+text = "Dafür brauche ich einen Reif aus Bronze und einen grossen Kristall."
+
+[sub_resource type="Resource" id="Resource_where"]
+script = ExtResource("2_line")
+id = &"where"
+text = "Den Reif gewinnt man im Stadion, der Kristall steckt im Tempel der Eule. Holst du mir beides?"
+
+[sub_resource type="Resource" id="Resource_order"]
+script = ExtResource("2_line")
+id = &"order"
+text = "Womit du anfängst, ist mir gleich. Hauptsache, keiner fällt vorher vom Himmel. Kein Brocken, meine ich."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_inventor")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_good"), SubResource("Resource_look"), SubResource("Resource_miss"), SubResource("Resource_idea"), SubResource("Resource_glasses"), SubResource("Resource_parts"), SubResource("Resource_where"), SubResource("Resource_order")])

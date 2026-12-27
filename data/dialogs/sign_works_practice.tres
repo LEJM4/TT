@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/sign_post.tres" id="4_sign_post"]
+
+[sub_resource type="Resource" id="Resource_title"]
+script = ExtResource("2_line")
+id = &"title"
+text = "Werkhof: Taste 3 hält alles an, was Zahnräder hat. Die Säule daneben füllt deine Energie auf."
+
+[sub_resource type="Resource" id="Resource_machines"]
+script = ExtResource("2_line")
+id = &"machines"
+text = "Oben links stehen drei Maschinen. Halte sie zugleich an, dann geht die Klappe auf."
+
+[sub_resource type="Resource" id="Resource_crane"]
+script = ExtResource("2_line")
+id = &"crane"
+text = "In der Mitte fährt ein Magnetkran, rechts fegt ein Kehrer. Vor beiden hilft ein Blitz."
+
+[sub_resource type="Resource" id="Resource_gate"]
+script = ExtResource("2_line")
+id = &"gate"
+text = "Unten rechts halten zwei Pförtner die Schranke. Und unten links gibt es Zeitungen zum Austragen."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_sign_post")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_title"), SubResource("Resource_machines"), SubResource("Resource_crane"), SubResource("Resource_gate")])

@@ -9,7 +9,12 @@ script = ExtResource("2_line")
 id = &"greeting"
 text = "Brumm! Der Bär sieht dich ruhig an. Er will dich begleiten."
 
+[sub_resource type="Resource" id="Resource_hints"]
+script = ExtResource("2_line")
+id = &"hints"
+text = "Er hat eine feine Nase: Weisst du nicht weiter, sieh ihn an und drück E."
+
 [resource]
 script = ExtResource("1_data")
 speaker = ExtResource("3_speaker")
-lines = Array[ExtResource("2_line")]([SubResource("Resource_greeting")])
+lines = Array[ExtResource("2_line")]([SubResource("Resource_greeting"), SubResource("Resource_hints")])

@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/inventor.tres" id="4_inventor"]
+
+[sub_resource type="Resource" id="Resource_see_choice_1"]
+script = ExtResource("3_choice")
+text = "Hier, bitte."
+next = &"fit"
+
+[sub_resource type="Resource" id="Resource_see_choice_2"]
+script = ExtResource("3_choice")
+text = "Noch nicht."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_see"]
+script = ExtResource("2_line")
+id = &"see"
+text = "Der Reif! Und das Auge der Eule! Gibst du mir beides?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_see_choice_1"), SubResource("Resource_see_choice_2")])
+
+[sub_resource type="Resource" id="Resource_fit"]
+script = ExtResource("2_line")
+id = &"fit"
+text = "Passt genau! Schau mal durch: Die Krabben sind riesig. Schau lieber nicht mehr durch."
+hand_in_mission = &"glasses"
+
+[sub_resource type="Resource" id="Resource_brave"]
+script = ExtResource("2_line")
+id = &"brave"
+text = "Jetzt muss nur noch jemand Mutiges die Brille hinüber auf die Insel bringen."
+
+[sub_resource type="Resource" id="Resource_who"]
+script = ExtResource("2_line")
+id = &"who"
+text = "Warum drehst du dich um? Hinter dir steht niemand. Ich meine dich!"
+
+[sub_resource type="Resource" id="Resource_boat"]
+script = ExtResource("2_line")
+id = &"boat"
+text = "Der Händler am Steg hat ein Ruderboot. Sprich mit ihm, der will hier sowieso endlich weg."
+next = &"end"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Gut, aber setz dich nicht darauf."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_inventor")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_see"), SubResource("Resource_fit"), SubResource("Resource_brave"), SubResource("Resource_who"), SubResource("Resource_boat"), SubResource("Resource_later")])

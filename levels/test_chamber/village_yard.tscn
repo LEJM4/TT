@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="1_room"]
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_placeholder_view"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="3_sign_post"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_village_yard.tres" id="4_sign_village_yard"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="5_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://entities/npcs/village/fishmonger.tscn" id="6_fishmonger"]
+[ext_resource type="PackedScene" path="res://world/destructible/barrel.tscn" id="7_barrel"]
+[ext_resource type="PackedScene" path="res://world/destructible/wheat.tscn" id="8_wheat"]
+[ext_resource type="PackedScene" path="res://world/hide_spot/hiding_barrel.tscn" id="9_hiding_barrel"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="10_territory"]
+[ext_resource type="PackedScene" path="res://world/hoard/dragon_nest.tscn" id="11_dragon_nest"]
+[ext_resource type="PackedScene" path="res://entities/creatures/baby_dragon/baby_dragon.tscn" id="12_baby_dragon"]
+[ext_resource type="PackedScene" path="res://world/castle/castle_gate.tscn" id="13_castle_gate"]
+[ext_resource type="PackedScene" path="res://world/wagon/wagon.tscn" id="14_wagon"]
+[ext_resource type="Resource" path="res://data/dialogs/gate_check.tres" id="15_gate_check"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b"]
+size = Vector2(224, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 288)
+
+[node name="VillageYard" instance=ExtResource("1_room")]
+editor_description = "Dorfhof der Testkammer (L3a): Händler, Fässer, Getreide, Versteck, Babydrache mit Nest und der Wagen, der durch ein Tor fährt - jede neue Mechanik des Dorfs für sich. Der Wagen ist hier immer beladen (Bedingung am Kind Condition leer). Eingang oben in der Halle. Abschalten: Raum und VillageEntrance in der Halle löschen."
+y_sort_enabled = true
+room_id = "village_yard"
+title = "Dorfhof"
+size = Vector2i(480, 288)
+draw_floor = true
+floor_color = Color(0.678, 0.737, 0.227, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(240, 8)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(112, 280)
+shape = SubResource("RectangleShape2D_b")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(368, 280)
+shape = SubResource("RectangleShape2D_b")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 144)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(472, 144)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlaceholderView" parent="Walls" instance=ExtResource("2_placeholder_view")]
+color = Color(0.4, 0.46, 0.38, 1)
+
+[node name="YardSign" parent="." instance=ExtResource("3_sign_post")]
+position = Vector2(276, 244)
+dialog = ExtResource("4_sign_village_yard")
+
+[node name="UnlockMelee" parent="." instance=ExtResource("5_unlock_pickup")]
+position = Vector2(240, 212)
+unlock_id = &"melee"
+
+[node name="TestFishmonger" parent="." instance=ExtResource("6_fishmonger")]
+position = Vector2(56, 56)
+
+[node name="Barrel1" parent="." instance=ExtResource("7_barrel")]
+position = Vector2(112, 60)
+
+[node name="Barrel2" parent="." instance=ExtResource("7_barrel")]
+position = Vector2(138, 60)
+
+[node name="Barrel3" parent="." instance=ExtResource("7_barrel")]
+position = Vector2(164, 60)
+
+[node name="Wheat1" parent="." instance=ExtResource("8_wheat")]
+position = Vector2(212, 54)
+
+[node name="Wheat2" parent="." instance=ExtResource("8_wheat")]
+position = Vector2(228, 54)
+
+[node name="Wheat3" parent="." instance=ExtResource("8_wheat")]
+position = Vector2(244, 54)
+
+[node name="Wheat4" parent="." instance=ExtResource("8_wheat")]
+position = Vector2(212, 72)
+
+[node name="Wheat5" parent="." instance=ExtResource("8_wheat")]
+position = Vector2(228, 72)
+
+[node name="Wheat6" parent="." instance=ExtResource("8_wheat")]
+position = Vector2(244, 72)
+
+[node name="HidingBarrel" parent="." instance=ExtResource("9_hiding_barrel")]
+position = Vector2(56, 232)
+
+[node name="DragonTerritory" parent="." instance=ExtResource("10_territory")]
+polygon = PackedVector2Array(24, 24, 456, 24, 456, 264, 24, 264)
+
+[node name="DragonNest" parent="." instance=ExtResource("11_dragon_nest")]
+position = Vector2(432, 48)
+
+[node name="BabyDragon" parent="." node_paths=PackedStringArray("territory", "nest") instance=ExtResource("12_baby_dragon")]
+position = Vector2(432, 48)
+territory = NodePath("../DragonTerritory")
+nest = NodePath("../DragonNest")
+
+[node name="Gate" parent="." instance=ExtResource("13_castle_gate")]
+position = Vector2(368, 150)
+channel = &"yard_gate"
+
+[node name="WagonRoute" type="Node2D" parent="."]
+
+[node name="Guard" type="Marker2D" parent="WagonRoute"]
+position = Vector2(344, 186)
+
+[node name="Through" type="Marker2D" parent="WagonRoute"]
+position = Vector2(368, 146)
+
+[node name="RideEnd" type="Marker2D" parent="."]
+position = Vector2(368, 74)
+
+[node name="Wagon" parent="." node_paths=PackedStringArray("route", "destination") instance=ExtResource("14_wagon")]
+position = Vector2(88, 186)
+route = NodePath("../WagonRoute")
+stop_dialog = ExtResource("15_gate_check")
+gate_channel = &"yard_gate"
+destination = NodePath("../RideEnd")
+
+[node name="Condition" parent="Wagon"]
+mission_id = &""
+
+[editable path="Wagon"]

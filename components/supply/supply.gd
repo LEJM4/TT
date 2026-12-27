@@ -6,7 +6,7 @@ extends Node
 ## einen sprechenden Namen geben (etwa "Ammo") und im Inspektor eine
 ## Werte-Datei (SupplyStats) wählen. Wer etwas verbraucht, ruft spend(menge)
 ## auf, wer etwas zurückgibt, add(menge). Steht in der Werte-Datei eine
-## Erholung, füllt sich der Vorrat außerdem von selbst.
+## Erholung, füllt sich der Vorrat außerdem von selbst. Ausrüstung kann ihn vergrößern (L4c).
 ##
 ## Abschalten: Knoten löschen - wer ihn nutzt, arbeitet dann kostenlos.
 
@@ -20,6 +20,7 @@ signal changed(current: float, maximum: float)
 var current := 0.0
 
 var _regen_wait := 0.0
+var _bonus_maximum := 0.0
 
 
 func _ready() -> void:
@@ -30,7 +31,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if stats.regen_per_second <= 0.0 or current >= stats.max_amount:
+	if stats.regen_per_second <= 0.0 or current >= get_maximum():
 		return
 	if _regen_wait > 0.0:
 		_regen_wait -= delta
@@ -38,9 +39,17 @@ func _physics_process(delta: float) -> void:
 	_set_current(current + stats.regen_per_second * delta)
 
 
-## Größter Vorrat laut Werte-Datei.
+## Größter Vorrat: laut Werte-Datei, dazu, was Ausrüstung gibt (L4c).
 func get_maximum() -> float:
-	return stats.max_amount
+	return stats.max_amount + _bonus_maximum
+
+
+## Ein größerer Vorrat durch Ausrüstung, etwa die Taschenuhr (L4c). Der Inhalt bleibt, wie er ist,
+## höchstens aber der neue Höchstwert.
+func set_bonus_maximum(value: float) -> void:
+	_bonus_maximum = maxf(value, 0.0)
+	current = minf(current, get_maximum())
+	changed.emit(current, get_maximum())
 
 
 ## Verbraucht die Menge und liefert, ob genug da war. Reicht es nicht, bleibt der Vorrat unberührt.
@@ -62,8 +71,8 @@ func add(amount: float) -> void:
 
 
 func _set_current(value: float) -> void:
-	var new_value := clampf(value, 0.0, stats.max_amount)
+	var new_value := clampf(value, 0.0, get_maximum())
 	if is_equal_approx(new_value, current):
 		return
 	current = new_value
-	changed.emit(current, stats.max_amount)
+	changed.emit(current, get_maximum())

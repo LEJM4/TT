@@ -13,7 +13,9 @@ extends StaticBody2D
 ## travel_requested; reisen tut der SceneManager - seit M21 nur in ein offenes
 ## Level. Ohne Aktion - "Hierbleiben" - oder mit Esc geschieht nichts.
 ## Ein neues Ziel im Gespräch: eine Antwort und eine Zeile mit seiner Kennung als
-## Aktion in data/dialogs/time_console.tres. Die Zeitkarte kommt später.
+## Aktion in data/dialogs/time_console.tres. Seit Z geht bei travel_window_requested
+## zuerst die Zeitkarte auf (ui/menus/time_map/). In der Zeitkapsel steht der Kristall auf
+## einem Pult: world/capsule/capsule_console.tscn erbt diese Szene.
 ## Das Bild zeigt PropView mit data/skins/time_console.tres - den Kristall.
 ## Ihr Körper liegt auf "world": Figuren und Geschosse halten an ihr.
 ##

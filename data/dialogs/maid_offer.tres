@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/maid.tres" id="4_maid"]
+
+[sub_resource type="Resource" id="Resource_greet"]
+script = ExtResource("2_line")
+id = &"greet"
+text = "So ein Ärger! Der Koch in der Burg wartet auf Fisch und Getreide, und mein Geldbeutel ist leer!"
+
+[sub_resource type="Resource" id="Resource_ask_choice_1"]
+script = ExtResource("3_choice")
+text = "Ich helfe dir."
+next = &"accept"
+
+[sub_resource type="Resource" id="Resource_ask_choice_2"]
+script = ExtResource("3_choice")
+text = "Später vielleicht."
+next = &"later"
+
+[sub_resource type="Resource" id="Resource_ask"]
+script = ExtResource("2_line")
+id = &"ask"
+text = "Hilfst du mir? Ein Fisch vom Markt und acht Bündel Getreide vom Bauern, mehr brauche ich nicht."
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_ask_choice_1"), SubResource("Resource_ask_choice_2")])
+
+[sub_resource type="Resource" id="Resource_accept"]
+script = ExtResource("2_line")
+id = &"accept"
+text = "Du bist ein Schatz! Den Fisch gibt es gleich hier am Markt, der Bauer wohnt unten im Süden."
+next = &"tip"
+
+[sub_resource type="Resource" id="Resource_tip"]
+script = ExtResource("2_line")
+id = &"tip"
+text = "Münzen hast du keine? Dann geh zum Schmied nebenan, der hat immer etwas zu tun."
+next = &"end"
+start_mission = &"errand"
+
+[sub_resource type="Resource" id="Resource_later"]
+script = ExtResource("2_line")
+id = &"later"
+text = "Dann stehe ich eben weiter hier und schimpfe. Du weisst ja, wo du mich findest."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_maid")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_greet"), SubResource("Resource_ask"), SubResource("Resource_accept"), SubResource("Resource_tip"), SubResource("Resource_later")])

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/detective.tres" id="4_detective"]
+
+[sub_resource type="Resource" id="Resource_halt"]
+script = ExtResource("2_line")
+id = &"halt"
+text = "Halt! Wo waren Sie, als die Uhr stehen blieb? Um fünf vor sechs? Aha! Und woher wissen Sie das?"
+
+[sub_resource type="Resource" id="Resource_thief"]
+script = ExtResource("2_line")
+id = &"thief"
+text = "Jemand stiehlt hier die Zeit! Elf Mal Feierabend, einfach weg. Und dann fällt ein Fremder vom Himmel."
+
+[sub_resource type="Resource" id="Resource_watch"]
+script = ExtResource("2_line")
+id = &"watch"
+text = "Sie reisen durch die Zeit? Das ist ja praktisch ein Geständnis! Ich behalte Sie im Auge."
+marks_done = true
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_detective")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_halt"), SubResource("Resource_thief"), SubResource("Resource_watch")])

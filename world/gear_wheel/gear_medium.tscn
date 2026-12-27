@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/gear_wheel/gear_wheel.gd" id="1_wheel"]
+[ext_resource type="Resource" path="res://data/world/gear_wheel.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/gear_32.png" id="3_sheet"]
+[ext_resource type="PackedScene" path="res://components/stunnable/stunnable.tscn" id="4_stunnable"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_area"]
+points = PackedVector2Array(-32, 0, 0, -23.04, 32, 0, 0, 23.04)
+
+[node name="GearMedium" type="Node2D"]
+editor_description = "Liegendes Zahnrad (L4c), Radius 32 Pixel: dreht sich und trägt, was darauf steht. driver: das Rad davor, dann dreht es andersherum. Der Stun hält die ganze Reihe an. Werte in data/world/gear_wheel.tres. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: seine Mitte. Abschalten: Knoten löschen."
+script = ExtResource("1_wheel")
+settings = ExtResource("2_settings")
+radius = 32.0
+sheet = ExtResource("3_sheet")
+frames = 45
+columns = 10
+picture_turn = 90.0
+picture_center = Vector2(76, 56.56)
+
+[node name="Picture" type="Sprite2D" parent="."]
+z_index = -7
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_sheet")
+centered = false
+offset = Vector2(-76, -56.56)
+region_enabled = true
+region_rect = Rect2(0, 0, 152, 125)
+
+[node name="Area" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 262
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area"]
+shape = SubResource("ConvexPolygonShape2D_area")
+
+[node name="Stunnable" parent="." instance=ExtResource("4_stunnable")]
+ring_radius = 19.2
+time_factor = 1.5
+spark_size = 1.45

@@ -20,6 +20,11 @@
 [ext_resource type="Script" path="res://ui/hud/day_clock.gd" id="18_day_clock"]
 [ext_resource type="Texture2D" path="res://assets/ninja_adventure/Ui/Skill Icon/Meteo/Sun.png" id="19_sun"]
 [ext_resource type="Texture2D" path="res://assets/ninja_adventure/Ui/Skill Icon/Meteo/Moon.png" id="20_moon"]
+[ext_resource type="PackedScene" path="res://ui/hud/coin_counter.tscn" id="21_coin_counter"]
+[ext_resource type="PackedScene" path="res://ui/hud/challenge_panel.tscn" id="22_challenge_panel"]
+[ext_resource type="PackedScene" path="res://ui/hud/contest_panel.tscn" id="23_contest_panel"]
+[ext_resource type="PackedScene" path="res://ui/hud/boss_panel.tscn" id="24_boss_panel"]
+[ext_resource type="PackedScene" path="res://ui/hud/potion_slot.tscn" id="25_potion_slot"]
 
 [node name="Hud" type="CanvasLayer"]
 layer = 90
@@ -88,6 +93,13 @@ offset_bottom = 3.0
 mouse_filter = 2
 color = Color(0.678, 0.737, 0.227, 1)
 
+[node name="CoinCounter" parent="." instance=ExtResource("21_coin_counter")]
+layout_mode = 3
+offset_left = 108.0
+offset_top = 22.0
+offset_right = 152.0
+offset_bottom = 36.0
+
 [node name="DayClock" type="TextureRect" parent="."]
 visible = false
 layout_mode = 3
@@ -116,7 +128,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 4.0
 offset_top = -42.0
-offset_right = 118.0
+offset_right = 148.0
 offset_bottom = -4.0
 grow_vertical = 0
 mouse_filter = 2
@@ -154,3 +166,20 @@ offset_bottom = 23.0
 theme_type_variation = &"CountLabel"
 text = "30"
 horizontal_alignment = 2
+
+[node name="PotionSlot" parent="BottomBar" instance=ExtResource("25_potion_slot")]
+layout_mode = 2
+
+[node name="ChallengePanel" parent="." instance=ExtResource("22_challenge_panel")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 30.0
+grow_horizontal = 0
+
+[node name="ContestPanel" parent="." instance=ExtResource("23_contest_panel")]
+
+[node name="BossPanel" parent="." instance=ExtResource("24_boss_panel")]

@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/boss_panel.gd" id="1_panel"]
+[ext_resource type="Theme" path="res://ui/missions/mission_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/test_art/ui/boss_rounds.png" id="3_rounds"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Ui/Receptacle/LifeBarMiniUnder.png" id="4_frame"]
+[ext_resource type="Texture2D" path="res://assets/test_art/ui/boss_clock_rounds.png" id="l4c_rounds"]
+
+[node name="BossPanel" type="Control"]
+editor_description = "Anzeige für einen großen Kampf (L2c), etwa gegen den Zyklopen: Name, Balken und je Runde ein Zeichen. Nur zu sehen, solange einer läuft. Abschalten: Knoten löschen."
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_panel")
+own_sheets = Dictionary[String, Texture2D]({
+"Taktgeber": ExtResource("l4c_rounds")
+})
+rounds_sheet = ExtResource("3_rounds")
+
+[node name="Box" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -134.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 36.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"MissionList"
+
+[node name="Rows" type="VBoxContainer" parent="Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Head" type="HBoxContainer" parent="Box/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="BossName" type="Label" parent="Box/Rows/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MissionRequired"
+text = "Zyklop"
+
+[node name="Rounds" type="Control" parent="Box/Rows/Head"]
+custom_minimum_size = Vector2(43, 13)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Bar" type="Control" parent="Box/Rows"]
+custom_minimum_size = Vector2(112, 5)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Frame" type="NinePatchRect" parent="Box/Rows/Bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_frame")
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="Fill" type="ColorRect" parent="Box/Rows/Bar"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 111.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.894, 0.427, 0.227, 1)

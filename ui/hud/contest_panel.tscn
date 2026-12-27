@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/contest_panel.gd" id="1_panel"]
+[ext_resource type="Theme" path="res://ui/missions/mission_theme.tres" id="2_theme"]
+
+[node name="ContestPanel" type="Control"]
+editor_description = "Anzeige für einen Wettkampf (L2b), etwa das Werfen gegen Herkules: Namen, Punkte, Zeit und kurze Rufe mitten im Bild. Nur zu sehen, solange einer läuft. Abschalten: Knoten löschen."
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_panel")
+
+[node name="Box" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = 4.0
+offset_right = 64.0
+offset_bottom = 34.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"MissionList"
+
+[node name="Columns" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Names" type="GridContainer" parent="Box/Columns"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="OwnName" type="Label" parent="Box/Columns/Names"]
+layout_mode = 2
+theme_type_variation = &"MissionRequired"
+text = "Du"
+
+[node name="OwnPoints" type="Label" parent="Box/Columns/Names"]
+custom_minimum_size = Vector2(14, 0)
+layout_mode = 2
+theme_type_variation = &"MissionHeader"
+text = "7"
+horizontal_alignment = 2
+
+[node name="RivalName" type="Label" parent="Box/Columns/Names"]
+layout_mode = 2
+theme_type_variation = &"MissionRequired"
+text = "Herkules"
+
+[node name="RivalPoints" type="Label" parent="Box/Columns/Names"]
+custom_minimum_size = Vector2(14, 0)
+layout_mode = 2
+theme_type_variation = &"MissionHeader"
+text = "5"
+horizontal_alignment = 2
+
+[node name="Time" type="Label" parent="Box/Columns"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_type_variation = &"MissionHeader"
+text = "Noch 0:23"
+
+[node name="Call" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -34.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"MissionHeader"
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Los!"
+horizontal_alignment = 1
+vertical_alignment = 1

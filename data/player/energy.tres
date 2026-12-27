@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_stats")
 max_amount = 100.0
-regen_per_second = 0.0
+regen_per_second = 4.0
 regen_delay = 1.0

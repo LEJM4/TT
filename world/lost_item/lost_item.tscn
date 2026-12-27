@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/lost_item/lost_item.gd" id="1_lost"]
+[ext_resource type="PackedScene" path="res://entities/pickup/pickup.tscn" id="2_pickup"]
+
+[node name="LostItem" type="Node2D"]
+editor_description = "Fundstelle (L2b): Fehlt ein Gegenstand, den eine Mission braucht, liegt er nach ein paar Sekunden hier. Im Inspektor item und die beiden Missionen wählen. Abschalten: Knoten löschen."
+script = ExtResource("1_lost")
+pickup_scene = ExtResource("2_pickup")

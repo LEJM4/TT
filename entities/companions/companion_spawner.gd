@@ -2,9 +2,13 @@ class_name CompanionSpawner
 extends Node2D
 ## CompanionSpawner - erzeugt die Begleiter eines Levels an einer Stelle (L1a).
 ##
-## Beim Betreten fragt er GameState, wer sich angeschlossen hat (get_companions),
-## und setzt jeden Begleiter neben die Spielfigur mit der kleinsten Nummer - in
-## jedem Level und in der Zeitkapsel, auch nach Tod und Laden. Schließt sich im
+## Beim Betreten fragt er GameState, wer mitkommt (get_party), und setzt jeden dieser
+## Begleiter neben die Spielfigur, der er folgt - in jedem Level und in der Zeitkapsel,
+## auch nach Tod und Laden. Seit Z nimmt jede Figur einen mit: Wer sich angeschlossen
+## hat und nicht mitkommt, ruht an seinem Platz (CompanionPlace), wo es einen gibt - in der
+## Zeitkapsel -, sonst ist er nicht da. Ändert sich die Wahl
+## (EventBus.companion_choice_changed), geht der eine an seinen Platz und der andere zu
+## seiner Figur. Schließt sich im
 ## Spiel einer an (EventBus.companion_joined), lässt er ihn dort erscheinen, wo es
 ## die Bitte sagt - etwa hinter der großen Eiche -, und der Begleiter läuft zur
 ## Figur und begrüßt sie. Welche Szene zu welchem Begleiter gehört, steht in
@@ -28,6 +32,7 @@ func _ready() -> void:
 	for problem in settings.check():
 		push_warning("CompanionSpawner: %s - %s" % [settings.resource_path, problem])
 	EventBus.companion_joined.connect(_on_companion_joined)
+	EventBus.companion_choice_changed.connect(_on_companion_choice_changed)
 	if _game_state() == null:
 		EventBus.companion_join_requested.connect(_on_companion_joined)
 	# Erst wenn die Spielfiguren stehen: Sie erscheinen im _ready() des PlayerSpawner.
@@ -43,24 +48,59 @@ func find_companion(companion_id: StringName) -> Companion:
 	return null
 
 
-# Alle, die sich angeschlossen haben, neben die erste Spielfigur.
+# Beim Betreten: Wer mitkommt, steht neben seiner Figur, die anderen ruhen an ihrem Platz.
 func _spawn_joined() -> void:
 	if not is_inside_tree():
 		return
 	var state := _game_state()
 	if state != null:
-		var leader := _first_player()
+		var party: Dictionary = state.call("get_party", _player_ids())
 		for companion_id: String in state.call("get_companions"):
-			if find_companion(StringName(companion_id)) != null:
-				continue
-			var companion := _spawn(StringName(companion_id))
-			if companion == null:
-				continue
-			if leader != null:
-				companion.follow(int(leader.get("player_id")))
-				companion.place_near(leader.global_position)
+			if find_companion(StringName(companion_id)) == null:
+				_enter(StringName(companion_id), int(party.get(companion_id, 0)))
+	_report()
+
+
+# Ein Begleiter erscheint gleich dort, wo er hingehört. leader_id 0: Er kommt nicht mit.
+func _enter(companion_id: StringName, leader_id: int) -> void:
+	var place := _place_of(companion_id)
+	if leader_id == 0 and place == null:
+		return
+	var companion := _spawn(companion_id)
+	if companion == null:
+		return
+	if leader_id == 0:
+		companion.rest_at(place.get_rest_point(), true)
+		return
+	companion.follow(leader_id)
+	var leader := _player(leader_id)
+	if leader != null:
+		companion.place_near(leader.global_position)
+	else:
+		companion.global_position = global_position
+
+
+# Eine Figur nimmt jetzt einen anderen mit (Z): Jeder geht dorthin, wo er hingehört.
+func _on_companion_choice_changed(_player_id: int, _companion_id: StringName) -> void:
+	var state := _game_state()
+	if state == null or not is_inside_tree():
+		return
+	var party: Dictionary = state.call("get_party", _player_ids())
+	for companion_id: String in state.call("get_companions"):
+		var id := StringName(companion_id)
+		var leader_id := int(party.get(companion_id, 0))
+		var companion := find_companion(id)
+		if companion == null:
+			_enter(id, leader_id)
+		elif leader_id > 0:
+			if companion.is_resting() or companion.leader_id != leader_id:
+				companion.follow(leader_id)
+		else:
+			var place := _place_of(id)
+			if place != null:
+				companion.rest_at(place.get_rest_point())
 			else:
-				companion.global_position = global_position
+				companion.queue_free()
 	_report()
 
 
@@ -92,18 +132,31 @@ func _spawn(companion_id: StringName) -> Companion:
 	return companion
 
 
-# Die Spielfigur mit der kleinsten Nummer, oder null.
-func _first_player() -> Node2D:
-	var best: Node2D = null
-	var best_id := 0
+# Die Nummern aller Spielfiguren im Level, die kleinste zuerst.
+func _player_ids() -> Array[int]:
+	var ids: Array[int] = []
 	for node in get_tree().get_nodes_in_group("players"):
 		var id: Variant = node.get("player_id")
-		if not id is int:
-			continue
-		if best == null or int(id) < best_id:
-			best = node as Node2D
-			best_id = int(id)
-	return best
+		if id is int and not ids.has(int(id)):
+			ids.append(int(id))
+	ids.sort()
+	return ids
+
+
+func _player(player_id: int) -> Node2D:
+	for node in get_tree().get_nodes_in_group("players"):
+		if node.get("player_id") == player_id:
+			return node as Node2D
+	return null
+
+
+# Der Platz dieses Begleiters im Level, oder null - es gibt sie nur in der Zeitkapsel.
+func _place_of(companion_id: StringName) -> CompanionPlace:
+	for node in get_tree().get_nodes_in_group(CompanionPlace.GROUP):
+		var place := node as CompanionPlace
+		if place != null and place.companion_id == companion_id:
+			return place
+	return null
 
 
 func _report() -> void:
@@ -111,7 +164,7 @@ func _report() -> void:
 	for child in get_children():
 		var companion := child as Companion
 		if companion != null and not companion.is_queued_for_deletion():
-			names.append(companion.title)
+			names.append(companion.title + (" (ruht)" if companion.is_resting() else ""))
 	EventBus.debug_value_changed.emit("Begleiter", ", ".join(names) if not names.is_empty() else "keine")
 
 

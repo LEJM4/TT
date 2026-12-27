@@ -21,6 +21,9 @@ extends CanvasLayer
 ## "Neu freigeschaltet" (M19); sie reihen sich hinter die der Missionen.
 ## Nur die Überschrift nimmt Klicks an - liegt die Maus darauf, greift die Figur
 ## nicht an (PlayerInput); alles andere lässt die Maus durch.
+## Läuft ein Wettkampf (EventBus.contest_changed, L2b), macht die Liste so lange Platz; ebenso in
+## einem großen Kampf (boss_changed) und solange eine Szene die Kamera führt
+## (camera_focus_changed, L4c) - man will ja sehen, was geschieht.
 ## Die Anzeige entscheidet nichts. Ohne MissionTracker im Level bleibt sie unsichtbar.
 ## Sie liegt auf Bildebene 90 wie das HUD; Werte in data/ui/missions.tres.
 ##
@@ -49,6 +52,8 @@ var _entries: Array = []
 # Stand je Mission aus der letzten Meldung; daran erkennt die Anzeige, was neu ist.
 var _known := {}
 var _has_list := false
+# Warum die Liste gerade Platz macht: Wettkampf (L2b), großer Kampf, Szene (L4c). Leer: gar nicht.
+var _makes_room := {}
 var _notices: Array[Dictionary] = []
 var _notice_tween: Tween
 
@@ -76,6 +81,9 @@ func _ready() -> void:
 	_header.gui_input.connect(_on_header_input)
 	EventBus.mission_list_changed.connect(_on_list_changed)
 	EventBus.notice_requested.connect(_add_notice)
+	EventBus.contest_changed.connect(_on_contest_changed)
+	EventBus.boss_changed.connect(_on_boss_changed)
+	EventBus.camera_focus_changed.connect(_on_camera_focus_changed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -126,8 +134,31 @@ func _on_header_input(event: InputEvent) -> void:
 		_header.accept_event()
 
 
+func _on_contest_changed(_player_id: int, _own: int, _rival: String, _points: int, _time: float, is_on: bool) -> void:
+	_make_room(&"contest", is_on)
+
+
+func _on_boss_changed(_player_id: int, _boss: String, _share: float, _round_index: int, _rounds: int, is_on: bool) -> void:
+	_make_room(&"boss", is_on)
+
+
+func _on_camera_focus_changed(_player_id: int, _point: Vector2, is_on: bool) -> void:
+	_make_room(&"camera", is_on)
+
+
+# Beides wird oft gemeldet; es zählt nur, wenn sich etwas ändert.
+func _make_room(why: StringName, is_on: bool) -> void:
+	if is_on == _makes_room.has(why):
+		return
+	if is_on:
+		_makes_room[why] = true
+	else:
+		_makes_room.erase(why)
+	_list.visible = _has_list and _makes_room.is_empty()
+
+
 func _rebuild() -> void:
-	_list.visible = _has_list
+	_list.visible = _has_list and _makes_room.is_empty()
 	if not _has_list:
 		return
 	var open := get_open_entries()

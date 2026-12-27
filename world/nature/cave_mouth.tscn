@@ -1,0 +1,174 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nature/medium/stone_big.png" id="1_stone"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(88, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(18, 14)
+
+[node name="CaveMouth" type="StaticBody2D"]
+editor_description = "Höhleneingang (A4c): große Steine aus assets/nature/medium/stone_big.png, dazwischen ein dunkles Loch - bis der Nutzer ein eigenes Bild bringt. Der Fels ist fest (Ebene world), links und rechts vom Loch steht je ein Stein vor. Davor gehört ein Durchgang (world/passage/), 28 Pixel unter diesem Ort. Die Steine sind nach ihrem Fuß sortiert. Abschalten: Knoten löschen - der Durchgang malt dann wieder nur sein dunkles Feld."
+y_sort_enabled = true
+collision_mask = 0
+
+[node name="Rock" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="SideLeft" type="CollisionShape2D" parent="."]
+position = Vector2(-26, 27)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="SideRight" type="CollisionShape2D" parent="."]
+position = Vector2(26, 27)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Hole" type="Polygon2D" parent="."]
+position = Vector2(0, 14)
+color = Color(0.055, 0.045, 0.05, 1)
+polygon = PackedVector2Array(-18, 22, -18, 2, -15, -6, -9, -11, 0, -13, 9, -11, 15, -6, 18, 2, 18, 22)
+
+[node name="Floor" type="Polygon2D" parent="Hole"]
+color = Color(0.15, 0.125, 0.105, 1)
+polygon = PackedVector2Array(-18, 22, -14, 13, 14, 13, 18, 22)
+
+[node name="Stone1" type="Sprite2D" parent="."]
+position = Vector2(-24, -17)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone2" type="Sprite2D" parent="."]
+position = Vector2(-4, -19)
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone3" type="Sprite2D" parent="."]
+position = Vector2(17, -17)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone4" type="Sprite2D" parent="."]
+position = Vector2(-38, -9)
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone5" type="Sprite2D" parent="."]
+position = Vector2(-14, -8)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone6" type="Sprite2D" parent="."]
+position = Vector2(6, -9)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone7" type="Sprite2D" parent="."]
+position = Vector2(27, -8)
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone8" type="Sprite2D" parent="."]
+position = Vector2(41, -9)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone9" type="Sprite2D" parent="."]
+position = Vector2(-29, 1)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone10" type="Sprite2D" parent="."]
+position = Vector2(33, 1)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone11" type="Sprite2D" parent="."]
+position = Vector2(-9, 4)
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone12" type="Sprite2D" parent="."]
+position = Vector2(10, 3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone13" type="Sprite2D" parent="."]
+position = Vector2(-42, 9)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone14" type="Sprite2D" parent="."]
+position = Vector2(-24, 12)
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone15" type="Sprite2D" parent="."]
+position = Vector2(24, 11)
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone16" type="Sprite2D" parent="."]
+position = Vector2(43, 9)
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone17" type="Sprite2D" parent="."]
+position = Vector2(-33, 19)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone18" type="Sprite2D" parent="."]
+position = Vector2(34, 20)
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone19" type="Sprite2D" parent="."]
+position = Vector2(-26, 29)
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)
+
+[node name="Stone20" type="Sprite2D" parent="."]
+position = Vector2(26, 29)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_stone")
+centered = false
+offset = Vector2(-130, -168)

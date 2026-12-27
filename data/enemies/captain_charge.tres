@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ChargeStats" format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/attacks/charge_stats.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+reach_tiles = 9.0
+run_tiles = 12.0
+windup_time = 0.85
+windup_shake = 1.0
+runup_tiles = 0.5
+runup_speed = 60.0
+speed = 210.0
+cooldown = 2.4
+steer_angle = 20.0
+steer_rate = 18.0
+damage = 20.0
+knockback_tiles = 2.0
+knockback_time = 0.2
+daze_time = 2.4

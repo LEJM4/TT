@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://data/tiles/interior.tres" id="1_interior"]
+[ext_resource type="PackedScene" path="res://world/interior/bed_patched.tscn" id="2_bed_patched"]
+[ext_resource type="PackedScene" path="res://world/interior/dresser.tscn" id="3_dresser"]
+[ext_resource type="PackedScene" path="res://world/interior/bookshelf.tscn" id="4_bookshelf"]
+[ext_resource type="PackedScene" path="res://world/interior/table_small.tscn" id="5_table_small"]
+[ext_resource type="PackedScene" path="res://world/interior/chair.tscn" id="6_chair"]
+[ext_resource type="PackedScene" path="res://world/interior/plant.tscn" id="7_plant"]
+[ext_resource type="PackedScene" path="res://world/interior/trunk.tscn" id="8_trunk"]
+[ext_resource type="PackedScene" path="res://world/interior/jug.tscn" id="9_jug"]
+[ext_resource type="PackedScene" path="res://world/interior/straw_mat.tscn" id="10_straw_mat"]
+[ext_resource type="PackedScene" path="res://world/interior/curtain_wide.tscn" id="11_curtain_wide"]
+[ext_resource type="PackedScene" path="res://world/interior/curtain_small.tscn" id="12_curtain_small"]
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/juggling_balls.png" id="13_juggling_balls"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="14_night_light"]
+[ext_resource type="PackedScene" path="res://entities/npcs/castle/jester.tscn" id="15_jester"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="16_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(256, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(16, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_left"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_right"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outside"]
+size = Vector2(40, 8)
+
+[node name="JesterHut" instance=ExtResource("16_room")]
+editor_description = "Die Hütte des Dorfnarren (L3b), ein kleiner Raum neben der Bühne. Begleiter passen nicht hinein und warten draussen. Der Ausgang ist ein Durchgang im Level. Abschalten: Knoten löschen."
+y_sort_enabled = true
+room_id = "jester_hut"
+title = "Hütte des Narren"
+size = Vector2i(256, 160)
+companions_fit = false
+draw_floor = true
+show_grid = false
+floor_color = Color(0.078, 0.106, 0.106, 1)
+
+[node name="Floor" type="TileMapLayer" parent="."]
+editor_description = "Boden (L3b), gemalt mit dem TileSet data/tiles/interior.tres, Reiter Terrains. Abschalten: Knoten löschen."
+z_index = -10
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray(0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 2, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 2, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 2, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 2, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 2, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 2, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 3, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 3, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 3, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 3, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 3, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 3, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 3, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 0, 4, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 0, 5, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 5, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 5, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 5, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 5, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 5, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 5, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 0, 6, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 6, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 6, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 6, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 6, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 6, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 6, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 0, 7, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 7, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 7, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 7, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 7, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 7, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 7, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 7, 0, 8, 0, 0, 0, 6, 0, 1, 0, 0, 0, 7, 0, 9, 0, 0, 0, 0, 0, 2, 0, 0, 0, 8, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 8, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 8, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 8, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 8, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 8, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 8, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 8, 0, 8, 0, 0, 0, 5, 0, 1, 0, 0, 0, 8, 0, 9, 0, 0, 0, 2, 0, 2, 0, 0, 0, 9, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 9, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 9, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 9, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 9, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 9, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 9, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 9, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 0, 10, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 10, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 10, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 10, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 10, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 10, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 10, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 10, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 0, 11, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 11, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 11, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 11, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 11, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 11, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 11, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 11, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 0, 12, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 12, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 12, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 12, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 12, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 12, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 12, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 12, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 0, 13, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 13, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 13, 0, 3, 0, 0, 0, 1, 0, 1, 0, 0, 0, 13, 0, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 13, 0, 5, 0, 0, 0, 1, 0, 1, 0, 0, 0, 13, 0, 6, 0, 0, 0, 1, 0, 1, 0, 0, 0, 13, 0, 7, 0, 0, 0, 1, 0, 1, 0, 0, 0, 13, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 0, 14, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 14, 0, 2, 0, 0, 0, 2, 0, 1, 0, 0, 0, 14, 0, 3, 0, 0, 0, 2, 0, 1, 0, 0, 0, 14, 0, 4, 0, 0, 0, 2, 0, 1, 0, 0, 0, 14, 0, 5, 0, 0, 0, 2, 0, 1, 0, 0, 0, 14, 0, 6, 0, 0, 0, 2, 0, 1, 0, 0, 0, 14, 0, 7, 0, 0, 0, 2, 0, 1, 0, 0, 0, 14, 0, 8, 0, 0, 0, 2, 0, 2, 0, 0, 0)
+tile_set = ExtResource("1_interior")
+
+[node name="WallTiles" type="TileMapLayer" parent="."]
+editor_description = "Wände (L3b), gemalt mit dem TileSet data/tiles/interior.tres, Quelle Wände. Was fest ist, steht im Knoten Walls. Abschalten: Knoten löschen."
+z_index = -6
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 1, 0, 5, 0, 0, 0, 0, 0, 0, 0, 9, 0, 1, 0, 5, 0, 4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 1, 0, 9, 0, 1, 0, 8, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 2, 0, 9, 0, 1, 0, 8, 0, 4, 0, 0, 0, 3, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 3, 0, 9, 0, 1, 0, 8, 0, 4, 0, 0, 0, 4, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 4, 0, 9, 0, 1, 0, 8, 0, 4, 0, 0, 0, 5, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 5, 0, 9, 0, 1, 0, 8, 0, 4, 0, 0, 0, 6, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 6, 0, 9, 0, 1, 0, 6, 0, 4, 0, 0, 0, 7, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 9, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 9, 0, 9, 0, 1, 0, 7, 0, 4, 0, 0, 0, 10, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 10, 0, 9, 0, 1, 0, 8, 0, 4, 0, 0, 0, 11, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 11, 0, 9, 0, 1, 0, 8, 0, 4, 0, 0, 0, 12, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 12, 0, 9, 0, 1, 0, 8, 0, 4, 0, 0, 0, 13, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 13, 0, 9, 0, 1, 0, 8, 0, 4, 0, 0, 0, 14, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 14, 0, 9, 0, 1, 0, 8, 0, 4, 0, 0, 0, 15, 0, 0, 0, 1, 0, 9, 0, 0, 0, 0, 0, 15, 0, 9, 0, 1, 0, 9, 0, 4, 0, 0, 0, 0, 0, 1, 0, 1, 0, 5, 0, 1, 0, 0, 0, 15, 0, 1, 0, 1, 0, 9, 0, 1, 0, 0, 0, 0, 0, 2, 0, 1, 0, 5, 0, 1, 0, 0, 0, 15, 0, 2, 0, 1, 0, 9, 0, 1, 0, 0, 0, 0, 0, 3, 0, 1, 0, 5, 0, 1, 0, 0, 0, 15, 0, 3, 0, 1, 0, 9, 0, 1, 0, 0, 0, 0, 0, 4, 0, 1, 0, 5, 0, 1, 0, 0, 0, 15, 0, 4, 0, 1, 0, 9, 0, 1, 0, 0, 0, 0, 0, 5, 0, 1, 0, 5, 0, 1, 0, 0, 0, 15, 0, 5, 0, 1, 0, 9, 0, 1, 0, 0, 0, 0, 0, 6, 0, 1, 0, 5, 0, 1, 0, 0, 0, 15, 0, 6, 0, 1, 0, 9, 0, 1, 0, 0, 0, 0, 0, 7, 0, 1, 0, 5, 0, 1, 0, 0, 0, 15, 0, 7, 0, 1, 0, 9, 0, 1, 0, 0, 0, 0, 0, 8, 0, 1, 0, 5, 0, 1, 0, 0, 0, 15, 0, 8, 0, 1, 0, 9, 0, 1, 0, 0, 0)
+tile_set = ExtResource("1_interior")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die festen Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(128, 8)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 80)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(248, 80)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(56, 152)
+shape = SubResource("RectangleShape2D_bottom_left")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(200, 152)
+shape = SubResource("RectangleShape2D_bottom_right")
+
+[node name="Outside" type="CollisionShape2D" parent="Walls"]
+position = Vector2(128, 168)
+shape = SubResource("RectangleShape2D_outside")
+
+[node name="Dark" type="Polygon2D" parent="Walls"]
+editor_description = "Dunkel rings um den Raum. Abschalten: Knoten löschen."
+color = Color(0.078, 0.106, 0.106, 1)
+polygon = PackedVector2Array(0, 0, 256, 0, 256, 160, 0, 160)
+z_index = -12
+invert_enabled = true
+invert_border = 240.0
+
+[node name="Furniture" type="Node2D" parent="."]
+editor_description = "Die Möbel aus world/interior/. Alles lässt sich verschieben. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Bed" parent="Furniture" instance=ExtResource("2_bed_patched")]
+position = Vector2(34, 48)
+
+[node name="Dresser" parent="Furniture" instance=ExtResource("3_dresser")]
+position = Vector2(74, 40)
+
+[node name="Bookshelf" parent="Furniture" instance=ExtResource("4_bookshelf")]
+position = Vector2(214, 46)
+
+[node name="TableSmall" parent="Furniture" instance=ExtResource("5_table_small")]
+position = Vector2(196, 106)
+
+[node name="Chair" parent="Furniture" instance=ExtResource("6_chair")]
+position = Vector2(180, 105)
+
+[node name="Plant" parent="Furniture" instance=ExtResource("7_plant")]
+position = Vector2(226, 142)
+
+[node name="Trunk" parent="Furniture" instance=ExtResource("8_trunk")]
+position = Vector2(30, 140)
+
+[node name="Jug" parent="Furniture" instance=ExtResource("9_jug")]
+position = Vector2(50, 142)
+
+[node name="Mat" parent="Furniture" instance=ExtResource("10_straw_mat")]
+position = Vector2(112, 120)
+
+[node name="Curtain" parent="Furniture" instance=ExtResource("11_curtain_wide")]
+position = Vector2(128, 27)
+
+[node name="CurtainLeft" parent="Furniture" instance=ExtResource("12_curtain_small")]
+position = Vector2(100, 27)
+
+[node name="CurtainRight" parent="Furniture" instance=ExtResource("12_curtain_small")]
+position = Vector2(156, 27)
+
+[node name="Balls" type="Sprite2D" parent="Furniture"]
+editor_description = "Drei Bälle auf dem Boden. Nur ein Bild. Abschalten: Knoten löschen."
+z_index = -4
+position = Vector2(148, 112)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_juggling_balls")
+
+[node name="NightLight" parent="." instance=ExtResource("14_night_light")]
+editor_description = "Licht für Abend und Nacht. Abschalten: Knoten löschen."
+position = Vector2(128, 84)
+color = Color(1, 0.85, 0.6, 1)
+texture_scale = 1.6
+full_energy = 0.5
+
+[node name="Jester" parent="." instance=ExtResource("15_jester")]
+position = Vector2(104, 88)

@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/arena/long_rail.png" id="1_long_rail"]
+[ext_resource type="PackedScene" path="res://world/throw_target/throw_target.tscn" id="2_throw_target"]
+[ext_resource type="PackedScene" path="res://world/contest/golden_target.tscn" id="3_golden_target"]
+[ext_resource type="Texture2D" path="res://assets/test_art/arena/throw_line.png" id="4_throw_line"]
+[ext_resource type="PackedScene" path="res://world/ammo_basket/ammo_basket.tscn" id="5_ammo_basket"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="6_territory"]
+[ext_resource type="Script" path="res://world/contest/throwing_contest.gd" id="7_throwing_contest"]
+[ext_resource type="Resource" path="res://data/world/contest.tres" id="8_contest"]
+[ext_resource type="PackedScene" path="res://world/contest/contest_jug.tscn" id="9_contest_jug"]
+[ext_resource type="PackedScene" path="res://world/contest/flying_jug.tscn" id="10_flying_jug"]
+[ext_resource type="Texture2D" path="res://assets/test_art/arena/rival_star.png" id="11_rival_star"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_line"]
+size = Vector2(300, 5)
+
+[node name="ThrowingContest" type="Node2D" node_paths=PackedStringArray("basket", "area", "lane", "sweep", "start_spot", "camera_spot")]
+editor_description = "Wettwerfen gegen Herkules (L2b): Scheiben auf zwei Schienen, Wurflinie, Korb. Beginnt über den Gegner (ContestRival), dessen contest hierher zeigt; umgekehrt ist hand der Gegner. Ort: Mitte der Wurflinie, geworfen wird nach oben. Abschalten: Knoten löschen."
+y_sort_enabled = true
+script = ExtResource("7_throwing_contest")
+settings = ExtResource("8_contest")
+basket = NodePath("Basket")
+area = NodePath("PlayerArea")
+lane = NodePath("Lane")
+sweep = NodePath("Sweep")
+start_spot = NodePath("StartSpot")
+camera_spot = NodePath("CameraSpot")
+jug_scene = ExtResource("9_contest_jug")
+flying_jug_scene = ExtResource("10_flying_jug")
+throw_texture = ExtResource("11_rival_star")
+
+[node name="Rails" type="Node2D" parent="."]
+editor_description = "Die beiden Schienen, nur Bilder. Abschalten: Knoten löschen."
+z_index = -4
+
+[node name="Back" type="Sprite2D" parent="Rails"]
+position = Vector2(0, -52)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_long_rail")
+
+[node name="Front" type="Sprite2D" parent="Rails"]
+position = Vector2(0, -36)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_long_rail")
+
+[node name="Targets" type="Node2D" parent="."]
+editor_description = "Die Scheiben: Jeder ThrowTarget darunter zählt einen Punkt. travel: so weit fährt er, travel_time: so lange braucht er dafür. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="BackLeft" parent="Targets" instance=ExtResource("2_throw_target")]
+position = Vector2(-100, -52)
+hit_texture = null
+travel = Vector2(64, 0)
+travel_time = 2.6
+
+[node name="BackMiddle" parent="Targets" instance=ExtResource("2_throw_target")]
+position = Vector2(34, -52)
+hit_texture = null
+travel = Vector2(-68, 0)
+travel_time = 2.2
+
+[node name="BackRight" parent="Targets" instance=ExtResource("2_throw_target")]
+position = Vector2(36, -52)
+hit_texture = null
+travel = Vector2(66, 0)
+travel_time = 2.9
+
+[node name="FrontLeft" parent="Targets" instance=ExtResource("2_throw_target")]
+position = Vector2(-88, -36)
+hit_texture = null
+travel = Vector2(82, 0)
+travel_time = 3.1
+
+[node name="FrontRight" parent="Targets" instance=ExtResource("2_throw_target")]
+position = Vector2(90, -36)
+hit_texture = null
+travel = Vector2(-80, 0)
+travel_time = 2.7
+
+[node name="Golden" parent="." instance=ExtResource("3_golden_target")]
+position = Vector2(-104, -60)
+travel = Vector2(208, 0)
+travel_time = 2.6
+
+[node name="Line" type="StaticBody2D" parent="."]
+editor_description = "Die Wurflinie: hält Figuren auf, Würfe fliegen darüber (Ebene enemy). Abschalten: Knoten löschen."
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Line"]
+shape = SubResource("RectangleShape2D_line")
+
+[node name="Image" type="Sprite2D" parent="Line"]
+position = Vector2(0, -3)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_throw_line")
+
+[node name="Basket" parent="." instance=ExtResource("5_ammo_basket")]
+position = Vector2(-62, 20)
+
+[node name="PlayerArea" parent="." instance=ExtResource("6_territory")]
+editor_description = "Hier muss die Figur bleiben, solange geworfen wird. Punkte ziehen, um es zu ändern."
+polygon = PackedVector2Array(-150, -6, 150, -6, 150, 64, -150, 64)
+
+[node name="Lane" parent="." instance=ExtResource("6_territory")]
+editor_description = "Die Bahn zwischen Linie und Scheiben: Hier landen die Krüge, und hier wird aufgesammelt."
+polygon = PackedVector2Array(-104, -24, 104, -24, 104, -12, -104, -12)
+
+[node name="Sweep" parent="." instance=ExtResource("6_territory")]
+editor_description = "Alles hinter der Linie: Was hier liegt, sammeln die Helfer ein."
+polygon = PackedVector2Array(-150, -110, 150, -110, 150, -4, -150, -4)
+
+[node name="StartSpot" type="Marker2D" parent="."]
+editor_description = "Hier steht die Figur am Anfang, zwischen Korb und Herkules."
+position = Vector2(-14, 14)
+
+[node name="CameraSpot" type="Marker2D" parent="."]
+editor_description = "Dorthin blickt die Kamera, solange geworfen wird."
+position = Vector2(0, -41)

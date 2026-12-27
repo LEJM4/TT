@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/spark_lady.tres" id="4_spark_lady"]
+
+[sub_resource type="Resource" id="Resource_boss"]
+script = ExtResource("2_line")
+id = &"boss"
+text = "Der Uhrturm! Da oben steht die Mutteruhr, nach der gehen alle anderen. Und einer bewacht sie."
+
+[sub_resource type="Resource" id="Resource_near"]
+script = ExtResource("2_line")
+id = &"near"
+text = "Geh nah heran, dann blitz! Steht er still, springt seine Tür auf. Dann nicht staunen: zuhauen!"
+
+[sub_resource type="Resource" id="Resource_oil"]
+script = ExtResource("2_line")
+id = &"oil"
+text = "Und bevor du fragst: Nein, mit Öl habe ich es schon versucht."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_spark_lady")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_boss"), SubResource("Resource_near"), SubResource("Resource_oil")])

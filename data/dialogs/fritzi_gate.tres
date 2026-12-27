@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/fritzi.tres" id="4_fritzi"]
+
+[sub_resource type="Resource" id="Resource_glove"]
+script = ExtResource("2_line")
+id = &"glove"
+text = "Du hast den Handschuh! Und deine Haare stehen gar nicht zu Berge. Also, nur ein bisschen."
+
+[sub_resource type="Resource" id="Resource_both"]
+script = ExtResource("2_line")
+id = &"both"
+text = "Solange auch nur einer der Pförtner wach ist, hält er die Schranke fest. Erwischst du beide zugleich?"
+
+[sub_resource type="Resource" id="Resource_jam"]
+script = ExtResource("2_line")
+id = &"jam"
+text = "Und wenn sie aufgeht, klemme ich meine Zeitungen hinein. Dann sind die endlich zu etwas gut!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_fritzi")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_glove"), SubResource("Resource_both"), SubResource("Resource_jam")])

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RangedStats" format=3]
+
+[ext_resource type="Script" path="res://components/ranged_attack/ranged_stats.gd" id="1_stats"]
+[ext_resource type="Script" path="res://entities/projectile/projectile_skin.gd" id="2_skin"]
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/rivet.png" id="3_rivet"]
+[ext_resource type="Resource" path="res://data/effects/spark.tres" id="4_spark"]
+
+[sub_resource type="Resource" id="Resource_skin"]
+script = ExtResource("2_skin")
+texture = ExtResource("3_rivet")
+pixel_density = 2
+frame_size = Vector2i(20, 10)
+first_frame = 0
+frame_count = 1
+fps = 1.0
+spin = 0.0
+impact = ExtResource("4_spark")
+
+[resource]
+script = ExtResource("1_stats")
+damage = 10.0
+pierce = 1
+explosion_radius = 0.0
+explosion_damage = 0.0
+projectile_speed = 135.0
+max_distance = 128.0
+spawn_distance = 9.0
+cooldown = 1.6
+cost = 0.0
+skin = SubResource("Resource_skin")

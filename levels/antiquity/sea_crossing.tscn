@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/sea_crossing/sea_crossing.tscn" id="1_sea_crossing"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="2_room"]
+
+[node name="SeaCrossingRoom" instance=ExtResource("2_room")]
+editor_description = "Die Überfahrt zur Zyklopeninsel (L2c): das Ruderboot auf dem Meer. Hierher kommt man nur mit dem Händler. Abschalten: Raum im Level löschen."
+y_sort_enabled = true
+room_id = "sea_crossing"
+title = "Auf See"
+size = Vector2i(400, 240)
+companions_fit = false
+
+[node name="SeaCrossing" parent="." instance=ExtResource("1_sea_crossing")]
+position = Vector2(200, 120)

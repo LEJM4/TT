@@ -1,0 +1,408 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/arena/arena.png" id="1_arena"]
+[ext_resource type="PackedScene" path="res://world/contest/throwing_contest.tscn" id="2_throwing_contest"]
+[ext_resource type="PackedScene" path="res://entities/npcs/hercules/hercules_rival.tscn" id="3_hercules_rival"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="4_mission_cue"]
+[ext_resource type="Script" path="res://world/arena/crowd.gd" id="5_crowd"]
+[ext_resource type="Resource" path="res://data/effects/emote_boo.tres" id="6_emote_boo"]
+[ext_resource type="Resource" path="res://data/effects/emote_cheer.tres" id="7_emote_cheer"]
+[ext_resource type="Texture2D" path="res://assets/test_art/arena/spectators.png" id="8_spectators"]
+[ext_resource type="PackedScene" path="res://world/town/fire_bowl.tscn" id="9_fire_bowl"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="10_night_light"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="11_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_300x24"]
+size = Vector2(300, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20x176"]
+size = Vector2(20, 176)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_133x24"]
+size = Vector2(133, 24)
+
+[node name="Arena" instance=ExtResource("11_room")]
+editor_description = "Das Stadion von innen (L2b): die Wurfbahn, Herkules und das Publikum. Begleiter warten draussen. Der Ausgang ist ein Durchgang im Level. Abschalten: Raum und Durchgang im Level löschen."
+y_sort_enabled = true
+room_id = "arena"
+title = "Stadion"
+size = Vector2i(320, 220)
+companions_fit = false
+
+[node name="Image" type="Sprite2D" parent="."]
+editor_description = "Boden, Bande und Ränge des Stadions, dazu die Zuschauer an den Seiten (Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt). Abschalten: Knoten löschen."
+z_index = -12
+position = Vector2(-140, -140)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_arena")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die Bande rings um den Sand. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 56)
+shape = SubResource("RectangleShape2D_300x24")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 132)
+shape = SubResource("RectangleShape2D_20x176")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 132)
+shape = SubResource("RectangleShape2D_20x176")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(76.5, 208)
+shape = SubResource("RectangleShape2D_133x24")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(243.5, 208)
+shape = SubResource("RectangleShape2D_133x24")
+
+[node name="CornerTopLeft" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(10, 68, 54, 68, 40.4, 70.2, 28.1, 76.4, 18.4, 86.1, 12.2, 98.4, 10, 112)
+
+[node name="CornerTopRight" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(310, 68, 266, 68, 279.6, 70.2, 291.9, 76.4, 301.6, 86.1, 307.8, 98.4, 310, 112)
+
+[node name="CornerBottomLeft" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(10, 196, 54, 196, 40.4, 193.8, 28.1, 187.6, 18.4, 177.9, 12.2, 165.6, 10, 152)
+
+[node name="CornerBottomRight" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(310, 196, 266, 196, 279.6, 193.8, 291.9, 187.6, 301.6, 177.9, 307.8, 165.6, 310, 152)
+
+[node name="Contest" parent="." node_paths=PackedStringArray("hand") instance=ExtResource("2_throwing_contest")]
+position = Vector2(160, 132)
+hand = NodePath("../Hercules")
+
+[node name="Hercules" parent="." node_paths=PackedStringArray("contest") instance=ExtResource("3_hercules_rival")]
+position = Vector2(232, 146)
+contest = NodePath("../Contest")
+
+[node name="MissionCue" parent="Hercules" instance=ExtResource("4_mission_cue")]
+editor_description = "Meldet den Sieg an die Mission, sobald Herkules den Reif hergegeben hat."
+event = &"contest_won"
+source_name = ""
+signal_name = "reward_given"
+
+[node name="Crowd" type="Node2D" parent="." node_paths=PackedStringArray("contest")]
+editor_description = "Die Zuschauer über der Bande: Jeder ist ein Bild, das hüpft und buht. Sie lassen sich verschieben, löschen und mit Strg+D verdoppeln. Abschalten: Knoten löschen."
+z_index = -5
+y_sort_enabled = true
+script = ExtResource("5_crowd")
+contest = NodePath("../Contest")
+boo_emote = ExtResource("6_emote_boo")
+cheer_emote = ExtResource("7_emote_cheer")
+
+[node name="Person" type="Sprite2D" parent="Crowd"]
+position = Vector2(62, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 32)
+
+[node name="Person2" type="Sprite2D" parent="Crowd"]
+position = Vector2(78, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="Person3" type="Sprite2D" parent="Crowd"]
+position = Vector2(111, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Person4" type="Sprite2D" parent="Crowd"]
+position = Vector2(129, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(448, 0, 32, 32)
+
+[node name="Person5" type="Sprite2D" parent="Crowd"]
+position = Vector2(149, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(160, 0, 32, 32)
+
+[node name="Person6" type="Sprite2D" parent="Crowd"]
+position = Vector2(165, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(512, 0, 32, 32)
+
+[node name="Person7" type="Sprite2D" parent="Crowd"]
+position = Vector2(200, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="Person8" type="Sprite2D" parent="Crowd"]
+position = Vector2(219, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(224, 0, 32, 32)
+
+[node name="Person9" type="Sprite2D" parent="Crowd"]
+position = Vector2(238, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Person10" type="Sprite2D" parent="Crowd"]
+position = Vector2(61, 13)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Person11" type="Sprite2D" parent="Crowd"]
+position = Vector2(80, 13)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(384, 0, 32, 32)
+
+[node name="Person12" type="Sprite2D" parent="Crowd"]
+position = Vector2(99, 13)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(224, 0, 32, 32)
+
+[node name="Person13" type="Sprite2D" parent="Crowd"]
+position = Vector2(132, 13)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="Person14" type="Sprite2D" parent="Crowd"]
+position = Vector2(151, 13)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Person15" type="Sprite2D" parent="Crowd"]
+position = Vector2(201, 13)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Person16" type="Sprite2D" parent="Crowd"]
+position = Vector2(218, 13)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Person17" type="Sprite2D" parent="Crowd"]
+position = Vector2(236, 13)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Person18" type="Sprite2D" parent="Crowd"]
+position = Vector2(252, 13)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 32)
+
+[node name="Person19" type="Sprite2D" parent="Crowd"]
+position = Vector2(64, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Person20" type="Sprite2D" parent="Crowd"]
+position = Vector2(80, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(224, 0, 32, 32)
+
+[node name="Person21" type="Sprite2D" parent="Crowd"]
+position = Vector2(95, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
+[node name="Person22" type="Sprite2D" parent="Crowd"]
+position = Vector2(115, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Person23" type="Sprite2D" parent="Crowd"]
+position = Vector2(134, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
+[node name="Person24" type="Sprite2D" parent="Crowd"]
+position = Vector2(151, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Person25" type="Sprite2D" parent="Crowd"]
+position = Vector2(168, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Person26" type="Sprite2D" parent="Crowd"]
+position = Vector2(185, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(448, 0, 32, 32)
+
+[node name="Person27" type="Sprite2D" parent="Crowd"]
+position = Vector2(202, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(288, 0, 32, 32)
+
+[node name="Person28" type="Sprite2D" parent="Crowd"]
+position = Vector2(220, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Person29" type="Sprite2D" parent="Crowd"]
+position = Vector2(235, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(416, 0, 32, 32)
+
+[node name="Person30" type="Sprite2D" parent="Crowd"]
+position = Vector2(252, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(224, 0, 32, 32)
+
+[node name="Person31" type="Sprite2D" parent="Crowd"]
+position = Vector2(59, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="Person32" type="Sprite2D" parent="Crowd"]
+position = Vector2(78, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
+[node name="Person33" type="Sprite2D" parent="Crowd"]
+position = Vector2(98, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 32)
+
+[node name="Person34" type="Sprite2D" parent="Crowd"]
+position = Vector2(116, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(256, 0, 32, 32)
+
+[node name="Person35" type="Sprite2D" parent="Crowd"]
+position = Vector2(151, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(160, 0, 32, 32)
+
+[node name="Person36" type="Sprite2D" parent="Crowd"]
+position = Vector2(171, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Person37" type="Sprite2D" parent="Crowd"]
+position = Vector2(186, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(384, 0, 32, 32)
+
+[node name="Person38" type="Sprite2D" parent="Crowd"]
+position = Vector2(202, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
+[node name="Person39" type="Sprite2D" parent="Crowd"]
+position = Vector2(219, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(256, 0, 32, 32)
+
+[node name="Person40" type="Sprite2D" parent="Crowd"]
+position = Vector2(234, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(288, 0, 32, 32)
+
+[node name="Person41" type="Sprite2D" parent="Crowd"]
+position = Vector2(253, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_spectators")
+region_enabled = true
+region_rect = Rect2(448, 0, 32, 32)
+
+[node name="Lights" type="Node2D" parent="."]
+editor_description = "Feuerschalen neben dem Tor, sie brennen abends, nachts und morgens. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="FireBowlLeft" parent="Lights" instance=ExtResource("9_fire_bowl")]
+position = Vector2(122, 190)
+
+[node name="FireBowlRight" parent="Lights" instance=ExtResource("9_fire_bowl")]
+position = Vector2(198, 190)
+
+[node name="NightLightLeft" parent="Lights" instance=ExtResource("10_night_light")]
+editor_description = "Licht über der Bahn für die Nacht. Abschalten: Knoten löschen."
+position = Vector2(70, 96)
+color = Color(1, 0.85, 0.6, 1)
+texture_scale = 2.2
+full_energy = 0.7
+
+[node name="NightLightRight" parent="Lights" instance=ExtResource("10_night_light")]
+editor_description = "Licht über der Bahn für die Nacht. Abschalten: Knoten löschen."
+position = Vector2(250, 96)
+color = Color(1, 0.85, 0.6, 1)
+texture_scale = 2.2
+full_energy = 0.7

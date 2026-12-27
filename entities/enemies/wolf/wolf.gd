@@ -22,7 +22,9 @@ extends Enemy
 ## Besiegt - sein Leben fällt auf 0 - stirbt er nicht: Der Fluch bricht. Er bittet
 ## GameState, den Merker curse_flag zu setzen (EventBus.flag_requested); ist er
 ## gesetzt, steht oben in der Mitte "Der Fluch ist gebrochen" (curse_broken), und er
-## wird wieder zum Wolf - für immer friedlich, auch nachts und nach dem Laden.
+## wird wieder zum Wolf - für immer friedlich, auch nachts und nach dem Laden. Dann ist
+## er zutraulich: Er läuft nicht mehr weg, und mit E kann man ihn einladen (Kind
+## CompanionOffer, Z). Kommt er mit, ist er der Begleiter "wolf", und dieser hier verschwindet.
 ## In der Steinzeit hat die Figur nur den Dash: Dort weicht man ihm aus; besiegen
 ## lässt er sich erst bei einer späteren Reise mit Nahkampf oder Fernkampf.
 ##
@@ -107,6 +109,17 @@ func set_aware(value: bool) -> void:
 	super(value)
 	if health != null and not is_vulnerable():
 		health.damage_factor = 0.0
+
+
+## Gefährlich ist er nur als Werwolf (Z).
+func is_threat() -> bool:
+	return super() and is_beast
+
+
+## Ist er zutraulich (Z)? Ja, sobald sein Fluch gebrochen und er wieder ganz der Wolf ist.
+## Dann weicht er niemandem mehr aus, und man kann ihn ansprechen (CompanionOffer).
+func is_tame() -> bool:
+	return is_cured and not is_beast and not is_transforming
 
 
 ## Ist er gerade zu treffen? Nur als Werwolf und nicht während der Verwandlung.

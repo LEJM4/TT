@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/city/clock_tower.tscn" id="1_base"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
+size = Vector2(16, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(28, 14)
+
+[node name="ClockTowerGate" instance=ExtResource("1_base")]
+editor_description = "Der Uhrturm, durch dessen Tür man hineinkann (L4c): sonst wie clock_tower.tscn, nur am Fuss hohl. Die Tür selbst ist world/clock_tower/tower_door.tscn. Abschalten: Knoten löschen."
+
+[node name="CollisionShape2D" parent="."]
+position = Vector2(-22, -15)
+shape = SubResource("RectangleShape2D_left")
+
+[node name="FootRight" type="CollisionShape2D" parent="."]
+position = Vector2(22, -15)
+shape = SubResource("RectangleShape2D_left")
+
+[node name="FootBack" type="CollisionShape2D" parent="."]
+position = Vector2(0, -23)
+shape = SubResource("RectangleShape2D_back")

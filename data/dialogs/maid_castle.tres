@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/maid.tres" id="4_maid"]
+
+[sub_resource type="Resource" id="Resource_there"]
+script = ExtResource("2_line")
+id = &"there"
+text = "Geschafft, wir sind drin! Aber hör nur, wie still es ist. Der Narr müsste längst auf der Bühne stehen."
+
+[sub_resource type="Resource" id="Resource_jester"]
+script = ExtResource("2_line")
+id = &"jester"
+text = "Er wohnt oben links, in der kleinen Hütte neben der Bühne. Sieh nach ihm, er kennt hier jeden Winkel!"
+
+[sub_resource type="Resource" id="Resource_guards"]
+script = ExtResource("2_line")
+id = &"guards"
+text = "Aber lass dich nicht erwischen! Schleich an der Mauer entlang, und leere Fässer sind gute Verstecke."
+marks_done = true
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_maid")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_there"), SubResource("Resource_jester"), SubResource("Resource_guards")])

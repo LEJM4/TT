@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PotionSettings" format=3]
+
+[ext_resource type="Script" path="res://components/potion_belt/potion_settings.gd" id="1_settings"]
+[ext_resource type="Resource" path="res://data/effects/heal.tres" id="2_effect"]
+
+[resource]
+script = ExtResource("1_settings")
+pause = 0.8
+heal_time = 0.5
+effect = ExtResource("2_effect")
+effect_offset = Vector2(0, -12)
+notice_kind = "Heiltrank"
+notice_text = "Taste %s: trinken"
+known_flag = &"potion_known"

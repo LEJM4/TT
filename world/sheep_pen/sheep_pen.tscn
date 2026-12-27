@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/sheep_pen/sheep_pen.gd" id="1_pen"]
+[ext_resource type="PackedScene" path="res://world/village/fence_long.tscn" id="2_long"]
+[ext_resource type="PackedScene" path="res://world/village/fence.tscn" id="3_short"]
+[ext_resource type="PackedScene" path="res://world/village/fence_post.tscn" id="4_post"]
+[ext_resource type="PackedScene" path="res://world/door/door.tscn" id="5_door"]
+[ext_resource type="Resource" path="res://data/skins/pen_gate.tres" id="6_gate_skin"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="7_territory"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="8_condition"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(4, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_doorway"]
+size = Vector2(12, 46)
+
+[node name="SheepPen" type="Node2D"]
+y_sort_enabled = true
+editor_description = "Pferch für die Schafe (L2a), 112 x 88 Pixel, Gatter rechts. Es geht auf, sobald die Bedingung am Kind Condition erfüllt ist, und zu, wenn alle Schafe da sind (sheep_count). Ort: obere linke Ecke. Abschalten: Knoten löschen."
+script = ExtResource("1_pen")
+
+[node name="Fence" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Back1" parent="Fence" instance=ExtResource("2_long")]
+position = Vector2(24, 8)
+
+[node name="Back2" parent="Fence" instance=ExtResource("2_long")]
+position = Vector2(72, 8)
+
+[node name="Back3" parent="Fence" instance=ExtResource("3_short")]
+position = Vector2(104, 8)
+
+[node name="Front1" parent="Fence" instance=ExtResource("2_long")]
+position = Vector2(24, 88)
+
+[node name="Front2" parent="Fence" instance=ExtResource("2_long")]
+position = Vector2(72, 88)
+
+[node name="Front3" parent="Fence" instance=ExtResource("3_short")]
+position = Vector2(104, 88)
+
+[node name="Left1" parent="Fence" instance=ExtResource("4_post")]
+position = Vector2(1, 24)
+
+[node name="Left2" parent="Fence" instance=ExtResource("4_post")]
+position = Vector2(1, 40)
+
+[node name="Left3" parent="Fence" instance=ExtResource("4_post")]
+position = Vector2(1, 56)
+
+[node name="Left4" parent="Fence" instance=ExtResource("4_post")]
+position = Vector2(1, 72)
+
+[node name="Left5" parent="Fence" instance=ExtResource("4_post")]
+position = Vector2(1, 87)
+
+[node name="Right1" parent="Fence" instance=ExtResource("4_post")]
+position = Vector2(111, 24)
+
+[node name="Right2" parent="Fence" instance=ExtResource("4_post")]
+position = Vector2(111, 87)
+
+[node name="Gate" parent="." instance=ExtResource("5_door")]
+position = Vector2(111, 48)
+channel = &"sheep_pen"
+
+[node name="CollisionShape2D" parent="Gate"]
+shape = SubResource("RectangleShape2D_gate")
+
+[node name="PropView" parent="Gate"]
+skin = ExtResource("6_gate_skin")
+
+[node name="CollisionShape2D" parent="Gate/DoorwaySensor"]
+shape = SubResource("RectangleShape2D_doorway")
+
+[node name="Entrance" type="Marker2D" parent="."]
+position = Vector2(124, 50)
+
+[node name="Area" parent="." instance=ExtResource("7_territory")]
+polygon = PackedVector2Array(14, 26, 98, 26, 98, 76, 14, 76)
+
+[node name="Condition" parent="." instance=ExtResource("8_condition")]
+
+[editable path="Gate"]

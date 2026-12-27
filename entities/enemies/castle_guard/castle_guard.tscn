@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/melee_enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/enemies/castle_guard/castle_guard.gd" id="2_guard"]
+[ext_resource type="Resource" path="res://data/enemies/castle_guard.tres" id="3_stats"]
+[ext_resource type="Resource" path="res://data/enemies/castle_guard_perception.tres" id="4_perception"]
+[ext_resource type="Resource" path="res://data/skins/castle_guard_fight.tres" id="5_skin"]
+[ext_resource type="Resource" path="res://data/enemies/castle_guard_health.tres" id="6_health"]
+[ext_resource type="Resource" path="res://data/loot/castle_guard.tres" id="7_loot"]
+[ext_resource type="Resource" path="res://data/enemies/castle_guard_attack.tres" id="8_attack"]
+[ext_resource type="Resource" path="res://data/enemies/castle_guard_sword.tres" id="9_sword"]
+[ext_resource type="Resource" path="res://data/effects/sword_slash.tres" id="10_slash"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="11_mission_cue"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="12_navigator"]
+
+[node name="CastleGuard" instance=ExtResource("1_base")]
+editor_description = "Wache, die kämpft (L3b): 36 Leben, Schwert, 10 Schaden. Bestellt vom Hinterhalt in der Wachstube, lässt sich aber auch ins Level ziehen. Abschalten: Knoten löschen."
+script = ExtResource("2_guard")
+stats = ExtResource("3_stats")
+
+[node name="Perception" parent="."]
+stats = ExtResource("4_perception")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("5_skin")
+
+[node name="Health" parent="."]
+stats = ExtResource("6_health")
+
+[node name="LootDropper" parent="."]
+table = ExtResource("7_loot")
+
+[node name="Melee" parent="Attacks"]
+stats = ExtResource("8_attack")
+
+[node name="MeleeAttack" parent="."]
+stats = ExtResource("9_sword")
+
+[node name="ClawEffect" parent="."]
+effect = ExtResource("10_slash")
+distance = 8.0
+
+[node name="MissionCue" parent="." instance=ExtResource("11_mission_cue")]
+event = &"castle_guard_defeated"
+
+[node name="Navigator" parent="." instance=ExtResource("12_navigator")]

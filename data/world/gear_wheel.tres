@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GearWheelSettings" format=3]
+
+[ext_resource type="Script" path="res://world/gear_wheel/gear_wheel_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+turn_time = 9.0
+reference_radius = 48.0
+acceleration = 0.6
+rim = 3.0

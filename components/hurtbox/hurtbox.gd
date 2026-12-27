@@ -29,6 +29,9 @@ signal knocked_back(offset: Vector2, duration: float)
 ## Füllt ein Treffer hier beim Angreifer etwas auf, etwa die Energie beim
 ## Schwerthieb? Bei Zerstörbarem nicht (M9).
 @export var feeds_attacker := true
+## Hält ein Geschoss hier an, auch wenn es noch mehr Ziele durchschlagen dürfte (L2a)? So
+## bei einer Zielscheibe: Der Wurfstern bleibt stecken, statt hindurchzufliegen.
+@export var stops_projectiles := false
 
 var _health: Health
 

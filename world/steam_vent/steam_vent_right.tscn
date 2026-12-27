@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/steam_vent/steam_vent.gd" id="1_vent"]
+[ext_resource type="Resource" path="res://data/world/steam_vent.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/steam_jet.png" id="3_jet"]
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/steam_puff.png" id="4_puff"]
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/vent_side.png" id="5_nozzle"]
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/valve.png" id="6_valve"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="7_hitbox"]
+[ext_resource type="PackedScene" path="res://components/stunnable/stunnable.tscn" id="8_stunnable"]
+
+[sub_resource type="AtlasTexture" id="Atlas_jet_0"]
+atlas = ExtResource("3_jet")
+region = Rect2(0, 0, 48, 120)
+
+[sub_resource type="AtlasTexture" id="Atlas_jet_1"]
+atlas = ExtResource("3_jet")
+region = Rect2(48, 0, 48, 120)
+
+[sub_resource type="AtlasTexture" id="Atlas_jet_2"]
+atlas = ExtResource("3_jet")
+region = Rect2(96, 0, 48, 120)
+
+[sub_resource type="AtlasTexture" id="Atlas_jet_3"]
+atlas = ExtResource("3_jet")
+region = Rect2(144, 0, 48, 120)
+
+[sub_resource type="AtlasTexture" id="Atlas_jet_4"]
+atlas = ExtResource("3_jet")
+region = Rect2(192, 0, 48, 120)
+
+[sub_resource type="AtlasTexture" id="Atlas_jet_5"]
+atlas = ExtResource("3_jet")
+region = Rect2(240, 0, 48, 120)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jet"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_jet_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_jet_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_jet_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_jet_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_jet_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_jet_5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 14.0
+}]
+
+[sub_resource type="AtlasTexture" id="Atlas_puff_0"]
+atlas = ExtResource("4_puff")
+region = Rect2(0, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="Atlas_puff_1"]
+atlas = ExtResource("4_puff")
+region = Rect2(32, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="Atlas_puff_2"]
+atlas = ExtResource("4_puff")
+region = Rect2(64, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="Atlas_puff_3"]
+atlas = ExtResource("4_puff")
+region = Rect2(96, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="Atlas_puff_4"]
+atlas = ExtResource("4_puff")
+region = Rect2(128, 0, 32, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_puff"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_puff_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_puff_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_puff_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_puff_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_puff_4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jet"]
+size = Vector2(12, 46)
+
+[node name="SteamVentRight" type="Node2D"]
+editor_description = "Dampfdüse an der linken Seite (L4b), sie zischt nach rechts. Takt und Schaden in settings; start_offset: So viele Sekunden ist sie voraus. Der Stun hält das Ventil an. Zwischenbild von Claude. Ort: die Öffnung. Abschalten: Knoten löschen."
+script = ExtResource("1_vent")
+settings = ExtResource("2_settings")
+direction = 0
+
+[node name="Nozzle" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_nozzle")
+centered = false
+offset = Vector2(-44, -22)
+
+[node name="Valve" type="Sprite2D" parent="."]
+position = Vector2(-10, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_valve")
+
+[node name="Turn" type="Node2D" parent="."]
+
+[node name="Hitbox" parent="Turn" instance=ExtResource("7_hitbox")]
+position = Vector2(0, 25)
+collision_mask = 8
+kind = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Turn/Hitbox"]
+shape = SubResource("RectangleShape2D_jet")
+
+[node name="Puff" type="AnimatedSprite2D" parent="Turn"]
+z_index = 11
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_puff")
+centered = false
+offset = Vector2(-16, 0)
+
+[node name="Jet" type="AnimatedSprite2D" parent="Turn"]
+z_index = 11
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_jet")
+centered = false
+offset = Vector2(-24, -4)
+
+[node name="Stunnable" parent="." instance=ExtResource("8_stunnable")]
+position = Vector2(-10, 0)
+time_factor = 1.5
+spark_size = 0.9

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/jester.tres" id="4_jester"]
+
+[sub_resource type="Resource" id="Resource_joke"]
+script = ExtResource("2_line")
+id = &"joke"
+text = "Was macht ein Drache, wenn ihm langweilig ist? Er heizt sich ein! Siehst du, sogar die Wachen lachen!"
+
+[sub_resource type="Resource" id="Resource_go"]
+script = ExtResource("2_line")
+id = &"go"
+text = "Los jetzt! In die Wachstube schaut gerade niemand. So viele Witze kenne ich auch nicht."
+marks_done = true
+start_mission = &"castle_plan"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_jester")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_joke"), SubResource("Resource_go")])

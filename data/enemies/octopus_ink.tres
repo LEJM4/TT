@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RangedStats" format=3]
+
+[ext_resource type="Script" path="res://components/ranged_attack/ranged_stats.gd" id="1_stats"]
+[ext_resource type="Script" path="res://entities/projectile/projectile_skin.gd" id="2_skin"]
+[ext_resource type="Texture2D" path="res://assets/test_art/sea/ink.png" id="3_ink"]
+[ext_resource type="Resource" path="res://data/effects/ink_splat.tres" id="4_splat"]
+
+[sub_resource type="Resource" id="Resource_skin"]
+script = ExtResource("2_skin")
+texture = ExtResource("3_ink")
+pixel_density = 2
+frame_size = Vector2i(20, 20)
+first_frame = 0
+frame_count = 2
+fps = 6.0
+spin = 0.0
+impact = ExtResource("4_splat")
+
+[resource]
+script = ExtResource("1_stats")
+damage = 5.0
+pierce = 1
+explosion_radius = 0.0
+explosion_damage = 0.0
+projectile_speed = 95.0
+max_distance = 190.0
+spawn_distance = 8.0
+cooldown = 0.3
+cost = 0.0
+skin = SubResource("Resource_skin")

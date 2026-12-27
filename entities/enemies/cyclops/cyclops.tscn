@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/cyclops/cyclops.gd" id="1_cyclops"]
+[ext_resource type="Resource" path="res://data/enemies/cyclops.tres" id="2_stats"]
+[ext_resource type="PackedScene" path="res://world/boulder/hurled_boulder.tscn" id="3_boulder"]
+[ext_resource type="PackedScene" path="res://components/health/health.tscn" id="4_health"]
+[ext_resource type="Resource" path="res://data/enemies/cyclops_health.tres" id="5_health_stats"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="6_hurtbox"]
+[ext_resource type="Script" path="res://entities/enemies/cyclops/fur_hurtbox.gd" id="7_fur"]
+[ext_resource type="PackedScene" path="res://components/hit_flash/hit_flash.tscn" id="8_flash"]
+[ext_resource type="PackedScene" path="res://components/state_machine/state_machine.tscn" id="9_machine"]
+[ext_resource type="Script" path="res://entities/enemies/cyclops/cyclops_view.gd" id="10_view"]
+[ext_resource type="Texture2D" path="res://assets/test_art/cyclops/body.png" id="11_body"]
+[ext_resource type="Texture2D" path="res://assets/test_art/cyclops/face.png" id="12_face"]
+[ext_resource type="Texture2D" path="res://assets/test_art/cyclops/iris.png" id="13_iris"]
+[ext_resource type="Texture2D" path="res://assets/test_art/cyclops/glass_shine.png" id="14_shine"]
+[ext_resource type="Texture2D" path="res://assets/test_art/harbor/boulder.png" id="15_boulder"]
+[ext_resource type="PackedScene" path="res://world/shockwave/shockwave.tscn" id="16_wave"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="17_interactable"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="18_cue"]
+[ext_resource type="Resource" path="res://data/effects/spark.tres" id="19_spark"]
+[ext_resource type="Resource" path="res://data/effects/hit.tres" id="20_hit"]
+[ext_resource type="Resource" path="res://data/effects/dizzy_stars.tres" id="21_stun"]
+[ext_resource type="Resource" path="res://data/effects/emote_search.tres" id="22_search"]
+[ext_resource type="Resource" path="res://data/effects/emote_alert.tres" id="23_alert"]
+[ext_resource type="Script" path="res://entities/enemies/cyclops/tickle_text.gd" id="24_text"]
+[ext_resource type="FontFile" path="res://assets/ninja_adventure/Ui/Font/NormalFont.ttf" id="25_font"]
+[ext_resource type="PackedScene" path="res://components/kick_away/kick_away.tscn" id="26_kick"]
+[ext_resource type="Script" path="res://entities/enemies/cyclops/rest_state.gd" id="s_Rest"]
+[ext_resource type="Script" path="res://entities/enemies/cyclops/listen_state.gd" id="s_Listen"]
+[ext_resource type="Script" path="res://entities/enemies/cyclops/hurl_state.gd" id="s_Hurl"]
+[ext_resource type="Script" path="res://entities/enemies/cyclops/look_state.gd" id="s_Look"]
+[ext_resource type="Script" path="res://entities/enemies/cyclops/turned_state.gd" id="s_Turned"]
+[ext_resource type="Script" path="res://entities/enemies/cyclops/stomp_state.gd" id="s_Stomp"]
+[ext_resource type="Script" path="res://entities/enemies/cyclops/dizzy_state.gd" id="s_Dizzy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(30, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(32, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(56, 34)
+
+[node name="Cyclops" type="CharacterBody2D"]
+editor_description = "Der Zyklop aus der Nähe (L2c): wirft Felsbrocken dorthin, wo es laut war, und ist nur verwundbar, solange er schaut. Er wartet, bis die Regie (CyclopsFight) ihn weckt. territory: Dort landen seine Brocken. Werte in data/enemies/cyclops.tres. Ort: seine Füße. Abschalten: Knoten löschen."
+collision_layer = 4
+collision_mask = 135
+motion_mode = 1
+script = ExtResource("1_cyclops")
+boulder_scene = ExtResource("3_boulder")
+stats = ExtResource("2_stats")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="View" type="Node2D" parent="."]
+script = ExtResource("10_view")
+body_sheet = ExtResource("11_body")
+face_sheet = ExtResource("12_face")
+iris_sheet = ExtResource("13_iris")
+shine_sheet = ExtResource("14_shine")
+boulder_picture = ExtResource("15_boulder")
+
+[node name="Health" parent="." instance=ExtResource("4_health")]
+stats = ExtResource("5_health_stats")
+
+[node name="Hurtbox" parent="." instance=ExtResource("6_hurtbox")]
+position = Vector2(0, -20)
+collision_layer = 16
+script = ExtResource("7_fur")
+stops_projectiles = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HitFlash" parent="." instance=ExtResource("8_flash")]
+flash_strength = 1.6
+
+[node name="Shockwave" parent="." instance=ExtResource("16_wave")]
+
+[node name="KickAway" parent="." instance=ExtResource("26_kick")]
+
+[node name="Interactable" parent="." instance=ExtResource("17_interactable")]
+position = Vector2(0, -4)
+enabled = false
+focus_priority = 2
+prompt_offset = Vector2(0, -44)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="FurSpark" parent="." instance=ExtResource("18_cue")]
+position = Vector2(0, -20)
+effect = ExtResource("19_spark")
+source_name = "Hurtbox"
+signal_name = "hit_blocked"
+follow = false
+
+[node name="HitEffect" parent="." instance=ExtResource("18_cue")]
+position = Vector2(0, -20)
+effect = ExtResource("20_hit")
+source_name = "Hurtbox"
+signal_name = "hit_received"
+use_direction = true
+
+[node name="DizzyStars" parent="." instance=ExtResource("18_cue")]
+position = Vector2(0, -40)
+effect = ExtResource("21_stun")
+signal_name = "got_dizzy"
+stop_signal_name = "dizzy_ended"
+
+[node name="SearchEmote" parent="." instance=ExtResource("18_cue")]
+position = Vector2(0, -28)
+effect = ExtResource("22_search")
+signal_name = "search_started"
+
+[node name="AlertEmote" parent="." instance=ExtResource("18_cue")]
+position = Vector2(0, -28)
+effect = ExtResource("23_alert")
+signal_name = "alerted"
+
+[node name="StompEmote" parent="." instance=ExtResource("18_cue")]
+position = Vector2(0, -28)
+effect = ExtResource("23_alert")
+signal_name = "stomp_started"
+
+[node name="TickleText" type="Node2D" parent="."]
+position = Vector2(0, -54)
+script = ExtResource("24_text")
+font = ExtResource("25_font")
+
+[node name="Brain" parent="." instance=ExtResource("9_machine")]
+initial_state = &"Rest"
+
+[node name="Rest" type="Node" parent="Brain"]
+script = ExtResource("s_Rest")
+display_name = "Ruht"
+
+[node name="Listen" type="Node" parent="Brain"]
+script = ExtResource("s_Listen")
+display_name = "Horcht"
+
+[node name="Hurl" type="Node" parent="Brain"]
+script = ExtResource("s_Hurl")
+display_name = "Wirft"
+
+[node name="Look" type="Node" parent="Brain"]
+script = ExtResource("s_Look")
+display_name = "Schaut"
+
+[node name="Turned" type="Node" parent="Brain"]
+script = ExtResource("s_Turned")
+display_name = "Abgelenkt"
+
+[node name="Stomp" type="Node" parent="Brain"]
+script = ExtResource("s_Stomp")
+display_name = "Stampft auf"
+
+[node name="Dizzy" type="Node" parent="Brain"]
+script = ExtResource("s_Dizzy")
+display_name = "Schwindlig"

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/mouse.tres" id="4_mouse"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/cuckoo.tres" id="5_cuckoo"]
+
+[sub_resource type="Resource" id="Resource_evening"]
+script = ExtResource("2_line")
+id = &"evening"
+text = "Piep! Guten Abend. Wir wollten wirklich keine Umstände machen. Es war nur auf einmal so schön ruhig."
+
+[sub_resource type="Resource" id="Resource_flat"]
+script = ExtResource("2_line")
+id = &"flat"
+text = "Fünf Kinder! Finden Sie da mal eine Wohnung, die sich nicht dreht."
+
+[sub_resource type="Resource" id="Resource_tram"]
+script = ExtResource("2_line")
+id = &"tram"
+speaker = ExtResource("5_cuckoo")
+text = "Eine alte Strassenbahn, die nirgends mehr hinfährt? Mit Heizung? KUCKUCK! Die nehmen wir!"
+
+[sub_resource type="Resource" id="Resource_watch"]
+script = ExtResource("2_line")
+id = &"watch"
+speaker = ExtResource("5_cuckoo")
+text = "Und das hier ist von ihm: seine Taschenuhr. Sie geht richtig. Also meistens. Also zweimal am Tag."
+
+[sub_resource type="Resource" id="Resource_move"]
+script = ExtResource("2_line")
+id = &"move"
+text = "Kinder, in einer Reihe! Wir ziehen um. Und dass mir unterwegs keiner etwas anknabbert!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_mouse")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_evening"), SubResource("Resource_flat"), SubResource("Resource_tram"), SubResource("Resource_watch"), SubResource("Resource_move")])

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/cuckoo.tres" id="4_cuckoo"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/timekeeper.tres" id="5_timekeeper"]
+
+[sub_resource type="Resource" id="Resource_six"]
+script = ExtResource("2_line")
+id = &"six"
+text = "KUCKUCK! Sechs Uhr! Endlich! Elf Tage war ich da drin. ELF! Im Dunkeln, mit einer Feder im Rücken!"
+
+[sub_resource type="Resource" id="Resource_words"]
+script = ExtResource("2_line")
+id = &"words"
+text = "Er kann ja nur Tick und Tack. Reden darf ich, aber nur zur vollen Stunde. So steht es im Vertrag."
+
+[sub_resource type="Resource" id="Resource_smart"]
+script = ExtResource("2_line")
+id = &"smart"
+text = "Und was macht der Schlaumeier? Hält alle Uhren an, fünf Minuten vor der vollen Stunde!"
+
+[sub_resource type="Resource" id="Resource_why"]
+script = ExtResource("2_line")
+id = &"why"
+text = "Also, schnell: Im grössten Zahnrad wohnt eine Familie. Dreht es sich, ist sie platt wie eine Briefmarke."
+
+[sub_resource type="Resource" id="Resource_tick"]
+script = ExtResource("2_line")
+id = &"tick"
+speaker = ExtResource("5_timekeeper")
+text = "Tick. Tack ... Tick."
+
+[sub_resource type="Resource" id="Resource_sorry"]
+script = ExtResource("2_line")
+id = &"sorry"
+text = "Er sagt, das mit den Zahlen tut ihm leid. Er wollte nur, dass niemand sie weckt. Oh! Zu spät."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_cuckoo")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_six"), SubResource("Resource_words"), SubResource("Resource_smart"), SubResource("Resource_why"), SubResource("Resource_tick"), SubResource("Resource_sorry")])

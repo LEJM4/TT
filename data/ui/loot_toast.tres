@@ -6,6 +6,7 @@
 script = ExtResource("1_settings")
 line_format = "{name} {count}x"
 full_text = "Inventar voll"
+limit_text = "Mehr trägst du nicht"
 font_size = 9
 text_color = Color(1, 1, 1, 1)
 full_color = Color(1, 0.35, 0.3, 1)

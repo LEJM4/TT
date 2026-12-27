@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="HintSettings" format=3]
+
+[ext_resource type="Script" path="res://hints/hint_settings.gd" id="1_settings"]
+[ext_resource type="PackedScene" path="res://world/passage/passage.tscn" id="2_passage"]
+
+[resource]
+script = ExtResource("1_settings")
+folder = "res://data/hints/levels"
+default_name = "default"
+quiet_time = 12.0
+repeat_time = 150.0
+directions = PackedStringArray("nach rechts", "nach rechts unten", "nach unten", "nach links unten", "nach links", "nach links oben", "nach oben", "nach rechts oben")
+near_tiles = 3.0
+near_text = "ganz in der Nähe"
+far_tiles = 24.0
+far_text = "weit %s"
+passage_scene = ExtResource("2_passage")
+other_room_text = "Hier drin wittert der Bär nichts mehr. Hinaus geht es {richtung}."

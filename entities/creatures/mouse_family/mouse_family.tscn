@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/creatures/mouse_family/mouse_family.gd" id="1_family"]
+[ext_resource type="Resource" path="res://data/creatures/mouse_family.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/characters/mouse_father.png" id="3_father"]
+[ext_resource type="Texture2D" path="res://assets/test_art/characters/mouse_mother.png" id="4_mother"]
+[ext_resource type="Texture2D" path="res://assets/test_art/characters/mouse_children.png" id="5_kids"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Actor/Character/Shadow.png" id="6_shadow"]
+[ext_resource type="Resource" path="res://data/effects/shout_squeak.tres" id="7_squeak"]
+
+[node name="MouseFamily" type="Node2D"]
+editor_description = "Die Mäusefamilie aus dem grössten Zahnrad (L4c): Vater, fünf Kinder, Mutter. Die Regie lässt sie sich aufstellen, der Figur nachlaufen und einziehen. Gehört neben die Räume, an die Wurzel des Levels. Werte in data/creatures/mouse_family.tres. Abschalten: Knoten löschen."
+y_sort_enabled = true
+script = ExtResource("1_family")
+settings = ExtResource("2_settings")
+father_sheet = ExtResource("3_father")
+mother_sheet = ExtResource("4_mother")
+kids_sheet = ExtResource("5_kids")
+shadow = ExtResource("6_shadow")
+squeak = ExtResource("7_squeak")

@@ -40,4 +40,18 @@ func check() -> PackedStringArray:
 			problems.append("Der Name \"%s\" steht an mehreren Missionen." % mission.id)
 		names[mission.id] = true
 		problems.append_array(mission.check())
+	# Wartet eine Mission auf eine andere (starts_after), muss es die geben (L3c).
+	for mission in missions:
+		if mission == null:
+			continue
+		if mission.starts_after == &"":
+			if not mission.also_after.is_empty():
+				problems.append("Mission \"%s\" hat also_after, aber kein starts_after." % mission.id)
+			continue
+		if mission.starts_after == mission.id or not names.has(mission.starts_after):
+			problems.append("Mission \"%s\" soll nach \"%s\" beginnen - die gibt es nicht." % [mission.id, mission.starts_after])
+		# Dasselbe für jede weitere, auf die sie wartet (L2b).
+		for other_id in mission.also_after:
+			if other_id == mission.id or not names.has(other_id):
+				problems.append("Mission \"%s\" soll auch auf \"%s\" warten - die gibt es nicht." % [mission.id, other_id])
 	return problems

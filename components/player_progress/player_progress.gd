@@ -1,10 +1,10 @@
 class_name PlayerProgress
 extends Node
-## PlayerProgress - holt Inventar und Ausrüstung einer Spielfigur aus dem
-## Spielstand und schreibt jede Änderung dorthin zurück (M16).
+## PlayerProgress - holt Inventar, Ausrüstung und Verbesserungen einer Spielfigur aus dem
+## Spielstand und schreibt jede Änderung dorthin zurück (M16, Verbesserungen Z2).
 ##
 ## Benutzung: die Szene player_progress.tscn als letztes Kind an eine Spielfigur
-## hängen, nach "Inventory" und "Equipment". Erscheint die Figur - beim Start,
+## hängen, nach "Inventory", "Upgrades" und "Equipment". Erscheint die Figur - beim Start,
 ## nach dem Tod, nach einem Neustart des Raums -, füllt der Baustein Inventar und
 ## Ausrüstung aus GameState, unter der player_id der Figur. Danach ist ihr Leben
 ## voll, auch wenn Ausrüstung den Höchstwert hebt. Ist für sie noch nichts
@@ -20,12 +20,15 @@ extends Node
 @export var inventory_name := "Inventory"
 ## Name der Ausrüstung an der Figur.
 @export var equipment_name := "Equipment"
+## Name der Verbesserungen an der Figur (Z2).
+@export var upgrades_name := "Upgrades"
 ## Name des Lebens an der Figur; nach dem Laden ist es voll.
 @export var health_name := "Health"
 
 var _player_id := 1
 var _inventory: Inventory
 var _equipment: Equipment
+var _upgrades: Upgrades
 
 
 func _ready() -> void:
@@ -37,6 +40,7 @@ func _ready() -> void:
 		_player_id = id
 	_inventory = holder.get_node_or_null(inventory_name) as Inventory
 	_equipment = holder.get_node_or_null(equipment_name) as Equipment
+	_upgrades = holder.get_node_or_null(upgrades_name) as Upgrades
 	var state := _game_state()
 	if state == null:
 		return
@@ -49,12 +53,17 @@ func _ready() -> void:
 		_inventory.changed.connect(_store)
 	if _equipment != null:
 		_equipment.changed.connect(_store.unbind(2))
+	if _upgrades != null:
+		_upgrades.changed.connect(_store.unbind(2))
 
 
 func _restore(data: Dictionary) -> void:
 	var items: Variant = data.get("inventory")
 	if _inventory != null and items is Array:
 		_inventory.apply_saved_state(items)
+	var levels: Variant = data.get("upgrades")
+	if _upgrades != null and levels is Dictionary:
+		_upgrades.apply_saved_state(levels)
 	var worn: Variant = data.get("equipment")
 	if _equipment != null and worn is Dictionary:
 		_equipment.apply_saved_state(worn)
@@ -73,6 +82,8 @@ func _store() -> void:
 		data["inventory"] = _inventory.get_saved_state()
 	if _equipment != null:
 		data["equipment"] = _equipment.get_saved_state()
+	if _upgrades != null:
+		data["upgrades"] = _upgrades.get_saved_state()
 	state.call("set_player_data", _player_id, data)
 
 

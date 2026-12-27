@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/spark_lady.tres" id="4_spark_lady"]
+
+[sub_resource type="Resource" id="Resource_glove"]
+script = ExtResource("2_line")
+id = &"glove"
+text = "Fritzi schickt dich? Dann schau: ein Blitzhandschuh! Er hält alles an, was Strom oder Zahnräder hat."
+
+[sub_resource type="Resource" id="Resource_coils"]
+script = ExtResource("2_line")
+id = &"coils"
+text = "Nur fehlt mir Kupfer. Sechs Spulen! Die letzte steckt im Toaster, und den gebe ich nicht her."
+
+[sub_resource type="Resource" id="Resource_yard"]
+script = ExtResource("2_line")
+id = &"yard"
+text = "Oben auf dem Schrottplatz liegen welche. Der Magnetkran holt dort alles weg, nur kein Kupfer."
+
+[sub_resource type="Resource" id="Resource_why"]
+script = ExtResource("2_line")
+id = &"why"
+text = "Kupfer ist nämlich nicht magnetisch! Du aber auch nicht, und trotzdem fährt er jedem nach."
+
+[sub_resource type="Resource" id="Resource_red"]
+script = ExtResource("2_line")
+id = &"red"
+text = "Wird der Boden unter dir rot, dann weg da! Sonst hast du einen neuen Hut. Aus Blech."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_spark_lady")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_glove"), SubResource("Resource_coils"), SubResource("Resource_yard"), SubResource("Resource_why"), SubResource("Resource_red")])

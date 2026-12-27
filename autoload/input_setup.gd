@@ -19,9 +19,13 @@ extends Node
 ## bis F10.
 ## J klappt die Missionsliste ein und aus (M17). M öffnet das Missionsfenster
 ## (mission_window; bis zur Nachbesserung von L1a "map" - das Fenster mit Karte).
+## V zieht eine Verkleidung an und aus, sobald die Figur eine im Inventar hat (L3b).
+## Q trinkt einen Heiltrank, sobald die Figur einen dabeihat (Z2).
 ## Seit G2, nur im Debug-Build: Einfg schaltet den Freiflug um, Entf die
 ## Unverwundbarkeit (DebugKeys, angewandt von DebugPowers an der Figur).
 ## Seit T1, nur im Debug-Build: N springt zur nächsten Tageszeit (DayNightClock).
+## Seit dem 27.12.2026, nur im Debug-Build: P schaltet den Admin-Modus um, O öffnet das Admin-Fenster,
+## T lässt das Spiel schneller laufen, solange man sie hält (alle drei: AdminWindow).
 
 ## Aktion -> Tasten (Position auf der Tastatur, unabhängig vom Layout).
 const KEY_BINDINGS := {
@@ -34,6 +38,7 @@ const KEY_BINDINGS := {
 	"sneak": [KEY_CTRL],
 	"interact": [KEY_E],
 	"use_potion": [KEY_Q],
+	"disguise": [KEY_V],
 	"ability_1": [KEY_1],
 	"ability_2": [KEY_2],
 	"ability_3": [KEY_3],
@@ -56,6 +61,9 @@ const KEY_BINDINGS := {
 	"debug_free_flight": [KEY_INSERT],
 	"debug_invulnerable": [KEY_DELETE],
 	"debug_next_daytime": [KEY_N],
+	"debug_admin_mode": [KEY_P],
+	"debug_admin_window": [KEY_O],
+	"debug_time_lapse": [KEY_T],
 }
 
 ## Aktion -> Maustasten; das Mausrad zählt als Taste.

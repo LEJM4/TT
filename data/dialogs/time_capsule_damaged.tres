@@ -18,7 +18,7 @@ next = &"end"
 [sub_resource type="Resource" id="Resource_status"]
 script = ExtResource("2_line")
 id = &"status"
-text = "Die Zeitkapsel ist bei der Landung beschädigt. Erst wenn alle Pflichtmissionen erfüllt sind, ist sie wieder flott."
+text = "Die Zeitkapsel ist noch beschädigt. Erst wenn alle Pflichtmissionen erfüllt sind, ist sie wieder flott."
 
 [sub_resource type="Resource" id="Resource_question"]
 script = ExtResource("2_line")

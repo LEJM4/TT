@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="2_hitbox"]
 [ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="3_view"]
 [ext_resource type="Script" path="res://entities/projectile/projectile_view.gd" id="4_projectile_view"]
+[ext_resource type="PackedScene" path="res://components/leftover/leftover.tscn" id="5_leftover"]
+[ext_resource type="PackedScene" path="res://components/flight_noise/flight_noise.tscn" id="6_flight_noise"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
 size = Vector2(6, 3)
@@ -31,7 +33,6 @@ color = Color(1, 0.92, 0.55, 1)
 
 [node name="WorldSensor" type="Area2D" parent="."]
 collision_layer = 0
-monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldSensor"]
 shape = SubResource("RectangleShape2D_world")
@@ -52,3 +53,7 @@ shape = SubResource("CircleShape2D_explosion")
 
 [node name="ProjectileView" type="Node2D" parent="."]
 script = ExtResource("4_projectile_view")
+
+[node name="Leftover" parent="." instance=ExtResource("5_leftover")]
+
+[node name="FlightNoise" parent="." instance=ExtResource("6_flight_noise")]

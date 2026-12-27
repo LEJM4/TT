@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/destructible/destructible.tscn" id="1"]
+[ext_resource type="Resource" path="res://data/skins/chain_post.tres" id="2"]
+[ext_resource type="Resource" path="res://data/destructibles/chain_post.tres" id="3"]
+[ext_resource type="Resource" path="res://data/effects/debris_rock.tres" id="4"]
+[ext_resource type="Resource" path="res://data/loot/castle_guard.tres" id="5"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(26, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(26, 30)
+
+[node name="ChainPost" instance=ExtResource("1")]
+editor_description = "Kettenpfeiler (L3c), 28 x 48 Pixel: hält eine Kette der Drachenmutter. Zehn Hiebe zerbrechen ihn - oder ein Ansturm des Hauptmanns (Baustein Rammer). Geschosse prallen ab. Zerbrochen bleibt ein Stumpf und meldet chain_broken. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+leaves_remains = true
+remains_layer = 4
+
+[node name="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="PlaceholderView" parent="."]
+visible = false
+
+[node name="PropView" parent="."]
+skin = ExtResource("2")
+
+[node name="Health" parent="."]
+stats = ExtResource("3")
+
+[node name="Hurtbox" parent="."]
+accepted_kinds = 1
+
+[node name="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HitEffect" parent="."]
+position = Vector2(0, -14)
+
+[node name="Debris" parent="."]
+position = Vector2(0, -16)
+debris = ExtResource("4")
+
+[node name="LootDropper" parent="."]
+table = ExtResource("5")
+
+[node name="MissionCue" parent="." instance=ExtResource("6")]
+event = &"chain_broken"

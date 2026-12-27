@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/market_seller.tres" id="4_market_seller"]
+
+[sub_resource type="Resource" id="Resource_shout"]
+script = ExtResource("2_line")
+id = &"shout"
+text = "Rüben! Kohl! Möhren! So frisch wie nirgends sonst!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_market_seller")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_shout")])

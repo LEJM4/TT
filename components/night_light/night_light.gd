@@ -22,6 +22,14 @@ extends PointLight2D
 
 var _outside_darkness := 0.0
 var _time := 0.0
+# Reichweite ohne Zuschlag, so wie sie in der Szene steht; kleiner 0: noch nicht gemerkt.
+var _own_scale := -1.0
+
+
+func _enter_tree() -> void:
+	# Schon hier: Die Ausrüstung kann vor dem Licht bereit sein und einen Zuschlag setzen.
+	if _own_scale < 0.0:
+		_own_scale = texture_scale
 
 
 func _ready() -> void:
@@ -44,6 +52,12 @@ func get_darkness() -> float:
 	if ambient != null:
 		return ambient.darkness
 	return _outside_darkness
+
+
+## Lässt das Licht weiter reichen, etwa mit einer Laterne als Anhänger (L2a): 0,5 heißt um
+## die Hälfte weiter, 0 wie in der Szene.
+func set_reach_bonus(share: float) -> void:
+	texture_scale = _own_scale * (1.0 + maxf(share, 0.0))
 
 
 func _on_day_time_changed(_seconds: float, _phase: StringName, darkness: float) -> void:

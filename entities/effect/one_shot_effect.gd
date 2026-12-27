@@ -27,7 +27,10 @@ static func spawn(effect: EffectData, at: Vector2, parent: Node, angle := 0.0, l
 	var node := OneShotEffect.new()
 	node.sprite_frames = frames
 	node.centered = false
-	node.offset = -(Vector2(effect.frame_size) / 2.0).floor()
+	# Feine Blätter kleiner zeichnen, mit der Bildmitte auf demselben Pixel der Welt (A4c).
+	var density := float(maxi(effect.pixel_density, 1))
+	node.offset = -(Vector2(effect.frame_size) / (2.0 * density)).floor() * density
+	node.scale = Vector2.ONE / density
 	node.z_index = EFFECT_Z_INDEX
 	if effect.unshaded:
 		node.material = _unshaded_material()

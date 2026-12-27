@@ -4,7 +4,8 @@ extends Node2D
 ##
 ## Benutzung: als Kind "ProjectileView" in die Geschoss-Szene hängen. Der
 ## Baustein hört auf sein Geschoss, den Elternknoten: Beim Start baut er das
-## Bild aus RangedStats.skin, bei der Explosion spielt er ihren Effekt ab.
+## Bild aus RangedStats.skin, bei der Explosion spielt er ihren Effekt ab; seit L2c auch einen,
+## wo es landet (impact), etwa einen Tintenklecks.
 ## Hat das Geschoss ein Bild, blendet er den Platzhalter aus.
 ## Rein fürs Auge - Treffer und Explosion entscheidet das Geschoss.
 ##
@@ -15,6 +16,7 @@ extends Node2D
 
 var _spin := 0.0
 var _explosion: EffectData
+var _impact: EffectData
 
 
 func _ready() -> void:
@@ -24,6 +26,7 @@ func _ready() -> void:
 		return
 	projectile.launched.connect(_on_launched)
 	projectile.detonated.connect(_on_detonated)
+	projectile.landed.connect(_on_landed)
 
 
 func _process(delta: float) -> void:
@@ -42,9 +45,11 @@ func _on_launched(shot: RangedStats) -> void:
 	sprite.sprite_frames = frames
 	sprite.centered = false
 	sprite.offset = -(Vector2(size) / 2.0).floor()
+	sprite.scale = Vector2.ONE / float(maxi(skin.pixel_density, 1))
 	add_child(sprite)
 	sprite.play(&"default")
 	_explosion = skin.explosion
+	_impact = skin.impact
 	_spin = skin.spin
 	set_process(_spin != 0.0)
 	var placeholder := get_node_or_null(placeholder_path) as CanvasItem
@@ -58,6 +63,12 @@ func _on_detonated(at: Vector2) -> void:
 	var scene_root := get_tree().current_scene
 	if _explosion != null and scene_root != null:
 		OneShotEffect.spawn(_explosion, at, scene_root)
+
+
+func _on_landed(at: Vector2, _direction: Vector2) -> void:
+	var scene_root := get_tree().current_scene
+	if _impact != null and scene_root != null:
+		OneShotEffect.spawn(_impact, at, scene_root)
 
 
 func _frame_size(skin: ProjectileSkin) -> Vector2i:

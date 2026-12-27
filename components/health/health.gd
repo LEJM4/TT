@@ -18,6 +18,8 @@ extends Node
 signal changed(current: float, maximum: float)
 ## Schaden ist angekommen.
 signal damaged(amount: float)
+## Leben ist zurückgekommen, etwa durch einen Heiltrank (Z2).
+signal healed(amount: float)
 ## Das Leben ist auf 0 gefallen.
 signal died
 ## Das Leben wurde nach dem Tod zurückgesetzt.
@@ -101,6 +103,19 @@ func apply_damage(amount: float) -> float:
 	if is_dead:
 		died.emit()
 	return dealt
+
+
+## Gibt Leben zurück, höchstens bis zum Höchstwert, und liefert, wie viel es war (Z2). Wer
+## tot ist, bleibt es - aufstehen lässt nur reset().
+func heal(amount: float) -> float:
+	if is_dead or amount <= 0.0:
+		return 0.0
+	var before := current
+	_set_current(current + amount)
+	var gained := current - before
+	if gained > 0.0:
+		healed.emit(gained)
+	return gained
 
 
 ## Setzt das Leben auf den Höchstwert zurück, auch nach dem Tod.

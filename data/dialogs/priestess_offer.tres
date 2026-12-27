@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/priestess.tres" id="4_priestess"]
+
+[sub_resource type="Resource" id="Resource_eye"]
+script = ExtResource("2_line")
+id = &"eye"
+text = "Ein grosser Kristall? Den kenne ich! Er ist das linke Auge unserer steinernen Eule."
+
+[sub_resource type="Resource" id="Resource_give"]
+script = ExtResource("2_line")
+id = &"give"
+text = "Für einen guten Zweck drückt sie bestimmt ein Auge zu. Nimm es ruhig!"
+
+[sub_resource type="Resource" id="Resource_guards"]
+script = ExtResource("2_line")
+id = &"guards"
+text = "Nur die Bronzewächter lassen niemanden zu ihr. Die zwei hier draussen dösen, aber drinnen sind sie wach."
+
+[sub_resource type="Resource" id="Resource_noise"]
+script = ExtResource("2_line")
+id = &"noise"
+text = "Mir hören sie nie zu. Aber bei Lärm laufen sie sofort hin! Läute eine Glocke, und sie sind beschäftigt."
+
+[sub_resource type="Resource" id="Resource_bronze"]
+script = ExtResource("2_line")
+id = &"bronze"
+text = "Von vorn hilft gegen ihre Schilde nichts. Shuriken prallen von Bronze ab, sogar um die Ecke."
+
+[sub_resource type="Resource" id="Resource_open"]
+script = ExtResource("2_line")
+id = &"open"
+text = "Ich schliesse dir auf. Und wenn du drin bist: Puste bitte die Kerze aus!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_priestess")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_eye"), SubResource("Resource_give"), SubResource("Resource_guards"), SubResource("Resource_noise"), SubResource("Resource_bronze"), SubResource("Resource_open")])

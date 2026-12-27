@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/speak_up/speak_up.gd" id="1_speak"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="2_condition"]
+
+[node name="SpeakUp" type="Node"]
+editor_description = "Der NPC spricht von selbst, sobald eine Mission so weit ist (L4a): bei Condition Mission und Ziel wählen. Abschalten: Knoten löschen."
+script = ExtResource("1_speak")
+
+[node name="Condition" parent="." instance=ExtResource("2_condition")]

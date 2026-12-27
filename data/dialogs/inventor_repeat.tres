@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/inventor.tres" id="4_inventor"]
+
+[sub_resource type="Resource" id="Resource_parts"]
+script = ExtResource("2_line")
+id = &"parts"
+text = "Ein Reif aus Bronze und ein grosser Kristall, mehr fehlt mir nicht für seine Brille."
+
+[sub_resource type="Resource" id="Resource_where"]
+script = ExtResource("2_line")
+id = &"where"
+text = "Das Stadion liegt rechts oben, der Tempel oben auf dem Berg. Nimm genug zum Werfen mit!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_inventor")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_parts"), SubResource("Resource_where")])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TradeOffer" format=3]
+
+[ext_resource type="Script" path="res://trades/trade_offer.gd" id="1_offer"]
+[ext_resource type="Resource" path="res://data/items/shears.tres" id="2_shears"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="3_coin"]
+
+[resource]
+script = ExtResource("1_offer")
+goods = ExtResource("2_shears")
+amount = 1
+payment = ExtResource("3_coin")
+price = 8

@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="1_placeholder_view"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_clockwork_practice.tres" id="2_sign_clockwork_practice"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="3_sign_post"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="4_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://world/charge_post/charge_post.tscn" id="5_charge_post"]
+[ext_resource type="PackedScene" path="res://world/pit/pit.tscn" id="6_pit"]
+[ext_resource type="PackedScene" path="res://world/gear_wheel/gear_large.tscn" id="7_gear_large"]
+[ext_resource type="PackedScene" path="res://world/gear_wheel/gear_medium.tscn" id="8_gear_medium"]
+[ext_resource type="PackedScene" path="res://world/gear_wheel/gear_small.tscn" id="9_gear_small"]
+[ext_resource type="PackedScene" path="res://world/pendulum/pendulum.tscn" id="10_pendulum"]
+[ext_resource type="PackedScene" path="res://world/pendulum/pendulum_beam.tscn" id="11_pendulum_beam"]
+[ext_resource type="PackedScene" path="res://world/chest/chest_small.tscn" id="12_chest_small"]
+[ext_resource type="PackedScene" path="res://world/clock_dial/clock_dial.tscn" id="13_clock_dial"]
+[ext_resource type="PackedScene" path="res://world/clock_dial/hour_hand.tscn" id="14_hour_hand"]
+[ext_resource type="PackedScene" path="res://world/clock_dial/minute_hand.tscn" id="15_minute_hand"]
+[ext_resource type="PackedScene" path="res://entities/enemies/timekeeper/timekeeper.tscn" id="16_timekeeper"]
+[ext_resource type="PackedScene" path="res://world/clock_dial/dial_gate.tscn" id="17_dial_gate"]
+[ext_resource type="Texture2D" path="res://assets/test_art/tower/great_gear.png" id="18_great_gear"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="19_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(800, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2"]
+size = Vector2(800, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(8, 480)
+
+[node name="ClockworkPractice" instance=ExtResource("19_room")]
+editor_description = "Uhrwerk der Testkammer (L4c): Abgrund mit drei Zahnrädern, Pendel und Insel, daneben das grosse Zifferblatt mit dem Taktgeber. Eingang unten rechts in der Werkhalle. Abschalten: Raum, TimekeeperFight, MouseFamily und ClockworkEntrance in der Werkhalle löschen."
+y_sort_enabled = true
+room_id = "clockwork_practice"
+title = "Uhrwerk"
+size = Vector2i(800, 480)
+draw_floor = true
+floor_color = Color(0.5, 0.42, 0.36, 1)
+grid_color = Color(0, 0, 0, 0.06)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(400, 12)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(400, 476)
+shape = SubResource("RectangleShape2D_h2")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4, 240)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(796, 240)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlaceholderView" parent="Walls" instance=ExtResource("1_placeholder_view")]
+color = Color(0.3, 0.27, 0.36, 1)
+
+[node name="PracticeSign" parent="." instance=ExtResource("3_sign_post")]
+position = Vector2(340, 430)
+dialog = ExtResource("2_sign_clockwork_practice")
+
+[node name="UnlockStun" parent="." instance=ExtResource("4_unlock_pickup")]
+position = Vector2(400, 390)
+unlock_id = &"stun"
+
+[node name="UnlockDash" parent="." instance=ExtResource("4_unlock_pickup")]
+position = Vector2(370, 390)
+unlock_id = &"dash"
+
+[node name="ChargePost" parent="." instance=ExtResource("5_charge_post")]
+position = Vector2(470, 390)
+
+[node name="Works" type="Node2D" parent="."]
+editor_description = "Ein Abgrund: drei Zahnräder, die ineinandergreifen, ein Steg mit Pendel und eine Insel mit Truhe. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Dark" type="Polygon2D" parent="Works"]
+color = Color(0.09, 0.08, 0.13, 1)
+polygon = PackedVector2Array(24, 168, 236, 168, 236, 310, 24, 310)
+z_index = -9
+
+[node name="DarkRight" type="Polygon2D" parent="Works"]
+color = Color(0.09, 0.08, 0.13, 1)
+polygon = PackedVector2Array(262, 168, 300, 168, 300, 310, 262, 310)
+z_index = -9
+
+[node name="Island" type="Polygon2D" parent="Works"]
+color = Color(0.5, 0.42, 0.36, 1)
+polygon = PackedVector2Array(30, 196, 62, 196, 62, 226, 30, 226)
+z_index = -8
+
+[node name="Pit" parent="Works" instance=ExtResource("6_pit")]
+fallback = NodePath("../Back")
+
+[node name="Back" type="Marker2D" parent="Works"]
+position = Vector2(150, 340)
+
+[node name="HoleLeft" type="CollisionPolygon2D" parent="Works/Pit/Holes"]
+polygon = PackedVector2Array(24, 168, 30, 168, 30, 310, 24, 310)
+
+[node name="HoleIslandTop" type="CollisionPolygon2D" parent="Works/Pit/Holes"]
+polygon = PackedVector2Array(30, 168, 62, 168, 62, 196, 30, 196)
+
+[node name="HoleIslandBottom" type="CollisionPolygon2D" parent="Works/Pit/Holes"]
+polygon = PackedVector2Array(30, 226, 62, 226, 62, 310, 30, 310)
+
+[node name="HoleMiddle" type="CollisionPolygon2D" parent="Works/Pit/Holes"]
+polygon = PackedVector2Array(62, 168, 236, 168, 236, 310, 62, 310)
+
+[node name="HoleRight" type="CollisionPolygon2D" parent="Works/Pit/Holes"]
+polygon = PackedVector2Array(262, 168, 300, 168, 300, 310, 262, 310)
+
+[node name="GearLarge" parent="Works" instance=ExtResource("7_gear_large")]
+position = Vector2(100, 273)
+
+[node name="GearMedium" parent="Works" instance=ExtResource("8_gear_medium")]
+position = Vector2(146, 224.8)
+driver = NodePath("../GearLarge")
+start_angle = 120
+
+[node name="GearSmall" parent="Works" instance=ExtResource("9_gear_small")]
+position = Vector2(128, 185.7)
+driver = NodePath("../GearMedium")
+start_angle = 82.2
+
+[node name="Pendulum" parent="Works" instance=ExtResource("10_pendulum")]
+position = Vector2(249, 240)
+
+[node name="PendulumBeam" parent="Works" instance=ExtResource("11_pendulum_beam")]
+position = Vector2(249, 116)
+
+[node name="Chest" parent="Works" instance=ExtResource("12_chest_small")]
+position = Vector2(46, 201)
+
+[node name="MasterClock" type="Node2D" parent="."]
+editor_description = "Das grosse Zifferblatt mit dem Taktgeber. Die Regie dazu steht in der Testkammer unter diesem Raum. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="ClockDial" parent="MasterClock" instance=ExtResource("13_clock_dial")]
+position = Vector2(560, 240)
+
+[node name="HourHand" parent="MasterClock" instance=ExtResource("14_hour_hand")]
+position = Vector2(560, 240)
+hour = 5.92
+
+[node name="MinuteHand" parent="MasterClock" instance=ExtResource("15_minute_hand")]
+position = Vector2(560, 240)
+hour = 11
+
+[node name="Timekeeper" parent="MasterClock" node_paths=PackedStringArray("dial", "minute_hand", "hour_hand") instance=ExtResource("16_timekeeper")]
+position = Vector2(560, 244)
+dial = NodePath("../ClockDial")
+minute_hand = NodePath("../MinuteHand")
+hour_hand = NodePath("../HourHand")
+
+[node name="DialGate" parent="MasterClock" instance=ExtResource("17_dial_gate")]
+position = Vector2(560, 329)
+
+[node name="GreatGear" type="Sprite2D" parent="MasterClock"]
+editor_description = "Das grösste Zahnrad mit der Wohnung der Mäuse, vier Bilder. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+position = Vector2(630, 138)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_great_gear")
+centered = false
+offset = Vector2(-124, -146)
+hframes = 4
+
+[editable path="Works/Pit"]

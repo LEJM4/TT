@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/cuckoo.tres" id="4_cuckoo"]
+
+[sub_resource type="Resource" id="Resource_run"]
+script = ExtResource("2_line")
+id = &"run"
+text = "Nun lauft schon! Und nehmt den Aufzug. Auf den Zahnrädern wird den Kleinen immer schlecht."
+
+[sub_resource type="Resource" id="Resource_gear"]
+script = ExtResource("2_line")
+id = &"gear"
+text = "Sobald sie in Sicherheit sind, lässt er das grosse Rad wieder los. Er übt schon. Mit beiden Händen."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_cuckoo")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_run"), SubResource("Resource_gear")])

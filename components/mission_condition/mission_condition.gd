@@ -22,6 +22,9 @@ signal met_changed(is_met: bool)
 ## Nummer des Ziels, ab 0 gezählt - so wie die Ziele in der Mission stehen.
 ## -1: Die ganze Mission muss erfüllt sein.
 @export var objective := -1
+## Reicht es schon, dass die Mission angenommen ist (L2a)? So geht das Gatter der Schafe auf,
+## sobald der Hirte um Hilfe gebeten hat. objective zählt dann nicht.
+@export var when_started := false
 
 ## Ist die Bedingung erfüllt?
 var is_met := false
@@ -55,6 +58,8 @@ func _check(entries: Array) -> bool:
 		if not entry is Dictionary or String((entry as Dictionary).get("id", "")) != String(mission_id):
 			continue
 		var mission := entry as Dictionary
+		if when_started:
+			return not String(mission.get("state", "")).is_empty()
 		if String(mission.get("state", "")) == MissionTracker.DONE:
 			return true
 		if objective < 0:

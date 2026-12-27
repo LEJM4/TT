@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/chain/chain.gd" id="1_chain"]
+[ext_resource type="Texture2D" path="res://assets/test_art/castle/chain_link.png" id="2_link"]
+
+[node name="Chain" type="Node2D"]
+editor_description = "Eine Kette zwischen zwei Dingen (L3c): from und to im Inspektor wählen, sag ist der Durchhang. Zerbricht from, reisst sie. Nur fürs Auge. Abschalten: Knoten löschen."
+script = ExtResource("1_chain")
+texture = ExtResource("2_link")

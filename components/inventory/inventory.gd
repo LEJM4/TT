@@ -8,7 +8,8 @@ extends Node
 ## Gegenstände kommen nur über add() hinein und nur über remove() heraus. Das
 ## ist die einzige Stelle, an der über den Inhalt entschieden wird; später
 ## bestimmt hier der Gastgeber des Spiels.
-## Neues füllt zuerst angefangene Stapel derselben Sorte, dann freie Plätze.
+## Neues füllt zuerst angefangene Stapel derselben Sorte, dann freie Plätze. Von manchem
+## trägt eine Figur nur wenige (ItemData.carry_limit, Z2), etwa drei Heiltränke.
 ## Entnommen wird vom hintersten Stapel; ein geleerter Platz wird frei.
 ## Wer den Inhalt zeigen will, liest get_slots() und hört auf changed.
 ## Für den Spielstand (M16) liefert get_saved_state() den Inhalt als einfache
@@ -22,6 +23,9 @@ signal changed
 signal item_added(item: ItemData, amount: int)
 ## So viele eines Gegenstands wurden entnommen.
 signal item_removed(item: ItemData, amount: int)
+
+## Mehr, als je in ein Inventar passt: Für diesen Gegenstand gibt es keine Grenze.
+const NO_LIMIT := 1 << 30
 
 ## Werte-Datei mit Zahl der Plätze und Startinhalt.
 @export var stats: InventoryStats
@@ -52,12 +56,12 @@ func add(item: ItemData, amount: int) -> int:
 		return 0
 	if item == null:
 		return amount
-	var rest := _put(item, amount)
-	var added := amount - rest
+	var allowed := mini(amount, _allowance(item))
+	var added := allowed - _put(item, allowed)
 	if added > 0:
 		item_added.emit(item, added)
 		changed.emit()
-	return rest
+	return amount - added
 
 
 ## Nimmt Gegenstände heraus. Sind nicht genug da, bleibt alles, wie es ist, und es liefert false.
@@ -95,6 +99,20 @@ func count(item: ItemData) -> int:
 ## Liegen mindestens so viele dieses Gegenstands im Inventar?
 func has(item: ItemData, amount := 1) -> bool:
 	return count(item) >= amount
+
+
+## So viele dieses Gegenstands passen noch hinein (Z2).
+func get_space(item: ItemData) -> int:
+	if item == null:
+		return 0
+	var stack_size := maxi(item.max_stack, 1)
+	var space := 0
+	for index in _items.size():
+		if _items[index] == null:
+			space += stack_size
+		elif _holds(index, item):
+			space += maxi(stack_size - _counts[index], 0)
+	return mini(space, _allowance(item))
 
 
 ## Die Sorten im Inventar, jede einmal, in der Reihenfolge ihrer Plätze.
@@ -186,6 +204,13 @@ func apply_saved_state(data: Array) -> void:
 func _holds(index: int, item: ItemData) -> bool:
 	var slot_item := _items[index]
 	return slot_item != null and slot_item.is_same_item(item)
+
+
+# So viele davon darf die Figur noch bekommen (carry_limit, Z2) - ob sie Platz haben, ist eine andere Frage.
+func _allowance(item: ItemData) -> int:
+	if item.carry_limit <= 0 or not stats.respects_carry_limit:
+		return NO_LIMIT
+	return maxi(item.carry_limit - count(item), 0)
 
 
 # Legt so viele wie möglich hinein und liefert den Rest. Meldet nichts.

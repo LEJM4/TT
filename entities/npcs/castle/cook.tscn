@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1"]
+[ext_resource type="Script" path="res://entities/npcs/quest_giver.gd" id="2"]
+[ext_resource type="Resource" path="res://data/skins/cook.tres" id="3"]
+[ext_resource type="Resource" path="res://data/dialogs/cook_busy.tres" id="4"]
+[ext_resource type="Resource" path="res://data/dialogs/cook_waiting.tres" id="5"]
+[ext_resource type="Resource" path="res://data/dialogs/cook_ready.tres" id="6"]
+[ext_resource type="Resource" path="res://data/dialogs/cook_done.tres" id="7"]
+
+[node name="Cook" instance=ExtResource("1")]
+editor_description = "Der Koch der Burg (L3c): Auftraggeber der Mission royal_dish. Er braucht das Gewürz und gibt dafür die Königssuppe und den Dienerfrack. Abschalten: Knoten löschen."
+script = ExtResource("2")
+mission_id = &"royal_dish"
+waiting_dialog = ExtResource("5")
+ready_dialog = ExtResource("6")
+done_dialog = ExtResource("7")
+dialog = ExtResource("4")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("3")

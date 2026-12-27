@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TimeLockSettings" format=3]
+
+[ext_resource type="Script" path="res://world/time_lock/time_lock_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+turn_time = 3.2
+goal_hour = 6.0
+tolerance = 0.8
+easier_factor = 1.2
+slowest_turn = 6.0

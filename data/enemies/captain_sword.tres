@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MeleeStats" format=3]
+
+[ext_resource type="Script" path="res://components/melee_attack/melee_stats.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+damage = 10.0
+gain_per_hit = 0.0
+start_distance = 5.0
+reach = 17.0
+width = 18.0
+active_time = 0.12
+cooldown = 1.5

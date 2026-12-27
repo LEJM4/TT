@@ -3,7 +3,7 @@ extends IntentSource
 ##
 ## Liest die Aktionen aus InputSetup und füllt die Felder von IntentSource.
 ## Die Zielrichtung zeigt von der Figur zum Mauszeiger.
-## Dash, Fähigkeiten und E zählen je Tastendruck genau einmal; Halten löst nichts weiter aus.
+## Dash, Fähigkeiten, E und Q zählen je Tastendruck genau einmal; Halten löst nichts weiter aus.
 ## Jede Raste des Mausrads wechselt das Geschoss um eins (M11a).
 ## Der Knoten läuft vor der Figur (process_physics_priority = -1 in player.tscn),
 ## damit sie im selben Bild die frischen Absichten liest.
@@ -34,6 +34,8 @@ var _dash_pressed := false
 var _ability_pressed := -1
 var _ammo_cycle := 0
 var _interact_pressed := false
+var _disguise_pressed := false
+var _potion_pressed := false
 var _blocked := false
 var _open_menus := 0
 var _wait_for_release := false
@@ -73,6 +75,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_ammo_cycle -= 1
 	if event.is_action_pressed("interact"):
 		_interact_pressed = true
+	if event.is_action_pressed("disguise"):
+		_disguise_pressed = true
+	if event.is_action_pressed("use_potion"):
+		_potion_pressed = true
 
 
 func _physics_process(delta: float) -> void:
@@ -102,6 +108,10 @@ func _physics_process(delta: float) -> void:
 	_ammo_cycle = 0
 	wants_interact = _interact_pressed
 	_interact_pressed = false
+	wants_disguise = _disguise_pressed
+	_disguise_pressed = false
+	wants_potion = _potion_pressed
+	_potion_pressed = false
 	var body := get_parent() as Node2D
 	if body == null:
 		return
@@ -158,7 +168,11 @@ func _clear() -> void:
 	wants_ability = -1
 	wants_ammo_cycle = 0
 	wants_interact = false
+	wants_disguise = false
+	wants_potion = false
 	_dash_pressed = false
 	_ability_pressed = -1
 	_ammo_cycle = 0
 	_interact_pressed = false
+	_disguise_pressed = false
+	_potion_pressed = false

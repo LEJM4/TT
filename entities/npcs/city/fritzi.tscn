@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/npcs/staged_npc.gd" id="2_script"]
+[ext_resource type="Script" path="res://entities/npcs/dialog_stage.gd" id="3_stage"]
+[ext_resource type="Resource" path="res://data/skins/fritzi.tres" id="4_skin"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="5_navigator"]
+[ext_resource type="PackedScene" path="res://components/spot_mover/spot_mover.tscn" id="6_mover"]
+[ext_resource type="PackedScene" path="res://components/speak_up/speak_up.tscn" id="7_speak"]
+[ext_resource type="PackedScene" path="res://components/look_cue/look_cue.tscn" id="8_look"]
+[ext_resource type="Resource" path="res://data/npcs/hurry.tres" id="9_hurry"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_first.tres" id="d_first"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_waiting.tres" id="d_waiting"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_gate.tres" id="d_gate"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_jam.tres" id="d_jam"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_inside.tres" id="d_inside"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_boss.tres" id="d_fritzi_boss"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_safe.tres" id="d_fritzi_safe"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_key.tres" id="d_fritzi_key"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_lunch.tres" id="d_fritzi_lunch"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_mice.tres" id="d_fritzi_mice"]
+[ext_resource type="Resource" path="res://data/dialogs/fritzi_six.tres" id="d_fritzi_six"]
+
+[sub_resource type="Resource" id="Resource_first"]
+script = ExtResource("3_stage")
+need = 0
+dialog = ExtResource("d_first")
+is_news = true
+done_event = &"fritzi_met"
+
+[sub_resource type="Resource" id="Resource_waiting"]
+script = ExtResource("3_stage")
+mission_id = &"find_fritzi"
+need = 3
+dialog = ExtResource("d_waiting")
+
+[sub_resource type="Resource" id="Resource_gate"]
+script = ExtResource("3_stage")
+mission_id = &"copper"
+need = 3
+dialog = ExtResource("d_gate")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_jam"]
+script = ExtResource("3_stage")
+mission_id = &"factory_gate"
+need = 1
+objective = 0
+dialog = ExtResource("d_jam")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_inside"]
+script = ExtResource("3_stage")
+mission_id = &"factory_gate"
+need = 3
+dialog = ExtResource("d_inside")
+
+[sub_resource type="Resource" id="Resource_boss"]
+script = ExtResource("3_stage")
+mission_id = &"find_mother"
+need = 3
+dialog = ExtResource("d_fritzi_boss")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_safe"]
+script = ExtResource("3_stage")
+mission_id = &"director"
+need = 3
+dialog = ExtResource("d_fritzi_safe")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_key"]
+script = ExtResource("3_stage")
+mission_id = &"tower_key"
+need = 3
+dialog = ExtResource("d_fritzi_key")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_lunch"]
+script = ExtResource("3_stage")
+mission_id = &"lunch"
+need = 4
+dialog = ExtResource("d_fritzi_lunch")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_mice"]
+script = ExtResource("3_stage")
+mission_id = &"mice"
+need = 1
+dialog = ExtResource("d_fritzi_mice")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_six"]
+script = ExtResource("3_stage")
+mission_id = &"mice"
+need = 3
+dialog = ExtResource("d_fritzi_six")
+is_news = true
+
+[node name="Fritzi" instance=ExtResource("1_base")]
+editor_description = "Fritzi, das Zeitungsmädchen vor dem Fabriktor (L4a): Ihre Mama ist in der Fabrik. Was sie sagt, steht in den Stufen (stages). Bei der Zeile clock blickt die Kamera zur Turmuhr (Kind LookCue, im Level target wählen). Geht die Schranke auf, läuft sie hin (SpotMover, im Level spot wählen) und spricht von selbst (SpeakUp); ist man im Fabrikhof, kommt sie nach (SpotMoverInside, SpeakUpInside). Abschalten: Knoten löschen."
+script = ExtResource("2_script")
+stages = Array[ExtResource("3_stage")]([SubResource("Resource_first"), SubResource("Resource_waiting"), SubResource("Resource_gate"), SubResource("Resource_jam"), SubResource("Resource_inside"), SubResource("Resource_boss"), SubResource("Resource_safe"), SubResource("Resource_key"), SubResource("Resource_mice"), SubResource("Resource_six"), SubResource("Resource_lunch")])
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("4_skin")
+
+[node name="Navigator" parent="." instance=ExtResource("5_navigator")]
+
+[node name="SpotMover" parent="." instance=ExtResource("6_mover")]
+settings = ExtResource("9_hurry")
+
+[node name="Condition" parent="SpotMover"]
+mission_id = &"factory_gate"
+objective = 0
+
+[node name="SpeakUp" parent="." instance=ExtResource("7_speak")]
+
+[node name="Condition" parent="SpeakUp"]
+mission_id = &"factory_gate"
+objective = 0
+
+[node name="SpotMoverInside" parent="." instance=ExtResource("6_mover")]
+settings = ExtResource("9_hurry")
+
+[node name="Condition" parent="SpotMoverInside"]
+mission_id = &"factory_gate"
+
+[node name="SpeakUpInside" parent="." instance=ExtResource("7_speak")]
+distance = 130.0
+
+[node name="Condition" parent="SpeakUpInside"]
+mission_id = &"factory_gate"
+
+[node name="LookCue" parent="." instance=ExtResource("8_look")]
+lines = Array[StringName]([&"clock"])
+
+[editable path="SpotMover"]
+[editable path="SpeakUp"]
+[editable path="SpotMoverInside"]
+[editable path="SpeakUpInside"]

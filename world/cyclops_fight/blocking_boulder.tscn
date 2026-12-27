@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/boulder/boulder.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/world/boulder_blocking.tres" id="2_settings"]
+
+[node name="BlockingBoulder" instance=ExtResource("1_base")]
+editor_description = "Der Felsbrocken, der den Rückweg versperrt, im Flug (L2c). Er trifft niemanden."
+settings = ExtResource("2_settings")

@@ -5,10 +5,12 @@
 [ext_resource type="Script" path="res://entities/projectile/projectile_skin.gd" id="3_skin"]
 [ext_resource type="Texture2D" path="res://assets/ninja_adventure/Items/Projectile/Dynamite.png" id="4_icon"]
 [ext_resource type="Resource" path="res://data/effects/explosion.tres" id="6_explosion"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Items/Projectile/Dynamite.png" id="fine_flight"]
 
 [sub_resource type="Resource" id="Resource_skin"]
 script = ExtResource("3_skin")
-texture = ExtResource("4_icon")
+texture = ExtResource("fine_flight")
+pixel_density = 2
 frame_size = Vector2i(0, 0)
 frame_count = 1
 fps = 1.0
@@ -34,5 +36,7 @@ id = &"dynamite"
 display_name = "Dynamit"
 category = 2
 icon = ExtResource("4_icon")
+world_image = ExtResource("fine_flight")
+world_pixel_density = 2
 max_stack = 10
 shot = SubResource("Resource_shot")

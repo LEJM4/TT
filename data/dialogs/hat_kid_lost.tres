@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/hat_kid.tres" id="4_hat_kid"]
+
+[sub_resource type="Resource" id="Resource_lost_choice_1"]
+script = ExtResource("3_choice")
+text = "Noch einmal!"
+next = &"go"
+
+[sub_resource type="Resource" id="Resource_lost_choice_2"]
+script = ExtResource("3_choice")
+text = "Ich brauche eine Pause."
+next = &"rest"
+
+[sub_resource type="Resource" id="Resource_lost"]
+script = ExtResource("2_line")
+id = &"lost"
+text = "Zu langsam, zu langsam! Die Mütze bleibt bei mir. Noch einmal?"
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_lost_choice_1"), SubResource("Resource_lost_choice_2")])
+
+[sub_resource type="Resource" id="Resource_go"]
+script = ExtResource("2_line")
+id = &"go"
+text = "Eins, zwei, drei! Diesmal bin ich noch schneller!"
+next = &"end"
+action = &"tag_start"
+
+[sub_resource type="Resource" id="Resource_rest"]
+script = ExtResource("2_line")
+id = &"rest"
+text = "Typisch. Kleiner Tipp: Wenn ich keuche, bin ich langsam. Ups, das wollte ich gar nicht sagen."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_hat_kid")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_lost"), SubResource("Resource_go"), SubResource("Resource_rest")])

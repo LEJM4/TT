@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://dialogs/dialog_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/wolf.tres" id="4_speaker"]
+
+[sub_resource type="Resource" id="Resource_choice_join"]
+script = ExtResource("3_choice")
+text = "Komm mit mir!"
+next = &"join"
+
+[sub_resource type="Resource" id="Resource_choice_stay"]
+script = ExtResource("3_choice")
+text = "Noch nicht."
+next = &"end"
+
+[sub_resource type="Resource" id="Resource_look"]
+script = ExtResource("2_line")
+id = &"look"
+text = "Der Wolf sieht dich lange an. Dann legt er den Kopf an deine Hand."
+
+[sub_resource type="Resource" id="Resource_question"]
+script = ExtResource("2_line")
+id = &"question"
+text = "Er ist frei. Aber er will nicht allein bleiben."
+choices = Array[ExtResource("3_choice")]([SubResource("Resource_choice_join"), SubResource("Resource_choice_stay")])
+
+[sub_resource type="Resource" id="Resource_join"]
+script = ExtResource("2_line")
+id = &"join"
+text = "Er wittert Gefahr, lange bevor du sie siehst. In der Zeitkapsel hat er jetzt seinen Platz."
+next = &"end"
+action = &"join"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_speaker")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_look"), SubResource("Resource_question"), SubResource("Resource_join")])

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DangerSenseSettings" format=3]
+
+[ext_resource type="Script" path="res://components/danger_sense/danger_sense_settings.gd" id="1_settings"]
+[ext_resource type="Resource" path="res://data/hints/hints.tres" id="2_words"]
+[ext_resource type="Resource" path="res://data/world/view.tres" id="3_view"]
+
+[resource]
+script = ExtResource("1_settings")
+sense_tiles = 13.0
+bubble_time = 4.0
+repeat_time = 25.0
+pause_time = 8.0
+view = ExtResource("3_view")
+words = ExtResource("2_words")
+danger_text = "Grrr! Der Wolf knurrt {richtung}. Dort lauert jemand."
+asleep_text = "Der Wolf schnuppert {richtung} und geht auf leisen Pfoten. Dort schläft jemand."
+quiet_text = "Der Wolf hebt die Nase in den Wind. Alles ist ruhig."
+ask_distance = 40.0
+look_angle = 50.0
+look_time = 2.0

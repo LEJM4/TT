@@ -5,7 +5,8 @@ extends Node
 ## Benutzung: die Szene mission_tracker.tscn ins Level hängen und im Inspektor
 ## die Missionen-Datei des Levels wählen (MissionList aus data/missions/).
 ## Beim Betreten beginnen die Missionen, die mit dem Level beginnen; was schon
-## läuft oder erfüllt ist, kommt still aus dem Spielstand (GameState).
+## läuft oder erfüllt ist, kommt still aus dem Spielstand (GameState). Ist eine Mission
+## erfüllt, beginnen die, die auf sie warten (MissionData.starts_after, L3c; also_after, L2b).
 ## Er zählt Ereignisse (EventBus.mission_event) und die Gegenstände in den
 ## Inventaren der Spielfiguren, entscheidet, wann eine Mission bereit oder
 ## erfüllt ist, und gibt die Belohnung: Sie kommt über den LootSpawner direkt ins
@@ -24,6 +25,8 @@ extends Node
 ## kann nur, wer alles trägt. Die Belohnung einer Mission ohne Abgabe bekommt
 ## die Figur mit der kleinsten Nummer. Im Online-Spiel entscheidet hier später
 ## der Gastgeber.
+## Zum Prüfen erfüllt er eine Mission auf der Stelle (finish, 27.12.2026): Das Admin-Fenster bittet darum
+## mit mission_finish_requested, nur im Debug-Build.
 ## Ohne GameState merkt er sich den Stand nur, bis der Raum neu startet.
 ## Debug-Zeile "Missionen", etwa "Pflicht 1/2 · Neben 0/1 · Weg zu" - der Weg
 ## aus dem Level, seit M18 über die Zeitkapsel.
@@ -65,6 +68,7 @@ func _ready() -> void:
 	EventBus.mission_event.connect(_on_mission_event)
 	EventBus.mission_start_requested.connect(_on_start_requested)
 	EventBus.mission_hand_in_requested.connect(_on_hand_in_requested)
+	EventBus.mission_finish_requested.connect(_on_finish_requested)
 	get_tree().node_added.connect(_on_node_added)
 	# Erst beginnen, wenn alle im Level bereit sind und zuhören: Anzeige, Auftraggeber, Tore.
 	_begin.call_deferred()
@@ -141,7 +145,34 @@ func hand_in(mission_id: StringName, player_id: int) -> bool:
 		if objective != null and objective.takes_items() and inventory != null:
 			inventory.remove(objective.get_item(), objective.count)
 	_give_reward(mission, player)
+	_start_followers(mission)
 	return true
+
+
+## Erfüllt eine Mission auf der Stelle, zum Prüfen (27.12.2026): Sie beginnt, falls sie noch nicht lief, ihre
+## Ereignisse werden gemeldet, fehlende Gegenstände kommen ins Inventar der Figur, und sie gibt sie ab.
+## Türen, Kämpfe und Leute bleiben, wie sie sind, soweit sie nicht auf die Mission hören. Liefert, ob
+## sie jetzt erfüllt ist.
+func finish(mission_id: StringName, player_id: int) -> bool:
+	if not _begun:
+		return false
+	var mission := _find(mission_id)
+	if mission == null or get_state(mission.id) == DONE:
+		return false
+	if get_state(mission.id).is_empty():
+		start(mission.id)
+	var inventory := _inventory_of(_player(player_id))
+	for objective in mission.objectives:
+		if objective == null:
+			continue
+		var event_goal := objective as EventObjective
+		if event_goal != null:
+			EventBus.mission_event.emit(event_goal.event, event_goal.count)
+		elif objective.get_item() != null and inventory != null:
+			inventory.add(objective.get_item(), objective.count - inventory.count(objective.get_item()))
+	if mission.hand_in and get_state(mission.id) == READY:
+		hand_in(mission.id, player_id)
+	return get_state(mission.id) == DONE
 
 
 func _begin() -> void:
@@ -160,7 +191,9 @@ func _begin() -> void:
 			_save(mission)
 			_evaluate(mission)
 	for mission in _all():
-		if mission.starts_with_level and get_state(mission.id).is_empty():
+		if not get_state(mission.id).is_empty():
+			continue
+		if mission.starts_with_level or _is_due(mission):
 			start(mission.id)
 	_publish()
 
@@ -174,10 +207,28 @@ func _evaluate(mission: MissionData) -> void:
 	if complete and not mission.hand_in:
 		_set_state(mission, DONE)
 		_give_reward(mission, _first_player())
+		_start_followers(mission)
 	elif complete and state == ACTIVE:
 		_set_state(mission, READY)
 	elif not complete and state == READY:
 		_set_state(mission, ACTIVE)
+
+
+# Startet die Missionen, die auf diese warten (starts_after, seit L2b auch also_after).
+func _start_followers(mission: MissionData) -> void:
+	for other in _all():
+		if (other.starts_after == mission.id or other.also_after.has(mission.id)) and _is_due(other):
+			start(other.id)
+
+
+# Ist alles erfüllt, worauf diese Mission wartet? Ohne starts_after wartet sie auf nichts.
+func _is_due(mission: MissionData) -> bool:
+	if mission.starts_after == &"" or get_state(mission.starts_after) != DONE:
+		return false
+	for other_id in mission.also_after:
+		if get_state(other_id) != DONE:
+			return false
+	return true
 
 
 func _set_state(mission: MissionData, state: String) -> void:
@@ -406,6 +457,11 @@ func _on_start_requested(_player_id: int, mission_id: StringName) -> void:
 func _on_hand_in_requested(player_id: int, mission_id: StringName) -> void:
 	if is_inside_tree():
 		hand_in(mission_id, player_id)
+
+
+func _on_finish_requested(player_id: int, mission_id: StringName) -> void:
+	if is_inside_tree() and OS.is_debug_build() and not finish(mission_id, player_id):
+		push_warning("MissionTracker: Die Mission \"%s\" ließ sich nicht auf der Stelle erfüllen." % mission_id)
 
 
 func _on_inventory_changed() -> void:

@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/door/door.gd" id="1"]
+[ext_resource type="PackedScene" path="res://components/prop_view/prop_view.tscn" id="2"]
+[ext_resource type="Resource" path="res://data/skins/vault_door.tres" id="3"]
+[ext_resource type="PackedScene" path="res://world/deposit/deposit.tscn" id="4"]
+[ext_resource type="Resource" path="res://data/items/vault_key.tres" id="5"]
+[ext_resource type="PackedScene" path="res://components/switch_cue/switch_cue.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="7"]
+[ext_resource type="Resource" path="res://data/skins/vault_lock.tres" id="8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar"]
+size = Vector2(8, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(44, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(60, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(30, 14)
+
+[node name="VaultDoor" type="StaticBody2D"]
+editor_description = "Die dicke Tür zur Schatzkammer (L3c), 64 x 56 Pixel: ein Door auf dem Kanal channel. Sein Kind Lock ist das Schloss, eine Abgabestelle: Sie nimmt den Schlüssel des Königs, meldet den Kanal (SwitchCue) und das Ereignis vault_opened (MissionCue). In der offenen Tür ist Platz für einen Durchgang (world/passage/), 36 Pixel breit. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+script = ExtResource("1")
+channel = &"vault_door"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_door")
+
+[node name="PropView" parent="." instance=ExtResource("2")]
+skin = ExtResource("3")
+
+[node name="Pillars" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Pillars"]
+position = Vector2(-26, -10)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Right" type="CollisionShape2D" parent="Pillars"]
+position = Vector2(26, -10)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Back" type="CollisionShape2D" parent="Pillars"]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_back")
+
+[node name="Lock" parent="." instance=ExtResource("4")]
+position = Vector2(0, 2)
+item = ExtResource("5")
+
+[node name="CollisionShape2D" parent="Lock"]
+disabled = true
+
+[node name="PlaceholderView" parent="Lock"]
+visible = false
+
+[node name="PropView" parent="Lock"]
+skin = ExtResource("8")
+
+[node name="Interactable" parent="Lock"]
+prompt_offset = Vector2(0, -8)
+
+[node name="CollisionShape2D" parent="Lock/Interactable"]
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="NeedHint" parent="Lock"]
+position = Vector2(0, -26)
+
+[node name="SwitchCue" parent="Lock" instance=ExtResource("6")]
+channel = &"vault_door"
+
+[node name="MissionCue" parent="Lock" instance=ExtResource("7")]
+event = &"vault_opened"
+source_name = ""
+signal_name = "received"
+
+[editable path="Lock"]

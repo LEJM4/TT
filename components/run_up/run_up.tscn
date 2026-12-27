@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/run_up/run_up.gd" id="1_run_up"]
+[ext_resource type="Resource" path="res://data/npcs/run_up.tres" id="2_settings"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="3_condition"]
+
+[node name="RunUp" type="Node"]
+script = ExtResource("1_run_up")
+settings = ExtResource("2_settings")
+
+[node name="Condition" parent="." instance=ExtResource("3_condition")]

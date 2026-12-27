@@ -16,8 +16,14 @@ extends Resource
 ## Der Name mit Artikel nach "nach", etwa "der Steinzeit" oder "dem Mittelalter" -
 ## für den Hinweis an der nächsten Epoche: "erst nach der Steinzeit".
 @export var title_after := ""
+## Ihr Zeichen auf der Zeitkarte (Z), 20 × 20 Bildpunkte. Leer: Dort steht nur ihr Name.
+@export var icon: Texture2D
 ## Kennung ihres Levels in data/world/travel.tres, etwa "stone_age".
 @export var level_id := ""
 ## Mechaniken, die in dieser Epoche frei werden: Kennungen aus
 ## data/unlocks/unlocks.tres, etwa "dash". Spätestens der Abschluss schaltet sie frei.
 @export var unlocks: Array[StringName] = []
+## Begleiter, die sich in dieser Epoche anschließen: Kennungen aus data/companions/companions.tres, etwa
+## "bear". Wie die Mechaniken sind sie spätestens mit dem Abschluss dabei - sonst fehlte der Bär, wenn
+## man die Steinzeit beim Prüfen überspringt (27.12.2026).
+@export var companions: Array[StringName] = []

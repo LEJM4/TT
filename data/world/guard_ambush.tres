@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AmbushSettings" format=3]
+
+[ext_resource type="Script" path="res://world/ambush/ambush_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+hide_time = 7.0
+quiet_time = 0.9
+walk_speed = 46.0
+rush_speed = 78.0
+second_guard_delay = 0.5
+look_time = 0.8
+leave_time = 0.6
+dragon_speed = 95.0
+giggle_time = 1.1
+shake_time = 0.9
+shake_angle = 7.0

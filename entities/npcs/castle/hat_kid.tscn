@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/npcs/tag_kid/tag_kid.gd" id="2_script"]
+[ext_resource type="Resource" path="res://data/npcs/tag_kid.tres" id="3_settings"]
+[ext_resource type="Resource" path="res://data/skins/child_hat.tres" id="4_skin"]
+[ext_resource type="Resource" path="res://data/skins/child_boy.tres" id="5_done_skin"]
+[ext_resource type="Resource" path="res://data/dialogs/hat_kid_done.tres" id="6_done"]
+[ext_resource type="Resource" path="res://data/dialogs/hat_kid_tease.tres" id="7_tease"]
+[ext_resource type="Resource" path="res://data/dialogs/hat_kid_invite.tres" id="8_invite"]
+[ext_resource type="Resource" path="res://data/dialogs/hat_kid_won.tres" id="9_won"]
+[ext_resource type="Resource" path="res://data/dialogs/hat_kid_lost.tres" id="10_lost"]
+[ext_resource type="Resource" path="res://data/dialogs/hat_kid_exposed.tres" id="11_exposed"]
+[ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="12_navigator"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="13_effect_cue"]
+[ext_resource type="Resource" path="res://data/effects/emote_tired.tres" id="14_tired"]
+[ext_resource type="Resource" path="res://data/effects/emote_caught.tres" id="15_caught"]
+
+[node name="HatKid" instance=ExtResource("1_base")]
+editor_description = "Das Kind mit der Narrenmütze (L3b). Es spielt nur mit Kindern: Wer als Kind verkleidet ist, darf es fangen, dreimal in 45 Sekunden, und bekommt die Mütze. Im Level das Spielfeld area wählen, ein Territory. Werte in data/npcs/tag_kid.tres. Abschalten: Knoten löschen."
+script = ExtResource("2_script")
+settings = ExtResource("3_settings")
+done_skin = ExtResource("5_done_skin")
+tease_dialog = ExtResource("7_tease")
+invite_dialog = ExtResource("8_invite")
+won_dialog = ExtResource("9_won")
+lost_dialog = ExtResource("10_lost")
+exposed_dialog = ExtResource("11_exposed")
+dialog = ExtResource("7_tease")
+repeat_dialog = ExtResource("6_done")
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("4_skin")
+
+[node name="Navigator" parent="." instance=ExtResource("12_navigator")]
+
+[node name="TiredEmote" parent="." instance=ExtResource("13_effect_cue")]
+effect = ExtResource("14_tired")
+signal_name = "got_tired"
+
+[node name="CaughtEmote" parent="." instance=ExtResource("13_effect_cue")]
+effect = ExtResource("15_caught")
+signal_name = "tagged"

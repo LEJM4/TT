@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/inventor.tres" id="4_inventor"]
+
+[sub_resource type="Resource" id="Resource_tube"]
+script = ExtResource("2_line")
+id = &"tube"
+text = "Er trägt sie! Ich habe es durch mein Fernrohr gesehen. Ohne Glas darin, das Glas hat ja er."
+
+[sub_resource type="Resource" id="Resource_sky"]
+script = ExtResource("2_line")
+id = &"sky"
+text = "Und was flog da eben vom Himmel in meinen Hof? Kein Brocken. Das warst du!"
+
+[sub_resource type="Resource" id="Resource_roof"]
+script = ExtResource("2_line")
+id = &"roof"
+text = "Mein Dach flicke ich morgen. Heute schaue ich einfach in den Himmel, ohne mich zu ducken."
+
+[sub_resource type="Resource" id="Resource_bench"]
+script = ExtResource("2_line")
+id = &"bench"
+text = "Ach ja: Mein Zweitwerkzeug liegt jetzt in deiner Kapsel. Unter dem traurigen Tuch. Zieh mal daran!"
+
+[sub_resource type="Resource" id="Resource_next"]
+script = ExtResource("2_line")
+id = &"next"
+text = "Als Nächstes baue ich ihm eine Sonnenbrille. Er blinzelt so. Und du? Wohin fliegt deine Kapsel?"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_inventor")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_tube"), SubResource("Resource_sky"), SubResource("Resource_roof"), SubResource("Resource_bench"), SubResource("Resource_next")])

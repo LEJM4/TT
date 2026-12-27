@@ -16,6 +16,10 @@ signal interacted(actor: Node)
 
 ## Reagiert das Ding gerade auf E?
 @export var enabled := true
+## Liegen mehrere Dinge in Reichweite, gilt zuerst das mit der höchsten Zahl, erst
+## dann das nächste (L1d). Der Bär hat -1: Er folgt der Figur auf Schritt und Tritt
+## und soll keinem Busch das E wegnehmen.
+@export var focus_priority := 0
 ## Hier sitzt die Unterkante der Taste E, vom Ding aus gemessen, in Pixeln -
 ## nur wenn der Interactor sie über dem Ding zeigt (prompt_above_target).
 @export var prompt_offset := Vector2(0.0, -10.0)

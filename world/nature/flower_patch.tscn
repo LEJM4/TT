@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nature/small/flower_blue_single.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/nature/small/gras.png" id="2_image"]
+
+[node name="FlowerPatch" type="Node2D"]
+editor_description = "Blumenfleck (A4b): 11 kleine Bilder in einer Szene, 1 Pixel der Welt sind 10 Bildpunkte. Ohne Kollision. Liegt flach unter den Figuren. Abschalten: Knoten löschen."
+z_index = -1
+
+[node name="Image1" type="Sprite2D" parent="."]
+position = Vector2(-15, 1)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-32, -28)
+
+[node name="Image2" type="Sprite2D" parent="."]
+position = Vector2(-10, -7)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-32, -28)
+
+[node name="Image3" type="Sprite2D" parent="."]
+position = Vector2(-6, 5)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-32, -28)
+
+[node name="Image4" type="Sprite2D" parent="."]
+position = Vector2(0, -3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-32, -28)
+
+[node name="Image5" type="Sprite2D" parent="."]
+position = Vector2(5, 8)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-32, -28)
+
+[node name="Image6" type="Sprite2D" parent="."]
+position = Vector2(8, -8)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-32, -28)
+
+[node name="Image7" type="Sprite2D" parent="."]
+position = Vector2(13, 2)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-32, -28)
+
+[node name="Image8" type="Sprite2D" parent="."]
+position = Vector2(-13, 7)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_image")
+centered = false
+offset = Vector2(-32, -25)
+
+[node name="Image9" type="Sprite2D" parent="."]
+position = Vector2(-4, -10)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_image")
+centered = false
+offset = Vector2(-32, -25)
+
+[node name="Image10" type="Sprite2D" parent="."]
+position = Vector2(3, 3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_image")
+centered = false
+offset = Vector2(-32, -25)
+
+[node name="Image11" type="Sprite2D" parent="."]
+position = Vector2(16, -4)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_image")
+centered = false
+offset = Vector2(-32, -25)

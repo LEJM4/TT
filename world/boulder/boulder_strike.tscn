@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/boulder/boulder_strike.gd" id="1_strike"]
+[ext_resource type="Resource" path="res://data/world/boulder_strike.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/cyclops/target_ring.png" id="3_ring"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="4_hitbox"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="BoulderStrike" type="Node2D"]
+editor_description = "Der rote Kreis und der Aufschlag eines Felsbrockens (L2c): Kind eines Boulder. Werte in data/world/boulder_strike.tres. Abschalten: Knoten löschen - der Brocken ist wieder nur Kulisse."
+material = SubResource("CanvasItemMaterial_unshaded")
+script = ExtResource("1_strike")
+settings = ExtResource("2_settings")
+ring_sheet = ExtResource("3_ring")
+
+[node name="Hitbox" parent="." instance=ExtResource("4_hitbox")]
+collision_mask = 8
+kind = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]

@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/charge_post/charge_post.gd" id="1_post"]
+[ext_resource type="Texture2D" path="res://assets/test_art/industry/charge_post.png" id="2_sheet"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="3_interactable"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="4_effect_cue"]
+[ext_resource type="Resource" path="res://data/effects/charge_flash.tres" id="5_flash"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="6_light"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(22, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("2_sheet")
+region = Rect2(0, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("2_sheet")
+region = Rect2(40, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("2_sheet")
+region = Rect2(80, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("2_sheet")
+region = Rect2(120, 0, 40, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_picture"]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": SubResource("AtlasTexture_0")
+}, {
+"duration": 1.00,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1.00,
+"texture": SubResource("AtlasTexture_2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": SubResource("AtlasTexture_3")
+}],
+"loop": true,
+"name": &"empty",
+"speed": 1.0
+}]
+
+[node name="ChargePost" type="StaticBody2D"]
+editor_description = "Ladesäule (L4a): E füllt die Energie sofort auf. Die Taste zeigt sich nur, wenn jemand Energie braucht; danach ist die Säule ein paar Sekunden leer. Zwischenbild von Claude. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+script = ExtResource("1_post")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Picture" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_picture")
+centered = false
+offset = Vector2(-20, -80)
+
+[node name="Interactable" parent="." instance=ExtResource("3_interactable")]
+prompt_offset = Vector2(0, -42)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="Flash" parent="." instance=ExtResource("4_effect_cue")]
+position = Vector2(0, -22)
+effect = ExtResource("5_flash")
+source_name = ""
+signal_name = "charged"
+
+[node name="NightLight" parent="." instance=ExtResource("6_light")]
+position = Vector2(0, -30)
+color = Color(0.55, 0.9, 1, 1)
+texture_scale = 0.8
+full_energy = 0.7
+flicker = 0.1

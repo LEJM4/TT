@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/inventory/inventory_window.gd" id="1_window"]
 [ext_resource type="Theme" path="res://ui/theme/wood_theme.tres" id="2_theme"]
+[ext_resource type="FontVariation" path="res://ui/menus/menu_font.tres" id="3_font"]
 
 [node name="InventoryWindow" type="CanvasLayer"]
 layer = 105
@@ -74,6 +75,7 @@ offset_left = 6.0
 offset_top = 149.0
 offset_right = 250.0
 offset_bottom = 161.0
+theme_override_fonts/font = ExtResource("3_font")
 
 [node name="InfoText" type="Label" parent="Root/Frame/Interior"]
 layout_mode = 0
@@ -81,6 +83,7 @@ offset_left = 6.0
 offset_top = 160.0
 offset_right = 250.0
 offset_bottom = 172.0
+theme_override_fonts/font = ExtResource("3_font")
 
 [node name="InfoHint" type="Label" parent="Root/Frame/Interior"]
 layout_mode = 0
@@ -89,3 +92,4 @@ offset_top = 171.0
 offset_right = 250.0
 offset_bottom = 183.0
 theme_type_variation = &"HintLabel"
+theme_override_fonts/font = ExtResource("3_font")

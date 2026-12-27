@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/director.tres" id="4_director"]
+
+[sub_resource type="Resource" id="Resource_visit"]
+script = ExtResource("2_line")
+id = &"visit"
+text = "Nanu, wie kommen Sie herein? Diese Tür geht nur Punkt sechs auf. Von innen leider auch. Ich müsste nämlich mal."
+
+[sub_resource type="Resource" id="Resource_clock"]
+script = ExtResource("2_line")
+id = &"clock"
+text = "Elf Tage? Unsinn! Sehen Sie selbst: Es ist fünf vor sechs. Diese Uhr geht genau. Sie war sehr teuer."
+
+[sub_resource type="Resource" id="Resource_tired"]
+script = ExtResource("2_line")
+id = &"tired"
+text = "Müde? Natürlich bin ich müde! Hunger habe ich auch. Aber um fünf vor sechs gehört sich das nicht."
+
+[sub_resource type="Resource" id="Resource_stop"]
+script = ExtResource("2_line")
+id = &"stop"
+text = "Sie meinen, die Uhr GEHT gar nicht? Sie STEHT? Das ... das würde meinen Bart erklären."
+
+[sub_resource type="Resource" id="Resource_tower"]
+script = ExtResource("2_line")
+id = &"tower"
+text = "Im Uhrturm war seit Jahren niemand. Der Schlüssel liegt im Tresor, und der hat ein Zeitschloss."
+
+[sub_resource type="Resource" id="Resource_six"]
+script = ExtResource("2_line")
+id = &"six"
+text = "Es geht nur Punkt sechs auf. Ja, ja. Jetzt höre ich es auch."
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_director")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_visit"), SubResource("Resource_clock"), SubResource("Resource_tired"), SubResource("Resource_stop"), SubResource("Resource_tower"), SubResource("Resource_six")])

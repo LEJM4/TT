@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/boulder/boulder.gd" id="1_boulder"]
+[ext_resource type="Resource" path="res://data/world/flying_glasses.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/cyclops_glasses_fine.png" id="3_glasses"]
+[ext_resource type="Resource" path="res://data/effects/glint.tres" id="4_glint"]
+
+[node name="FlyingGlasses" type="Node2D"]
+editor_description = "Die Brille im Flug (L2c): ein Boulder mit anderem Bild. Der Zyklop hat sie abgeschüttelt; wo sie landet, legt die Regie (CyclopsFight) sie hin."
+script = ExtResource("1_boulder")
+settings = ExtResource("2_settings")
+crash = ExtResource("4_glint")
+
+[node name="Rock" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_glasses")

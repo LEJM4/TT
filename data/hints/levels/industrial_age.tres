@@ -1,0 +1,310 @@
+[gd_resource type="Resource" script_class="HintList" format=3]
+
+[ext_resource type="Script" path="res://hints/hint_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://hints/hint_data.gd" id="2_hint"]
+[ext_resource type="PackedScene" path="res://entities/npcs/city/fritzi.tscn" id="s_fritzi"]
+[ext_resource type="PackedScene" path="res://entities/npcs/city/spark_lady.tscn" id="s_spark_lady"]
+[ext_resource type="PackedScene" path="res://world/city/copper_coil_pickup.tscn" id="s_copper_coil_pickup"]
+[ext_resource type="PackedScene" path="res://world/machine/machine_hammer.tscn" id="s_machine_hammer"]
+[ext_resource type="PackedScene" path="res://world/charge_post/charge_post.tscn" id="s_charge_post"]
+[ext_resource type="PackedScene" path="res://world/door/gate_barrier.tscn" id="s_gate_barrier"]
+[ext_resource type="PackedScene" path="res://world/city/gate_arch.tscn" id="s_gate_arch"]
+[ext_resource type="PackedScene" path="res://world/factory/hall_door.tscn" id="s_hall_door"]
+[ext_resource type="PackedScene" path="res://world/factory/hall_door_boiler.tscn" id="s_hall_door_boiler"]
+[ext_resource type="PackedScene" path="res://entities/npcs/city/paper_boy.tscn" id="s_paper_boy"]
+[ext_resource type="PackedScene" path="res://world/clock_tower/tower_door.tscn" id="s_tower_door"]
+[ext_resource type="PackedScene" path="res://world/time_capsule/time_capsule.tscn" id="s_time_capsule"]
+
+[sub_resource type="Resource" id="Resource_fritzi"]
+script = ExtResource("2_hint")
+id = &"fritzi"
+text = "Der Bär spitzt die Ohren und schaut {richtung}. Da ruft jemand: Extrablatt!"
+target_scene = ExtResource("s_fritzi")
+only_usable = false
+mission = &"find_fritzi"
+
+[sub_resource type="Resource" id="Resource_spark_lady"]
+script = ExtResource("2_hint")
+id = &"spark_lady"
+text = "Der Bär schnuppert {richtung}. Es riecht nach verbrannten Haaren. Da wohnt bestimmt Frau Funke."
+target_scene = ExtResource("s_spark_lady")
+only_usable = false
+mission = &"copper"
+objective = 0
+
+[sub_resource type="Resource" id="Resource_copper_back"]
+script = ExtResource("2_hint")
+id = &"copper_back"
+text = "Sechs Spulen, alle da! Der Bär stupst dich {richtung}: ab zu Frau Funke."
+target_scene = ExtResource("s_spark_lady")
+only_usable = false
+mission = &"copper"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_copper"]
+script = ExtResource("2_hint")
+id = &"copper"
+text = "Der Bär schnuppert {richtung}. Dort glänzt etwas wie sein Fell in der Sonne: Kupfer!"
+target_scene = ExtResource("s_copper_coil_pickup")
+mission = &"copper"
+objective = 1
+in_order = true
+
+[sub_resource type="Resource" id="Resource_first_spark"]
+script = ExtResource("2_hint")
+id = &"first_spark"
+text = "Der Bär hält sich die Ohren zu und schaut {richtung}. Dort rattern drei Maschinen!"
+target_scene = ExtResource("s_machine_hammer")
+only_usable = false
+mission = &"first_spark"
+
+[sub_resource type="Resource" id="Resource_charge"]
+script = ExtResource("2_hint")
+id = &"charge"
+text = "Dem Handschuh geht die Puste aus. Der Bär schaut {richtung}: Dort knistert eine Ladesäule."
+target_scene = ExtResource("s_charge_post")
+only_usable = false
+announce = false
+mission = &"first_spark"
+
+[sub_resource type="Resource" id="Resource_gate"]
+script = ExtResource("2_hint")
+id = &"gate"
+text = "Der Bär knurrt {richtung}. Zwei Blechköpfe halten dort die Schranke fest."
+target_scene = ExtResource("s_gate_barrier")
+only_usable = false
+mission = &"factory_gate"
+objective = 0
+in_order = true
+
+[sub_resource type="Resource" id="Resource_factory"]
+script = ExtResource("2_hint")
+id = &"factory"
+text = "Die Schranke ist offen! Der Bär schaut {richtung} und zieht schon mal den Bauch ein."
+target_scene = ExtResource("s_gate_arch")
+only_usable = false
+mission = &"factory_gate"
+objective = 1
+in_order = true
+
+[sub_resource type="Resource" id="Resource_packing"]
+script = ExtResource("2_hint")
+id = &"packing"
+text = "Das Hallentor steht offen! Der Bär schaut {richtung}. Drinnen rumpelt es, da wartet er lieber draussen."
+target_scene = ExtResource("s_hall_door")
+only_usable = false
+mission = &"find_mother"
+objective = 0
+in_order = true
+
+[sub_resource type="Resource" id="Resource_coal"]
+script = ExtResource("2_hint")
+id = &"coal"
+text = "Der Bär schaut {richtung}. Ganz hinten in der Packhalle fährt Band vier mit Kohle ins Kesselhaus."
+target_scene = ExtResource("s_hall_door")
+only_usable = false
+mission = &"find_mother"
+objective = 1
+in_order = true
+
+[sub_resource type="Resource" id="Resource_mother"]
+script = ExtResource("2_hint")
+id = &"mother"
+text = "Der Bär schaut {richtung}. Dort im Kesselhaus klappert eine Schaufel. Das ist Fritzis Mama!"
+target_scene = ExtResource("s_hall_door_boiler")
+only_usable = false
+mission = &"find_mother"
+objective = 2
+in_order = true
+
+[sub_resource type="Resource" id="Resource_time_clock"]
+script = ExtResource("2_hint")
+id = &"time_clock"
+text = "Der Bär schaut {richtung}. Unten rechts in der Packhalle hängt eine Uhr mit Schlitz. Da passt die Karte hinein."
+target_scene = ExtResource("s_hall_door")
+only_usable = false
+mission = &"director"
+objective = 0
+in_order = true
+
+[sub_resource type="Resource" id="Resource_office"]
+script = ExtResource("2_hint")
+id = &"office"
+text = "Der Bär schaut {richtung}. Das Büro liegt hinter den Pressen. Halte die Uhr am Schloss Punkt sechs an!"
+target_scene = ExtResource("s_hall_door")
+only_usable = false
+mission = &"director"
+objective = 1
+in_order = true
+
+[sub_resource type="Resource" id="Resource_boss"]
+script = ExtResource("2_hint")
+id = &"boss"
+text = "Der Bär schaut {richtung}. Hinter dem Presswerk sitzt der Direktor. Er hat noch einen Termin frei."
+target_scene = ExtResource("s_hall_door")
+only_usable = false
+mission = &"director"
+objective = 2
+in_order = true
+
+[sub_resource type="Resource" id="Resource_safe"]
+script = ExtResource("2_hint")
+id = &"safe"
+text = "Der Bär schaut {richtung}. Im Büro läuft noch eine einzige Uhr, die am Tresor. Halte sie Punkt sechs an!"
+target_scene = ExtResource("s_hall_door")
+only_usable = false
+mission = &"tower_key"
+objective = 0
+in_order = true
+
+[sub_resource type="Resource" id="Resource_tower_key"]
+script = ExtResource("2_hint")
+id = &"tower_key"
+text = "Der Bär schaut {richtung}. Der Schlüssel liegt noch im Büro, gleich vor dem Tresor."
+target_scene = ExtResource("s_hall_door")
+only_usable = false
+mission = &"tower_key"
+objective = 1
+in_order = true
+
+[sub_resource type="Resource" id="Resource_lunch"]
+script = ExtResource("2_hint")
+id = &"lunch"
+text = "Der Bär schnuppert an deiner Tasche und schaut ganz tapfer {richtung}: Das Brot ist für Fritzi."
+target_scene = ExtResource("s_fritzi")
+only_usable = false
+mission = &"lunch"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_papers_back"]
+script = ExtResource("2_hint")
+id = &"papers_back"
+text = "Alle Zeitungen sind angekommen! Der Bär schnuppert {richtung}: Sag Kalle Bescheid."
+target_scene = ExtResource("s_paper_boy")
+mission = &"newspapers"
+mission_state = 1
+
+[sub_resource type="Resource" id="Resource_papers"]
+script = ExtResource("2_hint")
+id = &"papers"
+text = "Der Bär schaut {richtung}. Dort wartet noch jemand auf seine Zeitung. Kalle gibt dir neue."
+target_scene = ExtResource("s_paper_boy")
+mission = &"newspapers"
+
+[sub_resource type="Resource" id="Resource_tower"]
+script = ExtResource("2_hint")
+id = &"tower"
+text = "Der Bär schaut {richtung} am Uhrturm hinauf, bis er nach hinten umfällt. Der Schlüssel passt!"
+target_scene = ExtResource("s_tower_door")
+only_usable = false
+mission = &"clock_tower"
+objective = 0
+in_order = true
+
+[sub_resource type="Resource" id="Resource_tower_up"]
+script = ExtResource("2_hint")
+id = &"tower_up"
+text = "Der Bär schaut {richtung}. Ganz oben im Turm tickt es noch. Er hält dir unten die Tür auf."
+target_scene = ExtResource("s_tower_door")
+only_usable = false
+mission = &"clock_tower"
+
+[sub_resource type="Resource" id="Resource_mice"]
+script = ExtResource("2_hint")
+id = &"mice"
+text = "Der Bär zählt die Mäuse: eins, zwei, viele. Dann schaut er {richtung}, zu Frau Funke."
+target_scene = ExtResource("s_spark_lady")
+only_usable = false
+mission = &"mice"
+objective = 0
+in_order = true
+
+[sub_resource type="Resource" id="Resource_board"]
+script = ExtResource("2_hint")
+id = &"board"
+text = "Alles ist erledigt! Der Bär schnuppert {richtung}: Steigt in die Zeitkapsel."
+target_scene = ExtResource("s_time_capsule")
+when_all_done = true
+
+[sub_resource type="Resource" id="Resource_paper_boy"]
+script = ExtResource("2_hint")
+id = &"paper_boy"
+text = "Der Bär schnuppert {richtung}. Dort schläft ein Junge fast im Stehen ein. Er heisst Kalle."
+target_scene = ExtResource("s_paper_boy")
+mission = &"newspapers"
+mission_state = 2
+with_unlock = &"ranged"
+
+[sub_resource type="Resource" id="Resource_crane"]
+script = ExtResource("2_hint")
+id = &"crane"
+text = "Wird der Boden unter dir rot, dann lauf! Der Kran fährt nur im Schrottplatz, davor bist du sicher."
+announce = false
+mission = &"copper"
+
+[sub_resource type="Resource" id="Resource_sweepers"]
+script = ExtResource("2_hint")
+id = &"sweepers"
+text = "Die Kehrer fegen nur ihre Runde. Der Bär geht ihnen aus dem Weg. Er will nicht sauber werden."
+announce = false
+mission = &"copper"
+
+[sub_resource type="Resource" id="Resource_belts"]
+script = ExtResource("2_hint")
+id = &"belts"
+text = "Ein Band trägt alles, was darauf steht. Laufen kannst du trotzdem. Nur bei roten Pfeilen kommst du nicht dagegen an."
+announce = false
+mission = &"find_mother"
+
+[sub_resource type="Resource" id="Resource_steam"]
+script = ExtResource("2_hint")
+id = &"steam"
+text = "Dampf zischt im Takt: Warte, bis er Pause macht. Macht er nie Pause, hilft dein Blitz."
+announce = false
+mission = &"find_mother"
+
+[sub_resource type="Resource" id="Resource_presses"]
+script = ExtResource("2_hint")
+id = &"presses"
+text = "Leuchtet die Lampe an der Presse rot, dann stampft sie gleich. Bei Grün hast du Zeit für einen Schritt."
+announce = false
+mission = &"director"
+
+[sub_resource type="Resource" id="Resource_watch_robots"]
+script = ExtResource("2_hint")
+id = &"watch_robots"
+text = "Ein Wachroboter ruft HALT, bevor er wirft. Dann hüpf zur Seite! Hinter einer Kiste sieht er dich nicht."
+announce = false
+mission = &"director"
+
+[sub_resource type="Resource" id="Resource_gears"]
+script = ExtResource("2_hint")
+id = &"gears"
+text = "Auf einem Zahnrad fährst du im Kreis mit. Steig ab, wo fester Boden ist. Ein Blitz hält alle Räder an."
+announce = false
+mission = &"clock_tower"
+
+[sub_resource type="Resource" id="Resource_pendulums"]
+script = ExtResource("2_hint")
+id = &"pendulums"
+text = "Ein Pendel ist an beiden Enden langsam und in der Mitte schnell. Warte, bis es umkehrt, dann lauf!"
+announce = false
+mission = &"clock_tower"
+
+[sub_resource type="Resource" id="Resource_timekeeper"]
+script = ExtResource("2_hint")
+id = &"timekeeper"
+text = "Tick: Lauf aus dem Licht! Trifft ihn dein Blitz, springt seine Tür auf. Nur dann hilft Zuhauen."
+announce = false
+mission = &"clock_tower"
+
+[sub_resource type="Resource" id="Resource_lift"]
+script = ExtResource("2_hint")
+id = &"lift"
+text = "Neben der Treppe im Turm hängt ein Aufzug. Der Hebel daneben macht den Weg nach unten kurz."
+announce = false
+mission = &"mice"
+
+[resource]
+script = ExtResource("1_list")
+hints = Array[ExtResource("2_hint")]([SubResource("Resource_fritzi"), SubResource("Resource_spark_lady"), SubResource("Resource_copper_back"), SubResource("Resource_copper"), SubResource("Resource_first_spark"), SubResource("Resource_charge"), SubResource("Resource_gate"), SubResource("Resource_factory"), SubResource("Resource_packing"), SubResource("Resource_coal"), SubResource("Resource_mother"), SubResource("Resource_time_clock"), SubResource("Resource_office"), SubResource("Resource_boss"), SubResource("Resource_safe"), SubResource("Resource_tower_key"), SubResource("Resource_lunch"), SubResource("Resource_papers_back"), SubResource("Resource_papers"), SubResource("Resource_tower"), SubResource("Resource_tower_up"), SubResource("Resource_mice"), SubResource("Resource_board"), SubResource("Resource_paper_boy"), SubResource("Resource_crane"), SubResource("Resource_sweepers"), SubResource("Resource_belts"), SubResource("Resource_steam"), SubResource("Resource_presses"), SubResource("Resource_watch_robots"), SubResource("Resource_gears"), SubResource("Resource_pendulums"), SubResource("Resource_timekeeper"), SubResource("Resource_lift")])

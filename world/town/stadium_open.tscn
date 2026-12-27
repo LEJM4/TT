@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/harbor/stadium_open.png" id="1_image"]
+
+[node name="StadiumOpen" type="StaticBody2D"]
+editor_description = "Das Stadion mit offenem Tor (L2b), 272 x 200 Pixel. Rundum fest bis auf die Nische im Tor: Dort liegt im Level der Durchgang hinein. Zwischenbild von Claude. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-137, -110, -132.3, -133.6, -118.6, -155.5, -96.9, -174.3, -68.5, -188.8, -35.5, -197.9, -0, -201, 35.5, -197.9, 68.5, -188.8, 96.9, -174.3, 118.6, -155.5, 132.3, -133.6, 137, -110, 137, -90, 132.3, -66.4, 118.6, -44.5, 96.9, -25.7, 68.5, -11.2, 35.5, -2.1, 20, 1, 20, -16, -20, -16, -20, 1, -35.5, -2.1, -68.5, -11.2, -96.9, -25.7, -118.6, -44.5, -132.3, -66.4, -137, -90)
+
+[node name="Image" type="Sprite2D" parent="."]
+z_index = -4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-272, -400)

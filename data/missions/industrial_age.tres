@@ -1,25 +1,267 @@
 [gd_resource type="Resource" script_class="MissionList" format=3]
 
-[ext_resource type="Script" path="res://missions/mission_list.gd" id="1_list"]
-[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_mission"]
-[ext_resource type="Script" path="res://missions/mission_objective.gd" id="3_objective"]
-[ext_resource type="Script" path="res://missions/event_objective.gd" id="4_event"]
+[ext_resource type="Script" path="res://missions/mission_list.gd" id="1_mission_list"]
+[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_mission_data"]
+[ext_resource type="Script" path="res://missions/mission_objective.gd" id="3_mission_objective"]
+[ext_resource type="Script" path="res://missions/event_objective.gd" id="4_event_objective"]
+[ext_resource type="Script" path="res://missions/item_objective.gd" id="5_item_objective"]
+[ext_resource type="Resource" path="res://data/items/copper_coil.tres" id="6_copper_coil"]
+[ext_resource type="Resource" path="res://data/loot/mission_newspapers.tres" id="7_mission_newspapers"]
+[ext_resource type="Resource" path="res://data/loot/mission_mother.tres" id="8_mission_mother"]
+[ext_resource type="Resource" path="res://data/items/tower_key.tres" id="9_tower_key"]
+[ext_resource type="Resource" path="res://data/items/sandwich.tres" id="10_sandwich"]
+[ext_resource type="Resource" path="res://data/loot/mission_lunch.tres" id="11_mission_lunch"]
+[ext_resource type="Resource" path="res://data/loot/mission_clock_tower.tres" id="12_mission_clock_tower"]
+[ext_resource type="Resource" path="res://data/loot/mission_mice.tres" id="13_mission_mice"]
+[ext_resource type="Resource" path="res://data/loot/mission_five_hundred_years.tres" id="14_mission_five_hundred_years"]
 
-[sub_resource type="Resource" id="Resource_pots_goal"]
-script = ExtResource("4_event")
-event = &"industrial_age_pot"
-text = "Zerschlage die Töpfe"
-count = 3
+[sub_resource type="Resource" id="Resource_find_fritzi_goal"]
+script = ExtResource("4_event_objective")
+event = &"fritzi_met"
+text = "Sprich mit dem Zeitungsmädchen"
+count = 1
 
-[sub_resource type="Resource" id="Resource_pots"]
-script = ExtResource("2_mission")
-id = &"pots"
-title = "Die drei Töpfe"
-description = "Platzhalter, bis die Industriezeit gebaut wird: Zerschlage die drei Töpfe, dann ist die Zeitkapsel bereit."
+[sub_resource type="Resource" id="Resource_find_fritzi"]
+script = ExtResource("2_mission_data")
+id = &"find_fritzi"
+title = "Fünf vor sechs"
+description = "Überall Russ, und der Zug fährt nicht. Oben vor dem Fabriktor ruft jemand Extrablätter aus. Sprich mit dem Zeitungsmädchen!"
 required = true
 starts_with_level = true
-objectives = Array[ExtResource("3_objective")]([SubResource("Resource_pots_goal")])
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_find_fritzi_goal")])
+
+[sub_resource type="Resource" id="Resource_copper_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"funke_met"
+text = "Sprich mit Frau Funke"
+count = 1
+
+[sub_resource type="Resource" id="Resource_copper_goal_2"]
+script = ExtResource("5_item_objective")
+item = ExtResource("6_copper_coil")
+text = "Kupferspulen vom Schrottplatz"
+count = 6
+
+[sub_resource type="Resource" id="Resource_copper"]
+script = ExtResource("2_mission_data")
+id = &"copper"
+title = "Kupfer für Frau Funke"
+description = "Frau Funke baut einen Handschuh, der Maschinen anhält. Dafür braucht sie sechs Kupferspulen vom Schrottplatz. Vorsicht, der Magnetkran lässt Schrott fallen!"
+required = true
+starts_after = &"find_fritzi"
+hand_in = true
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_copper_goal_1"), SubResource("Resource_copper_goal_2")])
+reward_unlocks = Array[StringName]([&"stun"])
+
+[sub_resource type="Resource" id="Resource_first_spark_goal"]
+script = ExtResource("4_event_objective")
+event = &"yard_still"
+text = "Drei Maschinen zugleich anhalten"
+count = 1
+
+[sub_resource type="Resource" id="Resource_first_spark"]
+script = ExtResource("2_mission_data")
+id = &"first_spark"
+title = "Der erste Funke"
+description = "Der Blitzhandschuh sitzt! Such dir in Frau Funkes Hof eine Stelle, an der du alle drei Maschinen zugleich anhältst. Taste 3."
+required = true
+starts_after = &"copper"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_first_spark_goal")])
+
+[sub_resource type="Resource" id="Resource_factory_gate_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"gate_opened"
+text = "Beide Pförtner zugleich anhalten"
+count = 1
+
+[sub_resource type="Resource" id="Resource_factory_gate_goal_2"]
+script = ExtResource("4_event_objective")
+event = &"factory_entered"
+text = "Betritt den Fabrikhof"
+count = 1
+
+[sub_resource type="Resource" id="Resource_factory_gate"]
+script = ExtResource("2_mission_data")
+id = &"factory_gate"
+title = "Karte bitte!"
+description = "Zwei Pförtner halten die Schranke am Fabriktor zu. Was stillsteht, hält nichts mehr fest. Halte beide zugleich an!"
+required = true
+starts_after = &"copper"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_factory_gate_goal_1"), SubResource("Resource_factory_gate_goal_2")])
+
+[sub_resource type="Resource" id="Resource_newspapers_goal"]
+script = ExtResource("4_event_objective")
+event = &"papers_delivered"
+text = "Sechs Zeitungen austragen"
+count = 1
+
+[sub_resource type="Resource" id="Resource_newspapers"]
+script = ExtResource("2_mission_data")
+id = &"newspapers"
+title = "Extrablatt!"
+description = "Kalle vom Kiosk ist zu müde zum Laufen. Wirf vor jede Tür mit einer Fussmatte eine Zeitung, bevor die Zeit um ist."
+hand_in = true
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_newspapers_goal")])
+reward = ExtResource("7_mission_newspapers")
+
+[sub_resource type="Resource" id="Resource_find_mother_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"packing_entered"
+text = "Betritt die Packhalle"
+count = 1
+
+[sub_resource type="Resource" id="Resource_find_mother_goal_2"]
+script = ExtResource("4_event_objective")
+event = &"boiler_reached"
+text = "Weg ins Kesselhaus"
+count = 1
+
+[sub_resource type="Resource" id="Resource_find_mother_goal_3"]
+script = ExtResource("4_event_objective")
+event = &"mother_met"
+text = "Sprich mit Fritzis Mama"
+count = 1
+
+[sub_resource type="Resource" id="Resource_find_mother"]
+script = ExtResource("2_mission_data")
+id = &"find_mother"
+title = "Fritzis Mama"
+description = "Fritzis Mama schaufelt seit elf Tagen Kohle im Kesselhaus, und dessen Tor geht nur von innen auf. Aber ein Band mit Kohle fährt aus der Packhalle hinüber!"
+required = true
+starts_after = &"factory_gate"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_find_mother_goal_1"), SubResource("Resource_find_mother_goal_2"), SubResource("Resource_find_mother_goal_3")])
+reward = ExtResource("8_mission_mother")
+
+[sub_resource type="Resource" id="Resource_director_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"press_hall_open"
+text = "Karte in die Stechuhr"
+count = 1
+
+[sub_resource type="Resource" id="Resource_director_goal_2"]
+script = ExtResource("4_event_objective")
+event = &"office_open"
+text = "Zeitschloss am Büro"
+count = 1
+
+[sub_resource type="Resource" id="Resource_director_goal_3"]
+script = ExtResource("4_event_objective")
+event = &"director_met"
+text = "Sprich mit dem Direktor"
+count = 1
+
+[sub_resource type="Resource" id="Resource_director"]
+script = ExtResource("2_mission_data")
+id = &"director"
+title = "Der Direktor"
+description = "Vor sechs darf Mama nicht gehen. Das sagt der Direktor, und der glaubt nur der Uhr. Mit ihrer Stechkarte kommst du ins Presswerk, dahinter liegt sein Büro."
+required = true
+starts_after = &"find_mother"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_director_goal_1"), SubResource("Resource_director_goal_2"), SubResource("Resource_director_goal_3")])
+
+[sub_resource type="Resource" id="Resource_tower_key_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"safe_open"
+text = "Öffne den Tresor"
+count = 1
+
+[sub_resource type="Resource" id="Resource_tower_key_goal_2"]
+script = ExtResource("5_item_objective")
+item = ExtResource("9_tower_key")
+text = "Nimm den Turmschlüssel"
+count = 1
+
+[sub_resource type="Resource" id="Resource_tower_key"]
+script = ExtResource("2_mission_data")
+id = &"tower_key"
+title = "Punkt sechs"
+description = "Der Schlüssel zum Uhrturm liegt im Tresor, und der geht nur Punkt sechs auf. Zum Glück läuft eine einzige Uhr im Büro noch."
+required = true
+starts_after = &"director"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_tower_key_goal_1"), SubResource("Resource_tower_key_goal_2")])
+
+[sub_resource type="Resource" id="Resource_lunch_goal"]
+script = ExtResource("5_item_objective")
+item = ExtResource("10_sandwich")
+text = "Pausenbrot für Fritzi"
+count = 1
+
+[sub_resource type="Resource" id="Resource_lunch"]
+script = ExtResource("2_mission_data")
+id = &"lunch"
+title = "Ein Brot von Mama"
+description = "Fritzi vergisst zu essen, wenn sie Zeitungen ausruft. Bring ihr das Pausenbrot, bevor der Bär es findet!"
+starts_after = &"find_mother"
+hand_in = true
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_lunch_goal")])
+reward = ExtResource("11_mission_lunch")
+
+[sub_resource type="Resource" id="Resource_clock_tower_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"tower_unlocked"
+text = "Schliess den Uhrturm auf"
+count = 1
+
+[sub_resource type="Resource" id="Resource_clock_tower_goal_2"]
+script = ExtResource("4_event_objective")
+event = &"tower_climbed"
+text = "Steig hinauf zur Mutteruhr"
+count = 1
+
+[sub_resource type="Resource" id="Resource_clock_tower_goal_3"]
+script = ExtResource("4_event_objective")
+event = &"timekeeper_done"
+text = "Halte den Taktgeber auf"
+count = 1
+
+[sub_resource type="Resource" id="Resource_clock_tower"]
+script = ExtResource("2_mission_data")
+id = &"clock_tower"
+title = "Der Uhrturm"
+description = "Irgendwo dort oben steht die Mutteruhr, nach der sich die ganze Stadt richtet. Finde heraus, warum sie stehen geblieben ist, und bring sie wieder zum Laufen!"
+required = true
+starts_after = &"tower_key"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_clock_tower_goal_1"), SubResource("Resource_clock_tower_goal_2"), SubResource("Resource_clock_tower_goal_3")])
+reward = ExtResource("12_mission_clock_tower")
+
+[sub_resource type="Resource" id="Resource_mice_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"mice_home"
+text = "Bring die Mäuse zu Frau Funke"
+count = 1
+
+[sub_resource type="Resource" id="Resource_mice_goal_2"]
+script = ExtResource("4_event_objective")
+event = &"six_oclock"
+text = "Die Uhr schlägt sechs"
+count = 1
+
+[sub_resource type="Resource" id="Resource_mice"]
+script = ExtResource("2_mission_data")
+id = &"mice"
+title = "Umzug mit sieben Mäusen"
+description = "Im grössten Zahnrad wohnt eine Mäusefamilie, und das darf sich erst drehen, wenn sie ausgezogen ist. In Frau Funkes alter Strassenbahn wäre Platz. Der Aufzug ist der kürzeste Weg!"
+required = true
+starts_after = &"clock_tower"
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_mice_goal_1"), SubResource("Resource_mice_goal_2")])
+reward = ExtResource("13_mission_mice")
+
+[sub_resource type="Resource" id="Resource_five_hundred_years_goal_1"]
+script = ExtResource("4_event_objective")
+event = &"gardener_oak"
+text = "Sprich unter der Eiche mit dem Gärtner"
+count = 1
+
+[sub_resource type="Resource" id="Resource_five_hundred_years"]
+script = ExtResource("2_mission_data")
+id = &"five_hundred_years"
+title = "Fünfhundert Jahre"
+description = "Eine Eichel aus der Steinzeit, ein Bauer im Mittelalter, und heute steht hier der schönste Baum der Stadt."
+hidden = true
+starts_with_level = true
+objectives = Array[ExtResource("3_mission_objective")]([SubResource("Resource_five_hundred_years_goal_1")])
+reward = ExtResource("14_mission_five_hundred_years")
 
 [resource]
-script = ExtResource("1_list")
-missions = Array[ExtResource("2_mission")]([SubResource("Resource_pots")])
+script = ExtResource("1_mission_list")
+missions = Array[ExtResource("2_mission_data")]([SubResource("Resource_find_fritzi"), SubResource("Resource_copper"), SubResource("Resource_first_spark"), SubResource("Resource_factory_gate"), SubResource("Resource_find_mother"), SubResource("Resource_director"), SubResource("Resource_tower_key"), SubResource("Resource_clock_tower"), SubResource("Resource_mice"), SubResource("Resource_newspapers"), SubResource("Resource_lunch"), SubResource("Resource_five_hundred_years")])

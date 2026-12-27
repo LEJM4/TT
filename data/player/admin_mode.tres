@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AdminModeSettings" format=3]
+
+[ext_resource type="Script" path="res://components/admin_mode/admin_mode_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+speed_factor = 2.5
+grip_factor = 10.0
+room_margin = 2.0

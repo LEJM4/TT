@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="2_view"]
 [ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="3_talk_action"]
 [ext_resource type="PackedScene" path="res://components/navigator/navigator.tscn" id="4_navigator"]
+[ext_resource type="PackedScene" path="res://components/effect_cue/effect_cue.tscn" id="5_effect_cue"]
+[ext_resource type="Resource" path="res://data/effects/emote_sleep.tres" id="6_sleep_emote"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(14, 10)
@@ -25,3 +27,8 @@ color = Color(0.6, 0.5, 0.35, 1)
 
 [node name="Navigator" parent="." instance=ExtResource("4_navigator")]
 exact = false
+
+[node name="SleepEmote" parent="." instance=ExtResource("5_effect_cue")]
+effect = ExtResource("6_sleep_emote")
+signal_name = "fell_asleep"
+stop_signal_name = "woke_up"

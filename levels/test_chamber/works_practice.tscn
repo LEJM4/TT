@@ -1,0 +1,321 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="1_placeholder_view"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_works_practice.tres" id="2_sign_works_practice"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="3_sign_post"]
+[ext_resource type="PackedScene" path="res://world/unlock_pickup/unlock_pickup.tscn" id="4_unlock_pickup"]
+[ext_resource type="PackedScene" path="res://world/charge_post/charge_post.tscn" id="5_charge_post"]
+[ext_resource type="PackedScene" path="res://world/machine/machine_fan.tscn" id="6_machine_fan"]
+[ext_resource type="PackedScene" path="res://world/machine/machine_hammer.tscn" id="7_machine_hammer"]
+[ext_resource type="PackedScene" path="res://world/machine/machine_gears.tscn" id="8_machine_gears"]
+[ext_resource type="PackedScene" path="res://components/still_cue/still_cue.tscn" id="9_still_cue"]
+[ext_resource type="PackedScene" path="res://components/switch_cue/switch_cue.tscn" id="10_switch_cue"]
+[ext_resource type="PackedScene" path="res://components/mission_cue/mission_cue.tscn" id="11_mission_cue"]
+[ext_resource type="PackedScene" path="res://world/temple/temple_bars_32.tscn" id="12_temple_bars_32"]
+[ext_resource type="PackedScene" path="res://world/chest/chest_small.tscn" id="13_chest_small"]
+[ext_resource type="PackedScene" path="res://world/crane/magnet_crane.tscn" id="14_magnet_crane"]
+[ext_resource type="PackedScene" path="res://world/city/copper_coil_pickup.tscn" id="15_copper_coil_pickup"]
+[ext_resource type="PackedScene" path="res://components/territory/territory.tscn" id="16_territory"]
+[ext_resource type="PackedScene" path="res://entities/enemies/sweeper/sweeper.tscn" id="17_sweeper"]
+[ext_resource type="PackedScene" path="res://world/door/gate_barrier.tscn" id="18_gate_barrier"]
+[ext_resource type="Script" path="res://entities/npcs/dialog_stage.gd" id="19_dialog_stage"]
+[ext_resource type="Resource" path="res://data/dialogs/practice_porter.tres" id="20_practice_porter"]
+[ext_resource type="PackedScene" path="res://entities/npcs/porter/porter_left.tscn" id="21_porter_left"]
+[ext_resource type="PackedScene" path="res://entities/npcs/porter/porter_right.tscn" id="22_porter_right"]
+[ext_resource type="PackedScene" path="res://world/town/gear_pickup.tscn" id="23_gear_pickup"]
+[ext_resource type="Resource" path="res://data/dialogs/practice_paper_boy.tres" id="24_practice_paper_boy"]
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="25_npc"]
+[ext_resource type="Resource" path="res://data/skins/paper_boy.tres" id="26_paper_boy"]
+[ext_resource type="PackedScene" path="res://world/paper_round/paper_round.tscn" id="27_paper_round"]
+[ext_resource type="PackedScene" path="res://world/paper_round/doormat.tscn" id="28_doormat"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="29_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(704, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b"]
+size = Vector2(336, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 432)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76x8"]
+size = Vector2(76, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8x12"]
+size = Vector2(8, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80x16"]
+size = Vector2(80, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64x16"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8x52"]
+size = Vector2(8, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_208x8"]
+size = Vector2(208, 8)
+
+[node name="WorksPractice" instance=ExtResource("29_room")]
+editor_description = "Werkhof der Testkammer (L4a): drei Maschinen, Ladesäule, Magnetkran, Kehrer, zwei Pförtner mit Schranke und eine Zeitungsrunde. Eingang oben in der Halle. Abschalten: Raum und WorksEntrance in der Halle löschen."
+y_sort_enabled = true
+room_id = "works_practice"
+title = "Werkhof"
+size = Vector2i(704, 432)
+draw_floor = true
+floor_color = Color(0.57, 0.5, 0.45, 1)
+grid_color = Color(0, 0, 0, 0.05)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(352, 8)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(168, 424)
+shape = SubResource("RectangleShape2D_b")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(536, 424)
+shape = SubResource("RectangleShape2D_b")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 216)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(696, 216)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlaceholderView" parent="Walls" instance=ExtResource("1_placeholder_view")]
+color = Color(0.45, 0.32, 0.3, 1)
+
+[node name="PracticeSign" parent="." instance=ExtResource("3_sign_post")]
+position = Vector2(306, 384)
+dialog = ExtResource("2_sign_works_practice")
+
+[node name="UnlockStun" parent="." instance=ExtResource("4_unlock_pickup")]
+position = Vector2(352, 366)
+unlock_id = &"stun"
+
+[node name="ChargePost" parent="." instance=ExtResource("5_charge_post")]
+position = Vector2(262, 372)
+
+[node name="MachineCorner" type="Node2D" parent="."]
+editor_description = "Drei Maschinen: Stehen alle zugleich still, geht die Klappe zur Nische auf, solange sie stehen. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="MachineFan" parent="MachineCorner" instance=ExtResource("6_machine_fan")]
+position = Vector2(72, 150)
+
+[node name="MachineHammer" parent="MachineCorner" instance=ExtResource("7_machine_hammer")]
+position = Vector2(120, 104)
+
+[node name="MachineGears" parent="MachineCorner" instance=ExtResource("8_machine_gears")]
+position = Vector2(170, 152)
+
+[node name="AllStill" parent="MachineCorner" instance=ExtResource("9_still_cue")]
+watched = Array[NodePath]([NodePath("../MachineFan"), NodePath("../MachineHammer"), NodePath("../MachineGears")])
+
+[node name="SwitchCue" parent="MachineCorner/AllStill" instance=ExtResource("10_switch_cue")]
+channel = &"works_flap"
+
+[node name="MissionCue" parent="MachineCorner/AllStill" instance=ExtResource("11_mission_cue")]
+event = &"yard_still"
+source_name = ""
+signal_name = "all_still"
+
+[node name="NicheTop" type="StaticBody2D" parent="MachineCorner"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(54, 200)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MachineCorner/NicheTop"]
+shape = SubResource("RectangleShape2D_76x8")
+
+[node name="PlaceholderView" parent="MachineCorner/NicheTop" instance=ExtResource("1_placeholder_view")]
+color = Color(0.45, 0.32, 0.3, 1)
+
+[node name="NicheSide" type="StaticBody2D" parent="MachineCorner"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(88, 210)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MachineCorner/NicheSide"]
+shape = SubResource("RectangleShape2D_8x12")
+
+[node name="PlaceholderView" parent="MachineCorner/NicheSide" instance=ExtResource("1_placeholder_view")]
+color = Color(0.45, 0.32, 0.3, 1)
+
+[node name="NicheBottom" type="StaticBody2D" parent="MachineCorner"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(54, 252)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MachineCorner/NicheBottom"]
+shape = SubResource("RectangleShape2D_76x8")
+
+[node name="PlaceholderView" parent="MachineCorner/NicheBottom" instance=ExtResource("1_placeholder_view")]
+color = Color(0.45, 0.32, 0.3, 1)
+
+[node name="Flap" parent="MachineCorner" instance=ExtResource("12_temple_bars_32")]
+position = Vector2(88, 232)
+rotation = 1.5707964
+channel = &"works_flap"
+
+[node name="Chest" parent="MachineCorner" instance=ExtResource("13_chest_small")]
+position = Vector2(36, 232)
+
+[node name="CraneYard" type="Node2D" parent="."]
+editor_description = "Das Feld des Magnetkrans mit zwei Kupferspulen. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="MagnetCrane" parent="CraneYard" instance=ExtResource("14_magnet_crane")]
+position = Vector2(244, 60)
+yard_size = Vector2(200, 150)
+home_spot = Vector2(100, 20)
+
+[node name="CoilA" parent="CraneYard" instance=ExtResource("15_copper_coil_pickup")]
+position = Vector2(270, 120)
+
+[node name="CoilB" parent="CraneYard" instance=ExtResource("15_copper_coil_pickup")]
+position = Vector2(410, 150)
+
+[node name="SweeperLane" type="Node2D" parent="."]
+editor_description = "Hier fegt ein Kehrer. Die Fläche ist sein Revier. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Territory" parent="SweeperLane" instance=ExtResource("16_territory")]
+polygon = PackedVector2Array(496, 24, 680, 24, 680, 190, 496, 190)
+debug_draw = true
+
+[node name="Sweeper" parent="SweeperLane" node_paths=PackedStringArray("territory") instance=ExtResource("17_sweeper")]
+position = Vector2(530, 60)
+patrol_tiles = Vector2(7, 0)
+territory = NodePath("../Territory")
+
+[node name="Gate" type="Node2D" parent="."]
+editor_description = "Zwei Pförtner und eine Schranke: Stehen beide zugleich still, geht sie auf und bleibt auf. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="GateLeft" type="StaticBody2D" parent="Gate"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(520, 264)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate/GateLeft"]
+shape = SubResource("RectangleShape2D_80x16")
+
+[node name="PlaceholderView" parent="Gate/GateLeft" instance=ExtResource("1_placeholder_view")]
+color = Color(0.45, 0.32, 0.3, 1)
+
+[node name="GateRight" type="StaticBody2D" parent="Gate"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(656, 264)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate/GateRight"]
+shape = SubResource("RectangleShape2D_64x16")
+
+[node name="PlaceholderView" parent="Gate/GateRight" instance=ExtResource("1_placeholder_view")]
+color = Color(0.45, 0.32, 0.3, 1)
+
+[node name="GateSide" type="StaticBody2D" parent="Gate"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(484, 230)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate/GateSide"]
+shape = SubResource("RectangleShape2D_8x52")
+
+[node name="PlaceholderView" parent="Gate/GateSide" instance=ExtResource("1_placeholder_view")]
+color = Color(0.45, 0.32, 0.3, 1)
+
+[node name="GateTop" type="StaticBody2D" parent="Gate"]
+editor_description = "Eine Wand. Abschalten: Knoten löschen."
+position = Vector2(584, 200)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate/GateTop"]
+shape = SubResource("RectangleShape2D_208x8")
+
+[node name="PlaceholderView" parent="Gate/GateTop" instance=ExtResource("1_placeholder_view")]
+color = Color(0.45, 0.32, 0.3, 1)
+
+[node name="GateBarrier" parent="Gate" instance=ExtResource("18_gate_barrier")]
+position = Vector2(592, 268)
+channel = &"works_gate"
+
+[node name="GuardLeft" parent="Gate" instance=ExtResource("21_porter_left")]
+position = Vector2(540, 290)
+stages = Array[ExtResource("19_dialog_stage")]([])
+dialog = ExtResource("20_practice_porter")
+repeat_dialog = null
+
+[node name="GuardRight" parent="Gate" instance=ExtResource("22_porter_right")]
+position = Vector2(648, 290)
+stages = Array[ExtResource("19_dialog_stage")]([])
+dialog = ExtResource("20_practice_porter")
+repeat_dialog = null
+
+[node name="BothStill" parent="Gate" instance=ExtResource("9_still_cue")]
+watched = Array[NodePath]([NodePath("../GuardLeft"), NodePath("../GuardRight")])
+latch = true
+
+[node name="SwitchCue" parent="Gate/BothStill" instance=ExtResource("10_switch_cue")]
+channel = &"works_gate"
+
+[node name="Gift" parent="Gate" instance=ExtResource("23_gear_pickup")]
+position = Vector2(592, 228)
+
+[node name="PaperCorner" type="Node2D" parent="."]
+editor_description = "Drei Türen mit Fußmatten und Kalle, der Zeitungen verteilt. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="HousesA" type="StaticBody2D" parent="PaperCorner"]
+editor_description = "Hier stünden Häuser. Abschalten: Knoten löschen."
+position = Vector2(80, 308)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PaperCorner/HousesA"]
+shape = SubResource("RectangleShape2D_80x16")
+
+[node name="PlaceholderView" parent="PaperCorner/HousesA" instance=ExtResource("1_placeholder_view")]
+color = Color(0.45, 0.32, 0.3, 1)
+
+[node name="HousesB" type="StaticBody2D" parent="PaperCorner"]
+editor_description = "Hier stünden Häuser. Abschalten: Knoten löschen."
+position = Vector2(192, 308)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PaperCorner/HousesB"]
+shape = SubResource("RectangleShape2D_80x16")
+
+[node name="PlaceholderView" parent="PaperCorner/HousesB" instance=ExtResource("1_placeholder_view")]
+color = Color(0.45, 0.32, 0.3, 1)
+
+[node name="PaperBoy" parent="PaperCorner" instance=ExtResource("25_npc")]
+position = Vector2(212, 386)
+dialog = ExtResource("24_practice_paper_boy")
+
+[node name="CharacterView" parent="PaperCorner/PaperBoy"]
+skin = ExtResource("26_paper_boy")
+
+[node name="PaperRound" parent="PaperCorner" node_paths=PackedStringArray("giver") instance=ExtResource("27_paper_round")]
+giver = NodePath("../PaperBoy")
+
+[node name="Mat1" parent="PaperCorner/PaperRound/Mats" instance=ExtResource("28_doormat")]
+position = Vector2(60, 322)
+
+[node name="Mat2" parent="PaperCorner/PaperRound/Mats" instance=ExtResource("28_doormat")]
+position = Vector2(100, 322)
+
+[node name="Mat3" parent="PaperCorner/PaperRound/Mats" instance=ExtResource("28_doormat")]
+position = Vector2(192, 322)
+
+[editable path="PaperCorner/PaperRound"]
+[editable path="PaperCorner/PaperBoy"]

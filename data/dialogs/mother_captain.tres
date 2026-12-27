@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/captain.tres" id="4_captain"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/mother_dragon.tres" id="5_mother_dragon"]
+
+[sub_resource type="Resource" id="Resource_halt"]
+script = ExtResource("2_line")
+id = &"halt"
+text = "Halt! Niemand rührt den Schatz des Königs an! Na warte, dich überrenne ich!"
+
+[sub_resource type="Resource" id="Resource_bull"]
+script = ExtResource("2_line")
+id = &"bull"
+speaker = ExtResource("5_mother_dragon")
+text = "Er rennt wie ein Stier! Stell dich vor einen Pfeiler, und spring im letzten Moment zur Seite!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_captain")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_halt"), SubResource("Resource_bull")])

@@ -1,56 +1,195 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://levels/level.gd" id="1_level"]
-[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="2_room"]
-[ext_resource type="PackedScene" path="res://components/placeholder_view/placeholder_view.tscn" id="3_view"]
-[ext_resource type="PackedScene" path="res://world/time_console/time_console.tscn" id="4_console"]
-[ext_resource type="PackedScene" path="res://levels/level_frame/level_frame.tscn" id="5_frame"]
+[ext_resource type="Script" path="res://levels/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="room"]
+[ext_resource type="Texture2D" path="res://assets/test_art/capsule/room.png" id="hull"]
+[ext_resource type="PackedScene" path="res://world/capsule/time_space.tscn" id="time_space"]
+[ext_resource type="PackedScene" path="res://world/capsule/time_window.tscn" id="time_window"]
+[ext_resource type="PackedScene" path="res://world/capsule/dais.tscn" id="dais"]
+[ext_resource type="PackedScene" path="res://world/capsule/floor_hatch.tscn" id="floor_hatch"]
+[ext_resource type="PackedScene" path="res://world/capsule/shelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://world/capsule/switch_panel.tscn" id="switch_panel"]
+[ext_resource type="PackedScene" path="res://world/capsule/trader_hatch.tscn" id="trader_hatch"]
+[ext_resource type="PackedScene" path="res://world/capsule/workbench_covered.tscn" id="workbench_covered"]
+[ext_resource type="PackedScene" path="res://world/capsule/seat.tscn" id="seat"]
+[ext_resource type="PackedScene" path="res://world/capsule/water_tank.tscn" id="water_tank"]
+[ext_resource type="PackedScene" path="res://world/capsule/ceiling_lamp.tscn" id="ceiling_lamp"]
+[ext_resource type="PackedScene" path="res://world/capsule/capsule_console.tscn" id="capsule_console"]
+[ext_resource type="PackedScene" path="res://world/search_spot/search_spot.tscn" id="spot"]
+[ext_resource type="Resource" path="res://data/dialogs/capsule_workbench.tres" id="text_workbench"]
+[ext_resource type="Resource" path="res://data/dialogs/capsule_trader.tres" id="text_trader"]
+[ext_resource type="Resource" path="res://data/dialogs/capsule_window.tres" id="text_window"]
+[ext_resource type="PackedScene" path="res://world/storage_chest/storage_chest.tscn" id="chest"]
+[ext_resource type="PackedScene" path="res://world/companion_place/bear_place.tscn" id="bear_place"]
+[ext_resource type="PackedScene" path="res://world/companion_place/wolf_place.tscn" id="wolf_place"]
+[ext_resource type="PackedScene" path="res://world/interior/plant.tscn" id="plant"]
+[ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="ambient"]
+[ext_resource type="PackedScene" path="res://levels/level_frame/level_frame.tscn" id="frame"]
+[ext_resource type="PackedScene" path="res://world/workbench/workbench.tscn" id="workbench"]
+[ext_resource type="PackedScene" path="res://entities/npcs/capsule_trader/capsule_trader.tscn" id="trader"]
+[ext_resource type="PackedScene" path="res://components/level_gate/level_gate.tscn" id="gate"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(320, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(16, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
 size = Vector2(320, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
-size = Vector2(16, 128)
-
 [node name="TimeCapsuleInside" type="Node2D"]
-script = ExtResource("1_level")
+editor_description = "Die Zeitkapsel innen, die Lobby (M18, eingerichtet mit Z). Der Raum ist ein Bild (Hull), alles darin steht unter Things und lässt sich verschieben. Feste Plätze: Lagerkiste, Kristall, Kissen und Korb der Begleiter, dazu Werkbank und Luke des Händlers. Bis die Antike geschafft ist, liegt ein Tuch auf der Werkbank und die Luke ist zu (WorkbenchCovered, TraderHatch); danach stehen dort Workbench und CapsuleTrader (Z2, Baustein LevelGate)."
+y_sort_enabled = true
+script = ExtResource("level")
 level_id = "time_capsule"
 starts_run = false
-level_size = Vector2i(320, 160)
+level_size = Vector2i(320, 208)
 
-[node name="Inside" parent="." instance=ExtResource("2_room")]
+[node name="Inside" parent="." instance=ExtResource("room")]
+y_sort_enabled = true
 room_id = "capsule"
 title = "Zeitkapsel"
-size = Vector2i(320, 160)
-draw_floor = true
-floor_color = Color(0.16, 0.19, 0.25, 1)
+size = Vector2i(320, 208)
+
+[node name="RoomAmbient" parent="Inside" instance=ExtResource("ambient")]
+color = Color(0.74, 0.78, 0.93, 1)
+darkness = 0.85
+
+[node name="TimeSpace" parent="Inside" instance=ExtResource("time_space")]
+position = Vector2(160, 98)
+
+[node name="Hull" type="Sprite2D" parent="Inside"]
+editor_description = "Boden, Rückwand und Hülle in einem Bild (Z), mit 24 Pixeln Rand. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ein eigenes Bild derselben Größe - 736 x 512 Bildpunkte - passt genau."
+z_index = -10
+position = Vector2(-24, -24)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("hull")
+centered = false
 
 [node name="Walls" type="StaticBody2D" parent="Inside"]
 collision_mask = 0
 
 [node name="Top" type="CollisionShape2D" parent="Inside/Walls"]
-position = Vector2(160, 8)
-shape = SubResource("RectangleShape2D_horizontal")
-
-[node name="Bottom" type="CollisionShape2D" parent="Inside/Walls"]
-position = Vector2(160, 152)
-shape = SubResource("RectangleShape2D_horizontal")
+position = Vector2(160, 28)
+shape = SubResource("RectangleShape2D_top")
 
 [node name="Left" type="CollisionShape2D" parent="Inside/Walls"]
-position = Vector2(8, 80)
-shape = SubResource("RectangleShape2D_vertical")
+position = Vector2(8, 104)
+shape = SubResource("RectangleShape2D_side")
 
 [node name="Right" type="CollisionShape2D" parent="Inside/Walls"]
-position = Vector2(312, 80)
-shape = SubResource("RectangleShape2D_vertical")
+position = Vector2(312, 104)
+shape = SubResource("RectangleShape2D_side")
 
-[node name="PlaceholderView" parent="Inside/Walls" instance=ExtResource("3_view")]
-color = Color(0.42, 0.48, 0.58, 1)
+[node name="Bottom" type="CollisionShape2D" parent="Inside/Walls"]
+position = Vector2(160, 200)
+shape = SubResource("RectangleShape2D_bottom")
 
-[node name="TimeConsole" parent="Inside" instance=ExtResource("4_console")]
-position = Vector2(160, 72)
+[node name="CornerLeft" type="CollisionPolygon2D" parent="Inside/Walls"]
+polygon = PackedVector2Array(16, 150, 58, 192, 16, 192)
 
-[node name="Spawn" type="Marker2D" parent="Inside" groups=["player_spawn"]]
-position = Vector2(160, 120)
+[node name="CornerRight" type="CollisionPolygon2D" parent="Inside/Walls"]
+polygon = PackedVector2Array(304, 150, 304, 192, 262, 192)
 
-[node name="LevelFrame" parent="." instance=ExtResource("5_frame")]
+[node name="Things" type="Node2D" parent="Inside"]
+y_sort_enabled = true
+
+[node name="TimeWindow" parent="Inside/Things" instance=ExtResource("time_window")]
+position = Vector2(160, 52)
+
+[node name="Shelf" parent="Inside/Things" instance=ExtResource("shelf")]
+position = Vector2(40, 41)
+
+[node name="SwitchPanel" parent="Inside/Things" instance=ExtResource("switch_panel")]
+position = Vector2(236, 51)
+
+[node name="TraderHatch" parent="Inside/Things" instance=ExtResource("trader_hatch")]
+position = Vector2(276, 58)
+
+[node name="LevelGate" parent="Inside/Things/TraderHatch" instance=ExtResource("gate")]
+level_id = "antiquity"
+show_when_done = false
+
+[node name="CapsuleTrader" parent="Inside/Things" instance=ExtResource("trader")]
+position = Vector2(276, 58)
+
+[node name="LevelGate" parent="Inside/Things/CapsuleTrader" instance=ExtResource("gate")]
+level_id = "antiquity"
+
+[node name="LampLeft" parent="Inside/Things" instance=ExtResource("ceiling_lamp")]
+position = Vector2(66, 23)
+
+[node name="LampRight" parent="Inside/Things" instance=ExtResource("ceiling_lamp")]
+position = Vector2(268, 19)
+
+[node name="Dais" parent="Inside/Things" instance=ExtResource("dais")]
+position = Vector2(160, 128)
+
+[node name="FloorHatch" parent="Inside/Things" instance=ExtResource("floor_hatch")]
+position = Vector2(160, 190)
+
+[node name="WaterTank" parent="Inside/Things" instance=ExtResource("water_tank")]
+position = Vector2(84, 64)
+
+[node name="SeatLeft" parent="Inside/Things" instance=ExtResource("seat")]
+position = Vector2(114, 82)
+
+[node name="SeatRight" parent="Inside/Things" instance=ExtResource("seat")]
+position = Vector2(206, 82)
+
+[node name="WorkbenchCovered" parent="Inside/Things" instance=ExtResource("workbench_covered")]
+position = Vector2(48, 142)
+
+[node name="LevelGate" parent="Inside/Things/WorkbenchCovered" instance=ExtResource("gate")]
+level_id = "antiquity"
+show_when_done = false
+
+[node name="Workbench" parent="Inside/Things" instance=ExtResource("workbench")]
+position = Vector2(48, 142)
+
+[node name="LevelGate" parent="Inside/Things/Workbench" instance=ExtResource("gate")]
+level_id = "antiquity"
+
+[node name="PlantLeft" parent="Inside/Things" instance=ExtResource("plant")]
+position = Vector2(74, 190)
+
+[node name="PlantRight" parent="Inside/Things" instance=ExtResource("plant")]
+position = Vector2(246, 190)
+
+[node name="StorageChest" parent="Inside/Things" instance=ExtResource("chest")]
+position = Vector2(42, 80)
+
+[node name="BearPlace" parent="Inside/Things" instance=ExtResource("bear_place")]
+position = Vector2(272, 108)
+
+[node name="WolfPlace" parent="Inside/Things" instance=ExtResource("wolf_place")]
+position = Vector2(264, 154)
+
+[node name="TimeConsole" parent="Inside/Things" instance=ExtResource("capsule_console")]
+position = Vector2(160, 110)
+
+[node name="WorkbenchText" parent="Inside/Things" instance=ExtResource("spot")]
+position = Vector2(48, 144)
+empty_dialog = ExtResource("text_workbench")
+
+[node name="LevelGate" parent="Inside/Things/WorkbenchText" instance=ExtResource("gate")]
+level_id = "antiquity"
+show_when_done = false
+
+[node name="TraderText" parent="Inside/Things" instance=ExtResource("spot")]
+position = Vector2(276, 66)
+empty_dialog = ExtResource("text_trader")
+
+[node name="LevelGate" parent="Inside/Things/TraderText" instance=ExtResource("gate")]
+level_id = "antiquity"
+show_when_done = false
+
+[node name="WindowText" parent="Inside/Things" instance=ExtResource("spot")]
+position = Vector2(160, 60)
+empty_dialog = ExtResource("text_window")
+
+[node name="Spawn" type="Marker2D" parent="." groups=["player_spawn"]]
+position = Vector2(160, 166)
+
+[node name="LevelFrame" parent="." instance=ExtResource("frame")]

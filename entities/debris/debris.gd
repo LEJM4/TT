@@ -59,8 +59,10 @@ func _setup(data: DebrisData) -> void:
 	angle_max = 360.0
 	angular_velocity_min = -absf(data.spin)
 	angular_velocity_max = absf(data.spin)
-	scale_amount_min = minf(data.scale_min, data.scale_max)
-	scale_amount_max = maxf(data.scale_min, data.scale_max)
+	# Bruchstücke aus einem feinen Blatt kleiner zeichnen (A4c).
+	var density := float(maxi(data.pixel_density, 1))
+	scale_amount_min = minf(data.scale_min, data.scale_max) / density
+	scale_amount_max = maxf(data.scale_min, data.scale_max) / density
 	color = data.tint
 	var fade := Gradient.new()
 	fade.set_color(0, Color.WHITE)

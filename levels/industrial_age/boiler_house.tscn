@@ -1,0 +1,289 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/factory/boiler_house.png" id="1_boiler_house"]
+[ext_resource type="PackedScene" path="res://world/factory/coal_chute.tscn" id="2_coal_chute"]
+[ext_resource type="PackedScene" path="res://world/steam_vent/steam_vent.tscn" id="3_steam_vent"]
+[ext_resource type="Resource" path="res://data/world/steam_vent_steady.tres" id="4_steam_vent_steady"]
+[ext_resource type="PackedScene" path="res://world/charge_post/charge_post.tscn" id="5_charge_post"]
+[ext_resource type="Resource" path="res://data/dialogs/sign_steam.tres" id="6_sign_steam"]
+[ext_resource type="PackedScene" path="res://world/sign_post/sign_post.tscn" id="7_sign_post"]
+[ext_resource type="PackedScene" path="res://world/factory/boiler.tscn" id="8_boiler"]
+[ext_resource type="PackedScene" path="res://world/city/coal_heap.tscn" id="9_coal_heap"]
+[ext_resource type="PackedScene" path="res://entities/npcs/city/mother.tscn" id="10_mother"]
+[ext_resource type="PackedScene" path="res://world/factory/wheelbarrow.tscn" id="11_wheelbarrow"]
+[ext_resource type="PackedScene" path="res://world/chest/chest_small.tscn" id="12_chest_small"]
+[ext_resource type="Resource" path="res://data/loot/factory_chest.tres" id="13_factory_chest"]
+[ext_resource type="PackedScene" path="res://world/factory/grid_gate.tscn" id="14_grid_gate"]
+[ext_resource type="PackedScene" path="res://world/lever/lever.tscn" id="15_lever"]
+[ext_resource type="PackedScene" path="res://world/time_anchor/time_anchor.tscn" id="16_time_anchor"]
+[ext_resource type="PackedScene" path="res://world/city/oil_barrel.tscn" id="17_oil_barrel"]
+[ext_resource type="PackedScene" path="res://world/factory/sheet_coil.tscn" id="18_sheet_coil"]
+[ext_resource type="PackedScene" path="res://world/mission_area/mission_area.tscn" id="19_mission_area"]
+[ext_resource type="Resource" path="res://data/items/sandwich.tres" id="20_sandwich"]
+[ext_resource type="PackedScene" path="res://world/lost_item/lost_item.tscn" id="21_lost_item"]
+[ext_resource type="PackedScene" path="res://world/factory/hall_lamp.tscn" id="22_hall_lamp"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="23_night_light"]
+[ext_resource type="PackedScene" path="res://world/day_night/room_ambient.tscn" id="24_room_ambient"]
+[ext_resource type="PackedScene" path="res://world/room/room.tscn" id="25_room"]
+[ext_resource type="PackedScene" path="res://components/mission_gate/mission_gate.tscn" id="c1_mission_gate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12x360"]
+size = Vector2(12, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_376x48"]
+size = Vector2(376, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_304x48"]
+size = Vector2(304, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_92x40"]
+size = Vector2(92, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_92x20"]
+size = Vector2(92, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_132x12"]
+size = Vector2(132, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_236x12"]
+size = Vector2(236, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48x8"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_60x36"]
+size = Vector2(60, 36)
+
+[node name="BoilerHouse" instance=ExtResource("25_room")]
+editor_description = "Das Kesselhaus (L4b): ein Gang voller Dampf, der Ofen mit Fritzis Mama und der Hebel für das Tor zum Hof. Begleiter warten draußen. Die Durchgänge liegen im Level. Abschalten: Raum und Durchgänge im Level löschen."
+y_sort_enabled = true
+room_id = "boiler_house"
+title = "Kesselhaus"
+size = Vector2i(400, 360)
+companions_fit = false
+
+[node name="Image" type="Sprite2D" parent="."]
+editor_description = "Boden und Wände (Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt). Alles andere steht einzeln darauf. Abschalten: Knoten löschen."
+z_index = -12
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_boiler_house")
+centered = false
+
+[node name="Dark" type="Polygon2D" parent="."]
+editor_description = "Dunkel rings um den Raum. Abschalten: Knoten löschen."
+color = Color(0.09, 0.075, 0.105, 1)
+polygon = PackedVector2Array(0, 0, 400, 0, 400, 360, 0, 360)
+z_index = -13
+invert_enabled = true
+invert_border = 300.0
+
+[node name="Walls" type="StaticBody2D" parent="."]
+editor_description = "Die festen Wände des Raums. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(6, 180)
+shape = SubResource("RectangleShape2D_12x360")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(394, 180)
+shape = SubResource("RectangleShape2D_12x360")
+
+[node name="Back" type="CollisionShape2D" parent="Walls"]
+position = Vector2(200, 24)
+shape = SubResource("RectangleShape2D_376x48")
+
+[node name="Middle" type="CollisionShape2D" parent="Walls"]
+position = Vector2(236, 128)
+shape = SubResource("RectangleShape2D_304x48")
+
+[node name="NookWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(342, 256)
+shape = SubResource("RectangleShape2D_92x40")
+
+[node name="PipeBench" type="CollisionShape2D" parent="Walls"]
+position = Vector2(342, 338)
+shape = SubResource("RectangleShape2D_92x20")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(66, 354)
+shape = SubResource("RectangleShape2D_132x12")
+
+[node name="BottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(282, 354)
+shape = SubResource("RectangleShape2D_236x12")
+
+[node name="Sill" type="CollisionShape2D" parent="Walls"]
+position = Vector2(148, 368)
+shape = SubResource("RectangleShape2D_48x8")
+
+[node name="SteamWalk" type="Node2D" parent="."]
+editor_description = "Der Gang mit dem Dampf: drei Düsen im Takt, die letzte ohne Pause - die hält nur der Stun an. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="CoalChute" parent="SteamWalk" instance=ExtResource("2_coal_chute")]
+position = Vector2(344, 71)
+
+[node name="Arrival" type="Marker2D" parent="SteamWalk"]
+position = Vector2(344, 82)
+
+[node name="Vent1" parent="SteamWalk" instance=ExtResource("3_steam_vent")]
+position = Vector2(264, 48)
+start_offset = 0.0
+
+[node name="Vent2" parent="SteamWalk" instance=ExtResource("3_steam_vent")]
+position = Vector2(212, 48)
+start_offset = 1.1
+
+[node name="Vent3" parent="SteamWalk" instance=ExtResource("3_steam_vent")]
+position = Vector2(160, 48)
+start_offset = 2.2
+
+[node name="VentSteady" parent="SteamWalk" instance=ExtResource("3_steam_vent")]
+position = Vector2(108, 48)
+settings = ExtResource("4_steam_vent_steady")
+
+[node name="ChargePost" parent="SteamWalk" instance=ExtResource("5_charge_post")]
+position = Vector2(134, 60)
+
+[node name="Sign" parent="SteamWalk" instance=ExtResource("7_sign_post")]
+position = Vector2(374, 92)
+dialog = ExtResource("6_sign_steam")
+
+[node name="Furnace" type="Node2D" parent="."]
+editor_description = "Der Kessel, an dem Fritzis Mama schaufelt. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Boiler" parent="Furnace" instance=ExtResource("8_boiler")]
+position = Vector2(236, 226)
+
+[node name="CoalHeap" parent="Furnace" instance=ExtResource("9_coal_heap")]
+position = Vector2(186, 250)
+
+[node name="Mother" parent="Furnace" instance=ExtResource("10_mother")]
+position = Vector2(236, 240)
+
+[node name="Wheelbarrow" parent="Furnace" instance=ExtResource("11_wheelbarrow")]
+position = Vector2(290, 254)
+
+[node name="Nook" type="Node2D" parent="."]
+editor_description = "Eine Truhe hinter zwei Düsen: Die erste hört nie auf, die zweite macht Pausen. Dazwischen steht man sicher. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="VentSteady" parent="Nook" instance=ExtResource("3_steam_vent")]
+position = Vector2(316, 276)
+settings = ExtResource("4_steam_vent_steady")
+
+[node name="Vent" parent="Nook" instance=ExtResource("3_steam_vent")]
+position = Vector2(350, 276)
+start_offset = 0.6
+
+[node name="Chest" parent="Nook" instance=ExtResource("12_chest_small")]
+position = Vector2(374, 306)
+
+[node name="LootDropper" parent="Nook/Chest"]
+table = ExtResource("13_factory_chest")
+
+[node name="YardDoor" type="Node2D" parent="."]
+editor_description = "Das Gitter zum Hof. Der Hebel öffnet es und zugleich das Tor draußen. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Gate" parent="YardDoor" instance=ExtResource("14_grid_gate")]
+position = Vector2(148, 352)
+
+[node name="Lever" parent="YardDoor" instance=ExtResource("15_lever")]
+position = Vector2(188, 330)
+channel = &"boiler_door"
+
+[node name="TimeAnchor" parent="." instance=ExtResource("16_time_anchor")]
+position = Vector2(58, 204)
+
+[node name="Clutter" type="Node2D" parent="."]
+editor_description = "Was in einem Kesselhaus so herumsteht. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Barrel" parent="Clutter" instance=ExtResource("17_oil_barrel")]
+position = Vector2(30, 330)
+
+[node name="Barrel2" parent="Clutter" instance=ExtResource("17_oil_barrel")]
+position = Vector2(48, 336)
+
+[node name="CoalHeap" parent="Clutter" instance=ExtResource("9_coal_heap")]
+position = Vector2(352, 176)
+
+[node name="Coil" parent="Clutter" instance=ExtResource("18_sheet_coil")]
+position = Vector2(366, 232)
+
+[node name="Barrel3" parent="Clutter" instance=ExtResource("17_oil_barrel")]
+position = Vector2(30, 268)
+
+[node name="ReachedArea" parent="." instance=ExtResource("19_mission_area")]
+editor_description = "Hier zählt das Kesselhaus als erreicht. Abschalten: Knoten löschen."
+position = Vector2(344, 82)
+event = &"boiler_reached"
+group = &"players"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReachedArea"]
+shape = SubResource("RectangleShape2D_60x36")
+
+[node name="LostSandwich" parent="." instance=ExtResource("21_lost_item")]
+editor_description = "Ist das Pausenbrot verloren gegangen, liegt hier ein neues. Abschalten: Knoten löschen."
+position = Vector2(262, 268)
+item = ExtResource("20_sandwich")
+after_mission = &"find_mother"
+until_mission = &"lunch"
+
+[node name="MissionGate" parent="Furnace/Mother" instance=ExtResource("c1_mission_gate")]
+show_when_met = false
+
+[node name="Condition" parent="Furnace/Mother/MissionGate"]
+mission_id = &"mice"
+
+[node name="Lights" type="Node2D" parent="."]
+editor_description = "Lampen. Abschalten: Knoten löschen."
+y_sort_enabled = true
+
+[node name="Lamp" parent="Lights" instance=ExtResource("22_hall_lamp")]
+position = Vector2(300, 40)
+
+[node name="Lamp2" parent="Lights" instance=ExtResource("22_hall_lamp")]
+position = Vector2(60, 42)
+
+[node name="Lamp3" parent="Lights" instance=ExtResource("22_hall_lamp")]
+position = Vector2(330, 146)
+
+[node name="Glow" parent="Lights" instance=ExtResource("23_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(236, 262)
+color = Color(1, 0.62, 0.34, 1)
+texture_scale = 3.0
+full_energy = 0.60
+
+[node name="Glow2" parent="Lights" instance=ExtResource("23_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(148, 320)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.2
+full_energy = 0.40
+
+[node name="Glow3" parent="Lights" instance=ExtResource("23_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(344, 304)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 1.8
+full_energy = 0.50
+
+[node name="Glow4" parent="Lights" instance=ExtResource("23_night_light")]
+editor_description = "Licht vom Fenster. Abschalten: Knoten löschen."
+position = Vector2(60, 240)
+color = Color(1, 0.84, 0.58, 1)
+texture_scale = 2.6
+full_energy = 0.35
+
+[node name="RoomAmbient" parent="." instance=ExtResource("24_room_ambient")]
+editor_description = "In der Fabrik ist es immer gleich dunkel, die Lampen leuchten auch am Tag. Abschalten: Knoten löschen."
+color = Color(0.66, 0.54, 0.6, 1)
+darkness = 0.72
+
+[editable path="Nook/Chest"]
+[editable path="Furnace/Mother/MissionGate"]

@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="DebrisData" format=3]
 
 [ext_resource type="Script" path="res://entities/debris/debris_data.gd" id="1_debris"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/FX/Particle/Wood.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/FX/Particle/Wood.png" id="2_sheet"]
 
 [resource]
 script = ExtResource("1_debris")
 texture = ExtResource("2_sheet")
+pixel_density = 2
 piece_count = 6
 amount = 6
 lifetime = 0.6

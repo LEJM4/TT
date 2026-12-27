@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/npc.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/npcs/staged_npc.gd" id="2_script"]
+[ext_resource type="Script" path="res://entities/npcs/dialog_stage.gd" id="3_stage"]
+[ext_resource type="Resource" path="res://data/skins/mother.tres" id="4_skin"]
+[ext_resource type="PackedScene" path="res://components/turn_back/turn_back.tscn" id="5_turn"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_waiting.tres" id="d_waiting"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_first.tres" id="d_first"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_waiting.tres" id="d_done"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_lunch.tres" id="d_lunch"]
+[ext_resource type="Resource" path="res://data/dialogs/mother_key.tres" id="d_key"]
+
+[sub_resource type="Resource" id="Resource_waiting"]
+script = ExtResource("3_stage")
+need = 0
+dialog = ExtResource("d_waiting")
+
+[sub_resource type="Resource" id="Resource_first"]
+script = ExtResource("3_stage")
+mission_id = &"find_mother"
+need = 1
+dialog = ExtResource("d_first")
+is_news = true
+done_event = &"mother_met"
+
+[sub_resource type="Resource" id="Resource_done"]
+script = ExtResource("3_stage")
+mission_id = &"find_mother"
+need = 3
+dialog = ExtResource("d_done")
+
+[sub_resource type="Resource" id="Resource_lunch"]
+script = ExtResource("3_stage")
+mission_id = &"lunch"
+need = 3
+dialog = ExtResource("d_lunch")
+is_news = true
+
+[sub_resource type="Resource" id="Resource_key"]
+script = ExtResource("3_stage")
+mission_id = &"tower_key"
+need = 3
+dialog = ExtResource("d_key")
+is_news = true
+
+[node name="Mother" instance=ExtResource("1_base")]
+editor_description = "Fritzis Mama am Ofen im Kesselhaus (L4b): Sie schaufelt, bis es sechs ist. Nach dem Gespräch schaufelt sie weiter (Kind TurnBack). Was sie sagt, steht in den Stufen (stages). Abschalten: Knoten löschen."
+script = ExtResource("2_script")
+stages = Array[ExtResource("3_stage")]([SubResource("Resource_waiting"), SubResource("Resource_first"), SubResource("Resource_done"), SubResource("Resource_lunch"), SubResource("Resource_key")])
+start_facing = Vector2(0, -1)
+
+[node name="CharacterView" parent="."]
+skin = ExtResource("4_skin")
+
+[node name="TurnBack" parent="." instance=ExtResource("5_turn")]

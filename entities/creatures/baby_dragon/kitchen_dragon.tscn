@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/creatures/baby_dragon/baby_dragon.tscn" id="1"]
+[ext_resource type="Resource" path="res://data/creatures/kitchen_dragon.tres" id="2"]
+
+[node name="KitchenDragon" instance=ExtResource("1")]
+editor_description = "Der Babydrache am Küchenfenster (L3c): Er will nur das Gewürz. Wer es dabeihat, wird bald besucht; ein Hieb, und er lässt es fallen. Entwischt er damit, ist es weg - im Mehl liegt noch etwas. Im Raum einstellen: territory. Werte in data/creatures/kitchen_dragon.tres. Abschalten: Knoten löschen."
+settings = ExtResource("2")
+
+[node name="DayGate" parent="."]
+phases = Array[StringName]([&"dawn", &"day", &"dusk", &"night"])

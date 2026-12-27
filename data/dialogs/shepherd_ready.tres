@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/shepherd.tres" id="4_shepherd"]
+
+[sub_resource type="Resource" id="Resource_count"]
+script = ExtResource("2_line")
+id = &"count"
+text = "Alle da! Eins, zwei, drei ... nein, nicht zählen, sonst schlafe ich ein."
+
+[sub_resource type="Resource" id="Resource_reward"]
+script = ExtResource("2_line")
+id = &"reward"
+text = "Hier, acht Münzen und Wolle von der letzten Schur. Die hast du dir verdient!"
+hand_in_mission = &"sheep"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_shepherd")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_count"), SubResource("Resource_reward")])

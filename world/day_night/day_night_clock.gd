@@ -17,6 +17,7 @@ extends Node
 ##     Antwort auf day_time_requested, für alle, die den Stand gleich brauchen;
 ##   day_phase_changed(tageszeit, vorher), wenn eine neue Tageszeit beginnt;
 ##   notice_requested zu Beginn von Morgen und Abend - der Hinweis oben in der Mitte.
+## Auf day_phase_requested springt sie zum Beginn einer Tageszeit (L4c), etwa zum Feierabend.
 ## Debug-Zeile "Zeit", etwa "Abend · noch 0:25". Nur im Debug-Build springt N
 ## (debug_next_daytime) zum Beginn der nächsten Tageszeit - nicht F9: Die hält im
 ## eingebetteten Spiel das ganze Spiel an (Pause der Spielleiste des Editors).
@@ -37,6 +38,7 @@ const DEBUG_INTERVAL := 1.0
 
 var _running := false
 var _seconds := 0.0
+var _is_quiet := false
 var _phase := &""
 var _debug_left := 0.0
 
@@ -57,11 +59,15 @@ func _enter_tree() -> void:
 	_phase = settings.phase_at(_seconds)
 	if not EventBus.day_time_requested.is_connected(_on_day_time_requested):
 		EventBus.day_time_requested.connect(_on_day_time_requested)
+	if not EventBus.day_phase_requested.is_connected(_on_day_phase_requested):
+		EventBus.day_phase_requested.connect(_on_day_phase_requested)
 
 
 func _exit_tree() -> void:
 	if EventBus.day_time_requested.is_connected(_on_day_time_requested):
 		EventBus.day_time_requested.disconnect(_on_day_time_requested)
+	if EventBus.day_phase_requested.is_connected(_on_day_phase_requested):
+		EventBus.day_phase_requested.disconnect(_on_day_phase_requested)
 
 
 func _ready() -> void:
@@ -136,6 +142,8 @@ func _emit_state() -> void:
 
 
 func _notify(phase: StringName) -> void:
+	if _is_quiet:
+		return
 	var text := ""
 	match phase:
 		&"dawn":
@@ -149,6 +157,16 @@ func _notify(phase: StringName) -> void:
 func _on_day_time_requested() -> void:
 	if _running:
 		_emit_state()
+
+
+# Jemand möchte, dass diese Tageszeit beginnt (L4c), etwa der Feierabend den Abend.
+func _on_day_phase_requested(phase: StringName, is_quiet: bool) -> void:
+	if not _running or phase == _phase:
+		return
+	_is_quiet = is_quiet
+	_set_time(settings.phase_start(phase))
+	_is_quiet = false
+	_report()
 
 
 # Debug-Zeile "Zeit": Tageszeit und wie lange sie noch dauert.

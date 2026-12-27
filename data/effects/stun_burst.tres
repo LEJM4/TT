@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://entities/effect/effect_data.gd" id="1_effect"]
+[ext_resource type="Texture2D" path="res://assets/test_art/effects/stun_burst.png" id="2_sheet"]
+
+[resource]
+script = ExtResource("1_effect")
+texture = ExtResource("2_sheet")
+pixel_density = 2
+frame_size = Vector2i(272, 272)
+frame_count = 7
+fps = 18.0
+offset = Vector2i(0, 0)
+unshaded = true

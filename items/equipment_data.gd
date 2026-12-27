@@ -23,6 +23,13 @@ const SLOT_NAMES: Array[String] = ["Waffe", "Fernkampf", "Rüstung", "Anhänger"
 @export var armor := 0.0
 ## Anhänger: so viel mehr Leben.
 @export var max_health_bonus := 0.0
+## Anhänger: so viel mehr Ausdauer, also länger sprinten (Z2).
+@export var max_stamina_bonus := 0.0
+## So viel mehr Energie für Fähigkeiten (L4c), 40 macht aus 100 Punkten 140.
+@export var max_energy_bonus := 0.0
+## Anhänger: so viel weiter reicht das Licht um die Figur, nachts und in Höhlen (L2a). 0,5
+## heißt: um die Hälfte weiter.
+@export_range(0.0, 4.0, 0.05) var light_bonus := 0.0
 
 
 ## Name des Platzes, etwa "Waffe".
@@ -30,18 +37,34 @@ func get_slot_name() -> String:
 	return SLOT_NAMES[slot]
 
 
-## Die Werte als kurzer Text für das Inventarfenster, etwa "Schaden 15, Pause 0,5 s".
+## Die Werte als kurzer Text für die Fenster, etwa "Schaden 15, Pause 0,5 s" oder "Schutz 5".
 func describe() -> String:
 	var parts := PackedStringArray()
-	if melee != null:
-		parts.append("Schaden %s, Pause %s s" % [_number(melee.damage), _number(melee.cooldown)])
-	if projectile_damage_bonus != 0.0:
-		parts.append("Geschosse %+d Schaden" % roundi(projectile_damage_bonus))
-	if armor != 0.0:
-		parts.append("%s Schaden weniger je Treffer" % _number(armor))
-	if max_health_bonus != 0.0:
-		parts.append("%+d Leben" % roundi(max_health_bonus))
+	for value in get_values():
+		parts.append(" ".join(value))
 	return ", ".join(parts)
+
+
+## Dieselben Werte einzeln, je Name und Zahl, etwa ["Schaden", "15"] - für die Werkbank (Z2).
+## Die Wörter sind kurz, damit auch zwei Werte in eine Zeile des Inventars passen.
+func get_values() -> Array[PackedStringArray]:
+	var values: Array[PackedStringArray] = []
+	if melee != null:
+		values.append(PackedStringArray(["Schaden", _number(melee.damage)]))
+		values.append(PackedStringArray(["Pause", "%s s" % _number(melee.cooldown)]))
+	if projectile_damage_bonus != 0.0:
+		values.append(PackedStringArray(["Wurfschaden", "%+d" % roundi(projectile_damage_bonus)]))
+	if armor != 0.0:
+		values.append(PackedStringArray(["Schutz", _number(armor)]))
+	if max_health_bonus != 0.0:
+		values.append(PackedStringArray(["Leben", "%+d" % roundi(max_health_bonus)]))
+	if max_stamina_bonus != 0.0:
+		values.append(PackedStringArray(["Ausdauer", "%+d" % roundi(max_stamina_bonus)]))
+	if max_energy_bonus != 0.0:
+		values.append(PackedStringArray(["Energie", "%+d" % roundi(max_energy_bonus)]))
+	if light_bonus != 0.0:
+		values.append(PackedStringArray(["Licht", "%+d %%" % roundi(light_bonus * 100.0)]))
+	return values
 
 
 # Zahl mit deutschem Komma und ohne überflüssige Nullen: 0.5 wird "0,5", 15.0 wird "15".

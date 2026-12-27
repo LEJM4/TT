@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://dialogs/dialog_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogs/dialog_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/dialogs/speakers/harbor_trader.tres" id="4_harbor_trader"]
+
+[sub_resource type="Resource" id="Resource_idea"]
+script = ExtResource("2_line")
+id = &"idea"
+text = "Eine Brille für den Zyklopen? Und dafür soll ich rudern? Na gut. Alles ist besser als diese Feigen."
+
+[sub_resource type="Resource" id="Resource_crane"]
+script = ExtResource("2_line")
+id = &"crane"
+text = "Nur hängt mein Boot noch am Kran, und die Winde klemmt. Seit drei Wochen, wie alles hier."
+
+[sub_resource type="Resource" id="Resource_rope"]
+script = ExtResource("2_line")
+id = &"rope"
+text = "Aber das Seil ist alt. Ein scharfer Wurf, und es reisst! Shuriken sind zu leicht, nimm ein Kunai."
+
+[sub_resource type="Resource" id="Resource_basket"]
+script = ExtResource("2_line")
+id = &"basket"
+text = "Du hast keins? Am Kran steht ein ganzer Korb. Und ziel gut, das Boot ist frisch gestrichen!"
+
+[resource]
+script = ExtResource("1_data")
+speaker = ExtResource("4_harbor_trader")
+lines = Array[ExtResource("2_line")]([SubResource("Resource_idea"), SubResource("Resource_crane"), SubResource("Resource_rope"), SubResource("Resource_basket")])

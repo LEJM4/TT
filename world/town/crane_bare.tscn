@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/test_art/harbor/crane_bare.png" id="1_image"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(16, 10)
+
+[node name="CraneBare" type="StaticBody2D"]
+editor_description = "Hafenkran ohne Last (L2c): Das Seil (world/rope/rope.tscn) hängt an seinem Arm, 19 Pixel rechts vom Fuß und 45 darüber. Zwischenbild von Claude aus dem Kran des Pakets. Ort: Fuß des Krans. Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-17, -104)

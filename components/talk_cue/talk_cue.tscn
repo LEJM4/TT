@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/talk_cue/talk_cue.gd" id="1_cue"]
+
+[node name="TalkCue" type="Node"]
+editor_description = "Beginnt ein Gespräch, sobald sein Elternding signal_name sendet (L4c). Abschalten: Knoten löschen."
+script = ExtResource("1_cue")

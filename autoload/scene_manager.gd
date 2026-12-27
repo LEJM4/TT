@@ -126,6 +126,19 @@ func travel_to_level(level_id: String) -> bool:
 	return _change(info.scene, "", _save_before_travel)
 
 
+## Zum Prüfen (Admin-Fenster, 27.12.2026), nur im Debug-Build: springt in ein Level und beginnt es von
+## vorn, auch wenn davor noch Epochen offen sind - sie gelten dann als abgeschlossen
+## (GameState.prepare_level). Liefert, ob der Wechsel beginnt.
+func jump_to_level(level_id: String) -> bool:
+	if not OS.is_debug_build():
+		return false
+	var info := travel.find(level_id)
+	if info == null:
+		push_warning("SceneManager: Das Ziel \"%s\" steht nicht in %s." % [level_id, TRAVEL_PATH])
+		return false
+	return _change(info.scene, "", _prepare_jump.bind(level_id))
+
+
 ## Bringt alle in die Zeitkapsel, die Lobby. Läuft noch ein Lauf, geht es nicht -
 ## erst Abschluss oder Abbruch. Liefert, ob der Wechsel beginnt.
 func travel_to_capsule() -> bool:
@@ -234,6 +247,14 @@ func _begin_new_game() -> bool:
 func _save_before_travel() -> bool:
 	EventBus.save_requested.emit("Reise")
 	return true
+
+
+# Vor einem Sprung zum Prüfen: alles davor gilt als geschafft, dann speichern.
+func _prepare_jump(level_id: String) -> bool:
+	var state := _game_state()
+	if state != null:
+		state.call("prepare_level", level_id)
+	return _save_before_travel()
 
 
 # Vor dem Wechsel in die Zeitkapsel: Abschluss - der Levelstand wird zum Kapselstand.

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/glint/glint.gd" id="1_glint"]
+[ext_resource type="Resource" path="res://data/effects/glint.tres" id="2_effect"]
+
+[node name="Glint" type="Node2D"]
+script = ExtResource("1_glint")
+effect = ExtResource("2_effect")
