@@ -21,20 +21,20 @@ Der Plan ist eine Richtlinie: Der Nutzer darf jederzeit vorziehen, einschieben, 
 | --- | --- |
 | Stand vom | 27.12.2026 |
 | Fertig | Phasen 0 bis 4 mit Gate G1 und G2; aus Phase 5 M21, A4a, A4b, L1a, L1b, L1c und N |
-| Beim Nutzer im Test | Alles seit dem letzten Commit, in einem ZIP: `pruefen_komplett.zip` vom 27.12.2026 mit G3, L3a bis L3c, Z, L2a bis L2c, Z2, L4a bis L4c und dem Admin-Modus. Er prüft seit dem 27.12.2026. **Eine Prüfliste für alles,** Nummern A1 bis P1, zum Abhaken im Plan-Dokument, Tab „Prüfen“, und im Archiv, `schritte.md`, ganz unten; sie ersetzt alle älteren. Was er nicht nennt, gilt als gut |
-| Als Nächstes | Seine Rückmeldungen zur Prüfliste nachbessern, dann G3, Phase 5 und die geprüften Schritte abschließen. Danach Level 5 – Zukunft, zuerst als Vorschlag in einem eigenen Tab wie für Level 4: Ablauf, Karte, Figuren, Gegner, Bauschritte; neu frei werden Unsichtbarkeit und Schnelligkeit. Bilder, die er nach der Asset-Liste schickt, baut Claude ein |
+| Beim Nutzer im Test | Alles aus `pruefen_komplett.zip` vom 27.12.2026, am selben Tag hochgeladen: G3, L3a bis L3c, Z, L2a bis L2c, Z2, L4a bis L4c und der Admin-Modus. **Eine Prüfliste für alles,** Nummern A1 bis P1, zum Abhaken im Plan-Dokument, Tab „Prüfen“, und im Archiv, `schritte.md`, ganz unten; sie ersetzt alle älteren. Was er nicht nennt, gilt als gut |
+| Als Nächstes | Den Laptop fertig einrichten: VS Code, Klon, Container. Rückmeldungen zur Prüfliste nachbessern, dann G3, Phase 5 und die geprüften Schritte abschließen. Danach Level 5 – Zukunft, zuerst als Vorschlag in einem eigenen Tab wie für Level 4: Ablauf, Karte, Figuren, Gegner, Bauschritte; neu frei werden Unsichtbarkeit und Schnelligkeit. Bilder, die er nach der Asset-Liste schickt, baut Claude ein |
 | Danach | Phase 7 mit dem Ton, dann der Mehrspieler. Der Fähigkeitsbaum ist seit dem 24.12.2026 ein Bonus |
-| Repo | letzter Commit `00cfdc6` „updates“ vom 22.12.2026, zuletzt nachgesehen am 27.12.2026. Es fehlt dort alles aus `pruefen_komplett.zip`, dazu weiter `project.godot` |
+| Repo | Commit `aefeeee` „updates“ vom 27.12.2026 enthält alles aus `pruefen_komplett.zip`, nachgesehen am selben Tag. Die Container-Dateien kommen danach vom Laptop. `project.godot` war dort bis dahin die alte Fassung |
 
 Die letzten Schritte, neueste zuerst; Einzelheiten je Schritt in `docs/archiv/schritte.md`:
 
 | Datum | Schritt | Ergebnis |
 | --- | --- | --- |
+| 27.12.2026 | Laptop: Container für Claude Code, `CLAUDE.md`, Prüfläufe in einer Kopie | im Test |
 | 27.12.2026 | Admin-Modus und eine Prüfliste für alles: P schnell, gleitend und ohne Schaden, O Fenster zum Springen und Überspringen, T Zeitraffer | im Test |
-| 26.12.2026 | L4c – Industriezeit, Teil 3: Uhrturm und Taktgeber – Zahnräder über einem Abgrund, Pendel, der Kampf auf dem Zifferblatt, die Mäusefamilie, Feierabend, geheim die Eiche über drei Epochen | im Test, Level 4 ist damit einmal ganz spielbar |
-| 26.12.2026 | L4b – Industriezeit, Teil 2: Die Fabrik – Förderbänder, Dampf, Pressen, Wachroboter, Zeitschlösser, Fritzis Mama und der Direktor | im Test |
-| 26.12.2026 | L4a – Industriezeit, Teil 1: Die Stadt – Stun, Schrottplatz mit Magnetkran, Fabriktor, Zeitungen austragen; dazu der Vorschlag für das ganze Level 4 | im Test |
-| 25.12.2026 | Z2 – Werkbank, Händler und Heiltrank | im Test, die Zeitkapsel ist damit komplett |
+| 26.12.2026 | L4c – Industriezeit, Teil 3: Uhrturm und Taktgeber | im Test, Level 4 ist damit einmal ganz spielbar |
+| 26.12.2026 | L4b – Industriezeit, Teil 2: Die Fabrik | im Test |
+| 26.12.2026 | L4a – Industriezeit, Teil 1: Die Stadt – Stun, Schrottplatz mit Magnetkran, Fabriktor, Zeitungen austragen | im Test |
 
 ## So beginnt ein neuer Chat
 
@@ -64,13 +64,13 @@ Die Projektanweisungen gelten immer. Dazu, was sich eingespielt hat:
 - Nie sagen, etwas sei getestet: Claudes Prüfläufe ersetzen den Test des Nutzers nicht.
 - `README.md` und `assets/README.md` mitpflegen, wenn sich Ordner ändern.
 
-Umgebung des Nutzers: Windows, Godot 4.7.2 stable ohne .NET, Projekt in `E:\GitHub\TT`, GitHub Desktop, Commits als `LEJM4` mit privater Adresse. Er startet mit F5, das Spiel läuft meist im Editor eingebettet.
+Umgebung des Nutzers: PC mit Windows, Projekt in `E:\GitHub\TT`, GitHub Desktop. Laptop mit Linux Mint 27 für Claude Code in VS Code: direkt im Ordner, abgeschottet in einem Docker-Container, siehe `CLAUDE.md`. Godot 4.7.2 stable ohne .NET, Commits als `LEJM4` mit privater Adresse. Er startet mit F5, das Spiel läuft meist im Editor eingebettet.
 
 ## Prüfen mit Godot
 
 - Godot kommt von GitHub: `godotengine/godot`, Release `4.7.2-stable`, `Godot_v4.7.2-stable_linux.x86_64.zip`; die Prüfsumme gegen `SHA512-SUMS.txt` prüfen. Ist GitHub gesperrt, braucht Claude die Datei in einem verbundenen Ordner.
 - **Fertige Prüfläufe:** `bash docs/pruefung/pruefen.sh` in einer Kopie des Repos, vorher `export GODOT=/pfad/zu/godot`. Allgemein: `import`, dann `laden` (alles laden, Warnungen als Fehler), `speichern` (verliert der Editor beim Speichern Werte? Am Ende muss `FEHLER GESAMT 0` stehen), `level` (jede Szene starten). Durchspielen mit echten Tasten: `play_stone_age.gd`, `play_harbor.gd`, `play_temple.gd`, `play_cyclops.gd`, `play_village.gd`, `play_castle.gd`, `play_treasury.gd`, `play_city.gd`, `play_factory.gd`, `play_clock_tower.gd`, `play_industrial_age.gd` (Level 4 am Stück), `play_return.gd` (zurück in die Steinzeit, den Wolf mitnehmen) und `play_oak.gd` (die Eiche über vier Reisen). Im Einzelnen: `harbor.gd`, `temple.gd` und `cyclops.gd` (die Antike, im Level und im passenden Hof der Testkammer), `city.gd`, `factory.gd` und `clock_tower.gd` (die Industriezeit, im Level und in Werkhof, Werkhalle und Uhrwerk der Testkammer), `village.gd`, `castle.gd`, `treasury.gd`, `capsule.gd` (Raum, Kiste, Karte, Begleiter), `admin.gd` (Admin-Modus, jeder Raum, jede Pflichtmission), `workshop.gd` (Werkbank, Laden und Heiltrank, in der Zeitkapsel und im Kapselraum der Testkammer), `senses.gd` (was der Wolf wittert), `hints.gd`, `animals.gd`, `travel.gd`, `pictures.gd` (Bilder). Szene und Angaben – etwa `ganz`, `kurz`, `sterben`, überall `admin` – stehen oben im Skript. Neue Skripte erben `check_base.gd`: warten, Tasten, gehen, zählen.
-- Nur in einer Kopie des Repos arbeiten. Eine `override.cfg` dort trägt Prüf-Autoload, Hauptszene, Pixel-Snap und Warnungen ein; sie wird nie geliefert, ebenso `.godot/`.
+- Nur in einer Kopie des Repos arbeiten; im Ordner des Nutzers macht `docs/pruefung/in_kopie.sh` sie selbst, mit eigenen Spielständen. Eine `override.cfg` dort trägt Prüf-Autoload, Hauptszene, Pixel-Snap und Warnungen ein; sie wird nie geliefert, ebenso `.godot/`.
 - Nach neuen Bildern immer zuerst `godot --headless --path . --import`, sonst fehlen sie im Lauf.
 - Ohne Fenster: `godot --headless --fixed-fps 60 --path . res://levels/stone_age/stone_age.tscn`. Zeiten über die Summe der Schritte messen, nicht über die Uhr. Mausbewegungen prüft man nur ohne Fenster, zielen mit `aim()` und `strike()`.
 - Mit Bild: `xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --audio-driver Dummy --rendering-driver opengl3 --fixed-fps 60 <Szene>`. Level kommen in 1440 × 810, Menüs und Prolog in 480 × 270. `frame_post_draw` gibt es nur mit Bildschirm. Viele Bilder aus einem Ablauf gehen schnell, wenn `RenderingServer.render_loop_enabled` nur für das Foto an ist.
@@ -368,7 +368,7 @@ Jedes Skript beginnt mit einem Kommentar, der sagt, was es tut und wie man es ab
 | `ui/` | `hud` mit Münzanzeige, Heiltrank, Wettspiel, Punktetafel und Anzeige für große Kämpfe, `inventory`, `dialog`, `missions`, `menus/`, `crosshair`, `debug`, `theme` |
 | `data/` | alle Werte: `abilities`, `animals`, `companions`, `costumes`, `creatures`, `destructibles`, `dialogs`, `effects`, `enemies`, `hints`, `items`, `loot`, `missions`, `npcs`, `player`, `skins`, `story`, `tiles`, `trades`, `ui`, `unlocks`, `upgrades`, `world` |
 | `tools/` | Python: `clean_pixel_art`, `make_nature_scenes`, `make_village`, `make_interior`, `make_town`, `refine_sprites` |
-| `docs/` | diese Datei, der Grafik-Katalog, `archiv/`, `pruefung/`; von Godot ignoriert |
+| `docs/` | diese Datei, der Grafik-Katalog, `archiv/`, `pruefung/`; von Godot ignoriert, ebenso `CLAUDE.md`, `.claude/` und `.devcontainer/` |
 
 **Meldungen im EventBus** (`autoload/event_bus.gd`, dort jede mit Erklärung)
 
@@ -410,7 +410,7 @@ Jedes Skript beginnt mit einem Kommentar, der sagt, was es tut und wie man es ab
 
 **Beim Nutzer**
 
-- Alles prüfen, siehe oben, dann alles hochladen, auch die `.import`- und `.uid`-Dateien, die Godot anlegt, und `project.godot`.
+- Alles prüfen, siehe oben. `project.godot` mit den richtigen Einstellungen hochladen: Auf GitHub fehlt sie seit M1.
 - Bilder und Töne: alles, was fehlt oder nur ein Zwischenbild ist, steht sortiert in der Asset-Liste. Die Antike beginnt dort mit Nr. 200, Werkbank und Laden mit Nr. 264, die Industriezeit mit Nr. 271; „Status“ und „Quelle und Lizenz“ füllt der Nutzer aus. Dazu gehört `asset_bilder.pdf` mit denselben Nummern: So sieht es jetzt aus. Was er schickt, trägt Claude dort und im Grafik-Katalog ein. Vier Blumen-Bilder sind leer und müssten neu exportiert werden. Quelle und Lizenz der Natur-Bilder fehlen.
 - Texte, bisher Platzhalter: der Prolog (`data/story/prologue.tres`), die Zeichen der Höhle, Begrüßung und Tipps des Bären. Alle anderen Texte in Level 2 bis 4 sind ein Vorschlag von Claude.
 - Spielname: Das Plan-Dokument heißt „Chronos Drift – Game Design Document“, im Spiel steht TimeTraveller.

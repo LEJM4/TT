@@ -1,0 +1,22 @@
+// Abgeschotteter Arbeitsplatz für Claude Code. VS Code öffnet ihn mit
+// „Dev Containers: Reopen in Container“. Von den Dateien des Laptops ist darin
+// nur dieser Projektordner zu sehen.
+{
+	"name": "TimeTraveller",
+	"build": { "dockerfile": "Dockerfile" },
+	"remoteUser": "vscode",
+	"init": true,
+	"customizations": {
+		"vscode": {
+			// Die Erweiterung von Anthropic bringt Claude Code selbst mit.
+			"extensions": ["anthropic.claude-code"]
+		}
+	},
+	// Anmeldung, Einstellungen und Gespräche bleiben erhalten, wenn der Container neu gebaut wird.
+	"mounts": [
+		"source=timetraveller-claude,target=/home/vscode/.claude,type=volume"
+	],
+	"containerEnv": {
+		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+	}
+}

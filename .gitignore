@@ -14,3 +14,9 @@ desktop.ini
 
 # Python (Ordner tools/)
 __pycache__/
+
+# Claude Code: persönliche Freigaben auf einem Gerät
+.claude/settings.local.json
+
+# Legt nur der Prüflauf kurz an (docs/pruefung/)
+/override.cfg

@@ -1,0 +1,15 @@
+{
+	"permissions": {
+		"allow": [
+			"Bash(bash docs/pruefung/in_kopie.sh *)"
+		],
+		"ask": [
+			"Bash(git commit *)"
+		],
+		"deny": [
+			"Bash(git push *)",
+			"Edit(/project.godot)",
+			"Edit(/assets/ninja_adventure/**)"
+		]
+	}
+}

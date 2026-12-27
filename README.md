@@ -33,6 +33,7 @@
 | `data/` | Werte-Dateien (`.tres`): Balancing, Gegner, Skins, Gegenstände, Effekte, Beute, Gespräche, Missionen, Freischaltungen, Oberfläche, Reisedaten, Epochen, seit T1 Tag & Nacht (`world/day_night.tres`), seit N1 die Wegfindung (`world/navigation.tres`), `story/` der Text des Prologs, seit A4a `tiles/` die Kachel-Sets der Level, seit L1a `companions/` die Begleiter, seit N2 `npcs/` das Gehen der Statisten (`npcs/wander.tres`), seit L1d `hints/` die Tipps des Bären, seit L3a `trades/` die Angebote der Händler und `creatures/` der Babydrache, seit L3b `costumes/` die Verkleidungen, seit Z2 `upgrades/` die Stufen der Werkbank |
 | `assets/` | Grafik und Ton – siehe `assets/README.md` |
 | `docs/` | Stand-Datei und Grafik-Katalog, in `archiv/` alle Einzelheiten und die Geschichte, in `pruefung/` Prüfskripte von Claude; von Godot ignoriert |
+| `CLAUDE.md`, `.claude/`, `.devcontainer/` | Claude Code auf dem Laptop: Anweisungen, Freigaben und der Container, in dem es läuft – VS Code öffnet ihn mit „Dev Containers: Reopen in Container“; von Godot ignoriert |
 | `tools/` | Hilfsskripte in Python, von Godot ignoriert: `refine_sprites.py` macht Figuren, Dinge, Effekte und Beute des Pakets feiner, `make_nature_scenes.py` macht aus Bildern in `assets/nature/` fertige Szenen, `make_village.py` baut Häuser und Dinge fürs Dorf aus Kacheln des Pakets, `make_interior.py` ebenso Möbel, `make_town.py` Häuser, Schiffe, Bäume und Felsen für die Antike; wie man sie aufruft, steht oben in jeder Datei |
 
 ## Tastenbelegung
