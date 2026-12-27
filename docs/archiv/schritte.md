@@ -53,6 +53,7 @@ Aus der großen Stand-Datei vom 24.12.2026 unverändert übernommen. Verweise wi
 - L4a – Industriezeit, Teil 1: Die Stadt (26.12.2026)
 - L4b – Industriezeit, Teil 2: Die Fabrik (26.12.2026)
 - L4c – Industriezeit, Teil 3: Uhrturm und Taktgeber (26.12.2026)
+- Laptop – Container für Claude Code (27.12.2026)
 - Admin-Modus und Prüfliste für alles (27.12.2026)
 
 ## Plan für M18 – Räume & Levelwechsel
@@ -2488,6 +2489,27 @@ In einer Fabrikstadt ist es seit elf Tagen fünf vor sechs. Die Uhr am Fabriktur
 13. Die Missionsliste verschwindet jetzt in großen Kämpfen, beim Wettwerfen und in Szenen, in allen Leveln. Passt das?
 14. Testkammer, F6: Unten in der Werkhalle geht es ins Uhrwerk mit Zahnrädern, Pendel und dem ganzen Kampf.
 15. Gefallen die Texte?
+
+## Laptop – Container für Claude Code (27.12.2026)
+
+Claude arbeitet seitdem auch auf dem Laptop direkt im Projektordner: mit Claude Code in VS Code, abgeschottet in einem Docker-Container. Gespielt und getestet wird weiter im Godot-Editor auf dem Laptop selbst. Der Schritt kam nach dem Admin-Modus und steht nur davor, damit die Prüfliste für alles ganz unten bleibt.
+
+**Gebaut,** im Repo seit `c3ab97a`
+
+- **Container** in `.devcontainer/`: VS Code öffnet ihn mit „Dev Containers: Reopen in Container“. Von den Dateien des Laptops ist darin nur der Projektordner zu sehen. Er bringt Godot 4.7.2 für die Prüfläufe mit, `xvfb` für Bilder ohne Bildschirm und Python für `tools/`. Anmeldung, Einstellungen und Gespräche liegen im Volume `timetraveller-claude` und bleiben, wenn man ihn neu baut.
+- **`CLAUDE.md`:** die Anweisungen für die Arbeit im Ordner. Sie gilt statt der Stellen in der Stand-Datei, die für Chats ohne Zugriff gedacht sind: ZIP liefern, Repo klonen, Godot herunterladen.
+- **Freigaben** in `.claude/settings.json`: Prüfläufe über `in_kopie.sh` laufen ohne Rückfrage, ein Commit nur nach Rückfrage. Gesperrt sind `git push` und Änderungen an `project.godot` und am Paket unter `assets/ninja_adventure/`.
+- **`docs/pruefung/in_kopie.sh`:** gleicht den Ordner in eine Kopie unter `~/.cache/timetraveller-pruefung` ab und startet dort `pruefen.sh` mit denselben Angaben. Denn `pruefen.sh` legt eine `override.cfg` an und löscht Spielstände; so bleiben Ordner und Spielstände des Nutzers unberührt. Zwei Läufe zugleich lässt das Skript nicht zu.
+
+**Neue Godot-Fassung:** im `Dockerfile` `GODOT_VERSION` und `GODOT_SHA512` ändern, dann „Dev Containers: Rebuild Container“.
+
+**`project.godot`:** Im Repo lag seit M1 die alte Fassung, seit `f4e15d7` die richtige: Hauptszene `res://levels/boot/boot.tscn`, „Snap 2D Transforms to Pixel“ an, Ebenennamen 8 `water` und 9 `companion`.
+
+**Prüfungen** im Container, am Stand von `c3ab97a`
+
+- `import` ohne Fehler, `laden` 1964 Dateien und 0 Fehler, `speichern` 672 Szenen ohne Verlust, `level` 39 Szenen gestartet und 0 Fehler – dieselben Zahlen wie beim Admin-Modus.
+- `level` zeigt vier gelbe Warnungen, zweimal „keine Überfahrt gewählt“ und zweimal „kein Ziel gewählt“. Harmlos: Sie kommen nur, wenn Insel und Überfahrt einzeln starten; beides setzt erst das Level oder die Testkammer.
+- Nicht gelaufen sind die Abläufe zum Durchspielen, `play_*.gd`, und Bilder mit `BILD=1`.
 
 ## Admin-Modus und Prüfliste für alles (27.12.2026)
 

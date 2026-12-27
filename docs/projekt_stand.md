@@ -22,15 +22,15 @@ Der Plan ist eine Richtlinie: Der Nutzer darf jederzeit vorziehen, einschieben, 
 | Stand vom | 27.12.2026 |
 | Fertig | Phasen 0 bis 4 mit Gate G1 und G2; aus Phase 5 M21, A4a, A4b, L1a, L1b, L1c und N |
 | Beim Nutzer im Test | Alles aus `pruefen_komplett.zip` vom 27.12.2026, am selben Tag hochgeladen: G3, L3a bis L3c, Z, L2a bis L2c, Z2, L4a bis L4c und der Admin-Modus. **Eine Prüfliste für alles,** Nummern A1 bis P1, zum Abhaken im Plan-Dokument, Tab „Prüfen“, und im Archiv, `schritte.md`, ganz unten; sie ersetzt alle älteren. Was er nicht nennt, gilt als gut |
-| Als Nächstes | Den Laptop fertig einrichten: VS Code, Klon, Container. Rückmeldungen zur Prüfliste nachbessern, dann G3, Phase 5 und die geprüften Schritte abschließen. Danach Level 5 – Zukunft, zuerst als Vorschlag in einem eigenen Tab wie für Level 4: Ablauf, Karte, Figuren, Gegner, Bauschritte; neu frei werden Unsichtbarkeit und Schnelligkeit. Bilder, die er nach der Asset-Liste schickt, baut Claude ein |
+| Als Nächstes | Rückmeldungen zur Prüfliste nachbessern, dann G3, Phase 5 und die geprüften Schritte abschließen. Danach Level 5 – Zukunft, zuerst als Vorschlag in einem eigenen Tab wie für Level 4: Ablauf, Karte, Figuren, Gegner, Bauschritte; neu frei werden Unsichtbarkeit und Schnelligkeit. Bilder, die er nach der Asset-Liste schickt, baut Claude ein |
 | Danach | Phase 7 mit dem Ton, dann der Mehrspieler. Der Fähigkeitsbaum ist seit dem 24.12.2026 ein Bonus |
-| Repo | Commit `aefeeee` „updates“ vom 27.12.2026 enthält alles aus `pruefen_komplett.zip`, nachgesehen am selben Tag. Die Container-Dateien kommen danach vom Laptop. `project.godot` war dort bis dahin die alte Fassung |
+| Repo | Vollständig, nachgesehen am 27.12.2026: `aefeeee` mit `pruefen_komplett.zip`, `c3ab97a` mit den Container-Dateien, `f4e15d7` mit der richtigen `project.godot` |
 
 Die letzten Schritte, neueste zuerst; Einzelheiten je Schritt in `docs/archiv/schritte.md`:
 
 | Datum | Schritt | Ergebnis |
 | --- | --- | --- |
-| 27.12.2026 | Laptop: Container für Claude Code, `CLAUDE.md`, Prüfläufe in einer Kopie | im Test |
+| 27.12.2026 | Laptop: Container für Claude Code, `CLAUDE.md`, Prüfläufe in einer Kopie | fertig |
 | 27.12.2026 | Admin-Modus und eine Prüfliste für alles: P schnell, gleitend und ohne Schaden, O Fenster zum Springen und Überspringen, T Zeitraffer | im Test |
 | 26.12.2026 | L4c – Industriezeit, Teil 3: Uhrturm und Taktgeber | im Test, Level 4 ist damit einmal ganz spielbar |
 | 26.12.2026 | L4b – Industriezeit, Teil 2: Die Fabrik | im Test |
@@ -40,7 +40,7 @@ Die letzten Schritte, neueste zuerst; Einzelheiten je Schritt in `docs/archiv/sc
 
 1. Diese Datei ganz lesen, dann im Plan-Dokument den Tab, um den es geht.
 2. Das Repo klonen und `git log` mit der Zeile „Repo“ oben vergleichen. Fehlt etwas, das hier als fertig steht, den Nutzer ums Hochladen bitten, statt es nachzubauen. Hat er eine Szene selbst geändert, gilt seine Fassung.
-3. `project.godot` ist im Repo die alte Fassung von M1. Richtig ist: Hauptszene `res://levels/boot/boot.tscn`, „Snap 2D Transforms to Pixel“ an, Ebenennamen 8 `water` und 9 `companion`. Für Prüfläufe trägt Claude das in seine `override.cfg` ein.
+3. `project.godot` ist im Repo seit `f4e15d7` richtig: Hauptszene `res://levels/boot/boot.tscn`, „Snap 2D Transforms to Pixel“ an, Ebenennamen 8 `water` und 9 `companion`.
 4. Godot 4.7.2 für Linux holen, dann `docs/pruefung/pruefen.sh`, siehe „Prüfen mit Godot“.
 5. Im Archiv nur nachschlagen, was der Schritt braucht: `grep -n` nach dem Modul, dann den Abschnitt lesen.
 
@@ -410,7 +410,7 @@ Jedes Skript beginnt mit einem Kommentar, der sagt, was es tut und wie man es ab
 
 **Beim Nutzer**
 
-- Alles prüfen, siehe oben. `project.godot` mit den richtigen Einstellungen hochladen: Auf GitHub fehlt sie seit M1.
+- Alles prüfen, siehe oben.
 - Bilder und Töne: alles, was fehlt oder nur ein Zwischenbild ist, steht sortiert in der Asset-Liste. Die Antike beginnt dort mit Nr. 200, Werkbank und Laden mit Nr. 264, die Industriezeit mit Nr. 271; „Status“ und „Quelle und Lizenz“ füllt der Nutzer aus. Dazu gehört `asset_bilder.pdf` mit denselben Nummern: So sieht es jetzt aus. Was er schickt, trägt Claude dort und im Grafik-Katalog ein. Vier Blumen-Bilder sind leer und müssten neu exportiert werden. Quelle und Lizenz der Natur-Bilder fehlen.
 - Texte, bisher Platzhalter: der Prolog (`data/story/prologue.tres`), die Zeichen der Höhle, Begrüßung und Tipps des Bären. Alle anderen Texte in Level 2 bis 4 sind ein Vorschlag von Claude.
 - Spielname: Das Plan-Dokument heißt „Chronos Drift – Game Design Document“, im Spiel steht TimeTraveller.
