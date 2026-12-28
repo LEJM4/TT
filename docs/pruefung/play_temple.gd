@@ -8,9 +8,9 @@ extends "res://docs/pruefung/play_harbor.gd"
 ## Szene: levels/antiquity/antiquity.tscn
 
 ## Bedenkzeit vor einem Wurf in Sekunden, Zielfehler in Pixeln, Vorhalten als Anteil.
-const THINK := 0.62
-const ERROR := 8.5
-const LEAD := 0.7
+var think := 0.62
+var error := 8.5
+var lead := 0.7
 
 var _contest: ThrowingContest
 var _hall: Node2D
@@ -124,13 +124,13 @@ func _throw_contest() -> void:
 		if target == null:
 			await _tick()
 			continue
-		for frame in int(THINK * randf_range(0.75, 1.3) * 60.0):
+		for frame in int(think * randf_range(0.75, 1.3) * 60.0):
 			await _tick()
 		if target.is_down or not _contest.is_running():
 			continue
 		var point := target.global_position + Vector2(0, -14)
-		point += (_speeds.get(target, Vector2.ZERO) as Vector2) * player.global_position.distance_to(point) / 200.0 * LEAD
-		await _shoot(point + Vector2(randfn(0.0, ERROR), randfn(0.0, ERROR * 0.4)))
+		point += (_speeds.get(target, Vector2.ZERO) as Vector2) * player.global_position.distance_to(point) / 200.0 * lead
+		await _shoot(point + Vector2(randfn(0.0, error), randfn(0.0, error * 0.4)))
 
 
 func _refill() -> void:

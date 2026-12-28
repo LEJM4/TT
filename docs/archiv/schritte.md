@@ -54,6 +54,7 @@ Aus der großen Stand-Datei vom 24.12.2026 unverändert übernommen. Verweise wi
 - L4b – Industriezeit, Teil 2: Die Fabrik (26.12.2026)
 - L4c – Industriezeit, Teil 3: Uhrturm und Taktgeber (26.12.2026)
 - Laptop – Container für Claude Code (27.12.2026)
+- Wettwerfen – 30 Sekunden und Abzug (27.12.2026)
 - Admin-Modus und Prüfliste für alles (27.12.2026)
 
 ## Plan für M18 – Räume & Levelwechsel
@@ -2511,6 +2512,88 @@ Claude arbeitet seitdem auch auf dem Laptop direkt im Projektordner: mit Claude 
 - `level` zeigt vier gelbe Warnungen, zweimal „keine Überfahrt gewählt“ und zweimal „kein Ziel gewählt“. Harmlos: Sie kommen nur, wenn Insel und Überfahrt einzeln starten; beides setzt erst das Level oder die Testkammer.
 - Nicht gelaufen sind die Abläufe zum Durchspielen, `play_*.gd`, und Bilder mit `BILD=1`.
 
+## Wettwerfen – 30 Sekunden und Abzug (27.12.2026)
+
+Auch dieser Schritt kam nach dem Admin-Modus und steht nur davor, damit die Prüfliste für alles ganz unten bleibt.
+
+**Auftrag,** wörtlich:
+
+> Antike, Wettwerfen gegen Herkules:
+> - Dauer nur noch 30 Sekunden statt 60.
+> - Wirft der Spieler daneben, verliert er einen Punkt. Sonst kann man einfach Würfe spammen.
+>   - Nie unter 0 Punkte.
+>   - Einen Krug zu zerbrechen zählt nicht als daneben.
+>   - Bei Gleichstand am Ende (nächster Treffer entscheidet) gibt es keinen Abzug.
+>   - Der Abzug soll kurz sichtbar sein, zum Beispiel als rotes „-1“.
+> - Pass goldene Scheibe, Krüge und Herkules an die kürzere Zeit an, damit es fair bleibt.
+> - Herkules soll die neue Regel vorher kurz erklären.
+
+**Gebaut**
+
+- **Danebenwerfen kostet einen Punkt,** nie unter null. Dort, wo der Wurf endet, steigt eine rote „-1“ auf, 0,9 s lang; endet er außerhalb des Bildes, steht sie am Rand. Bei null Punkten erscheint nichts, denn es geht nichts verloren.
+- **Nichts kosten:** ein Krug, alles vor dem „Los!“, alles bei Gleichstand am Ende und Würfe, die noch fliegen, wenn die Zeit um ist.
+- **Herkules erklärt die Regel** in der Einladung. Wer schon gewonnen hat, hört sie vor der Runde zum Spaß in einem Halbsatz.
+- **Ein Krug zerbricht jetzt mit einem Wurf.** So stand es seit L2b im Archiv, gebraucht wurden aber zwei Shuriken: Der Krug hatte 10 Leben, ein Shuriken macht 6 Schaden.
+
+**Wie es gebaut ist**
+
+- `MissWatch` (`world/contest/miss_watch.gd`), Kind des `ThrowingContest`, begleitet jedes Geschoss der Figur bis zum Ende seines Flugs. Traf es bis dahin weder Scheibe noch Krug, meldet er `missed`. Den Abzug entscheidet nur der `ThrowingContest` und meldet ihn mit `penalized`.
+- `MissMark` (`world/contest/miss_mark.gd`) zeigt die Zahl und entscheidet nichts.
+- Löscht man `MissWatch`, kostet Danebenwerfen nichts; ohne `MissMark` fehlt nur die Zahl. Beides geht auch mitten im Spiel.
+
+**Werte** in `data/world/contest.tres`
+
+| Wert | bisher | jetzt |
+| --- | --- | --- |
+| `duration`, Dauer | 60 s | 30 s |
+| `miss_points`, Abzug je Fehlwurf | – | 1 |
+| `down_time`, so lange liegt eine Scheibe | 2,4 s | 3,2 s |
+| `throw_pause`, Pause des Herkules | 1,7 s | 2,1 s |
+| `behind_factor` und `ahead_factor`, Pause bei Rückstand und Vorsprung | mal 0,65 und 1,6 | mal 0,7 und 1,0 |
+| `boast_lead` und `boast_time`, Angeben | ab 4 Punkten, 2,2 s | ab 5 Punkten, 1,0 s |
+| `ease_per_loss` und `ease_max`, Nachlassen je Niederlage | 30 %, höchstens 100 % | 20 %, höchstens 80 % |
+| `jug_limit`, Krüge zugleich | 3 | 2 |
+| `golden_time`, so lange bleibt die goldene Scheibe | 5 s | 4 s |
+
+Die goldene Scheibe kommt nach 13 Sekunden, also etwa zur Hälfte; trifft man sie gleich, kurz vor Schluss noch einmal. Krüge fliegen weiter ab der Hälfte.
+
+**So oft gewinnen die Prüf-Spieler,** gemessen mit dem neuen `contest.gd` im Tempelhof:
+
+| Prüf-Spieler | alte Regel, 60 s | neue Regel, 30 s |
+| --- | --- | --- |
+| wirft blind, so schnell es geht | 12 von 12 | 5 von 42 |
+| ganz neu, zögert lange und zielt schlecht | 1 von 8 | 2 von 21 |
+| Anfänger | 5 von 12 | 19 von 42 |
+| mittel | 11 von 12 | 27 von 28 |
+| gut | 12 von 12 | 14 von 14 |
+| ganz neu, nach zwei Niederlagen | – | 6 von 14 |
+| ganz neu, nach vier Niederlagen | 8 von 8 | 10 von 14 |
+| wirft blind, nach zwei Niederlagen | – | 5 von 28 |
+
+- Der Verdacht des Nutzers stimmte: Blindes Werfen gewann jede Runde, bei nur 39 % Treffern. In L2b fiel es nicht auf, weil kein Prüf-Spieler so warf.
+- Nur die Zeit zu halbieren, hätte nicht gereicht: Mit den alten Werten von Herkules gewann Blindwerfen auch mit Abzug noch 6 von 16 Runden. Am meisten half, dass Scheiben länger liegen – dann trifft ein blinder Wurf seltener.
+- Der Preis dafür: Wer ganz neu ist, hat es nach mehreren Niederlagen etwas schwerer als bisher, weil Herkules nicht mehr so stark nachlässt. Sonst hätte Blindwerfen nach zwei Niederlagen fast jede zweite Runde gewonnen.
+
+**Entscheidungen von Claude**
+
+- Schnappt Herkules eine Scheibe weg, während dein Wurf schon zu ihr fliegt, kostet das nichts; ebenso, wenn die goldene Scheibe gerade verschwindet. Auf eine Scheibe zu werfen, die schon liegt, kostet einen Punkt.
+- Herkules selbst verliert keine Punkte und gibt damit an.
+- Alle Zahlen in der Tabelle außer der Dauer und dem Abzug, dazu die Texte.
+
+**Prüfungen** im Container, nicht beim Nutzer
+
+- `import` ohne Fehler, `laden` 1967 Dateien und 0 Fehler, `speichern` 672 Szenen ohne Verlust, `level` 39 Szenen und 0 Fehler, dazu die vier bekannten gelben Warnungen.
+- `temple.gd` in der Testkammer und in der Antike, 0 Fehler. Neu darin: jede Regel oben einzeln, die „-1“ in acht Richtungen ganz im Bild und unter der Punktetafel, beide Knoten mitten im Spiel und vor dem Start gelöscht. Mit der Angabe `wettwerfen` läuft in der Testkammer nur das Wettwerfen.
+- Gegenprobe: Ohne die Ausnahme für weggeschnappte Scheiben und ohne die Grenze bei null meldet `temple.gd` 7 und 10 Fehler.
+- `play_temple.gd` mit echten Tasten in der Antike, einmal zuerst das Stadion, einmal zuerst der Tempel, 0 Fehler. `harbor.gd` und `cyclops.gd` in Testkammer und Antike, 0 Fehler.
+- Bilder aus dem Stadion bei Tag und Nacht angesehen: Die „-1“ ist gut zu lesen.
+
+**Dateien:** neu `world/contest/miss_watch.gd`, `world/contest/miss_mark.gd`, `data/destructibles/contest_jug_health.tres`, `docs/pruefung/contest.gd`; geändert `throwing_contest.gd`, `throwing_contest.tscn`, `contest_settings.gd` und `contest_jug.tscn` in `world/contest/`, `data/world/contest.tres`, `hercules_invite.tres` und `hercules_rematch.tres` in `data/dialogs/`, in `docs/pruefung/` `temple.gd`, `play_temple.gd` und `pruefen.sh`.
+
+**Mehrspieler:** `MissWatch` begleitet nur die Würfe der Figur, die gerade antritt. Den Abzug entscheidet wie alle Punkte der `ThrowingContest`.
+
+**Prüfliste:** D1 in der Prüfliste für alles, unten, ist angepasst. Schnell zu testen ist es auch in der Testkammer, im Tempelhof.
+
 ## Admin-Modus und Prüfliste für alles (27.12.2026)
 
 **Auftrag,** wörtlich: „vorher mehrere DInge: 1. ich kann jetzt alles prüfen: 1. sag mir nochmal was ich alles wo und wie prüfen soll 2. Dann wäre es gut wenn es aktuell noch so eine Art "Admin-Modus" gibt indem man die Level spielen kann sodass man schneller ist, durch die Objekte gleiten kann und kein Schchaden nimmt usw." Beides kommt vor dem Vorschlag für Level 5.
@@ -2629,7 +2712,7 @@ Hin: O, „Mission erfüllen“, bis „Der Reif aus Bronze“ dran ist. Dann O,
 
 **Ohne Admin-Modus**
 
-- D1 Herkules ansprechen und werfen: zu leicht, zu schwer? Nach wie vielen Runden gewinnst du? Stören die Krüge auf gute Art?
+- D1 Herkules ansprechen und werfen, seit dem 27.12.2026 nur 30 Sekunden: zu leicht, zu schwer? Nach wie vielen Runden gewinnst du? Ist der Abzug fürs Danebenwerfen fair? Stören die Krüge auf gute Art?
 - D2 Nach dem Sieg mit dem Mausrad auf die Kunai wechseln und werfen.
 - D3 Tempel, Vorhalle: beide Glocken über die Bronzeschilde treffen. Zeigen die Punkte den Weg, und versteht man es ohne Hilfe?
 - D4 Halle der Wächter: einmal mit der Glocke weglocken, einmal kämpfen. Kommt man hinter den Wächter?

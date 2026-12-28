@@ -13,7 +13,12 @@ text = "Da bist du ja, Kleiner! Heute ist Wettwerfen. Der Sand ist geharkt, mein
 [sub_resource type="Resource" id="Resource_rules"]
 script = ExtResource("2_line")
 id = &"rules"
-text = "Sechzig Sekunden lang, und wer öfter trifft, gewinnt. Die goldene Scheibe zählt dreifach."
+text = "Dreissig Sekunden lang, und wer mehr Punkte hat, gewinnt. Die goldene Scheibe zählt dreifach."
+
+[sub_resource type="Resource" id="Resource_miss"]
+script = ExtResource("2_line")
+id = &"miss"
+text = "Und wer danebenwirft, verliert einen Punkt. Ich natürlich nicht. Ich bin ja Herkules."
 
 [sub_resource type="Resource" id="Resource_prize_choice_1"]
 script = ExtResource("3_choice")
@@ -46,4 +51,4 @@ text = "Ha! Ich warte hier. In der Zwischenzeit werde ich noch besser."
 [resource]
 script = ExtResource("1_data")
 speaker = ExtResource("4_hercules")
-lines = Array[ExtResource("2_line")]([SubResource("Resource_hello"), SubResource("Resource_rules"), SubResource("Resource_prize"), SubResource("Resource_go"), SubResource("Resource_later")])
+lines = Array[ExtResource("2_line")]([SubResource("Resource_hello"), SubResource("Resource_rules"), SubResource("Resource_miss"), SubResource("Resource_prize"), SubResource("Resource_go"), SubResource("Resource_later")])

@@ -498,7 +498,9 @@ Trefferzonen sind `Area2D`: Eine `Hurtbox` liegt auf ihrer Ebene und sucht selbs
 | `BronzeGuard` | `entities/enemies/bronze_guard/bronze_guard.gd` | erweitert `Enemy`: der Bronzewächter (L2b) – `route`, `loop_route`, `post_facing`, `shield_distance`; `is_covered()`, `is_halted()`; Signal `halted`; Kind `Condition` beendet seinen Dienst |
 | `ShieldedHurtbox` | `entities/enemies/bronze_guard/shielded_hurtbox.gd` | erweitert `Hurtbox`: vorn gedeckt (L2b) – `cover_angle` Grad zu jeder Seite, `is_open`, `is_covered(richtung)` |
 | `GuardShieldView` | `entities/enemies/bronze_guard/guard_shield_view.gd` | zeigt den Schild vor, neben oder hinter dem Wächter (L2b); liest nur zu |
-| `ThrowingContest` | `world/contest/throwing_contest.gd` | leitet das Wettwerfen (L2b): `start(figur)`, `is_running()`, `rival_lead()`, `phase`, `own_points`, `rival_points`, `losses`; Signale `started`, `opened`, `scored`, `rival_threw`, `boasted`, `cheated`, `finished(gewonnen)`, `won`, `cancelled`. Dazu `ContestSettings` und `ContestThrow`, der Wurf des Gegners als Bild |
+| `ThrowingContest` | `world/contest/throwing_contest.gd` | leitet das Wettwerfen (L2b): `start(figur)`, `is_running()`, `rival_lead()`, `phase`, `own_points`, `rival_points`, `losses`; Signale `started`, `opened`, `scored`, `penalized(punkte, ort)` für einen Fehlwurf (27.12.2026), `rival_threw`, `boasted`, `cheated`, `finished(gewonnen)`, `won`, `cancelled`. Dazu `ContestSettings` und `ContestThrow`, der Wurf des Gegners als Bild |
+| `MissWatch` | `world/contest/miss_watch.gd` | merkt im Wettwerfen, wenn ein Wurf der Figur weder Scheibe noch Krug trifft (27.12.2026): `watch(figur)`, `stop()`, `excuse(scheibe)` für eine, die während des Wurfs verschwindet; `excuse_margin`; Signal `missed(ort)`. Ohne ihn kostet Danebenwerfen nichts |
+| `MissMark` | `world/contest/miss_mark.gd` | zeigt den Abzug kurz als rote „-1“ (27.12.2026): hört auf `penalized` – `font`, `color`, `outline_color`, `bounds`, `rise_distance`, `duration` |
 | `ContestRival` | `entities/npcs/hercules/contest_rival.gd` | erweitert `Npc`: Herkules im Stadion (L2b) – `contest`, `boast_emote`, vier Gespräche für danach; eine Gesprächszeile mit `action` „contest_start“ beginnt |
 | `Crowd` | `world/arena/crowd.gd` | die Zuschauer (L2b): hüpfen, jubeln, buhen – `contest`, `hop_height`, `idle_rate`, `boo_emote`, `cheer_emote`; `cheer(anteil, hüpfer)`, `boo()` |
 | `LostItem` | `world/lost_item/lost_item.gd` | Fundstelle (L2b): legt einen Gegenstand für eine Mission noch einmal hin, wenn ihn niemand mehr hat – `item`, `after_mission`, `until_mission`, `patience`; `is_lying()`; Signal `appeared` |
@@ -778,6 +780,7 @@ Trefferzonen sind `Area2D`: Eine `Hurtbox` liegt auf ihrer Ebene und sucht selbs
 | `data/skins/rock.tres` | `PropSkin` | Stein (M9): `TilesetNature.png`, heil (17,17), zerstört kein Bild |
 | `data/skins/tree.tres` | `PropSkin` | Baum (M9): `TilesetNature.png`, Zellen à 32, heil (0,0) Baum, zerstört (1,4) Stumpf; `offset` (0, −12), damit der Fuß des Stamms auf der Mitte steht |
 | `data/destructibles/pot_health.tres` | `HealthStats` | `max_health` 10, `invulnerable_time` 0 (M9) |
+| `data/destructibles/contest_jug_health.tres` | `HealthStats` | Krug im Wettwerfen (27.12.2026): `max_health` 5, ein Shuriken genügt |
 | `data/destructibles/crate_health.tres` | `HealthStats` | `max_health` 20 (M9) |
 | `data/destructibles/tree_health.tres` | `HealthStats` | `max_health` 40 (M9) |
 | `data/destructibles/rock_health.tres` | `HealthStats` | `max_health` 20 (M9) |
@@ -815,7 +818,7 @@ Trefferzonen sind `Area2D`: Eine `Hurtbox` liegt auf ihrer Ebene und sucht selbs
 | `data/tiles/antiquity.tres` | `TileSet` | Hafenstadt (L2a): Quellen 0 Meer und Stege, 1 Gras und Bodendetails, 2 Pflaster und Platten, 3 Felswand, 4 Spiegelung, 5 Graskante; Terrains Meer, Gras, Pflaster, Steg, Platten; Ebene 0 `water`, 1 `world` |
 | `data/enemies/bronze_guard.tres` | `EnemyStats` | Bronzewächter (L2b): Runde 34, Verfolgen 58, Suche 4 s; dazu `bronze_guard_health` 30, `bronze_guard_perception` 4,5 Kacheln in 100°, `bronze_guard_attack` mit 1,1 s Pause danach, `bronze_guard_thrust` 20 Schaden |
 | `data/world/bell.tres` | `BellSettings` | Glocke (L2b), 16 Kacheln weit zu hören, bleibt an; `bell_timed` zwölf Sekunden, `bell_noise` fünf Sekunden, ohne Gitter |
-| `data/world/contest.tres` | `ContestSettings` | das Wettwerfen (L2b): 60 s, Herkules wirft alle 1,7 s und trifft zu 80 %; Krüge ab der Hälfte alle 3,2 s, höchstens drei; goldene Scheibe 3 Punkte; je Niederlage 30 % langsamer, höchstens doppelt so langsam |
+| `data/world/contest.tres` | `ContestSettings` | das Wettwerfen (L2b, Werte vom 27.12.2026): 30 s, ein Fehlwurf kostet 1 Punkt (`miss_points`); Herkules wirft alle 2,1 s und trifft zu 80 %; Krüge ab der Hälfte alle 3,2 s, höchstens zwei; goldene Scheibe 3 Punkte, nach 13 s für 4 s; je Niederlage 20 % langsamer, höchstens 80 % |
 | `data/world/flying_jug.tres` | `BoulderSettings` | ein geworfener Krug (L2b) |
 | `data/player/bounce_preview.tres` | `BouncePreviewSettings` | Aussehen der Vorschau beim Abprallen (L2b) |
 | `data/items/bronze.tres` | `ItemData` | Bronze (L2b), Material, für die Werkbank; dazu `bronze_ring` und `owl_crystal`, die Gegenstände der Mission „Eine Brille für den Zyklopen“ |
@@ -1049,7 +1052,7 @@ Eine neue Fähigkeit ist ein Ordner mit Szene, Skript und Werte-Datei; das Skrip
 | `world/bronze_shield/bronze_shield.tscn` | keins | Bronzeschild an der Wand (L2b), blank nach unten; dazu `shield_left`, `_right`, `_up`, `_up_left`, `_up_right`, `_down_left`, `_down_right` – der Name sagt, wohin die blanke Seite zeigt |
 | `world/bell/bell.tscn` | `bell.gd` | Glocke im Gestell (L2b); für ein Gitter einen `SwitchCue` anhängen |
 | `entities/enemies/bronze_guard/bronze_guard.tscn` | `bronze_guard.gd` | Bronzewächter (L2b), erbt den Nahkämpfer; neu `Investigate`, `Halt`, `NoiseEar`, `Shield`, `ShieldView`, `Condition` |
-| `world/contest/throwing_contest.tscn` | `throwing_contest.gd` | das Wettwerfen als ein Stück (L2b): fünf Scheiben auf zwei Schienen, goldene Scheibe, Wurflinie, Korb, Flächen `PlayerArea`, `Lane`, `Sweep`, `StartSpot`, `CameraSpot`; dazu `contest_jug`, `flying_jug`, `golden_target` |
+| `world/contest/throwing_contest.tscn` | `throwing_contest.gd` | das Wettwerfen als ein Stück (L2b): fünf Scheiben auf zwei Schienen, goldene Scheibe, Wurflinie, Korb, Flächen `PlayerArea`, `Lane`, `Sweep`, `StartSpot`, `CameraSpot`, seit dem 27.12.2026 `MissWatch` und `MissMark` für den Abzug; dazu `contest_jug`, `flying_jug`, `golden_target` |
 | `entities/npcs/hercules/hercules_rival.tscn` | `contest_rival.gd` | Herkules im Stadion (L2b); draußen auf dem Platz steht weiter `town/hercules.tscn`, bis der Wettkampf beginnt |
 | `world/temple/` | – | Bausteine des Tempels (L2b): Mauern `wall_side_…`, `wall_front_…`, Brüstungen `parapet_side_…` – hinüberwerfen geht, hinübergehen nicht –, `column`, Gitter `temple_bars_32` und `_48`, `candle`, die Eule `owl_idol` |
 | `world/lost_item/lost_item.tscn` | `lost_item.gd` | Fundstelle (L2b) |

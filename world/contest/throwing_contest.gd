@@ -4,9 +4,11 @@ extends Node2D
 ##
 ## Er leitet einen Wettkampf: start(player) stellt die Figur an die Wurflinie (start_spot) und
 ## zählt herunter, dann fahren die Scheiben (Kinder von Targets, je ein ThrowTarget) duration
-## Sekunden lang, und wer öfter trifft, gewinnt.
+## Sekunden lang, und wer am Ende mehr Punkte hat, gewinnt.
 ## Jeder Treffer ist ein Punkt, die goldene Scheibe (Golden) zählt mehr und zeigt sich nur ab
-## und zu. Steht es am Ende unentschieden, entscheidet der nächste Treffer.
+## und zu. Wirft die Figur daneben, verliert sie Punkte (miss_points, 27.12.2026), aber nie unter
+## null; das merkt sein Kind MissWatch. Ein Krug ist nicht daneben. Steht es am Ende unentschieden,
+## entscheidet der nächste Treffer, und danebenwerfen kostet nichts mehr.
 ## Der Gegner steht bei hand: Alle paar Sekunden wirft er auf eine Scheibe, die noch steht. Er
 ## trifft nicht immer, und ist die Figur schneller, wirft er ins Leere. Liegt er zurück, beeilt
 ## er sich; führt er weit, gibt er an (boasted). Nach jeder Niederlage der Figur lässt er
@@ -28,6 +30,8 @@ signal started(player: Node2D)
 signal opened
 ## Jemand hat getroffen: die Figur (by_player) oder der Gegner, bei at.
 signal scored(by_player: bool, points: int, at: Vector2)
+## Die Figur hat danebengeworfen und so viele Punkte verloren; der Wurf endete bei at (27.12.2026).
+signal penalized(points: int, at: Vector2)
 ## Der Gegner wirft - dorthin.
 signal rival_threw(at: Vector2)
 ## Der Gegner gibt an, statt zu werfen.
@@ -95,6 +99,7 @@ var _player: Node2D
 var _player_id := 0
 var _targets: Array[ThrowTarget] = []
 var _golden: ThrowTarget
+var _misses: MissWatch
 var _jugs: Array[Node2D] = []
 var _clock := 0.0
 var _called := 0
@@ -124,6 +129,9 @@ func _ready() -> void:
 	_golden = get_node_or_null("Golden") as ThrowTarget
 	if _golden != null:
 		_golden.struck.connect(_on_struck.bind(_golden))
+	_misses = get_node_or_null("MissWatch") as MissWatch
+	if _misses != null:
+		_misses.missed.connect(_on_missed)
 	EventBus.player_teleported.connect(_on_player_teleported)
 	_show_golden.call_deferred(false)
 
@@ -221,6 +229,8 @@ func _count_down() -> void:
 	for target in _targets:
 		target.up_after = settings.down_time
 		target.stand_up()
+	if is_instance_valid(_misses):
+		_misses.watch(_player)
 	opened.emit()
 
 
@@ -313,6 +323,7 @@ func _on_struck(target: ThrowTarget) -> void:
 	var points := settings.golden_points if target == _golden else 1
 	if _rival_hits:
 		rival_points += points
+		_excuse(target)
 	else:
 		own_points += points
 	if target == _golden:
@@ -322,7 +333,24 @@ func _on_struck(target: ThrowTarget) -> void:
 		_check_end()
 
 
+# Daneben: nie unter null, und in der Entscheidung zählt nur noch der nächste Treffer.
+func _on_missed(at: Vector2) -> void:
+	var points := mini(settings.miss_points, own_points)
+	if phase != Phase.RUNNING or points <= 0:
+		return
+	own_points -= points
+	penalized.emit(points, at)
+
+
+# Diese Scheibe ist weg, ehe ein Wurf der Figur dort war, der schon fliegt.
+func _excuse(target: ThrowTarget) -> void:
+	if is_instance_valid(_misses):
+		_misses.excuse(target)
+
+
 func _check_end() -> void:
+	if is_instance_valid(_misses):
+		_misses.stop()
 	if own_points == rival_points:
 		if phase != Phase.DECIDER:
 			phase = Phase.DECIDER
@@ -356,6 +384,8 @@ func _cancel() -> void:
 # Räumt die Bahn, gibt den Blick frei und die Wurfsterne zurück.
 func _clear() -> void:
 	phase = Phase.IDLE
+	if is_instance_valid(_misses):
+		_misses.stop()
 	_return_ammo()
 	_show_golden(false)
 	for target in _targets:
@@ -415,6 +445,8 @@ func _run_golden(delta: float) -> void:
 	if _golden_left > 0.0:
 		_golden_left -= delta
 		if _golden_left <= 0.0:
+			if not _golden.is_down:
+				_excuse(_golden)
 			_show_golden(false)
 		return
 	_golden_wait -= delta

@@ -3,7 +3,7 @@ extends Resource
 ## ContestSettings - Bauplan der Werte-Datei für das Wettwerfen (L2b): data/world/contest.tres.
 
 ## So lange dauert es, in Sekunden.
-@export_range(10.0, 180.0, 1.0) var duration := 60.0
+@export_range(10.0, 180.0, 1.0) var duration := 30.0
 ## So viele Sekunden wird vorher gezählt.
 @export_range(1, 5) var countdown := 3
 ## So lange bleibt "Schluss!" stehen, bevor der Gegner spricht, in Sekunden.
@@ -12,6 +12,8 @@ extends Resource
 @export_range(1, 30) var start_ammo := 10
 ## So lange liegt eine getroffene Scheibe, in Sekunden.
 @export_range(0.2, 20.0, 0.1) var down_time := 2.4
+## So viele Punkte kostet es die Figur, wenn sie danebenwirft; nie unter null (27.12.2026). 0: nichts.
+@export_range(0, 10) var miss_points := 1
 @export_group("Der Gegner")
 ## So lange braucht er von einem Wurf zum nächsten, in Sekunden, wenn es unentschieden steht.
 @export_range(0.2, 10.0, 0.05) var throw_pause := 1.9

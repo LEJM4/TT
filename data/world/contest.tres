@@ -4,25 +4,26 @@
 
 [resource]
 script = ExtResource("1_settings")
-duration = 60.0
+duration = 30.0
 countdown = 3
 end_pause = 1.4
 start_ammo = 10
-down_time = 2.4
-throw_pause = 1.7
+down_time = 3.2
+miss_points = 1
+throw_pause = 2.1
 throw_spread = 0.3
 hit_chance = 0.8
 throw_speed = 170.0
-behind_factor = 0.65
-ahead_factor = 1.6
+behind_factor = 0.7
+ahead_factor = 1.0
 lead_range = 4
-boast_lead = 4
-boast_time = 2.2
-ease_per_loss = 0.3
-ease_max = 1.0
+boast_lead = 5
+boast_time = 1.0
+ease_per_loss = 0.2
+ease_max = 0.8
 cheat_from = 0.5
 jug_pause = 3.2
-jug_limit = 3
+jug_limit = 2
 golden_points = 3
 golden_pause = 13.0
-golden_time = 5.0
+golden_time = 4.0

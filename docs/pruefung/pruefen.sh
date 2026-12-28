@@ -24,7 +24,8 @@
 #   bash docs/pruefung/pruefen.sh harbor.gd levels/test_chamber/test_chamber.tscn
 #   bash docs/pruefung/pruefen.sh play_temple.gd levels/antiquity/antiquity.tscn [ganz] [tempel]
 #   bash docs/pruefung/pruefen.sh temple.gd levels/antiquity/antiquity.tscn
-#   bash docs/pruefung/pruefen.sh temple.gd levels/test_chamber/test_chamber.tscn
+#   bash docs/pruefung/pruefen.sh temple.gd levels/test_chamber/test_chamber.tscn [wettwerfen]
+#   bash docs/pruefung/pruefen.sh contest.gd levels/test_chamber/test_chamber.tscn [wer=mittel] [runden=14] [niederlagen=0,1]
 #   bash docs/pruefung/pruefen.sh play_cyclops.gd levels/antiquity/antiquity.tscn [ganz] [neuling] [sterben] [zurueck]
 #   bash docs/pruefung/pruefen.sh cyclops.gd levels/antiquity/antiquity.tscn
 #   bash docs/pruefung/pruefen.sh cyclops.gd levels/test_chamber/test_chamber.tscn
@@ -100,5 +101,5 @@ case "$1" in
 		skript=$1; szene=$2; shift 2
 		schreibe "$skript"
 		lauf "res://$szene" "$@" ;;
-	*) sed -n '2,52p' "$0" ;;
+	*) sed -n '2,53p' "$0" ;;
 esac

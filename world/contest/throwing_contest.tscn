@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" path="res://world/contest/contest_jug.tscn" id="9_contest_jug"]
 [ext_resource type="PackedScene" path="res://world/contest/flying_jug.tscn" id="10_flying_jug"]
 [ext_resource type="Texture2D" path="res://assets/test_art/arena/rival_star.png" id="11_rival_star"]
+[ext_resource type="Script" path="res://world/contest/miss_watch.gd" id="12_miss_watch"]
+[ext_resource type="Script" path="res://world/contest/miss_mark.gd" id="13_miss_mark"]
+[ext_resource type="FontFile" path="res://assets/ninja_adventure/Ui/Font/NormalFont.ttf" id="14_font"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_line"]
 size = Vector2(300, 5)
@@ -82,6 +85,16 @@ travel_time = 2.7
 position = Vector2(-104, -60)
 travel = Vector2(208, 0)
 travel_time = 2.6
+
+[node name="MissWatch" type="Node" parent="."]
+editor_description = "Merkt, wenn ein Wurf der Figur weder Scheibe noch Krug trifft; dann verliert sie miss_points Punkte. Abschalten: Knoten löschen - danebenwerfen kostet nichts."
+script = ExtResource("12_miss_watch")
+
+[node name="MissMark" type="Node2D" parent="."]
+z_index = 100
+editor_description = "Zeigt den Abzug für einen Fehlwurf kurz in Rot. bounds: In diesem Rechteck steht die Zahl, damit sie im Bild bleibt. Abschalten: Knoten löschen."
+script = ExtResource("13_miss_mark")
+font = ExtResource("14_font")
 
 [node name="Line" type="StaticBody2D" parent="."]
 editor_description = "Die Wurflinie: hält Figuren auf, Würfe fliegen darüber (Ebene enemy). Abschalten: Knoten löschen."

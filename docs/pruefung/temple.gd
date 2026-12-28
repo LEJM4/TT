@@ -1,8 +1,9 @@
 extends "res://docs/pruefung/check_base.gd"
 ## Bausteine von Stadion und Tempel für sich (L2b). In der Testkammer der Tempelhof: Abprallen und
-## Vorschau, Glocken, Bronzewächter, Wettwerfen, Anzeige. In der Antike: Missionen, Texte und
+## Vorschau, Glocken, Bronzewächter, Wettwerfen mit Abzug, Anzeige. In der Antike: Missionen, Texte und
 ## Tipps in jedem Stand, direkte Treffer auf die Glocken, die Fundstellen und was nach dem Neuladen
 ## bleibt.
+## Angaben: wettwerfen - in der Testkammer nur das Wettwerfen.
 ## Szene: levels/test_chamber/test_chamber.tscn oder levels/antiquity/antiquity.tscn
 
 const AMMO := "res://data/items/shuriken.tres"
@@ -27,11 +28,13 @@ func run() -> void:
 		EventBus.unlock_requested.emit(1, &"ranged")
 		EventBus.unlock_requested.emit(1, &"melee")
 		await wait(10)
-		await _check_bells()
-		await _check_flights()
-		await _check_limit()
-		await _check_guard()
+		if not OS.get_cmdline_user_args().has("wettwerfen"):
+			await _check_bells()
+			await _check_flights()
+			await _check_limit()
+			await _check_guard()
 		await _check_contest()
+		await _check_misses()
 		return
 	await _check_missions()
 	await _check_hints()
@@ -233,16 +236,16 @@ func _check_contest() -> void:
 	contest.cheated.connect(func(_at_: Vector2) -> void: jugs[0] += 1)
 	var golden := [0.0]
 	var most := [0]
-	for frame in 60 * 66:
+	for frame in 60 * 40:
 		await wait(1)
 		if (contest.get_node("Golden") as Node2D).visible:
 			golden[0] += 1.0 / 60.0
 		most[0] = maxi(most[0], _jugs_of(contest))
 		if not contest.is_running():
 			break
-	ok(results[1] == 1 and contest.losses == 1 and contest.rival_points > 5, "nichts getan: 0:%d verloren" % contest.rival_points)
-	ok(jugs[0] >= 2 and most[0] <= 3, "er hat %d Krüge geworfen, höchstens %d standen zugleich" % [jugs[0], most[0]])
-	ok(golden[0] > 8.0 and golden[0] < 30.0, "die goldene Scheibe war %.0f s zu sehen" % golden[0])
+	ok(results[1] == 1 and contest.losses == 1 and contest.rival_points > 3, "nichts getan: 0:%d verloren" % contest.rival_points)
+	ok(jugs[0] >= 1 and most[0] <= contest.settings.jug_limit, "er hat %d Krüge geworfen, höchstens %d standen zugleich" % [jugs[0], most[0]])
+	ok(golden[0] > 2.0 and golden[0] < 10.0, "die goldene Scheibe war %.1f s zu sehen" % golden[0])
 	await wait(30)
 	ok(hercules.is_talking(), "danach spricht er von selbst")
 	var lines := await finish_talk()
@@ -277,6 +280,123 @@ func _check_contest() -> void:
 	await wait(150)
 	lines = await finish_talk()
 	ok(lines == [&"still"] and count("bronze_ring") == 1, "zum Spaß verloren: %s" % str(lines))
+
+
+# Danebenwerfen kostet die Figur einen Punkt (27.12.2026), aber nie unter null. Umsonst sind: ein
+# Krug, eine Scheibe, die während des Wurfs verschwindet, alles vor "Los!" und in der Entscheidung.
+func _check_misses() -> void:
+	var contest := _yard.get_node("Contest") as ThrowingContest
+	var hercules := contest.hand
+	var disc := contest.get_node("Targets").get_child(2) as ThrowTarget
+	var golden := contest.get_node("Golden") as ThrowTarget
+	var empty := _at(480, 200)
+	var lost: Array[int] = []
+	contest.penalized.connect(func(points: int, _at_: Vector2) -> void: lost.append(points))
+	# Herkules ruht, damit nur zählt, was die Figur wirft.
+	contest.hand = null
+	for target: ThrowTarget in [disc, golden]:
+		target.set_physics_process(false)
+	await jump(_at(480, 270))
+	_fill(AMMO, 40)
+	contest.start(player)
+	while contest.phase != ThrowingContest.Phase.COUNTDOWN:
+		await wait(1)
+	contest.own_points = 5
+	await _throw(empty, 40)
+	await aim(_at(480, 400))
+	while float(contest.get("_clock")) < contest.settings.countdown - 0.08:
+		await wait(1)
+	await _throw(_at(480, 400), 60)
+	ok(contest.phase == ThrowingContest.Phase.RUNNING and contest.own_points == 5 and lost.is_empty(), "vor dem Los geworfen: kostet nichts, %d Punkte" % contest.own_points)
+	_lay_down(contest)
+	contest.own_points = 5
+	await _throw(empty, 1)
+	var shown := await _watch_mark(contest)
+	ok(contest.own_points == 4 and lost == [1], "daneben: %d statt 5 Punkte" % contest.own_points)
+	ok(shown[0] >= 40 and shown[0] <= 60 and shown[1], "rot steht %.1f s lang -1 da, im Bild und unter der Punktetafel" % (shown[0] / 60.0))
+	# In jede Richtung daneben: Die Zahl bleibt im Bild.
+	var good := 0
+	for step in 8:
+		contest.own_points = 2
+		await _throw(player.global_position + Vector2.from_angle(step * TAU / 8.0) * 90.0, 1)
+		shown = await _watch_mark(contest)
+		if shown[0] >= 40 and shown[1] and contest.own_points == 1:
+			good += 1
+		else:
+			print("      Richtung %d: %s, %d statt 2 Punkte" % [step, str(shown), contest.own_points])
+	ok(good == 8, "in 8 Richtungen daneben: %d-mal kostet es einen Punkt, die Zahl steht im Bild" % good)
+	lost.clear()
+	contest.own_points = 0
+	await _throw(empty, 60)
+	ok(contest.own_points == 0 and lost.is_empty() and _mark_of(contest) == null, "bei 0 Punkten daneben: bleibt bei 0, keine Zahl")
+	contest.own_points = 5
+	disc.stand_up()
+	await wait(20)
+	await _throw(disc.global_position + Vector2(0, -14), 60)
+	ok(contest.own_points == 6 and lost.is_empty(), "getroffen: %d statt 5 Punkte, kein Abzug" % contest.own_points)
+	# Ein Krug: Ein Wurf genügt, und er kostet nichts.
+	var way := player.global_position + Vector2(0, -26)
+	contest.call("_on_jug_landed", way)
+	await wait(10)
+	var jug: Destructible = null
+	for child in contest.get_children():
+		if child is Destructible:
+			jug = child
+	await _throw(way + Vector2(0, -6), 60)
+	ok(jug != null and jug.is_destroyed() and contest.own_points == 6 and lost.is_empty(), "ein Krug: mit einem Wurf kaputt, weiter %d Punkte" % contest.own_points)
+	# Herkules schnappt die Scheibe weg, während der Wurf schon fliegt.
+	disc.stand_up()
+	await wait(20)
+	await _throw(disc.global_position + Vector2(0, -14), 2)
+	contest.call("_on_rival_arrived", disc, true)
+	await wait(60)
+	ok(contest.rival_points == 1 and contest.own_points == 6 and lost.is_empty(), "Herkules war schneller: %d:%d, kein Abzug" % [contest.own_points, contest.rival_points])
+	await _throw(disc.global_position + Vector2(0, -14), 60)
+	ok(contest.own_points == 5 and lost == [1], "auf eine Scheibe, die schon lag: %d statt 6 Punkte" % contest.own_points)
+	contest.call("_show_golden", true)
+	contest.set("_golden_left", 5.0)
+	await wait(20)
+	await _throw(golden.global_position + Vector2(0, -14), 2)
+	contest.set("_golden_left", 0.001)
+	await wait(60)
+	ok(not golden.visible and contest.own_points == 5 and lost == [1], "die goldene ist plötzlich weg: weiter %d Punkte" % contest.own_points)
+	# Der letzte Wurf fliegt noch, wenn die Zeit um ist, und in der Entscheidung kostet keiner etwas.
+	contest.rival_points = 5
+	await _throw(empty, 2)
+	contest.time_left = 0.02
+	await wait(60)
+	ok(contest.phase == ThrowingContest.Phase.DECIDER and contest.own_points == 5, "der letzte Wurf fliegt noch: weiter %d:%d" % [contest.own_points, contest.rival_points])
+	for number in 3:
+		await _throw(empty, 50)
+	ok(contest.phase == ThrowingContest.Phase.DECIDER and contest.own_points == 5 and lost == [1], "bei Gleichstand dreimal daneben: weiter %d:%d" % [contest.own_points, contest.rival_points])
+	disc.stand_up()
+	await wait(20)
+	await _throw(disc.global_position + Vector2(0, -14), 150)
+	var lines := await finish_talk()
+	ok(contest.own_points == 6 and lines == [&"how"], "der nächste Treffer entscheidet: %d:%d %s" % [contest.own_points, contest.rival_points, str(lines)])
+	# Ohne die beiden Knoten: Alles läuft, danebenwerfen kostet nichts.
+	contest.start(player)
+	while contest.phase != ThrowingContest.Phase.RUNNING:
+		await wait(1)
+	for part: String in ["MissWatch", "MissMark"]:
+		contest.get_node(part).queue_free()
+	await wait(5)
+	_lay_down(contest)
+	contest.own_points = 5
+	await _throw(empty, 60)
+	ok(contest.own_points == 5 and lost == [1], "mittendrin abgeschaltet: weiter %d Punkte" % contest.own_points)
+	contest.hand = hercules
+	contest.own_points = 0
+	contest.rival_points = 9
+	contest.time_left = 0.02
+	await wait(150)
+	lines = await finish_talk()
+	ok(lines == [&"still"] and not contest.is_running(), "auch ohne sie geht er zu Ende: %s" % str(lines))
+	await wait(20)
+	ok(contest.start(player), "und beginnt wieder")
+	await wait(300)
+	await jump(_at(300, 352))
+	ok(not contest.is_running(), "und bricht ab")
 
 
 # --- Antike ---------------------------------------------------------------------------------------------
@@ -409,12 +529,16 @@ func _talk_to(npc: Node2D, choices: Array[int]) -> Array[StringName]:
 	return await chat(choices)
 
 
-# So viele Krüge stehen gerade in der Bahn.
-# Liegen alle Scheiben im Bild, und keine unter der Punktetafel am oberen Rand?
-func _sees_targets(contest: ThrowingContest) -> bool:
+# Was gerade im Bild ist, ohne die Punktetafel am oberen Rand.
+func _view() -> Rect2:
 	var half := get_viewport().get_visible_rect().size * 0.5 / get_viewport().get_camera_2d().zoom
 	var view := Rect2(get_viewport().get_camera_2d().get_screen_center_position() - half, half * 2.0)
-	view = view.grow_side(SIDE_TOP, -17.0)
+	return view.grow_side(SIDE_TOP, -17.0)
+
+
+# Liegen alle Scheiben im Bild, und keine unter der Punktetafel am oberen Rand?
+func _sees_targets(contest: ThrowingContest) -> bool:
+	var view := _view()
 	for node in contest.get_node("Targets").get_children():
 		var target := node as ThrowTarget
 		var box := Rect2(target.global_position - Vector2(10.0, 30.0), Vector2(20.0, 30.0))
@@ -424,6 +548,43 @@ func _sees_targets(contest: ThrowingContest) -> bool:
 	return true
 
 
+# Alle Scheiben liegen und bleiben liegen: Jeder Wurf geht daneben.
+func _lay_down(contest: ThrowingContest) -> void:
+	for node in contest.get_node("Targets").get_children():
+		var target := node as ThrowTarget
+		target.up_after = 0.0
+		target.knock_down()
+
+
+# Wartet, bis die rote Zahl wieder weg ist. Liefert, wie viele Bilder lang sie dastand und ob sie
+# immer rot, ganz im Bild und unter der Punktetafel war.
+func _watch_mark(contest: ThrowingContest) -> Array:
+	var seen := 0
+	var is_fine := true
+	for frame in 240:
+		await wait(1)
+		var label := _mark_of(contest)
+		if label == null:
+			if seen > 0:
+				break
+			continue
+		seen += 1
+		var color := label.get_theme_color("font_color")
+		if label.text != "-1" or color.r < 0.9 or color.g > 0.4 or not _view().encloses(Rect2(label.global_position, label.size)):
+			is_fine = false
+			print("      %s bei %s, zu sehen ist %s" % [label.text, label.global_position, _view()])
+	return [seen, is_fine]
+
+
+# Die rote Zahl, die gerade zeigt, was ein Fehlwurf gekostet hat.
+func _mark_of(contest: ThrowingContest) -> Label:
+	for child in contest.get_node("MissMark").get_children():
+		if child is Label and not child.is_queued_for_deletion():
+			return child
+	return null
+
+
+# So viele Krüge stehen gerade in der Bahn.
 func _jugs_of(contest: ThrowingContest) -> int:
 	var result := 0
 	for child in contest.get_children():

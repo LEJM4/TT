@@ -24,7 +24,7 @@ choices = Array[ExtResource("3_choice")]([SubResource("Resource_master_choice_1"
 [sub_resource type="Resource" id="Resource_go"]
 script = ExtResource("2_line")
 id = &"go"
-text = "An die Linie! Diesmal ohne Krüge. Ehrenwort. Fast."
+text = "An die Linie! Daneben kostet einen Punkt, und diesmal ohne Krüge. Ehrenwort. Fast."
 next = &"end"
 action = &"contest_start"
 

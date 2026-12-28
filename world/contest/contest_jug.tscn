@@ -2,9 +2,13 @@
 
 [ext_resource type="PackedScene" path="res://world/destructible/pot.tscn" id="1_base"]
 [ext_resource type="Resource" path="res://data/loot/nothing.tres" id="2_nothing"]
+[ext_resource type="Resource" path="res://data/destructibles/contest_jug_health.tres" id="3_health"]
 
 [node name="ContestJug" instance=ExtResource("1_base")]
-editor_description = "Krug, den Herkules in die Wurfbahn wirft (L2b): Er steht im Weg, bis ein Wurf ihn zerbricht. Darin liegt nichts. Abschalten: am ThrowingContest jug_limit auf 0 setzen."
+editor_description = "Krug, den Herkules in die Wurfbahn wirft (L2b): Er steht im Weg, bis ein Wurf ihn zerbricht - ein einziger genügt. Darin liegt nichts. Abschalten: am ThrowingContest jug_limit auf 0 setzen."
+
+[node name="Health" parent="."]
+stats = ExtResource("3_health")
 
 [node name="Hurtbox" parent="."]
 stops_projectiles = true
