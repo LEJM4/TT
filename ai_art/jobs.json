@@ -1,0 +1,5386 @@
+{
+ "cave_mouth": {
+  "title": "Höhleneingang",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/nature/cave/cave_mouth.png",
+    "canvas": [
+     176,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     176,
+     128
+    ]
+   }
+  ],
+  "also_named": [
+   "cave_entrance"
+  ]
+ },
+ "wolf_walk": {
+  "title": "Wolf: läuft",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     0.25
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     0.25
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     1,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     0.25
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     2,
+     0
+    ],
+    "mirror": [
+     3,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.25,
+     0.3333,
+     0.5
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     0,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.25,
+     0.6667,
+     0.5
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     1,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.25,
+     1.0,
+     0.5
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     2,
+     1
+    ],
+    "mirror": [
+     3,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5,
+     0.3333,
+     0.75
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     0,
+     2
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.5,
+     0.6667,
+     0.75
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     1,
+     2
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.5,
+     1.0,
+     0.75
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     2,
+     2
+    ],
+    "mirror": [
+     3,
+     2
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.75,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     0,
+     3
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.75,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     1,
+     3
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.75,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     2,
+     3
+    ],
+    "mirror": [
+     3,
+     3
+    ]
+   }
+  ],
+  "same": true
+ },
+ "wolf_rest": {
+  "title": "Wolf: schnuppert, schläft",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     0,
+     4
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     1,
+     4
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     2,
+     6,
+     44,
+     40
+    ],
+    "frame": [
+     48,
+     48,
+     2,
+     4
+    ],
+    "mirror": [
+     3,
+     4
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/animals/wolf.png",
+    "canvas": [
+     192,
+     288
+    ],
+    "box": [
+     4,
+     14,
+     40,
+     32
+    ],
+    "frame": [
+     48,
+     48,
+     0,
+     5
+    ],
+    "copies": [
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   }
+  ],
+  "same": true
+ },
+ "wolf_face": {
+  "title": "Wolf: Porträt",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/animals/wolf_face.png",
+    "canvas": [
+     38,
+     38
+    ],
+    "box": [
+     0,
+     0,
+     38,
+     38
+    ],
+    "full": true
+   }
+  ]
+ },
+ "werewolf_walk": {
+  "title": "Werwolf: läuft",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     0.25
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     0.25
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     1,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     0.25
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     2,
+     0
+    ],
+    "mirror": [
+     3,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.25,
+     0.3333,
+     0.5
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     0,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.25,
+     0.6667,
+     0.5
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     1,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.25,
+     1.0,
+     0.5
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     2,
+     1
+    ],
+    "mirror": [
+     3,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5,
+     0.3333,
+     0.75
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     0,
+     2
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.5,
+     0.6667,
+     0.75
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     1,
+     2
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.5,
+     1.0,
+     0.75
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     2,
+     2
+    ],
+    "mirror": [
+     3,
+     2
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.75,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     0,
+     3
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.75,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     1,
+     3
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.75,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     2,
+     3
+    ],
+    "mirror": [
+     3,
+     3
+    ]
+   }
+  ],
+  "same": true
+ },
+ "werewolf_attack": {
+  "title": "Werwolf: schlägt zu",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     0.3333
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     0,
+     4
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     0.3333
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     1,
+     4
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     0.3333
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     2,
+     4
+    ],
+    "mirror": [
+     3,
+     4
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.3333,
+     0.3333,
+     0.6667
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     0,
+     5
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.3333,
+     0.6667,
+     0.6667
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     1,
+     5
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.3333,
+     1.0,
+     0.6667
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     2,
+     5
+    ],
+    "mirror": [
+     3,
+     5
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.6667,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     0,
+     6
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.6667,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     1,
+     6
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.6667,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/animals/werewolf.png",
+    "canvas": [
+     256,
+     448
+    ],
+    "box": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "frame": [
+     64,
+     64,
+     2,
+     6
+    ],
+    "mirror": [
+     3,
+     6
+    ]
+   }
+  ],
+  "same": true
+ },
+ "forest_floor": {
+  "title": "Waldboden: Stamm, Knochen, Fell, Ameisenhaufen, Schilf",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     0.5
+    ],
+    "file": "assets/nature/medium/log.png",
+    "canvas": [
+     384,
+     384
+    ],
+    "box": [
+     30,
+     170,
+     320,
+     200
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     0.5
+    ],
+    "file": "assets/nature/small/skull.png",
+    "canvas": [
+     160,
+     160
+    ],
+    "box": [
+     15,
+     25,
+     130,
+     125
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "file": "assets/nature/small/bones.png",
+    "canvas": [
+     256,
+     256
+    ],
+    "box": [
+     50,
+     120,
+     155,
+     125
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.0,
+     0.5,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/nature/medium/fur.png",
+    "canvas": [
+     384,
+     384
+    ],
+    "box": [
+     50,
+     100,
+     280,
+     270
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.3333,
+     0.5,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/nature/small/ant_hill.png",
+    "canvas": [
+     48,
+     32
+    ],
+    "box": [
+     0,
+     2,
+     48,
+     30
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.5,
+     1.0,
+     1.0
+    ],
+    "file": "assets/nature/medium/reed.png",
+    "canvas": [
+     384,
+     384
+    ],
+    "box": [
+     85,
+     90,
+     210,
+     280
+    ],
+    "zoom": 5
+   }
+  ],
+  "also_named": [
+   "waldboden"
+  ]
+ },
+ "stepping_stones": {
+  "title": "Furt: Trittsteine",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/nature/small/step_stone_1.png",
+    "canvas": [
+     256,
+     256
+    ],
+    "box": [
+     20,
+     105,
+     220,
+     140
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/nature/small/step_stone_2.png",
+    "canvas": [
+     384,
+     384
+    ],
+    "box": [
+     70,
+     220,
+     240,
+     150
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/nature/small/step_stone_3.png",
+    "canvas": [
+     256,
+     256
+    ],
+    "box": [
+     20,
+     105,
+     220,
+     140
+    ],
+    "zoom": 5
+   }
+  ],
+  "also_named": [
+   "Furt"
+  ]
+ },
+ "items_missing": {
+  "title": "Sechs Gegenstände, die nur halb passen",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     0.5
+    ],
+    "file": "assets/test_art/items/honeycomb_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     0.5
+    ],
+    "file": "assets/test_art/items/scythe_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "file": "assets/test_art/items/royal_soup_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true,
+    "single": true
+   },
+   {
+    "field": [
+     0.0,
+     0.5,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/test_art/items/berries_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.3333,
+     0.5,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/test_art/items/spice_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.6667,
+     0.5,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/items/leather_armor_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   }
+  ],
+  "also_named": [
+   "6_small_items"
+  ]
+ },
+ "title_background": {
+  "title": "Titelbild",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/ui/title_background.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true,
+  "also_named": [
+   "titelbild"
+  ]
+ },
+ "title_logo": {
+  "title": "Schriftzug",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/ui/title_logo.png",
+    "canvas": [
+     240,
+     60
+    ],
+    "box": [
+     2,
+     2,
+     236,
+     56
+    ]
+   }
+  ]
+ },
+ "app_icon": {
+  "title": "Programm-Symbol",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/ui/app_icon.png",
+    "canvas": [
+     256,
+     256
+    ],
+    "box": [
+     0,
+     0,
+     256,
+     256
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "forest_canopy": {
+  "title": "Waldrand von oben",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/nature/ground/forest_edge.png",
+    "canvas": [
+     256,
+     256
+    ],
+    "box": [
+     0,
+     0,
+     256,
+     256
+    ],
+    "tex": 256
+   }
+  ]
+ },
+ "ground_textures": {
+  "title": "Böden, Wasser, Höhle als Flächen",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     0.3333
+    ],
+    "file": "assets/nature/ground/grass.png",
+    "canvas": [
+     128,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     128
+    ],
+    "tex": 128
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     0.3333
+    ],
+    "file": "assets/nature/ground/dirt.png",
+    "canvas": [
+     128,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     128
+    ],
+    "tex": 128
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     0.3333
+    ],
+    "file": "assets/nature/ground/shore.png",
+    "canvas": [
+     128,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     128
+    ],
+    "tex": 128
+   },
+   {
+    "field": [
+     0.0,
+     0.3333,
+     0.3333,
+     0.6667
+    ],
+    "file": "assets/nature/ground/shallow.png",
+    "canvas": [
+     128,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     128
+    ],
+    "tex": 128
+   },
+   {
+    "field": [
+     0.3333,
+     0.3333,
+     0.6667,
+     0.6667
+    ],
+    "file": "assets/nature/ground/water.png",
+    "canvas": [
+     128,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     128
+    ],
+    "tex": 128
+   },
+   {
+    "field": [
+     0.6667,
+     0.3333,
+     1.0,
+     0.6667
+    ],
+    "file": "assets/nature/ground/water_deep.png",
+    "canvas": [
+     128,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     128
+    ],
+    "tex": 128
+   },
+   {
+    "field": [
+     0.0,
+     0.6667,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/nature/cave/cave_floor.png",
+    "canvas": [
+     128,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     128
+    ],
+    "tex": 128
+   },
+   {
+    "field": [
+     0.3333,
+     0.6667,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/nature/cave/cave_top.png",
+    "canvas": [
+     128,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     128
+    ],
+    "tex": 128
+   },
+   {
+    "field": [
+     0.6667,
+     0.6667,
+     1.0,
+     1.0
+    ],
+    "file": "assets/nature/cave/cave_wall.png",
+    "canvas": [
+     128,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     128
+    ],
+    "tex": 128
+   }
+  ]
+ },
+ "tree_2": {
+  "title": "Zweiter Laubbaum",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/nature/trees/tree_normal_2.png",
+    "canvas": [
+     1024,
+     1024
+    ],
+    "box": [
+     105,
+     85,
+     810,
+     880
+    ],
+    "zoom": 5
+   }
+  ]
+ },
+ "ancient_oak": {
+  "title": "Uralte Eiche",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/tower/ancient_oak.png",
+    "canvas": [
+     256,
+     256
+    ],
+    "box": [
+     0,
+     0,
+     256,
+     256
+    ]
+   }
+  ]
+ },
+ "brambles": {
+  "title": "Dornen und Bienenstock",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/test_art/nature/bramble.png",
+    "canvas": [
+     40,
+     44
+    ],
+    "box": [
+     0,
+     1,
+     40,
+     43
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6543,
+     1.0
+    ],
+    "file": "assets/test_art/nature/bramble_branch.png",
+    "canvas": [
+     40,
+     44
+    ],
+    "box": [
+     6,
+     0,
+     28,
+     44
+    ]
+   },
+   {
+    "field": [
+     0.6543,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/nature/beehive.png",
+    "canvas": [
+     40,
+     44
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     42
+    ]
+   }
+  ],
+  "glow": 4
+ },
+ "cave_paintings": {
+  "title": "Höhlenzeichen",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3509,
+     1.0
+    ],
+    "file": "assets/test_art/cave/cave_sign_1.png",
+    "canvas": [
+     76,
+     48
+    ],
+    "box": [
+     10,
+     6,
+     56,
+     41
+    ],
+    "outline": "none"
+   },
+   {
+    "field": [
+     0.3509,
+     0.0,
+     0.6491,
+     1.0
+    ],
+    "file": "assets/test_art/cave/cave_sign_2.png",
+    "canvas": [
+     76,
+     48
+    ],
+    "box": [
+     24,
+     6,
+     44,
+     40
+    ],
+    "outline": "none"
+   },
+   {
+    "field": [
+     0.6491,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/cave/cave_sign_3.png",
+    "canvas": [
+     76,
+     48
+    ],
+    "box": [
+     11,
+     7,
+     56,
+     40
+    ],
+    "outline": "none"
+   }
+  ],
+  "painting": true
+ },
+ "bear_sleep": {
+  "title": "Bär schläft",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/animals/bear_sleep.png",
+    "canvas": [
+     128,
+     64
+    ],
+    "box": [
+     3,
+     10,
+     58,
+     50
+    ],
+    "frame": [
+     64,
+     64,
+     0,
+     0
+    ],
+    "copies": [
+     [
+      1,
+      0
+     ]
+    ],
+    "squash": [
+     1,
+     0
+    ]
+   }
+  ]
+ },
+ "village": {
+  "title": "Dorf: Brunnen, Steg, Beet, Getreide",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3129,
+     0.5918
+    ],
+    "file": "assets/test_art/objects/village_well.png",
+    "canvas": [
+     68,
+     90
+    ],
+    "box": [
+     1,
+     0,
+     66,
+     88
+    ]
+   },
+   {
+    "field": [
+     0.3129,
+     0.0,
+     1.0,
+     0.5918
+    ],
+    "file": "assets/test_art/objects/footbridge.png",
+    "canvas": [
+     176,
+     72
+    ],
+    "box": [
+     0,
+     0,
+     176,
+     72
+    ],
+    "fill": true
+   },
+   {
+    "field": [
+     0.0,
+     0.5918,
+     0.3061,
+     1.0
+    ],
+    "file": "assets/test_art/tower/oak_bed.png",
+    "canvas": [
+     144,
+     72
+    ],
+    "box": [
+     3,
+     35,
+     66,
+     34
+    ],
+    "frame": [
+     72,
+     72,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.3061,
+     0.5918,
+     0.6122,
+     1.0
+    ],
+    "file": "assets/test_art/tower/oak_bed.png",
+    "canvas": [
+     144,
+     72
+    ],
+    "box": [
+     3,
+     17,
+     66,
+     52
+    ],
+    "frame": [
+     72,
+     72,
+     1,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.6122,
+     0.5918,
+     0.8129,
+     1.0
+    ],
+    "file": "assets/test_art/objects/wheat.png",
+    "canvas": [
+     72,
+     44
+    ],
+    "box": [
+     0,
+     2,
+     35,
+     42
+    ],
+    "frame": [
+     36,
+     44,
+     0,
+     0
+    ],
+    "outline": "none"
+   },
+   {
+    "field": [
+     0.8129,
+     0.5918,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/objects/wheat.png",
+    "canvas": [
+     72,
+     44
+    ],
+    "box": [
+     3,
+     30,
+     31,
+     14
+    ],
+    "frame": [
+     36,
+     44,
+     1,
+     0
+    ],
+    "outline": "none"
+   }
+  ]
+ },
+ "castle": {
+  "title": "Burg außen",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.44,
+     0.52
+    ],
+    "file": "assets/test_art/castle/castle_wall.png",
+    "canvas": [
+     156,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     156,
+     128
+    ],
+    "edges": "x"
+   },
+   {
+    "field": [
+     0.44,
+     0.0,
+     0.7733,
+     0.52
+    ],
+    "file": "assets/test_art/castle/castle_tower.png",
+    "canvas": [
+     92,
+     184
+    ],
+    "box": [
+     0,
+     0,
+     92,
+     184
+    ]
+   },
+   {
+    "field": [
+     0.7733,
+     0.0,
+     1.0,
+     0.52
+    ],
+    "file": "assets/test_art/castle/banner.png",
+    "canvas": [
+     30,
+     60
+    ],
+    "box": [
+     1,
+     0,
+     28,
+     57
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.52,
+     0.3178,
+     1.0
+    ],
+    "file": "assets/test_art/castle/castle_gate.png",
+    "canvas": [
+     320,
+     168
+    ],
+    "box": [
+     0,
+     0,
+     160,
+     168
+    ],
+    "frame": [
+     160,
+     168,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.3178,
+     0.52,
+     0.6356,
+     1.0
+    ],
+    "file": "assets/test_art/castle/castle_gate.png",
+    "canvas": [
+     320,
+     168
+    ],
+    "box": [
+     0,
+     0,
+     160,
+     168
+    ],
+    "frame": [
+     160,
+     168,
+     1,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.6356,
+     0.52,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/castle/guardhouse.png",
+    "canvas": [
+     188,
+     150
+    ],
+    "box": [
+     0,
+     0,
+     188,
+     150
+    ]
+   }
+  ]
+ },
+ "castle_yard": {
+  "title": "Burghof: Bühne, Brunnen, Leine",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.6111,
+     0.4412
+    ],
+    "file": "assets/test_art/castle/stage_back.png",
+    "canvas": [
+     224,
+     116
+    ],
+    "box": [
+     0,
+     0,
+     224,
+     116
+    ]
+   },
+   {
+    "field": [
+     0.6111,
+     0.0,
+     1.0,
+     0.4412
+    ],
+    "file": "assets/test_art/castle/fountain.png",
+    "canvas": [
+     136,
+     126
+    ],
+    "box": [
+     2,
+     8,
+     132,
+     118
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.4412,
+     0.599,
+     0.7907
+    ],
+    "file": "assets/test_art/castle/stage_floor.png",
+    "canvas": [
+     224,
+     80
+    ],
+    "box": [
+     0,
+     0,
+     224,
+     80
+    ]
+   },
+   {
+    "field": [
+     0.599,
+     0.4412,
+     0.8454,
+     0.7907
+    ],
+    "file": "assets/test_art/castle/laundry_kids.png",
+    "canvas": [
+     78,
+     44
+    ],
+    "box": [
+     0,
+     0,
+     78,
+     44
+    ]
+   },
+   {
+    "field": [
+     0.8454,
+     0.4412,
+     1.0,
+     0.7907
+    ],
+    "file": "assets/test_art/castle/window.png",
+    "canvas": [
+     40,
+     28
+    ],
+    "box": [
+     0,
+     0,
+     40,
+     28
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.7907,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/castle/pennants.png",
+    "canvas": [
+     224,
+     32
+    ],
+    "box": [
+     0,
+     2,
+     224,
+     22
+    ]
+   }
+  ]
+ },
+ "kitchen": {
+  "title": "Burgküche",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.4748,
+     0.6349
+    ],
+    "file": "assets/test_art/castle/hearth.png",
+    "canvas": [
+     144,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     144,
+     128
+    ]
+   },
+   {
+    "field": [
+     0.4748,
+     0.0,
+     0.7374,
+     0.6349
+    ],
+    "file": "assets/test_art/castle/cauldron.png",
+    "canvas": [
+     68,
+     60
+    ],
+    "box": [
+     2,
+     5,
+     64,
+     55
+    ]
+   },
+   {
+    "field": [
+     0.7374,
+     0.0,
+     1.0,
+     0.6349
+    ],
+    "file": "assets/test_art/castle/spice_shelf.png",
+    "canvas": [
+     64,
+     58
+    ],
+    "box": [
+     0,
+     0,
+     64,
+     58
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.6349,
+     0.4456,
+     1.0
+    ],
+    "file": "assets/test_art/castle/kitchen_table.png",
+    "canvas": [
+     144,
+     68
+    ],
+    "box": [
+     0,
+     8,
+     144,
+     60
+    ]
+   },
+   {
+    "field": [
+     0.4456,
+     0.6349,
+     0.8064,
+     1.0
+    ],
+    "file": "assets/test_art/castle/pans.png",
+    "canvas": [
+     112,
+     40
+    ],
+    "box": [
+     0,
+     2,
+     112,
+     34
+    ]
+   },
+   {
+    "field": [
+     0.8064,
+     0.6349,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/castle/flour_sack.png",
+    "canvas": [
+     52,
+     44
+    ],
+    "box": [
+     2,
+     8,
+     49,
+     36
+    ]
+   }
+  ]
+ },
+ "throne_room": {
+  "title": "Thronsaal",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.2747,
+     0.4861
+    ],
+    "file": "assets/test_art/castle/throne.png",
+    "canvas": [
+     88,
+     120
+    ],
+    "box": [
+     0,
+     4,
+     88,
+     116
+    ]
+   },
+   {
+    "field": [
+     0.2747,
+     0.0,
+     0.8642,
+     0.4861
+    ],
+    "file": "assets/test_art/castle/royal_table.png",
+    "canvas": [
+     224,
+     76
+    ],
+    "box": [
+     0,
+     16,
+     224,
+     60
+    ]
+   },
+   {
+    "field": [
+     0.8642,
+     0.0,
+     1.0,
+     0.4861
+    ],
+    "file": "assets/test_art/castle/key_stand.png",
+    "canvas": [
+     28,
+     40
+    ],
+    "box": [
+     0,
+     5,
+     28,
+     35
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.4861,
+     0.2697,
+     1.0
+    ],
+    "file": "assets/test_art/castle/pillar.png",
+    "canvas": [
+     44,
+     124
+    ],
+    "box": [
+     0,
+     0,
+     44,
+     124
+    ]
+   },
+   {
+    "field": [
+     0.2697,
+     0.4861,
+     0.5394,
+     1.0
+    ],
+    "file": "assets/test_art/castle/pillar_dark.png",
+    "canvas": [
+     44,
+     124
+    ],
+    "box": [
+     0,
+     0,
+     44,
+     124
+    ]
+   },
+   {
+    "field": [
+     0.5394,
+     0.4861,
+     0.7998,
+     1.0
+    ],
+    "file": "assets/test_art/castle/statue.png",
+    "canvas": [
+     40,
+     72
+    ],
+    "box": [
+     0,
+     0,
+     40,
+     72
+    ]
+   },
+   {
+    "field": [
+     0.7998,
+     0.4861,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/castle/torch.png",
+    "canvas": [
+     16,
+     32
+    ],
+    "box": [
+     1,
+     2,
+     14,
+     30
+    ]
+   }
+  ]
+ },
+ "cellar": {
+  "title": "Burgkeller",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.2835,
+     0.4314
+    ],
+    "file": "assets/test_art/castle/wine_barrel.png",
+    "canvas": [
+     80,
+     72
+    ],
+    "box": [
+     4,
+     1,
+     72,
+     71
+    ]
+   },
+   {
+    "field": [
+     0.2835,
+     0.0,
+     0.5491,
+     0.4314
+    ],
+    "file": "assets/test_art/castle/stairs_down.png",
+    "canvas": [
+     64,
+     64
+    ],
+    "box": [
+     0,
+     0,
+     64,
+     64
+    ]
+   },
+   {
+    "field": [
+     0.5491,
+     0.0,
+     0.8147,
+     0.4314
+    ],
+    "file": "assets/test_art/castle/stairs_up.png",
+    "canvas": [
+     64,
+     64
+    ],
+    "box": [
+     0,
+     0,
+     64,
+     64
+    ]
+   },
+   {
+    "field": [
+     0.8147,
+     0.0,
+     1.0,
+     0.4314
+    ],
+    "file": "assets/test_art/castle/vault_lock.png",
+    "canvas": [
+     56,
+     28
+    ],
+    "box": [
+     0,
+     0,
+     28,
+     28
+    ],
+    "frame": [
+     28,
+     28,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.4314,
+     0.3214,
+     1.0
+    ],
+    "file": "assets/test_art/castle/vault_door.png",
+    "canvas": [
+     256,
+     112
+    ],
+    "box": [
+     4,
+     0,
+     120,
+     112
+    ],
+    "frame": [
+     128,
+     112,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.3214,
+     0.4314,
+     0.6429,
+     1.0
+    ],
+    "file": "assets/test_art/castle/vault_door.png",
+    "canvas": [
+     256,
+     112
+    ],
+    "box": [
+     4,
+     0,
+     120,
+     112
+    ],
+    "frame": [
+     128,
+     112,
+     1,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.6429,
+     0.4314,
+     0.8214,
+     1.0
+    ],
+    "file": "assets/test_art/castle/chain_post.png",
+    "canvas": [
+     112,
+     96
+    ],
+    "box": [
+     0,
+     0,
+     56,
+     96
+    ],
+    "frame": [
+     56,
+     96,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.8214,
+     0.4314,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/castle/chain_post.png",
+    "canvas": [
+     112,
+     96
+    ],
+    "box": [
+     0,
+     56,
+     56,
+     40
+    ],
+    "frame": [
+     56,
+     96,
+     1,
+     0
+    ]
+   }
+  ]
+ },
+ "treasure": {
+  "title": "Goldhaufen",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.198,
+     1.0
+    ],
+    "file": "assets/test_art/castle/gold_small.png",
+    "canvas": [
+     56,
+     36
+    ],
+    "box": [
+     1,
+     5,
+     54,
+     30
+    ]
+   },
+   {
+    "field": [
+     0.198,
+     0.0,
+     0.5178,
+     1.0
+    ],
+    "file": "assets/test_art/castle/gold_medium.png",
+    "canvas": [
+     104,
+     64
+    ],
+    "box": [
+     1,
+     5,
+     102,
+     58
+    ]
+   },
+   {
+    "field": [
+     0.5178,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/castle/gold_large.png",
+    "canvas": [
+     168,
+     96
+    ],
+    "box": [
+     1,
+     0,
+     166,
+     95
+    ]
+   }
+  ]
+ },
+ "baby_dragon": {
+  "title": "Babydrache",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     0.25
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     0.25
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     1,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     0.25
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     2,
+     0
+    ],
+    "mirror": [
+     3,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.25,
+     0.3333,
+     0.5
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     0,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.25,
+     0.6667,
+     0.5
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     1,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.25,
+     1.0,
+     0.5
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     2,
+     1
+    ],
+    "mirror": [
+     3,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5,
+     0.3333,
+     0.75
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     0,
+     2
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.5,
+     0.6667,
+     0.75
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     1,
+     2
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.5,
+     1.0,
+     0.75
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     2,
+     2
+    ],
+    "mirror": [
+     3,
+     2
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.75,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     0,
+     3
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.75,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     1,
+     3
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.75,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/dragon/baby_dragon.png",
+    "canvas": [
+     256,
+     192
+    ],
+    "box": [
+     2,
+     1,
+     60,
+     46
+    ],
+    "frame": [
+     64,
+     48,
+     2,
+     3
+    ],
+    "mirror": [
+     3,
+     3
+    ]
+   }
+  ],
+  "same": true
+ },
+ "mother_dragon": {
+  "title": "Drachenmutter",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     0.5
+    ],
+    "file": "assets/test_art/dragon/mother_dragon.png",
+    "canvas": [
+     960,
+     480
+    ],
+    "box": [
+     4,
+     4,
+     312,
+     232
+    ],
+    "frame": [
+     320,
+     240,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     0.5
+    ],
+    "file": "assets/test_art/dragon/mother_dragon.png",
+    "canvas": [
+     960,
+     480
+    ],
+    "box": [
+     4,
+     4,
+     312,
+     232
+    ],
+    "frame": [
+     320,
+     240,
+     1,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "file": "assets/test_art/dragon/mother_dragon.png",
+    "canvas": [
+     960,
+     480
+    ],
+    "box": [
+     4,
+     4,
+     312,
+     232
+    ],
+    "frame": [
+     320,
+     240,
+     2,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/test_art/dragon/mother_dragon.png",
+    "canvas": [
+     960,
+     480
+    ],
+    "box": [
+     4,
+     4,
+     312,
+     232
+    ],
+    "frame": [
+     320,
+     240,
+     0,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.5,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/test_art/dragon/mother_dragon.png",
+    "canvas": [
+     960,
+     480
+    ],
+    "box": [
+     4,
+     4,
+     312,
+     232
+    ],
+    "frame": [
+     320,
+     240,
+     1,
+     1
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.5,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/dragon/mother_dragon.png",
+    "canvas": [
+     960,
+     480
+    ],
+    "box": [
+     4,
+     4,
+     312,
+     232
+    ],
+    "frame": [
+     320,
+     240,
+     2,
+     1
+    ]
+   }
+  ],
+  "same": true
+ },
+ "items_middle_ages": {
+  "title": "Gegenstände: Steinzeit und Mittelalter",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3414,
+     0.3273
+    ],
+    "file": "assets/test_art/items/fur_cloak_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     2,
+     32,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.3414,
+     0.0,
+     0.6586,
+     0.3273
+    ],
+    "file": "assets/test_art/items/wolf_tooth_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     2,
+     28,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.6586,
+     0.0,
+     1.0,
+     0.3273
+    ],
+    "file": "assets/test_art/items/jester_hat_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     4,
+     32,
+     24
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.0,
+     0.3273,
+     0.3212,
+     0.6667
+    ],
+    "file": "assets/test_art/items/child_clothes_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     2,
+     28,
+     28
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.3212,
+     0.3273,
+     0.6545,
+     0.6667
+    ],
+    "file": "assets/test_art/items/servant_clothes_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     0,
+     30,
+     32
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.6545,
+     0.3273,
+     1.0,
+     0.6667
+    ],
+    "file": "assets/test_art/items/castle_plan_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     0,
+     32,
+     32
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.0,
+     0.6667,
+     0.3152,
+     1.0
+    ],
+    "file": "assets/test_art/items/vault_key_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     4,
+     0,
+     22,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.3152,
+     0.6667,
+     0.6424,
+     1.0
+    ],
+    "file": "assets/test_art/items/dragon_scale_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     0,
+     24,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.6424,
+     0.6667,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/items/wheat_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     29,
+     31
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_antiquity": {
+  "title": "Gegenstände: Antike",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.2099,
+     0.5029
+    ],
+    "file": "assets/test_art/items/cyclops_glasses_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     31,
+     31
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.2099,
+     0.0,
+     0.4084,
+     0.5029
+    ],
+    "file": "assets/test_art/items/gear_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     2,
+     28,
+     28
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.4084,
+     0.0,
+     0.6221,
+     0.5029
+    ],
+    "file": "assets/test_art/items/wool_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     2,
+     32,
+     26
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.6221,
+     0.0,
+     0.7901,
+     0.5029
+    ],
+    "file": "assets/test_art/items/lantern_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     4,
+     0,
+     20,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.7901,
+     0.0,
+     1.0,
+     0.5029
+    ],
+    "file": "assets/test_art/items/bronze_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     3,
+     31,
+     27
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.0,
+     0.5029,
+     0.2076,
+     1.0
+    ],
+    "file": "assets/test_art/items/bronze_ring_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     2,
+     30,
+     28
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.2076,
+     0.5029,
+     0.3924,
+     1.0
+    ],
+    "file": "assets/test_art/items/owl_crystal_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     4,
+     1,
+     24,
+     29
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.3924,
+     0.5029,
+     0.5847,
+     1.0
+    ],
+    "file": "assets/test_art/items/pebble_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     3,
+     1,
+     26,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5847,
+     0.5029,
+     0.7847,
+     1.0
+    ],
+    "file": "assets/test_art/items/shears_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     2,
+     28,
+     29
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.7847,
+     0.5029,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/items/golden_fleece_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     0,
+     32,
+     30
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_industry": {
+  "title": "Gegenstände: Werkbank und Industriezeit",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.1825,
+     0.494
+    ],
+    "file": "assets/test_art/items/amber_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     5,
+     1,
+     22,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.1825,
+     0.0,
+     0.3849,
+     0.494
+    ],
+    "file": "assets/test_art/items/throwing_glove_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     2,
+     27,
+     29
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.3849,
+     0.0,
+     0.5873,
+     0.494
+    ],
+    "file": "assets/test_art/items/copper_coil_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     5,
+     2,
+     27,
+     29
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5873,
+     0.0,
+     0.7976,
+     0.494
+    ],
+    "file": "assets/test_art/items/newspaper_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     6,
+     29,
+     22
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.7976,
+     0.0,
+     1.0,
+     0.494
+    ],
+    "file": "assets/test_art/items/roller_skates_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     3,
+     2,
+     27,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.0,
+     0.494,
+     0.1952,
+     1.0
+    ],
+    "file": "assets/test_art/items/punch_card_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     4,
+     2,
+     24,
+     28
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.1952,
+     0.494,
+     0.4063,
+     1.0
+    ],
+    "file": "assets/test_art/items/sandwich_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     4,
+     28,
+     26
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.4063,
+     0.494,
+     0.6333,
+     1.0
+    ],
+    "file": "assets/test_art/items/tower_key_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     0,
+     32,
+     32
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.6333,
+     0.494,
+     0.8206,
+     1.0
+    ],
+    "file": "assets/test_art/items/pocket_watch_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     5,
+     1,
+     22,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.8206,
+     0.494,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/items/acorn_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     6,
+     2,
+     20,
+     29
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "capsule_furniture": {
+  "title": "Zeitkapsel: Möbel",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3165,
+     0.519
+    ],
+    "file": "assets/test_art/capsule/storage_chest.png",
+    "canvas": [
+     160,
+     72
+    ],
+    "box": [
+     2,
+     24,
+     76,
+     48
+    ],
+    "frame": [
+     80,
+     72,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.3165,
+     0.0,
+     0.6329,
+     0.519
+    ],
+    "file": "assets/test_art/capsule/storage_chest.png",
+    "canvas": [
+     160,
+     72
+    ],
+    "box": [
+     2,
+     8,
+     76,
+     64
+    ],
+    "frame": [
+     80,
+     72,
+     1,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.6329,
+     0.0,
+     1.0,
+     0.519
+    ],
+    "file": "assets/test_art/capsule/bear_cushion.png",
+    "canvas": [
+     100,
+     72
+    ],
+    "box": [
+     4,
+     4,
+     92,
+     63
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.519,
+     0.3671,
+     1.0
+    ],
+    "file": "assets/test_art/capsule/wolf_basket.png",
+    "canvas": [
+     80,
+     56
+    ],
+    "box": [
+     0,
+     0,
+     80,
+     56
+    ]
+   },
+   {
+    "field": [
+     0.3671,
+     0.519,
+     0.7468,
+     1.0
+    ],
+    "file": "assets/test_art/capsule/shelf.png",
+    "canvas": [
+     84,
+     60
+    ],
+    "box": [
+     0,
+     6,
+     84,
+     54
+    ]
+   },
+   {
+    "field": [
+     0.7468,
+     0.519,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/capsule/seat.png",
+    "canvas": [
+     44,
+     56
+    ],
+    "box": [
+     0,
+     0,
+     44,
+     55
+    ]
+   }
+  ]
+ },
+ "capsule_tech": {
+  "title": "Zeitkapsel: Technik",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.4199,
+     0.5182
+    ],
+    "file": "assets/test_art/capsule/dais.png",
+    "canvas": [
+     136,
+     92
+    ],
+    "box": [
+     0,
+     2,
+     136,
+     90
+    ]
+   },
+   {
+    "field": [
+     0.4199,
+     0.0,
+     0.6845,
+     0.5182
+    ],
+    "file": "assets/test_art/capsule/console_base.png",
+    "canvas": [
+     72,
+     52
+    ],
+    "box": [
+     0,
+     2,
+     72,
+     50
+    ]
+   },
+   {
+    "field": [
+     0.6845,
+     0.0,
+     0.8422,
+     0.5182
+    ],
+    "file": "assets/ninja_adventure_fine/props/time_console.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     2,
+     28,
+     28
+    ]
+   },
+   {
+    "field": [
+     0.8422,
+     0.0,
+     1.0,
+     0.5182
+    ],
+    "file": "assets/test_art/capsule/lamp.png",
+    "canvas": [
+     28,
+     30
+    ],
+    "box": [
+     0,
+     0,
+     28,
+     25
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5182,
+     0.2039,
+     1.0
+    ],
+    "file": "assets/test_art/capsule/switch_panel.png",
+    "canvas": [
+     60,
+     68
+    ],
+    "box": [
+     0,
+     0,
+     60,
+     68
+    ]
+   },
+   {
+    "field": [
+     0.2039,
+     0.5182,
+     0.3786,
+     1.0
+    ],
+    "file": "assets/test_art/capsule/water_tank.png",
+    "canvas": [
+     48,
+     80
+    ],
+    "box": [
+     0,
+     0,
+     48,
+     80
+    ]
+   },
+   {
+    "field": [
+     0.3786,
+     0.5182,
+     0.7087,
+     1.0
+    ],
+    "file": "assets/test_art/capsule/floor_hatch.png",
+    "canvas": [
+     112,
+     36
+    ],
+    "box": [
+     0,
+     0,
+     112,
+     36
+    ]
+   },
+   {
+    "field": [
+     0.7087,
+     0.5182,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/capsule/trader_hatch.png",
+    "canvas": [
+     96,
+     76
+    ],
+    "box": [
+     0,
+     0,
+     96,
+     76
+    ]
+   }
+  ]
+ },
+ "capsule_work": {
+  "title": "Zeitkapsel: Werkbank und Laden",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.25,
+     0.5055
+    ],
+    "file": "assets/test_art/capsule/workbench_covered.png",
+    "canvas": [
+     112,
+     78
+    ],
+    "box": [
+     0,
+     4,
+     112,
+     74
+    ]
+   },
+   {
+    "field": [
+     0.25,
+     0.0,
+     0.4926,
+     0.5055
+    ],
+    "file": "assets/test_art/capsule/workbench.png",
+    "canvas": [
+     112,
+     92
+    ],
+    "box": [
+     2,
+     12,
+     108,
+     80
+    ]
+   },
+   {
+    "field": [
+     0.4926,
+     0.0,
+     1.0,
+     0.5055
+    ],
+    "file": "assets/test_art/capsule/time_window_frame.png",
+    "canvas": [
+     252,
+     88
+    ],
+    "box": [
+     0,
+     0,
+     252,
+     88
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5055,
+     0.5,
+     1.0
+    ],
+    "file": "assets/test_art/capsule/trader_shop_back.png",
+    "canvas": [
+     96,
+     84
+    ],
+    "box": [
+     0,
+     8,
+     96,
+     68
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5055,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/capsule/trader_shop_front.png",
+    "canvas": [
+     96,
+     84
+    ],
+    "box": [
+     0,
+     0,
+     96,
+     84
+    ]
+   }
+  ]
+ },
+ "temple": {
+  "title": "Tempel der Eule",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.5,
+     1.0
+    ],
+    "file": "assets/test_art/harbor/temple.png",
+    "canvas": [
+     264,
+     236
+    ],
+    "box": [
+     1,
+     1,
+     262,
+     233
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/harbor/temple_open.png",
+    "canvas": [
+     264,
+     236
+    ],
+    "box": [
+     1,
+     1,
+     262,
+     233
+    ]
+   }
+  ]
+ },
+ "harbour_town": {
+  "title": "Hafenstadt: Einzelstücke",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.369,
+     0.5429
+    ],
+    "file": "assets/test_art/harbor/workshop.png",
+    "canvas": [
+     128,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     128
+    ]
+   },
+   {
+    "field": [
+     0.369,
+     0.0,
+     0.6048,
+     0.5429
+    ],
+    "file": "assets/test_art/harbor/barrel_home.png",
+    "canvas": [
+     76,
+     72
+    ],
+    "box": [
+     2,
+     5,
+     72,
+     66
+    ]
+   },
+   {
+    "field": [
+     0.6048,
+     0.0,
+     0.8405,
+     0.5429
+    ],
+    "file": "assets/test_art/harbor/barrel_home_peek.png",
+    "canvas": [
+     76,
+     72
+    ],
+    "box": [
+     2,
+     5,
+     72,
+     66
+    ]
+   },
+   {
+    "field": [
+     0.8405,
+     0.0,
+     1.0,
+     0.5429
+    ],
+    "file": "assets/test_art/harbor/owl_statue.png",
+    "canvas": [
+     40,
+     58
+    ],
+    "box": [
+     0,
+     0,
+     40,
+     58
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5429,
+     0.2702,
+     1.0
+    ],
+    "file": "assets/test_art/harbor/crane_bare.png",
+    "canvas": [
+     66,
+     104
+    ],
+    "box": [
+     0,
+     0,
+     66,
+     104
+    ]
+   },
+   {
+    "field": [
+     0.2702,
+     0.5429,
+     0.5357,
+     1.0
+    ],
+    "file": "assets/test_art/harbor/boat_hanging.png",
+    "canvas": [
+     64,
+     46
+    ],
+    "box": [
+     0,
+     0,
+     64,
+     45
+    ]
+   },
+   {
+    "field": [
+     0.5357,
+     0.5429,
+     0.7345,
+     1.0
+    ],
+    "file": "assets/test_art/harbor/fire_bowl.png",
+    "canvas": [
+     36,
+     40
+    ],
+    "box": [
+     0,
+     6,
+     36,
+     34
+    ]
+   },
+   {
+    "field": [
+     0.7345,
+     0.5429,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/harbor/gull_nest.png",
+    "canvas": [
+     64,
+     58
+    ],
+    "box": [
+     0,
+     0,
+     64,
+     58
+    ]
+   }
+  ]
+ },
+ "throwing_games": {
+  "title": "Wurfspiele",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3363,
+     0.5658
+    ],
+    "file": "assets/test_art/harbor/target.png",
+    "canvas": [
+     40,
+     62
+    ],
+    "box": [
+     1,
+     0,
+     38,
+     62
+    ]
+   },
+   {
+    "field": [
+     0.3363,
+     0.0,
+     0.6725,
+     0.5658
+    ],
+    "file": "assets/test_art/harbor/target_hit.png",
+    "canvas": [
+     40,
+     62
+    ],
+    "box": [
+     1,
+     0,
+     38,
+     62
+    ]
+   },
+   {
+    "field": [
+     0.6725,
+     0.0,
+     1.0,
+     0.5658
+    ],
+    "file": "assets/test_art/arena/golden_target.png",
+    "canvas": [
+     40,
+     62
+    ],
+    "box": [
+     2,
+     1,
+     36,
+     59
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5658,
+     0.3567,
+     1.0
+    ],
+    "file": "assets/test_art/harbor/throwing_basket.png",
+    "canvas": [
+     40,
+     36
+    ],
+    "box": [
+     0,
+     0,
+     40,
+     36
+    ]
+   },
+   {
+    "field": [
+     0.3567,
+     0.5658,
+     0.7047,
+     1.0
+    ],
+    "file": "assets/test_art/harbor/kunai_basket.png",
+    "canvas": [
+     40,
+     46
+    ],
+    "box": [
+     1,
+     4,
+     38,
+     42
+    ]
+   },
+   {
+    "field": [
+     0.7047,
+     0.5658,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/arena/rival_star.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     4,
+     4,
+     26,
+     26
+    ]
+   }
+  ]
+ },
+ "temple_inside": {
+  "title": "Tempel innen: Eule, Glocke, Säule",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.4017,
+     0.6154
+    ],
+    "file": "assets/test_art/temple/owl_idol.png",
+    "canvas": [
+     208,
+     136
+    ],
+    "box": [
+     4,
+     30,
+     96,
+     104
+    ],
+    "frame": [
+     104,
+     136,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.4017,
+     0.0,
+     0.8034,
+     0.6154
+    ],
+    "file": "assets/test_art/temple/owl_idol.png",
+    "canvas": [
+     208,
+     136
+    ],
+    "box": [
+     4,
+     30,
+     96,
+     104
+    ],
+    "frame": [
+     104,
+     136,
+     1,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.8034,
+     0.0,
+     1.0,
+     0.6154
+    ],
+    "file": "assets/test_art/temple/column.png",
+    "canvas": [
+     44,
+     108
+    ],
+    "box": [
+     6,
+     2,
+     32,
+     102
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.6154,
+     0.3312,
+     1.0
+    ],
+    "file": "assets/test_art/temple/bell.png",
+    "canvas": [
+     36,
+     36
+    ],
+    "box": [
+     2,
+     0,
+     31,
+     33
+    ]
+   },
+   {
+    "field": [
+     0.3312,
+     0.6154,
+     0.7297,
+     1.0
+    ],
+    "file": "assets/test_art/temple/bell_frame.png",
+    "canvas": [
+     52,
+     60
+    ],
+    "box": [
+     0,
+     2,
+     52,
+     56
+    ]
+   },
+   {
+    "field": [
+     0.7297,
+     0.6154,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/temple/candle.png",
+    "canvas": [
+     16,
+     30
+    ],
+    "box": [
+     2,
+     9,
+     12,
+     21
+    ]
+   }
+  ]
+ },
+ "crossing": {
+  "title": "Höhle des Zyklopen und Ruderboot",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.4128,
+     0.6896
+    ],
+    "file": "assets/test_art/cyclops/cave_big.png",
+    "canvas": [
+     196,
+     150
+    ],
+    "box": [
+     0,
+     1,
+     196,
+     149
+    ]
+   },
+   {
+    "field": [
+     0.4128,
+     0.0,
+     1.0,
+     0.6896
+    ],
+    "file": "assets/test_art/sea/ferry.png",
+    "canvas": [
+     328,
+     176
+    ],
+    "box": [
+     20,
+     30,
+     289,
+     126
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.6896,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/sea/oar.png",
+    "canvas": [
+     104,
+     16
+    ],
+    "box": [
+     1,
+     1,
+     102,
+     14
+    ]
+   }
+  ]
+ },
+ "street": {
+  "title": "Straße: Kleinkram",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3103,
+     0.2664
+    ],
+    "file": "assets/test_art/industry/bench.png",
+    "canvas": [
+     72,
+     44
+    ],
+    "box": [
+     0,
+     0,
+     72,
+     44
+    ]
+   },
+   {
+    "field": [
+     0.3103,
+     0.0,
+     0.5241,
+     0.2664
+    ],
+    "file": "assets/test_art/industry/mailbox.png",
+    "canvas": [
+     28,
+     52
+    ],
+    "box": [
+     0,
+     0,
+     28,
+     52
+    ]
+   },
+   {
+    "field": [
+     0.5241,
+     0.0,
+     0.7511,
+     0.2664
+    ],
+    "file": "assets/test_art/industry/manhole.png",
+    "canvas": [
+     36,
+     20
+    ],
+    "box": [
+     1,
+     1,
+     34,
+     18
+    ]
+   },
+   {
+    "field": [
+     0.7511,
+     0.0,
+     1.0,
+     0.2664
+    ],
+    "file": "assets/test_art/industry/crate.png",
+    "canvas": [
+     44,
+     44
+    ],
+    "box": [
+     0,
+     2,
+     44,
+     42
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.2664,
+     0.1228,
+     1.0
+    ],
+    "file": "assets/test_art/industry/oil_barrel.png",
+    "canvas": [
+     36,
+     48
+    ],
+    "box": [
+     2,
+     1,
+     32,
+     45
+    ]
+   },
+   {
+    "field": [
+     0.1228,
+     0.2664,
+     0.3772,
+     1.0
+    ],
+    "file": "assets/test_art/industry/coal_heap.png",
+    "canvas": [
+     104,
+     60
+    ],
+    "box": [
+     6,
+     3,
+     92,
+     56
+    ]
+   },
+   {
+    "field": [
+     0.3772,
+     0.2664,
+     0.6184,
+     1.0
+    ],
+    "file": "assets/test_art/industry/empty_bed.png",
+    "canvas": [
+     88,
+     64
+    ],
+    "box": [
+     1,
+     2,
+     86,
+     60
+    ]
+   },
+   {
+    "field": [
+     0.6184,
+     0.2664,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/industry/monument.png",
+    "canvas": [
+     168,
+     232
+    ],
+    "box": [
+     12,
+     38,
+     150,
+     194
+    ]
+   }
+  ]
+ },
+ "train": {
+  "title": "Dampflok und Wagen",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.6314,
+     0.5191
+    ],
+    "file": "assets/test_art/industry/locomotive.png",
+    "canvas": [
+     300,
+     156
+    ],
+    "box": [
+     2,
+     0,
+     298,
+     152
+    ]
+   },
+   {
+    "field": [
+     0.6314,
+     0.0,
+     1.0,
+     0.5191
+    ],
+    "file": "assets/test_art/industry/coal_car.png",
+    "canvas": [
+     168,
+     96
+    ],
+    "box": [
+     2,
+     10,
+     164,
+     85
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5191,
+     0.5824,
+     1.0
+    ],
+    "file": "assets/test_art/industry/passenger_car.png",
+    "canvas": [
+     264,
+     140
+    ],
+    "box": [
+     0,
+     0,
+     264,
+     139
+    ]
+   },
+   {
+    "field": [
+     0.5824,
+     0.5191,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/industry/freight_car.png",
+    "canvas": [
+     184,
+     124
+    ],
+    "box": [
+     2,
+     4,
+     180,
+     119
+    ]
+   }
+  ]
+ },
+ "rail_yard": {
+  "title": "Bahnhof und Schrottplatz",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.2337,
+     0.5113
+    ],
+    "file": "assets/test_art/industry/buffer_stop.png",
+    "canvas": [
+     52,
+     60
+    ],
+    "box": [
+     0,
+     0,
+     52,
+     58
+    ]
+   },
+   {
+    "field": [
+     0.2337,
+     0.0,
+     0.4323,
+     0.5113
+    ],
+    "file": "assets/test_art/industry/rail_signal.png",
+    "canvas": [
+     44,
+     120
+    ],
+    "box": [
+     6,
+     8,
+     38,
+     112
+    ]
+   },
+   {
+    "field": [
+     0.4323,
+     0.0,
+     0.7262,
+     0.5113
+    ],
+    "file": "assets/test_art/industry/luggage.png",
+    "canvas": [
+     80,
+     48
+    ],
+    "box": [
+     2,
+     0,
+     76,
+     46
+    ]
+   },
+   {
+    "field": [
+     0.7262,
+     0.0,
+     1.0,
+     0.5113
+    ],
+    "file": "assets/test_art/industry/scrap_heap_small.png",
+    "canvas": [
+     76,
+     52
+    ],
+    "box": [
+     2,
+     10,
+     68,
+     39
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.5113,
+     0.4298,
+     1.0
+    ],
+    "file": "assets/test_art/industry/scrap_heap_mid.png",
+    "canvas": [
+     120,
+     80
+    ],
+    "box": [
+     3,
+     12,
+     110,
+     68
+    ]
+   },
+   {
+    "field": [
+     0.4298,
+     0.5113,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/industry/scrap_heap_big.png",
+    "canvas": [
+     176,
+     112
+    ],
+    "box": [
+     8,
+     5,
+     166,
+     106
+    ]
+   }
+  ]
+ },
+ "factory_machines": {
+  "title": "Fabrik: Kessel und Kohle",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.6615,
+     0.6804
+    ],
+    "file": "assets/test_art/factory/boiler.png",
+    "canvas": [
+     304,
+     240
+    ],
+    "box": [
+     6,
+     0,
+     292,
+     240
+    ]
+   },
+   {
+    "field": [
+     0.6615,
+     0.0,
+     1.0,
+     0.6804
+    ],
+    "file": "assets/test_art/factory/coal_hopper.png",
+    "canvas": [
+     104,
+     108
+    ],
+    "box": [
+     0,
+     7,
+     104,
+     101
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.6804,
+     0.2874,
+     1.0
+    ],
+    "file": "assets/test_art/factory/coal_chute.png",
+    "canvas": [
+     96,
+     104
+    ],
+    "box": [
+     0,
+     0,
+     96,
+     100
+    ]
+   },
+   {
+    "field": [
+     0.2874,
+     0.6804,
+     0.5146,
+     1.0
+    ],
+    "file": "assets/test_art/factory/wheelbarrow.png",
+    "canvas": [
+     64,
+     48
+    ],
+    "box": [
+     3,
+     4,
+     61,
+     43
+    ]
+   },
+   {
+    "field": [
+     0.5146,
+     0.6804,
+     0.7401,
+     1.0
+    ],
+    "file": "assets/test_art/factory/sheet_coil.png",
+    "canvas": [
+     64,
+     64
+    ],
+    "box": [
+     2,
+     9,
+     60,
+     53
+    ]
+   },
+   {
+    "field": [
+     0.7401,
+     0.6804,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/factory/gear_pallet.png",
+    "canvas": [
+     80,
+     64
+    ],
+    "box": [
+     0,
+     5,
+     80,
+     57
+    ]
+   }
+  ]
+ },
+ "factory_furniture": {
+  "title": "Fabrik: Packhalle und Büro",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3981,
+     0.4397
+    ],
+    "file": "assets/test_art/factory/packing_table.png",
+    "canvas": [
+     144,
+     88
+    ],
+    "box": [
+     0,
+     8,
+     144,
+     78
+    ]
+   },
+   {
+    "field": [
+     0.3981,
+     0.0,
+     0.6303,
+     0.4397
+    ],
+    "file": "assets/test_art/factory/parcel_stack_a.png",
+    "canvas": [
+     76,
+     82
+    ],
+    "box": [
+     0,
+     16,
+     74,
+     64
+    ]
+   },
+   {
+    "field": [
+     0.6303,
+     0.0,
+     0.8389,
+     0.4397
+    ],
+    "file": "assets/test_art/factory/parcel_stack_b.png",
+    "canvas": [
+     66,
+     62
+    ],
+    "box": [
+     2,
+     4,
+     64,
+     56
+    ]
+   },
+   {
+    "field": [
+     0.8389,
+     0.0,
+     1.0,
+     0.4397
+    ],
+    "file": "assets/test_art/factory/hall_lamp.png",
+    "canvas": [
+     48,
+     52
+    ],
+    "box": [
+     2,
+     0,
+     44,
+     47
+    ]
+   },
+   {
+    "field": [
+     0.0,
+     0.4397,
+     0.4858,
+     1.0
+    ],
+    "file": "assets/test_art/factory/desk.png",
+    "canvas": [
+     168,
+     108
+    ],
+    "box": [
+     0,
+     2,
+     168,
+     106
+    ]
+   },
+   {
+    "field": [
+     0.4858,
+     0.4397,
+     0.8009,
+     1.0
+    ],
+    "file": "assets/test_art/factory/file_shelf.png",
+    "canvas": [
+     96,
+     112
+    ],
+    "box": [
+     0,
+     0,
+     96,
+     112
+    ]
+   },
+   {
+    "field": [
+     0.8009,
+     0.4397,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/factory/coat_rack.png",
+    "canvas": [
+     48,
+     116
+    ],
+    "box": [
+     0,
+     3,
+     47,
+     111
+    ]
+   }
+  ]
+ }
+}

@@ -9,6 +9,14 @@
 [ext_resource type="Resource" path="res://data/dialogs/sign_nature.tres" id="7_sign"]
 [ext_resource type="PackedScene" path="res://world/nature/oak_big.tscn" id="8_oak_big"]
 [ext_resource type="PackedScene" path="res://world/nature/tree_normal_1.tscn" id="9_tree_normal_1"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_normal_2.tscn" id="d1_tree_normal_2"]
+[ext_resource type="PackedScene" path="res://world/nature/log.tscn" id="d2_log"]
+[ext_resource type="PackedScene" path="res://world/nature/fur.tscn" id="d3_fur"]
+[ext_resource type="PackedScene" path="res://world/nature/skull.tscn" id="d4_skull"]
+[ext_resource type="PackedScene" path="res://world/nature/bones.tscn" id="d5_bones"]
+[ext_resource type="PackedScene" path="res://world/nature/step_stone_1.tscn" id="d6_step_stone_1"]
+[ext_resource type="PackedScene" path="res://world/nature/step_stone_2.tscn" id="d7_step_stone_2"]
+[ext_resource type="PackedScene" path="res://world/nature/step_stone_3.tscn" id="d8_step_stone_3"]
 [ext_resource type="PackedScene" path="res://world/nature/tree_skinny.tscn" id="10_tree_skinny"]
 [ext_resource type="PackedScene" path="res://world/nature/tree_small.tscn" id="11_tree_small"]
 [ext_resource type="PackedScene" path="res://world/nature/bush.tscn" id="12_bush"]
@@ -87,7 +95,7 @@ position = Vector2(176, 112)
 [node name="TreeSmall" parent="Nature" instance=ExtResource("11_tree_small")]
 position = Vector2(246, 116)
 
-[node name="TreeB" parent="Nature" instance=ExtResource("9_tree_normal_1")]
+[node name="TreeB" parent="Nature" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(424, 262)
 
 [node name="TreeSmallB" parent="Nature" instance=ExtResource("11_tree_small")]
@@ -226,3 +234,24 @@ position = Vector2(250, 262)
 
 [node name="Reed" parent="Nature" instance=ExtResource("33_reed_patch")]
 position = Vector2(210, 286)
+
+[node name="Log" parent="Nature" instance=ExtResource("d2_log")]
+position = Vector2(84, 232)
+
+[node name="Fur" parent="Nature" instance=ExtResource("d3_fur")]
+position = Vector2(52, 206)
+
+[node name="Skull" parent="Nature" instance=ExtResource("d4_skull")]
+position = Vector2(388, 252)
+
+[node name="Bones" parent="Nature" instance=ExtResource("d5_bones")]
+position = Vector2(100, 286)
+
+[node name="StepStoneA" parent="Nature" instance=ExtResource("d6_step_stone_1")]
+position = Vector2(276, 292)
+
+[node name="StepStoneB" parent="Nature" instance=ExtResource("d7_step_stone_2")]
+position = Vector2(302, 294)
+
+[node name="StepStoneC" parent="Nature" instance=ExtResource("d8_step_stone_3")]
+position = Vector2(328, 292)

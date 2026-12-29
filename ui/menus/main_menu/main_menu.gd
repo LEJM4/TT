@@ -9,8 +9,8 @@ extends MenuScreen
 ## Ist ein Platz gewählt (slot_chosen), startet das Spiel über den SceneManager:
 ## mit einem Spielstand dort, wo er aufgehört hat (start_game()), sonst als neues
 ## Spiel im Startlevel (new_game()). Ohne SceneManager lädt es fallback_scene.
-## Titel und Zeitkapsel (Kind Root/Decor) stehen nur über dem Hauptmenü selbst,
-## nicht über den Menüs, die es öffnet. Esc tut hier nichts.
+## Der Titel (Kind Root/Decor) steht nur über dem Hauptmenü selbst, nicht über den
+## Menüs, die es öffnet; das Titelbild (Root/Picture) bleibt dahinter. Esc tut hier nichts.
 
 ## Szene, die ohne SceneManager geladen wird.
 @export_file("*.tscn") var fallback_scene := "res://levels/test_chamber/test_chamber.tscn"

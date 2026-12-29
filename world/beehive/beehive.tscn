@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://components/day_phase_gate/day_phase_gate.tscn" id="19_gate"]
 [ext_resource type="PackedScene" path="res://entities/enemies/bee_swarm/bee_swarm.tscn" id="20_swarm"]
 [ext_resource type="PackedScene" path="res://components/persistent/persistent.tscn" id="21_persistent"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/props/beehive.png" id="22_image"]
+[ext_resource type="Texture2D" path="res://assets/test_art/nature/beehive.png" id="22_image"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(12, 12)
@@ -46,8 +46,8 @@ shape = SubResource("RectangleShape2D_body")
 color = Color(0.9, 0.68, 0.18, 1)
 
 [node name="Image" type="Sprite2D" parent="."]
-editor_description = "Zwischenbild des Stocks (A4c) aus dem Paket, bis der Nutzer eigene Bilder für heil und zerstört bringt. Abschalten: Knoten löschen, dann kommt der gelbe Platzhalter zurück."
-position = Vector2(0, -4)
+editor_description = "Bild des Stocks vom Nutzer (28.12.2026): assets/test_art/nature/beehive.png, 2 Bildpunkte = 1 Pixel der Welt. Abschalten: Knoten löschen, dann kommt der gelbe Platzhalter zurück."
+position = Vector2(0, -7)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("22_image")
 

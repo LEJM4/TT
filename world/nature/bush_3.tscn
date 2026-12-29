@@ -6,7 +6,7 @@
 size = Vector2(14, 8)
 
 [node name="Bush3" type="StaticBody2D"]
-editor_description = "Busch, breit (A4b): das Original assets/nature/medium/bush_3.png, 1 Pixel der Welt sind 10 Bildpunkte. Fester Körper am Fuß (Ebene world). Abschalten: Knoten löschen."
+editor_description = "Busch, breit (A4b): assets/nature/medium/bush_3.png, 1 Pixel der Welt sind 10 Bildpunkte. Fester Körper am Fuß (Ebene world). Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

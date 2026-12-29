@@ -11,39 +11,39 @@ position = Vector2(-13, -4)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-32, -25)
+offset = Vector2(-64, -100)
 
 [node name="Image2" type="Sprite2D" parent="."]
 position = Vector2(-7, 5)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-32, -25)
+offset = Vector2(-64, -100)
 
 [node name="Image3" type="Sprite2D" parent="."]
 position = Vector2(-2, -7)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-32, -25)
+offset = Vector2(-64, -100)
 
 [node name="Image4" type="Sprite2D" parent="."]
 position = Vector2(4, 1)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-32, -25)
+offset = Vector2(-64, -100)
 
 [node name="Image5" type="Sprite2D" parent="."]
 position = Vector2(9, 8)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-32, -25)
+offset = Vector2(-64, -100)
 
 [node name="Image6" type="Sprite2D" parent="."]
 position = Vector2(14, -3)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-32, -25)
+offset = Vector2(-64, -100)

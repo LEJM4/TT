@@ -10,8 +10,8 @@ extends Line2D
 ## Punkt, kehren um und laufen zurück - als Statisten unbeeinflusst vom Spieler. Im Spiel ist die Linie unsichtbar, außer mit
 ## debug_draw - F1 blendet sie wie Reviere und Sichtkegel aus und ein.
 ## Der Hügel liegt flach am Boden (Ebene -5), ohne Kollision: Die Figur geht darüber.
-## Sein Bild ist ein Platzhalter aus Flächen im Kind "Mound", bis die eigenen Bilder
-## kommen - dann Mound löschen und ein Sprite2D anhängen. Die Ameisen bringt sein Kind
+## Sein Bild liegt im Kind "Image"; wo oben das Loch ist, steht in "entrance" am Kind
+## AntColony. Die Ameisen bringt sein Kind
 ## "AntColony" mit (AntColony, ein ExtraNpc; Werte in data/animals/ants.tres).
 ## Rein fürs Auge: Er entscheidet nichts und merkt sich nichts im Spielstand.
 ##

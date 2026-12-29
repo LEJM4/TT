@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
-size = Vector2(68, 18)
+size = Vector2(60, 18)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
 light_mode = 1
@@ -26,7 +26,7 @@ offset = Vector2(-72, -128)
 
 [node name="FlameLeft" type="AnimatedSprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_unshaded")
-position = Vector2(-9, -9)
+position = Vector2(-8, -13)
 scale = Vector2(0.6, 0.6)
 sprite_frames = ExtResource("2")
 autoplay = "default"
@@ -34,7 +34,7 @@ frame = 0
 
 [node name="FlameMiddle" type="AnimatedSprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_unshaded")
-position = Vector2(0, -11)
+position = Vector2(0, -15)
 scale = Vector2(0.75, 0.8)
 sprite_frames = ExtResource("2")
 autoplay = "default"
@@ -42,14 +42,14 @@ frame = 2
 
 [node name="FlameRight" type="AnimatedSprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_unshaded")
-position = Vector2(9, -9)
+position = Vector2(8, -13)
 scale = Vector2(0.6, 0.6)
 sprite_frames = ExtResource("2")
 autoplay = "default"
 frame = 4
 
 [node name="NightLight" parent="." instance=ExtResource("3")]
-position = Vector2(0, -14)
+position = Vector2(0, -17)
 color = Color(1, 0.74, 0.42, 1)
 texture_scale = 1.4
 full_energy = 0.9

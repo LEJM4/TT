@@ -3,10 +3,10 @@
 [ext_resource type="Texture2D" path="res://assets/nature/small/mushroom_group_red.png" id="1_image"]
 
 [node name="MushroomGroupRed" type="Node2D"]
-editor_description = "Fliegenpilze (A4b): das Original assets/nature/small/mushroom_group_red.png, 1 Pixel der Welt sind 10 Bildpunkte. Ohne Kollision; man läuft hindurch. Abschalten: Knoten löschen."
+editor_description = "Fliegenpilze (A4b): assets/nature/small/mushroom_group_red.png, 1 Pixel der Welt sind 10 Bildpunkte. Ohne Kollision; man läuft hindurch. Abschalten: Knoten löschen."
 
 [node name="Image" type="Sprite2D" parent="."]
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-64, -66)
+offset = Vector2(-67, -90)

@@ -38,22 +38,27 @@ Palmen und Felsen der Hafenstadt von `tools/make_town.py`; in `Backgrounds/Tiles
 Wände, Meer, Stege und Felswände, Kacheln zu 32 Bildpunkten. Die Bilder im Paket bleiben unverändert; die
 Oberfläche – Symbole, Tasten, Herzen, Sprechblasen – nimmt weiter die aus dem Paket.
 
+## Neue Bilder aus der Bild-KI – `assets/art_new/`
+
+Hierhin kommen Bögen aus der Bild-KI, so wie sie sind, benannt wie auf der Prompt-Seite. Godot übergeht den
+Ordner. `tools/fit_images.py` macht daraus die Bilder in `test_art/` und `nature/`; wie, steht in `ai_art/LIESMICH.md`.
+
 ## Natur – `assets/nature/`
 
-Eigene Bilder des Projekts: `trees/`, `medium/`, `small/`. Im Spiel erscheinen sie unverändert,
-alle mit demselben Maßstab: 10 Bildpunkte sind 1 Pixel der Welt. Ins Level kommen sie als fertige
+Eigene Bilder des Projekts: `trees/`, `medium/`, `small/`. Alle haben denselben Maßstab: 10 Bildpunkte
+sind 1 Pixel der Welt, jeder gemalte Pixel ist 5 × 5 Bildpunkte groß. Ins Level kommen sie als fertige
 Szenen aus `world/nature/`, nicht als Bild; `tools/make_nature_scenes.py` macht aus einem neuen
-Bild eine Szene.
+Bild eine Szene. `cave/cave_mouth.png` und `small/ant_hill.png` haben 2 Bildpunkte je Pixel der Welt.
 
 ## Eigene Testgrafik – `assets/test_art/`
 
 Bilder, die nicht aus dem Paket stammen und vorerst für spätere Pixelgrafik stehen.
 
 - `objects/time_capsule.jpg` – das Original der Zeitkapsel, 2048 × 2048; bis M18 hieß es `zeitkapsel.jpg`. Das Schachbrett im Hintergrund ist Teil des Bildes, nicht durchsichtig; im Spiel wird es nicht benutzt.
-- `objects/time_capsule.png` – die Zeitkapsel im Spiel (seit M18) und seit M20 auf dem Startbildschirm über dem Hauptmenü, 66 × 64 Pixel mit durchsichtigem Rand: aus dem Original gewonnen, verkleinert und gespiegelt, damit die Tür links liegt. Ein neues Bild in derselben Größe ersetzt sie ohne weitere Änderung; die Lage steht in `data/skins/time_capsule.tres`.
-- `objects/time_capsule_fine.png` – die Zeitkapsel in den Leveln seit A4c: aus demselben Original, in seiner vollen Auflösung von 179 × 173 Pixeln, ohne Schachbrett und Funken, gespiegelt, jeder Pixel 3 × 3 Bildpunkte – 537 × 519. 8 Bildpunkte sind 1 Pixel der Welt, die Kapsel ist so groß wie vorher. Der Startbildschirm zeigt weiter `time_capsule.png`.
+- `objects/time_capsule.png` – die Zeitkapsel im Spiel (seit M18) und von M20 bis zum 27.12.2026 auf dem Startbildschirm, 66 × 64 Pixel mit durchsichtigem Rand: aus dem Original gewonnen, verkleinert und gespiegelt, damit die Tür links liegt. Ein neues Bild in derselben Größe ersetzt sie ohne weitere Änderung; die Lage steht in `data/skins/time_capsule.tres`.
+- `objects/time_capsule_fine.png` – die Zeitkapsel in den Leveln seit A4c: aus demselben Original, in seiner vollen Auflösung von 179 × 173 Pixeln, ohne Schachbrett und Funken, gespiegelt, jeder Pixel 3 × 3 Bildpunkte – 537 × 519. 8 Bildpunkte sind 1 Pixel der Welt, die Kapsel ist so groß wie vorher.
 - `animals/bear.png`, `bear_shadow.png`, `bear_faceset.png` – Zwischenbild des Bären (A4c): der Bär aus dem Paket, braun umgefärbt, vierfach so fein, die Blickrichtungen in der üblichen Reihenfolge; 3 Bildpunkte sind 1 Pixel der Welt.
-- `cave/cave_sign_1.png` bis `cave_sign_3.png` – die drei Malereien an der Höhlenwand (A4c), Zwischenbilder: Eiche mit Pilzen, Mensch klopft an die Eiche, Mensch und Bär stehen sich gegenüber. 76 × 48, 2 Bildpunkte sind 1 Pixel der Welt.
+- `cave/cave_sign_1.png` bis `cave_sign_3.png` – die drei Malereien an der Höhlenwand, seit dem 28.12.2026 vom Nutzer: Eiche mit Pilzen, Mensch klopft an die Eiche, Mensch und Bär stehen sich gegenüber. 76 × 48, 2 Bildpunkte sind 1 Pixel der Welt.
 - `items/fur_cloak.png`, `items/wolf_tooth.png` – Symbole für Fellumhang und Wolfszahn, dazu `…_fine.png` für den Boden (A4c).
 - `castle/castle_wall.png`, `castle_tower.png`, `castle_gate.png`, `banner.png` – Burgmauer, Turm, Tor zu und offen, Banner (L3a), gezeichnet von Claude, Zwischenbilder. 2 Bildpunkte sind 1 Pixel der Welt, wie bei allem fürs Dorf.
 - `objects/village_well.png`, `footbridge.png`, `wheat.png`, `hiding_eyes.png` – Brunnen, Steg, Getreide mit Stoppeln, zwei Augen im Versteck (L3a), gezeichnet von Claude.

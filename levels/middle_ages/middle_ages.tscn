@@ -73,6 +73,7 @@
 [ext_resource type="Resource" path="res://data/skins/cow.tres" id="71_cow"]
 [ext_resource type="Resource" path="res://data/skins/cat_orange.tres" id="72_cat_orange"]
 [ext_resource type="PackedScene" path="res://world/nature/tree_normal_1.tscn" id="73_tree_normal_1"]
+[ext_resource type="PackedScene" path="res://world/nature/tree_normal_2.tscn" id="d1_tree_normal_2"]
 [ext_resource type="PackedScene" path="res://world/nature/tree_small.tscn" id="74_tree_small"]
 [ext_resource type="PackedScene" path="res://world/nature/tree_skinny.tscn" id="75_tree_skinny"]
 [ext_resource type="PackedScene" path="res://world/nature/bush.tscn" id="76_bush"]
@@ -997,7 +998,7 @@ y_sort_enabled = true
 [node name="Tree1" parent="Village/Nature/NorthWest" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(23, 62)
 
-[node name="Tree2" parent="Village/Nature/NorthWest" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree2" parent="Village/Nature/NorthWest" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(75, 57)
 
 [node name="TreeSmall1" parent="Village/Nature/NorthWest" instance=ExtResource("74_tree_small")]
@@ -1027,7 +1028,7 @@ position = Vector2(36, 97)
 [node name="TreeSkinny3" parent="Village/Nature/NorthWest" instance=ExtResource("75_tree_skinny")]
 position = Vector2(83, 96)
 
-[node name="Tree4" parent="Village/Nature/NorthWest" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree4" parent="Village/Nature/NorthWest" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(138, 105)
 
 [node name="TreeSkinny4" parent="Village/Nature/NorthWest" instance=ExtResource("75_tree_skinny")]
@@ -1058,7 +1059,7 @@ position = Vector2(28, 188)
 [node name="TreeSkinny2" parent="Village/Nature/West" instance=ExtResource("75_tree_skinny")]
 position = Vector2(28, 230)
 
-[node name="Tree2" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree2" parent="Village/Nature/West" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(29, 266)
 
 [node name="TreeSkinny3" parent="Village/Nature/West" instance=ExtResource("75_tree_skinny")]
@@ -1067,7 +1068,7 @@ position = Vector2(33, 314)
 [node name="Tree3" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(28, 353)
 
-[node name="Tree4" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree4" parent="Village/Nature/West" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(27, 400)
 
 [node name="Tree5" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
@@ -1082,7 +1083,7 @@ position = Vector2(21, 523)
 [node name="Tree6" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(24, 559)
 
-[node name="Tree7" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree7" parent="Village/Nature/West" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(29, 594)
 
 [node name="TreeSmall3" parent="Village/Nature/West" instance=ExtResource("74_tree_small")]
@@ -1097,7 +1098,7 @@ position = Vector2(22, 734)
 [node name="Tree8" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(18, 775)
 
-[node name="Tree9" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree9" parent="Village/Nature/West" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(35, 820)
 
 [node name="Tree10" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
@@ -1112,7 +1113,7 @@ position = Vector2(65, 213)
 [node name="TreeSkinny5" parent="Village/Nature/West" instance=ExtResource("75_tree_skinny")]
 position = Vector2(68, 260)
 
-[node name="Tree12" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree12" parent="Village/Nature/West" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(51, 305)
 
 [node name="TreeSmall6" parent="Village/Nature/West" instance=ExtResource("74_tree_small")]
@@ -1127,7 +1128,7 @@ position = Vector2(71, 607)
 [node name="Tree13" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(71, 655)
 
-[node name="Tree14" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree14" parent="Village/Nature/West" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(68, 698)
 
 [node name="Tree15" parent="Village/Nature/West" instance=ExtResource("73_tree_normal_1")]
@@ -1188,7 +1189,7 @@ position = Vector2(607, 843)
 [node name="TreeSkinny5" parent="Village/Nature/South" instance=ExtResource("75_tree_skinny")]
 position = Vector2(644, 848)
 
-[node name="Tree2" parent="Village/Nature/South" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree2" parent="Village/Nature/South" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(687, 851)
 
 [node name="TreeSkinny6" parent="Village/Nature/South" instance=ExtResource("75_tree_skinny")]
@@ -1243,7 +1244,7 @@ position = Vector2(782, 808)
 editor_description = "Waldrand unten rechts. Abschalten: Knoten löschen."
 y_sort_enabled = true
 
-[node name="Tree1" parent="Village/Nature/SouthEast" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree1" parent="Village/Nature/SouthEast" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(921, 845)
 
 [node name="TreeSkinny1" parent="Village/Nature/SouthEast" instance=ExtResource("75_tree_skinny")]
@@ -1280,7 +1281,7 @@ position = Vector2(1093, 594)
 [node name="TreeSkinny2" parent="Village/Nature/East" instance=ExtResource("75_tree_skinny")]
 position = Vector2(1102, 638)
 
-[node name="Tree2" parent="Village/Nature/East" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree2" parent="Village/Nature/East" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(1090, 683)
 
 [node name="TreeSkinny3" parent="Village/Nature/East" instance=ExtResource("75_tree_skinny")]
@@ -1289,7 +1290,7 @@ position = Vector2(1099, 721)
 [node name="Tree3" parent="Village/Nature/East" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(1099, 773)
 
-[node name="Tree4" parent="Village/Nature/East" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree4" parent="Village/Nature/East" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(1097, 807)
 
 [node name="TreeSmall1" parent="Village/Nature/East" instance=ExtResource("74_tree_small")]
@@ -1320,7 +1321,7 @@ y_sort_enabled = true
 [node name="TreeSmall1" parent="Village/Nature/LandingWoods" instance=ExtResource("74_tree_small")]
 position = Vector2(272, 159)
 
-[node name="Tree1" parent="Village/Nature/LandingWoods" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree1" parent="Village/Nature/LandingWoods" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(110, 365)
 
 [node name="BushA1" parent="Village/Nature/LandingWoods" instance=ExtResource("76_bush")]
@@ -1365,7 +1366,7 @@ position = Vector2(161, 373)
 [node name="TreeSkinny2" parent="Village/Nature/LandingWoods" instance=ExtResource("75_tree_skinny")]
 position = Vector2(117, 262)
 
-[node name="Tree3" parent="Village/Nature/LandingWoods" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree3" parent="Village/Nature/LandingWoods" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(376, 278)
 
 [node name="Stump3" parent="Village/Nature/LandingWoods" instance=ExtResource("77_tree_stump")]
@@ -1377,7 +1378,7 @@ position = Vector2(267, 172)
 [node name="Tree5" parent="Village/Nature/LandingWoods" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(299, 346)
 
-[node name="Tree6" parent="Village/Nature/LandingWoods" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree6" parent="Village/Nature/LandingWoods" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(213, 309)
 
 [node name="TreeSkinny3" parent="Village/Nature/LandingWoods" instance=ExtResource("75_tree_skinny")]
@@ -1564,7 +1565,7 @@ position = Vector2(193, 723)
 [node name="BushC2" parent="Village/Nature/FarmLand" instance=ExtResource("78_bush_3")]
 position = Vector2(189, 765)
 
-[node name="Tree1" parent="Village/Nature/FarmLand" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree1" parent="Village/Nature/FarmLand" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(121, 774)
 
 [node name="FieldEdge" type="Node2D" parent="Village/Nature"]
@@ -1669,7 +1670,7 @@ position = Vector2(973, 573)
 [node name="Rock3" parent="Village/Nature/DragonWoods" instance=ExtResource("41_stone_big")]
 position = Vector2(1072, 590)
 
-[node name="Tree3" parent="Village/Nature/DragonWoods" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree3" parent="Village/Nature/DragonWoods" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(1053, 631)
 
 [node name="BushA1" parent="Village/Nature/DragonWoods" instance=ExtResource("76_bush")]
@@ -2404,7 +2405,7 @@ position = Vector2(1011, 788)
 editor_description = "Wald hinter dem Rand - nur Kulisse, dort kommt niemand hin. Abschalten: Knoten löschen."
 y_sort_enabled = true
 
-[node name="Tree1" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree1" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-43, 63)
 
 [node name="Tree2" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2413,7 +2414,7 @@ position = Vector2(-89, 89)
 [node name="Tree3" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(-24, 123)
 
-[node name="Tree4" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree4" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-97, 142)
 
 [node name="TreeSkinny1" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
@@ -2422,7 +2423,7 @@ position = Vector2(-40, 178)
 [node name="Tree5" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(-88, 195)
 
-[node name="Tree6" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree6" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-26, 207)
 
 [node name="Tree7" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2431,13 +2432,13 @@ position = Vector2(-92, 235)
 [node name="Tree8" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(1141, 224)
 
-[node name="Tree9" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree9" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(1210, 206)
 
 [node name="Tree10" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(-41, 264)
 
-[node name="Tree11" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree11" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-89, 288)
 
 [node name="Tree12" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2449,7 +2450,7 @@ position = Vector2(1207, 263)
 [node name="TreeSkinny2" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
 position = Vector2(-29, 323)
 
-[node name="Tree14" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree14" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-87, 354)
 
 [node name="TreeSkinny3" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
@@ -2458,7 +2459,7 @@ position = Vector2(1144, 349)
 [node name="Tree15" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(1212, 319)
 
-[node name="Tree16" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree16" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-47, 365)
 
 [node name="Tree17" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2467,13 +2468,13 @@ position = Vector2(-90, 390)
 [node name="Tree18" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(1168, 375)
 
-[node name="Tree19" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree19" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(1211, 347)
 
 [node name="Tree20" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(-30, 413)
 
-[node name="Tree21" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree21" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-94, 443)
 
 [node name="Tree22" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2485,13 +2486,13 @@ position = Vector2(1210, 407)
 [node name="TreeSkinny4" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
 position = Vector2(-41, 476)
 
-[node name="Tree24" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree24" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-94, 500)
 
 [node name="Tree25" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(-24, 505)
 
-[node name="Tree26" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree26" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-87, 528)
 
 [node name="Tree27" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2503,7 +2504,7 @@ position = Vector2(-97, 595)
 [node name="TreeSkinny5" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
 position = Vector2(-27, 627)
 
-[node name="Tree29" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree29" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-97, 645)
 
 [node name="TreeSkinny6" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
@@ -2512,7 +2513,7 @@ position = Vector2(1143, 648)
 [node name="Tree30" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(1209, 620)
 
-[node name="Tree31" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree31" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-40, 665)
 
 [node name="Tree32" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2521,13 +2522,13 @@ position = Vector2(-94, 682)
 [node name="Tree33" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(1164, 680)
 
-[node name="Tree34" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree34" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(1208, 654)
 
 [node name="Tree35" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(-23, 722)
 
-[node name="Tree36" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree36" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-97, 747)
 
 [node name="Tree37" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2539,7 +2540,7 @@ position = Vector2(1213, 714)
 [node name="TreeSkinny7" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
 position = Vector2(-46, 781)
 
-[node name="Tree39" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree39" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-92, 798)
 
 [node name="TreeSkinny8" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
@@ -2548,7 +2549,7 @@ position = Vector2(1162, 789)
 [node name="Tree40" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(1208, 763)
 
-[node name="Tree41" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree41" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-24, 816)
 
 [node name="Tree42" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2557,13 +2558,13 @@ position = Vector2(-95, 829)
 [node name="Tree43" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(1151, 827)
 
-[node name="Tree44" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree44" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(1211, 798)
 
 [node name="Tree45" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(-43, 872)
 
-[node name="Tree46" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree46" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-92, 891)
 
 [node name="Tree47" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2575,7 +2576,7 @@ position = Vector2(1207, 859)
 [node name="TreeSkinny9" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
 position = Vector2(-23, 922)
 
-[node name="Tree49" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree49" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-90, 955)
 
 [node name="TreeSkinny10" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
@@ -2584,7 +2585,7 @@ position = Vector2(1147, 946)
 [node name="Tree50" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(1208, 916)
 
-[node name="Tree51" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree51" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(-48, 964)
 
 [node name="Tree52" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2593,13 +2594,13 @@ position = Vector2(-94, 983)
 [node name="Tree53" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(1169, 981)
 
-[node name="Tree54" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree54" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(1217, 950)
 
 [node name="Tree55" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(18, 927)
 
-[node name="Tree56" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree56" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(64, 907)
 
 [node name="TreeSkinny11" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
@@ -2614,7 +2615,7 @@ position = Vector2(207, 926)
 [node name="TreeSkinny12" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
 position = Vector2(248, 908)
 
-[node name="Tree59" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree59" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(290, 921)
 
 [node name="Tree60" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2623,7 +2624,7 @@ position = Vector2(343, 914)
 [node name="TreeSkinny13" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
 position = Vector2(385, 927)
 
-[node name="Tree61" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree61" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(435, 912)
 
 [node name="Tree62" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
@@ -2635,7 +2636,7 @@ position = Vector2(523, 912)
 [node name="Tree63" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(568, 924)
 
-[node name="Tree64" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree64" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(619, 912)
 
 [node name="TreeSkinny15" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
@@ -2644,7 +2645,7 @@ position = Vector2(660, 929)
 [node name="Tree65" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(709, 911)
 
-[node name="Tree66" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree66" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(749, 925)
 
 [node name="TreeSkinny16" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
@@ -2659,7 +2660,7 @@ position = Vector2(939, 928)
 [node name="Tree68" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(982, 912)
 
-[node name="Tree69" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree69" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(1032, 928)
 
 [node name="TreeSkinny18" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
@@ -2671,7 +2672,7 @@ position = Vector2(22, -2)
 [node name="Tree70" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
 position = Vector2(69, 15)
 
-[node name="Tree71" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree71" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(110, -4)
 
 [node name="TreeSkinny20" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
@@ -2686,7 +2687,7 @@ position = Vector2(250, 13)
 [node name="TreeSkinny21" parent="Village/Nature/Backdrop" instance=ExtResource("75_tree_skinny")]
 position = Vector2(296, -8)
 
-[node name="Tree74" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]
+[node name="Tree74" parent="Village/Nature/Backdrop" instance=ExtResource("d1_tree_normal_2")]
 position = Vector2(343, 11)
 
 [node name="Tree75" parent="Village/Nature/Backdrop" instance=ExtResource("73_tree_normal_1")]

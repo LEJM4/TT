@@ -2594,6 +2594,59 @@ Die goldene Scheibe kommt nach 13 Sekunden, also etwa zur Hälfte; trifft man si
 
 **Prüfliste:** D1 in der Prüfliste für alles, unten, ist angepasst. Schnell zu testen ist es auch in der Testkammer, im Tempelhof.
 
+## Mittelweg der Grafik und Prompts (27.12.2026)
+
+Auch dieser und der nächste Schritt stehen vor dem Admin-Modus, damit die Prüfliste für alles ganz unten bleibt.
+
+**Auftrag,** wörtlich: „alles klar zu den grafiken bitte (die neuen Grafiken von mir passen nicht so zum SPiel, ich denke aber trotzdem dass man theoretisch einen guten mittelweg schaffen kann. Bitte gehe nochmal zu den Assets und welche noch benötigt werden und fertige prompts an mit denen man (die fehlenden Assets theoretisch mit KI erstellen lassen kann)“
+
+**Woran es lag:** Die Natur-Bilder hatten je Bild eine andere Pixelgröße, weiche Verläufe mit bis zu 32 Tönen und teils keinen Rand. Alles aus dem Paket hat eine Pixelgröße, 3 bis 5 Töne je Material und einen dunklen Rand.
+
+**Der Mittelweg:** Formen und Einzelheiten bleiben die des Nutzers. Dazu kommen vom Spiel eine Pixelgröße für alles – 2 Bildpunkte sind 1 Pixel der Welt –, wenige Töne in harten Stufen, der Rand `#141b1b`, die Farben des Pakets und Licht von links oben.
+
+**Gebaut**
+
+- Alle 26 Bilder in `assets/nature/` neu gerechnet, jeder gemalte Pixel 5 × 5 Bildpunkte. Bäume, Büsche, Farn, Stumpf und großer Stein sind so groß wie vorher, Kleines ist etwas größer, damit man es erkennt. Die Kollisionen sind gleich geblieben.
+- Die vier leeren Blumen-Bilder nach der blauen Blume gezeichnet, `flower_patch` hat jetzt vier Farben. Neue Szenen: `flower_purple_single`, `flower_red_single`, `flower_yellow_single`, `flowers`.
+- `tools/fit_images.py` macht aus einem Bild der Bild-KI fertige Bilder: Hintergrund weg, Bogen zerlegen, Größe und Platz des vorhandenen Bilds, Farben, Rand. Was wohin gehört, steht in `ai_art/jobs.json`.
+- **44 Prompts** für alles, was in der Asset-Liste Bilder braucht: https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz, mit Stil-Bild und Vorlagen aus `ai_art/`.
+
+## Neue Bilder vom Nutzer (28.12.2026)
+
+**Auftrag,** wörtlich: „Ich habe was hochgeladen. Bitte update dann die ARt“. Im Repo lagen 16 Bögen in `assets/art_new/`, gemacht mit den Prompts von oben. Stil und Anordnung stimmten bei allen.
+
+**Gebaut**
+
+- **Die 16 Bögen sind im Spiel,** 67 Einzelbilder in 62 Dateien, dazu sechs kleine Symbole fürs Inventar. Welcher Bogen wozu wurde, steht im Grafik-Katalog unter „Bilder des Nutzers aus der Bild-KI“.
+- **Ohne Umbau,** weil Name, Größe und Platz gleich sind: Burg außen, Burghof, Küche, Thronsaal, Keller, Goldhaufen, Dorfbrunnen, Steg, Beet, Getreide, Höhlenzeichen.
+- **Neu eingebaut:**
+  - Höhleneingang, ein Bild statt zwanzig Steinen; das dunkle Feld des Durchgangs davor ist aus.
+  - Furt mit sieben Trittsteinen, Schilf mit Kolben an Fluss, See und Bach, Ameisenhaufen, Bienenstock, Dornen.
+  - Ein zweiter Laubbaum: 47 von 118 in der Steinzeit, 47 von 118 im Dorf. Der Baum des Affen blieb.
+  - Fundstücke in der Steinzeit unter `Clearing/Nature/Finds`: drei Stämme, ein Fell am Lager, Schädel und Knochen vor der Höhle und beim Wolf. Nur die Stämme sind fest.
+  - Die uralte Eiche der Industriestadt mit der Schaukel an ihrem Ast. Das Rundbeet ist unter ihren Wurzeln nicht mehr zu sehen.
+  - Honigwabe, Sense, Königssuppe, Beeren, Gewürz und Lederrüstung, im Inventar und am Boden. Die Suppe steht jetzt auch beim König auf dem Tisch.
+  - Das Titelbild hinter Hauptmenü, Spielständen und Optionen. Die einzelne Zeitkapsel dort ist weg, sie ist im Bild. Das Menü steht 28 Pixel weiter links, damit es sie nicht verdeckt.
+- **Angepasst** an die neuen Formen: Fußflächen von Herd, Küchentisch, Gewürzregal und Statue, die Flammen im Herd und an den Fackeln.
+- **Von Claude ergänzt:** eine leere Wäscheleine zur neuen vollen, `castle/laundry_kids_empty.png`. Sonst hätte die Leine ihre Pfosten gewechselt, sobald man die Kleider nimmt.
+- **`fit_images.py`** liest jetzt `assets/art_new/`, kennt die Namen des Nutzers (`Furt`, `titelbild`, `waldboden`, `cave_entrance`, `6_small_items`), kommt mit Dingen zurecht, die an den Bildrand stoßen, nimmt rosa Schimmer weg und lässt jeden Pixel stehen, wenn die Bild-KI schon in Spielgröße gemalt hat.
+
+**Entscheidungen von Claude:** wo die Fundstücke liegen, welche Bäume getauscht sind, Dornen und Bienenstock ein Viertel größer als vorher, weil man auf 16 Pixeln nichts mehr erkannte; der Dampf der Suppe ist weggelassen, er war rosa.
+
+**Die Dateien des Nutzers** bleiben in `assets/art_new/` liegen, wie er sie hochgeladen hat. Auch die mit `.png` sind in Wahrheit JPEG; deshalb übergeht Godot den Ordner (`.gdignore`), sonst meldete der Import Fehler.
+
+**Prüfungen** mit Godot für Linux, nicht beim Nutzer
+
+- `import` ohne Fehler, `laden` 1980 Dateien und 0 Fehler, `speichern` 685 Szenen ohne Verlust, `level` 39 Szenen gestartet mit den vier bekannten gelben Warnungen.
+- Durchgespielt ohne Fehler: `play_stone_age.gd`, `play_village.gd`, `play_castle.gd`, `play_treasury.gd`, `play_city.gd`; dazu `castle.gd`, `treasury.gd`, `village.gd`, `animals.gd`, `hints.gd`, `senses.gd`, `temple.gd` in der Testkammer, `admin.gd` und `travel.gd`.
+- `play_oak.gd` lief dreimal, zweimal ohne Fehler. Einmal besiegte das Wildschwein den Prüf-Spieler, der ihm nicht ausweicht. Mit den Bildern hat das nichts zu tun: Über dieselbe Wiese kam er im alten Stand in 29 von 30 Läufen, im neuen in 28 von 30.
+- Titelbild, Fundstücke, Furt, Dornen, Höhleneingang und die Bilder von Ameisenhaufen und Bienenstock mitten im Spiel gelöscht: Nichts stürzt ab.
+- Bilder aus Steinzeit, Höhle, Dorf, Burghof, Küche, Thronsaal, Keller, Schatzkammer, Wachstube, Industriestadt, Inventar und Hauptmenü angesehen, die meisten neben dem alten Stand.
+
+**Mehrspieler:** nur Bilder und Fußflächen, nichts entscheidet hier etwas.
+
+**Prüfliste:** Q1 bis Q8 in der Prüfliste für alles, unten.
+
 ## Admin-Modus und Prüfliste für alles (27.12.2026)
 
 **Auftrag,** wörtlich: „vorher mehrere DInge: 1. ich kann jetzt alles prüfen: 1. sag mir nochmal was ich alles wo und wie prüfen soll 2. Dann wäre es gut wenn es aktuell noch so eine Art "Admin-Modus" gibt indem man die Level spielen kann sodass man schneller ist, durch die Objekte gleiten kann und kein Schchaden nimmt usw." Beides kommt vor dem Vorschlag für Level 5.
@@ -2844,6 +2897,19 @@ Hin: erst alle vier Level abschließen, dann über den Kristall in der Zeitkapse
 Hin: O, „Testkammer“. Dort steht jede Mechanik einzeln: Dorfhof, Übungshof, Übungssaal, Kapselraum, Hafenhof, Tempelhof, Inselhof, Werkhof, Werkhalle, Uhrwerk. Mit O springst du hin.
 
 - O1 Was in einem Level hakt, hier noch einmal probieren. So sehen wir, ob es an der Mechanik oder am Level liegt.
+
+**Q – Neue Bilder vom 28.12.2026**
+
+Am schnellsten mit Admin-Modus: P an, mit O in die Räume springen.
+
+- Q1 Hauptmenü: Gefällt das Titelbild? Sind Titel, Knöpfe und die Hilfezeile gut zu lesen, auch bei „Start“ und „Optionen“?
+- Q2 Steinzeit: Höhleneingang, Furt, Dornen, Bienenstock, Schilf, Ameisenhaufen. Stimmen Größe und Farben neben der Figur?
+- Q3 Passt die Natur jetzt besser zum Rest als vorher – Bäume, Büsche, Steine, Blumen? Gefällt der zweite Laubbaum?
+- Q4 Fell, Stämme und Knochen am Lager und vor der Höhle: gut so, zu viel, woanders?
+- Q5 Burg: Tor, Mauer, Türme, Burghof mit Bühne und Brunnen, Wachhaus.
+- Q6 Küche, Thronsaal, Weinkeller, Schatzkammer: Bleibst du an einem Möbel hängen, wo keins zu sehen ist?
+- Q7 Inventar: Erkennst du Honigwabe, Sense, Suppe, Beeren, Gewürz und Lederrüstung?
+- Q8 Industriezeit, nach M4: die uralte Eiche mit der Schaukel.
 
 **P – Wenn alles passt**
 

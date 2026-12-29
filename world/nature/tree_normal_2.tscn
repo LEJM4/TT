@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nature/trees/tree_normal_2.png" id="1_image"]
+[ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(16, 8)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_crown"]
+points = PackedVector2Array(-37, -41, -34.5, -56.5, -21, -71.5, -5.5, -82, 7.5, -82, 23, -71.5, 35, -56.5, 39, -41, 24, -24.5, -25, -24.5)
+
+[node name="TreeNormal2" type="StaticBody2D"]
+editor_description = "Laubbaum, drei Kronen (A4b): assets/nature/trees/tree_normal_2.png, 1 Pixel der Welt sind 10 Bildpunkte. Der Stamm ist fest (Ebene world). Steht jemand hinter der Krone, wird der Baum durchsichtig (Kind SeeThrough). Abschalten: Knoten löschen."
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-505, -925)
+
+[node name="SeeThrough" parent="." instance=ExtResource("2_see_through")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
+shape = SubResource("ConvexPolygonShape2D_crown")

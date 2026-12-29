@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://items/item_data.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure/Items/Object/Bag.png" id="2_icon"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Items/Object/Bag.png" id="fine_world"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/spice.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/test_art/items/spice_fine.png" id="fine_world"]
 
 [resource]
 script = ExtResource("1_item")

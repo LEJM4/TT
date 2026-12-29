@@ -1,6 +1,6 @@
 # Grafik-Katalog – Ninja Adventure Asset Pack
 
-Stand: 26.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 26.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende · eigene Grafik des Nutzers unter „Eigene Testgrafik“ und „Eigene Grafik – Natur der Steinzeit“, seit C4 dort auch zwei Symbole von Claude, seit A4c drei Höhlenmalereien und der umgefärbte Bär, seit L3a Burg, Brunnen, Steg, Getreide und Drachenflügel, seit Z die Zeitkapsel innen und die Zeitkarte, seit L2a die Antike, seit L4a die Industriestadt
+Stand: 28.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 26.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende · eigene Grafik des Nutzers unter „Eigene Testgrafik“ und „Eigene Grafik – Natur der Steinzeit“, seit C4 dort auch zwei Symbole von Claude, seit A4c drei Höhlenmalereien und der umgefärbte Bär, seit L3a Burg, Brunnen, Steg, Getreide und Drachenflügel, seit Z die Zeitkapsel innen und die Zeitkarte, seit L2a die Antike, seit L4a die Industriestadt; seit dem 28.12.2026 Bilder des Nutzers aus der Bild-KI, siehe dort
 
 - Quelle: https://pixel-boy.itch.io/ninja-adventure-asset-pack – Lizenz CC0
 - Ablage im Projekt: `assets/ninja_adventure/` (alle Pfade unten sind relativ dazu)
@@ -279,6 +279,31 @@ Geprüft am 16.11.2026: `Attack/SlashCurved`, `Attack/Cut`, `Smoke/Smoke` und `M
 - Im Stamm des Pakets: `Example 1.gif` bis `Example 4.gif`, `Example 5 ( Old Version).png`, `preview-part-1.png`, `preview-part-2.png`, `MusicCover.png`, `Palette.png` – laut Name Vorschauen, Musik-Cover und Farbpalette.
 - In `Actor/Character/`: `Shadow.png` 12 × 7, ein Schatten für Figuren – geprüft, mit A1 unter allen Figuren eingebaut; `AllPreview.png` und `AllPreview2.png`, laut Name Übersichten aller Figuren.
 
+## Bilder des Nutzers aus der Bild-KI
+
+Der Nutzer macht sie mit den Prompts unter https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz und legt die Bögen nach `assets/art_new/`; Godot übergeht den Ordner. `tools/fit_images.py` rechnet daraus die Bilder im Spiel. 2 Bildpunkte sind 1 Pixel der Welt, dunkler Rand `#141b1b`, Farben nah am Paket. Was hier steht, ist kein Zwischenbild mehr, auch wenn weiter unten noch „von Claude gezeichnet“ dabeisteht; Maße und Einbau dort gelten weiter, außer wo hier andere stehen. Quelle und Lizenz trägt der Nutzer in der Asset-Liste ein.
+
+Alle eingebaut am 28.12.2026, angesehen in Godot unter Xvfb.
+
+| Bogen | Nr. | Bilder im Spiel | Bemerkung |
+| --- | --- | --- | --- |
+| `castle.png` | 53–57 | `test_art/castle/`: `castle_wall`, `castle_tower`, `banner`, `castle_gate`, `guardhouse` | Maße wie bisher; die Mauer hat links und rechts keinen Rand und lässt sich aneinandersetzen |
+| `castle_yard.png` | 59–61, 64 | `test_art/castle/`: `stage_back`, `stage_floor`, `pennants`, `fountain`, `laundry_kids`, `window` | dazu `laundry_kids_empty`, 78 × 44, von Claude: die Leine ohne Kleider |
+| `kitchen.png` | 65–70 | `test_art/castle/`: `hearth`, `cauldron`, `spice_shelf`, `kitchen_table`, `pans`, `flour_sack` | Herd, Tisch, Regal und Pfannen sind schmaler als ihre Vorgänger, die Dateien gleich groß |
+| `throne_room.png` | 71, 74–78 | `test_art/castle/`: `throne`, `royal_table`, `key_stand`, `pillar`, `pillar_dark`, `statue`, `torch` | `torch` jetzt 16 × 32; die Statue ist ein ganzer Ritter, 12 × 32 Pixel der Welt |
+| `cellar.png` | 79–83 | `test_art/castle/`: `wine_barrel`, `stairs_down`, `stairs_up`, `vault_door`, `vault_lock`, `chain_post` | Maße wie bisher |
+| `treasure.png` | 85 | `test_art/castle/`: `gold_small`, `gold_medium`, `gold_large` | Maße wie bisher |
+| `village.png` | 49–51, 350 | `test_art/objects/`: `village_well`, `footbridge`, `wheat`; `test_art/tower/oak_bed` | Maße wie bisher |
+| `cave_paintings.png` | 30 | `test_art/cave/`: `cave_sign_1` bis `cave_sign_3` | Maße wie bisher |
+| `brambles.png` | 25, 26 | `test_art/nature/`: `bramble`, `bramble_branch`, `beehive`, je 40 × 44 | ersetzen die Paketbilder in `ninja_adventure_fine/props/`; 13 Ranken in zwei Reihen in `world/thorns/thorns.tscn` |
+| `cave_entrance.jpeg` | 9 | `nature/cave/cave_mouth`, 176 × 128 | `world/nature/cave_mouth.tscn`, Maßstab 0,5 |
+| `Furt.jpeg` | 6 | `nature/small/`: `step_stone_1` bis `step_stone_3` | je Stein eine Szene; sieben liegen in `Clearing/Water/Ford` |
+| `waldboden.jpeg` | 15, 18–20, 24 | `nature/medium/`: `log`, `fur`, `reed`; `nature/small/`: `skull`, `bones`, `ant_hill` | `ant_hill` 48 × 32 mit Maßstab 0,5, die anderen wie alle Natur-Bilder |
+| `tree_2.jpeg` | 23 | `nature/trees/tree_normal_2`, 1024 × 1024 | 47 Bäume in der Steinzeit, 47 im Dorf |
+| `ancient_oak.jpeg` | 349 | `test_art/tower/ancient_oak`, 256 × 256 | `world/city/ancient_oak.tscn`; die Schaukel ist weiter von Claude |
+| `6_small_items.jpeg` | 131–136 | `test_art/items/`: `honeycomb`, `scythe`, `royal_soup`, `berries`, `spice`, `leather_armor`, je 16 × 16 und `_fine` 32 × 32 | `data/items/`; ersetzen Bilder aus dem Paket |
+| `titelbild.jpeg` | 138 | `test_art/ui/title_background`, 480 × 270 | `ui/menus/main_menu/main_menu.tscn`; 1 Bildpunkt ist 1 Pixel der Oberfläche |
+
 ## Eigene Testgrafik – `assets/test_art/`
 
 Bilder, die der Nutzer selbst ins Projekt legt, seit C4 auch zwei Symbole, die Claude gezeichnet hat, weil das Paket keine passenden hat, seit A4c dazu Zwischenbilder für Bär und Höhlenzeichen, seit L3a für Burg und Dorf. Sie gehören nicht zum Paket und stehen vorerst für spätere Pixelgrafik; Pfade relativ zu `assets/test_art/`.
@@ -447,42 +472,51 @@ Was davon ersetzt werden soll und was noch ganz fehlt, steht mit Nummern in der 
 
 ## Eigene Grafik – Natur der Steinzeit – `assets/nature/`
 
-Bilder des Nutzers, hochgeladen am 10.12.2026 mit Commit `98a3204` – „erstmal nur sprites“, noch keine Kacheln. Quelle und Lizenz nennt er noch. Pfade relativ zu `assets/nature/`, aufgeteilt in `trees/`, `medium/` und `small/`.
+Bilder des Nutzers, die ersten hochgeladen am 10.12.2026 mit Commit `98a3204`, am 28.12.2026 kamen neun aus der Bild-KI dazu. Quelle und Lizenz nennt er noch. Pfade relativ zu `assets/nature/`, aufgeteilt in `trees/`, `medium/` und `small/`; `cave/cave_mouth.png` und `small/ant_hill.png` haben einen anderen Maßstab und stehen oben unter „Bilder des Nutzers aus der Bild-KI“.
 
-Alle sehen aus wie Pixelgrafik, sind es aber nicht im Maßstab 1:1: Ein „Pixel“ ist mehrere Bildpunkte groß – die Spalte „Raster“ nennt, wie viele. Die großen Bilder stammen aus Bildern mit 100 Pixeln Kantenlänge, die auf 1024, 768, 384 oder 256 Bildpunkte gebracht sind; die kleinen haben eigene, teils unregelmäßige Raster. Im Original hatten sie weiche Kanten und bis zu 34.457 Farbtöne. „Ding“ ist die Größe des Dings in Pixeln des Rasters – so groß wäre es bei 1 Pixel = 1 Spielpixel.
+**Maßstab:** 10 Bildpunkte sind 1 Pixel der Welt, für alle gleich; jeder gemalte Pixel ist 5 × 5 Bildpunkte groß, im Spiel also so fein wie die feinen Paketbilder. „Im Spiel“ ist die sichtbare Größe in Pixeln der Welt; die Spielfigur ist dort 15 × 16. Ins Level kommen sie als Szenen aus `world/nature/` mit demselben Namen wie das Bild, der Beerenbusch als `world/harvestable/berry_bush.tscn`. Dazu gibt es Szenen aus mehreren Bildern: `gras_patch` (6 Büschel), `gras_patch_2` (9), `flower_patch` (7 Blumen in vier Farben, 4 Büschel), `reed_patch` (2 Schilf, 1 hohes Gras).
 
-Am 10.12.2026 hat Claude die 22 nicht leeren Bilder mit `tools/clean_pixel_art.py` bereinigt: gleiche Maße und Form, eine Farbe je Rasterzelle, wo das Raster sauber ist, sonst je Bildpunkt; eigene Palette je Bild – Bäume höchstens 32 Farben, `medium/` 24, `small/` 16 –; durchsichtig ganz oder gar nicht. Die Originale liegen im Git-Verlauf (`98a3204`). Seit dem 23.12.2026 sind sie im Spiel, im Original und alle mit demselben Maßstab: 10 Bildpunkte sind 1 Pixel der Welt – so behalten sie das Verhältnis, das sie als Dateien haben. Die Spalte „Im Spiel“ nennt die sichtbare Größe in Pixeln der Welt; die Spielfigur ist dort 15 × 16. Ins Level kommen sie als Szenen aus `world/nature/` mit demselben Namen wie das Bild, der Beerenbusch als `world/harvestable/berry_bush.tscn`. Seit A4c gibt es dazu Szenen aus mehreren Bildern: `gras_patch` (6 Büschel), `gras_patch_2` (9), `flower_patch` (7 blaue Blumen, 4 Büschel), `reed_patch` (4 hohe Gräser als Schilf) und den Höhleneingang `cave_mouth` aus 20 großen Steinen.
+**Mittelweg seit dem 27.12.2026:** Die Bilder hatten vorher je Bild eine andere Pixelgröße, bis zu 32 Töne und teils keinen Rand. Jetzt haben alle dasselbe Raster, 3 bis 5 Töne je Material nah an den Farben des Pakets und einen dunklen Rand. Bäume, Büsche, Farn, Stumpf und großer Stein sind so groß wie vorher, Kleines ist etwas größer. Die Originale liegen im Git-Verlauf (`98a3204`), die bereinigten Fassungen vom 10.12.2026 im Stand `2c191a2`.
 
-| Datei | Bildpunkte | Raster | Ding | Im Spiel | Farben vorher → nachher | Inhalt |
-| --- | --- | --- | --- | --- | --- | --- |
-| `trees/oak_big.png` | 1024 × 1024 | 10,8 | 94 × 72 | 101 × 78 | 33.319 → 29 | große Eiche: breite Krone, dicker Stamm mit Wurzeln; ohne dunklen Rand |
-| `trees/tree_normal_1.png` | 1024 × 1024 | 10,24 | 78 × 86 | 81 × 88 | 34.457 → 31 | runder Laubbaum |
-| `trees/tree_skinny.png` | 768 × 768 | 7,67 | 38 × 88 | 29 × 68 | 21.620 → 32 | schmaler, hoher Laubbaum |
-| `trees/tree_small.png` | 384 × 384 | 3,84 | 74 × 86 | 29 × 33 | 12.103 → 31 | Laubbaum mit krummem Stamm |
-| `medium/bush.png` | 256 × 256 | 2,56 | 66 × 61 | 17 × 16 | 6.892 → 24 | runder Busch mit Grasfuß – derselbe wie `bush_berries_red.png`, ohne Beeren |
-| `medium/bush_berries_red.png` | 256 × 256 | 2,56 | 66 × 61 | 17 × 16 | 8.332 → 24 | derselbe Busch mit roten Beeren |
-| `medium/bush_2.png` | 256 × 256 | 5,11 | 28 × 22 | 14 × 11 | 1.663 → 5 | flacher, hellgrüner Busch mit braunem Rand |
-| `medium/bush_3.png` | 256 × 256 | 2,56 | 66 × 56 | 17 × 14 | 4.738 → 20 | runder Busch ohne Grasfuß |
-| `medium/fern.png` | 256 × 256 | unregelmäßig, etwa 3,1 | – | 25 × 21 | 5.798 → 24 | Farn |
-| `medium/stone_big.png` | 256 × 256 | 2,56 | 78 × 72 | 20 × 19 | 7.195 → 24 | großer bemooster Felsen aus mehreren Steinen |
-| `medium/tree_stump.png` | 256 × 256 | 2,56 | 68 × 51 | 17 × 13 | 4.170 → 24 | Baumstumpf mit Wurzeln |
-| `small/bush_small.png` | 128 × 128 | 2,56 | 34 × 22 | 8,7 × 5,6 | 921 → 7 | kleiner, flacher Busch |
-| `small/flower_blue_single.png` | 64 × 64 | – | – | 2,0 × 3,2 | 292 → 13 | blaue Blume mit Stiel |
-| `small/flower_purple_single.png`, `flower_red_single.png`, `flower_yellow_single.png` | 64 × 64 | – | – | – | leer | ganz durchsichtig – der Nutzer exportiert sie neu |
-| `small/flowers.png` | 128 × 128 | – | – | – | leer | ganz durchsichtig – der Nutzer exportiert sie neu |
-| `small/gras.png` | 64 × 64 | – | – | 3,4 × 2,5 | 269 → 10 | Grasbüschel |
-| `small/gras_big.png` | 128 × 128 | waagerecht 2,56 | – | 11 × 11 | 946 → 12 | hohes Gras |
-| `small/mushroom_group.png` | 64 × 64 | 2 | 28 × 27 | 5,6 × 5,4 | 336 → 15 | braune Pilze, Gruppe |
-| `small/mushroom_group_red.png` | 128 × 128 | – | – | 6,6 × 6,1 | 1.387 → 15 | Fliegenpilze, Gruppe |
-| `small/mushroom_red_single.png` | 64 × 64 | – | – | 3,2 × 3,9 | 369 → 11 | ein Fliegenpilz |
-| `small/stone_1.png` | 128 × 128 | unregelmäßig, etwa 4,5 | – | 10 × 8,5 | 1.558 → 16 | bemooster grauer Stein |
-| `small/stone_2.png` | 64 × 64 | – | – | 5,9 × 4,2 | 884 → 15 | runder brauner Stein |
-| `small/stone_3.png` | 64 × 64 | – | – | 6,1 × 4,2 | 672 → 13 | flacher blaugrauer Stein |
-| `small/stone_4.png` | 64 × 64 | etwa 2 | – | 4,6 × 5,6 | 760 → 16 | spitzer grauer Stein |
+| Datei | Bildpunkte | Im Spiel | Farben | Inhalt |
+| --- | --- | --- | --- | --- |
+| `trees/oak_big.png` | 1024 × 1024 | 101,5 × 77,5 | 23 | große Eiche: breite Krone, dicker Stamm mit Wurzeln |
+| `trees/tree_normal_1.png` | 1024 × 1024 | 80,5 × 88,5 | 23 | runder Laubbaum |
+| `trees/tree_normal_2.png` | 1024 × 1024 | 81 × 88 | 15 | Laubbaum mit drei Kronen |
+| `trees/tree_skinny.png` | 768 × 768 | 29 × 67,5 | 15 | schmaler, hoher Laubbaum |
+| `trees/tree_small.png` | 384 × 384 | 28,5 × 33 | 17 | Laubbaum mit krummem Stamm |
+| `medium/bush.png` | 256 × 256 | 17 × 15,5 | 15 | runder Busch mit Grasfuß – derselbe wie `bush_berries_red.png`, ohne Beeren |
+| `medium/bush_berries_red.png` | 256 × 256 | 17 × 15,5 | 23 | derselbe Busch mit roten Beeren |
+| `medium/bush_2.png` | 256 × 256 | 14,5 × 11,5 | 12 | flacher Busch |
+| `medium/bush_3.png` | 256 × 256 | 17 × 14,5 | 15 | runder Busch ohne Grasfuß |
+| `medium/fern.png` | 256 × 256 | 25 × 21,5 | 12 | Farn |
+| `medium/fur.png` | 384 × 384 | 28 × 27,5 | 9 | Tierfell, flach am Boden |
+| `medium/log.png` | 384 × 384 | 32 × 19,5 | 9 | liegender Baumstamm mit Moos |
+| `medium/reed.png` | 384 × 384 | 21 × 28 | 8 | Schilf mit drei Kolben |
+| `medium/stone_big.png` | 256 × 256 | 20 × 18,5 | 15 | großer bemooster Felsen aus mehreren Steinen |
+| `medium/tree_stump.png` | 256 × 256 | 17,5 × 13 | 12 | Baumstumpf mit Wurzeln |
+| `small/bones.png` | 256 × 256 | 15,5 × 12,5 | 11 | drei Knochen |
+| `small/bush_small.png` | 160 × 160 | 13 × 9 | 12 | kleiner, flacher Busch |
+| `small/flower_blue_single.png` | 128 × 128 | 5,5 × 8,5 | 8 | blaue Blume |
+| `small/flower_purple_single.png` | 128 × 128 | 5,5 × 8,5 | 8 | lila Blume, von Claude nach der blauen |
+| `small/flower_red_single.png` | 128 × 128 | 5,5 × 8,5 | 8 | rote Blume, von Claude nach der blauen |
+| `small/flower_yellow_single.png` | 128 × 128 | 5,5 × 8,5 | 8 | gelbe Blume, von Claude nach der blauen |
+| `small/flowers.png` | 200 × 200 | 16,5 × 14,5 | 28 | Blumengruppe, von Claude nach der blauen |
+| `small/gras.png` | 128 × 128 | 7 × 5,5 | 7 | Grasbüschel |
+| `small/gras_big.png` | 160 × 160 | 13 × 13 | 8 | hohes Gras |
+| `small/mushroom_group.png` | 128 × 128 | 9,5 × 9,5 | 11 | braune Pilze, Gruppe |
+| `small/mushroom_group_red.png` | 128 × 128 | 10,5 × 9,5 | 11 | Fliegenpilze, Gruppe |
+| `small/mushroom_red_single.png` | 128 × 128 | 6,5 × 8 | 9 | ein Fliegenpilz |
+| `small/skull.png` | 160 × 160 | 13 × 12,5 | 13 | Tierschädel |
+| `small/step_stone_1.png` | 256 × 256 | 22 × 14 | 12 | Trittstein mit Wasserlinie |
+| `small/step_stone_2.png` | 384 × 384 | 24 × 15 | 14 | Trittstein mit Moos |
+| `small/step_stone_3.png` | 256 × 256 | 22 × 14 | 13 | Trittstein, kantig |
+| `small/stone_1.png` | 128 × 128 | 12 × 10 | 13 | bemooster grauer Stein |
+| `small/stone_2.png` | 128 × 128 | 8 × 6 | 7 | runder brauner Stein |
+| `small/stone_3.png` | 128 × 128 | 8 × 6 | 8 | flacher blaugrauer Stein |
+| `small/stone_4.png` | 128 × 128 | 7 × 8 | 9 | spitzer grauer Stein |
 
-Bis auf die Bäume und die Eiche haben alle einen dunklen Rand. Ohne sauberes Raster – „–“ oder „unregelmäßig“ – bleibt beim Bereinigen jeder Bildpunkt für sich; bei `stone_1.png` bekommen einzelne Ausreißer die Farbe ihrer Nachbarn.
-
-Vorschlag vom 10.12.2026 für die jetzige Spielfigur, zurückgestellt: Eiche 96 × 74 Spielpixel, Bäume 32 bis 46 Pixel hoch, Büsche, Farn, Stumpf und großer Stein gut 1,5 Kacheln, Kleines bis eine Kachel – jeweils mit dunklem Rand. Entscheid vom 22. und 23.12.2026: Die Bilder bleiben im Original, angepasst ist die Spielfigur; gebaut mit A4b Teil 2. Einzelheiten und „Größe ändern“ in `docs/archiv/schritte.md` unter „A4b Teil 2 – Natur im Original (23.12.2026)“. Es fehlen noch Bilder für Boden, Wasser, Ameise und Ameisenhaufen, Baumstamm, Knochen, Fell und Spuren; Zwischenbilder stehen seit A4c für Höhle, Bär, Bienenstock, Höhlenzeichen, Dornen und Schilf. Äste zeigen das feine Symbol aus dem Paket.
+Es fehlen noch Bilder für Boden, Wasser, Ameise, Biene und Spuren. Äste zeigen das feine Symbol aus dem Paket.
 
 ## Feine Blätter – `assets/ninja_adventure_fine/`
 

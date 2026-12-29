@@ -14,18 +14,18 @@ editor_description = "Fackel für die Wand (L3c), mit Flamme und Licht (NightLig
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1")
 centered = false
-offset = Vector2(-8, -28)
+offset = Vector2(-8, -32)
 
 [node name="Flame" type="AnimatedSprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_unshaded")
-position = Vector2(0, -15)
+position = Vector2(0, -17)
 scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("2")
 autoplay = "default"
 frame = 1
 
 [node name="NightLight" parent="." instance=ExtResource("3")]
-position = Vector2(0, -14)
+position = Vector2(0, -16)
 color = Color(1, 0.74, 0.42, 1)
 texture_scale = 1.3
 full_energy = 0.85

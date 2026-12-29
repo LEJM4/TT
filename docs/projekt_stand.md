@@ -9,6 +9,7 @@ Diese Datei führt Claude. Sie sagt, wo das Projekt steht, was es im Code gibt u
 | Plan, Fahrplan, Konzept, Grafik-Plan | Plan-Dokument: https://claude.ai/artifact/VsJhWxFHsnRPmCMFcH483R |
 | Pfade, Maße, Aufteilung aller Grafiken | `docs/asset_katalog.md`, gleich im Projektwissen |
 | Was an Bildern und Tönen fehlt | Asset-Liste, eine Tabelle: https://claude.ai/artifact/JoLH2veyFRVAKy2oKQw5US – 364 Einträge; Status, Quelle und Lizenz trägt der Nutzer ein |
+| Prompts für eine Bild-KI | https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz – 44 Stück nach Nummern der Asset-Liste, 16 sind erledigt |
 | Code | https://github.com/LEJM4/TT – öffentlich, Zweig `main`, Claude liest nur |
 
 Der Plan ist eine Richtlinie: Der Nutzer darf jederzeit vorziehen, einschieben, ändern. „Der Nutzer“ ist Jan; „Claude“ ist jeder Chat.
@@ -19,28 +20,28 @@ Der Plan ist eine Richtlinie: Der Nutzer darf jederzeit vorziehen, einschieben, 
 
 | | |
 | --- | --- |
-| Stand vom | 27.12.2026 |
+| Stand vom | 28.12.2026 |
 | Fertig | Phasen 0 bis 4 mit Gate G1 und G2; aus Phase 5 M21, A4a, A4b, L1a, L1b, L1c und N |
-| Beim Nutzer im Test | Alles aus `pruefen_komplett.zip` vom 27.12.2026, am selben Tag hochgeladen: G3, L3a bis L3c, Z, L2a bis L2c, Z2, L4a bis L4c und der Admin-Modus. Dazu das neue Wettwerfen, Nummer D1. **Eine Prüfliste für alles,** Nummern A1 bis P1, zum Abhaken im Plan-Dokument, Tab „Prüfen“, und im Archiv, `schritte.md`, ganz unten; sie ersetzt alle älteren. Was er nicht nennt, gilt als gut |
-| Als Nächstes | Rückmeldungen zur Prüfliste nachbessern, dann G3, Phase 5 und die geprüften Schritte abschließen. Danach Level 5 – Zukunft, zuerst als Vorschlag in einem eigenen Tab wie für Level 4: Ablauf, Karte, Figuren, Gegner, Bauschritte; neu frei werden Unsichtbarkeit und Schnelligkeit. Bilder, die er nach der Asset-Liste schickt, baut Claude ein |
+| Beim Nutzer im Test | Alles aus `pruefen_komplett.zip` vom 27.12.2026, am selben Tag hochgeladen: G3, L3a bis L3c, Z, L2a bis L2c, Z2, L4a bis L4c und der Admin-Modus. Dazu das neue Wettwerfen, Nummer D1. **Eine Prüfliste für alles,** Nummern A1 bis P1, zum Abhaken im Plan-Dokument, Tab „Prüfen“, und im Archiv, `schritte.md`, ganz unten; sie ersetzt alle älteren. Was er nicht nennt, gilt als gut. Neu dabei, Nummern Q1 bis Q8: `neue_bilder.zip` vom 28.12.2026 mit seinen 16 Bögen aus der Bild-KI |
+| Als Nächstes | Rückmeldungen zur Prüfliste nachbessern, dann G3, Phase 5 und die geprüften Schritte abschließen. Danach Level 5 – Zukunft, zuerst als Vorschlag in einem eigenen Tab wie für Level 4: Ablauf, Karte, Figuren, Gegner, Bauschritte; neu frei werden Unsichtbarkeit und Schnelligkeit. Neue Bilder legt er nach `assets/art_new/`, Claude baut sie ein |
 | Danach | Phase 7 mit dem Ton, dann der Mehrspieler. Der Fähigkeitsbaum ist seit dem 24.12.2026 ein Bonus |
-| Repo | Vollständig, nachgesehen am 27.12.2026: `aefeeee` mit `pruefen_komplett.zip`, `c3ab97a` mit den Container-Dateien, `f4e15d7` mit der richtigen `project.godot` |
+| Repo | nachgesehen am 28.12.2026: `7263b8b`, mit dem neuen Wettwerfen und den 16 Bögen; `neue_bilder.zip` kommt noch dazu |
 
 Die letzten Schritte, neueste zuerst; Einzelheiten je Schritt in `docs/archiv/schritte.md`:
 
 | Datum | Schritt | Ergebnis |
 | --- | --- | --- |
+| 28.12.2026 | 16 Bögen vom Nutzer eingebaut – Burg, Dorf, Höhle, Furt, uralte Eiche, sechs Gegenstände, Titelbild –, dazu der Mittelweg der Grafik mit `fit_images` | im Test |
 | 27.12.2026 | Wettwerfen gegen Herkules: 30 statt 60 Sekunden, ein Fehlwurf kostet einen Punkt | im Test |
 | 27.12.2026 | Laptop: Container für Claude Code, `CLAUDE.md`, Prüfläufe in einer Kopie | fertig |
 | 27.12.2026 | Admin-Modus und eine Prüfliste für alles: P schnell, gleitend und ohne Schaden, O Fenster zum Springen und Überspringen, T Zeitraffer | im Test |
 | 26.12.2026 | L4c – Industriezeit, Teil 3: Uhrturm und Taktgeber | im Test, Level 4 ist damit einmal ganz spielbar |
-| 26.12.2026 | L4b – Industriezeit, Teil 2: Die Fabrik | im Test |
 
 ## So beginnt ein neuer Chat
 
 1. Diese Datei ganz lesen, dann im Plan-Dokument den Tab, um den es geht.
 2. Das Repo klonen und `git log` mit der Zeile „Repo“ oben vergleichen. Fehlt etwas, das hier als fertig steht, den Nutzer ums Hochladen bitten, statt es nachzubauen. Hat er eine Szene selbst geändert, gilt seine Fassung.
-3. `project.godot` ist im Repo seit `f4e15d7` richtig: Hauptszene `res://levels/boot/boot.tscn`, „Snap 2D Transforms to Pixel“ an, Ebenennamen 8 `water` und 9 `companion`.
+3. `project.godot` ist im Repo seit `f4e15d7` richtig. Was Prüfläufe davon brauchen, trägt `pruefen.sh` selbst ein.
 4. Godot 4.7.2 für Linux holen, dann `docs/pruefung/pruefen.sh`, siehe „Prüfen mit Godot“.
 5. Im Archiv nur nachschlagen, was der Schritt braucht: `grep -n` nach dem Modul, dann den Abschnitt lesen.
 
@@ -59,7 +60,7 @@ Die Projektanweisungen gelten immer. Dazu, was sich eingespielt hat:
 - Die ausführliche Prüfliste steht im Plan-Dokument und im Abschnitt des Schritts, im Chat eine kurze.
 - Nach einem bestandenen Test schließt Claude ab: Status hier, Abschnitt im Archiv, Plan-Dokument (Stand, nächste Schritte, Prüfliste, Verlauf), Projektwissen. Diese Datei und den Grafik-Katalog schreibt Claude selbst ins Projektwissen.
 - Wünsche des Nutzers wörtlich festhalten, im Abschnitt des Schritts.
-- **Plan-Dokument bearbeiten**, ohne es ganz zu lesen – es ist sehr lang: Projekt `e9c5fa65-09bf-4fa5-ba0b-f0edd7fca560`, Tabs „Plan & Status“ `373e412d-ae27`, „Grafik & Assets“ `e834d2a2-23be`, „Konzept“ `66a2310e-e284`, „Prüfen“ `3a0f0db3-bc69`, „Level 2 – Antike“ `35cac50c-40f1` und „Level 4 – Industriezeit“ `4465b23f-0b5e`, die letzten drei kurz genug zum Ganzlesen; Level 4 ist das Muster für Level 5. Alle Blöcke beginnen mit `m8znyesz5bx`. Im ersten Tab: Stand `.63465`, nächste Schritte `.42802` mit dem offenen Test `.373307` und dem Vorschlag für Level 5 `.447737`, Phasen-Tabelle `.32265` und darunter der Bonus `.386398`, Asset-Liste `.414567`, Schritt L4c `.450063` bis `.451403`, Ende von „Außer der Reihe“ `.455116`, Entscheidungen – neue Zeilen unter `.455721` –, Verlauf – neue Zeile über `.456050`. Die Stellen der älteren Schritte stehen im Archiv, `regeln.md`, „Stellen im Plan-Dokument“. Im Tab „Grafik & Assets“ die Tabelle `.3706`, neue Zeilen über `.22074`, darunter der Satz zur Asset-Liste `.17472`. Im Tab „Level 4“ der Stand `.259`, die Karte `.7595`, die Bilder von Fabrik `.7504` und Uhrturm `.7976`, die Bauschritte `.5259`. Nach jeder Änderung hier nachziehen.
+- **Plan-Dokument bearbeiten**, ohne es ganz zu lesen – es ist sehr lang: Projekt `e9c5fa65-09bf-4fa5-ba0b-f0edd7fca560`, Tabs „Plan & Status“ `373e412d-ae27`, „Grafik & Assets“ `e834d2a2-23be`, „Konzept“ `66a2310e-e284`, „Prüfen“ `3a0f0db3-bc69`, „Level 2 – Antike“ `35cac50c-40f1` und „Level 4 – Industriezeit“ `4465b23f-0b5e`, die letzten drei kurz genug zum Ganzlesen; Level 4 ist das Muster für Level 5. Alle Blöcke beginnen mit `m8znyesz5bx`. Im ersten Tab: Stand `.63465`, nächste Schritte `.42802` mit den offenen Tests `.373307` und `.457519` und dem Vorschlag für Level 5 `.447737`, Phasen-Tabelle `.32265` und darunter der Bonus `.386398`, Asset-Liste `.414567`, Schritt L4c `.450063` bis `.451403`, Ende von „Außer der Reihe“ `.456485`, Entscheidungen – neue Zeilen unter `.456949` –, Verlauf – neue Zeile über `.457187`. Die Stellen der älteren Schritte stehen im Archiv, `regeln.md`, „Stellen im Plan-Dokument“. Im Tab „Grafik & Assets“ die Tabelle `.3706`, neue Zeilen über `.22074`, ganz oben der Satz zur Asset-Liste `.17472`, Mittelweg `.22831`, neue Bilder `.23199`. Nach jeder Änderung hier nachziehen.
 - **Asset-Liste lesen und nachtragen:** eine Tabelle, Projekt `9023733d-fbe5-4e4c-9d0c-e0eb484c8ae7`, Arbeitsmappe `d4e3d19f-3076`, Zugang über Claude Docs mit engine `workbook`, vorher die Anleitung `topic.sheets`. Blatt „Asset-Liste“, Kopf in Zeile 4, Einträge ab Zeile 5, Spalte A die Nummer, C Prio, D Status, N Quelle und Lizenz. Ist ein Bild eingebaut: Status „im Spiel“, dazu eine Zeile im Grafik-Katalog. Neue Einträge in ihren Bereich einfügen, mit der nächsten freien Nummer – zuletzt vergeben ist 364 –; Nummern nie neu vergeben. Die Bilder dazu in `asset_bilder.pdf`, das nicht im Repo liegt.
 - Nie sagen, etwas sei getestet: Claudes Prüfläufe ersetzen den Test des Nutzers nicht.
 - `README.md` und `assets/README.md` mitpflegen, wenn sich Ordner ändern.
@@ -69,7 +70,7 @@ Umgebung des Nutzers: PC mit Windows, Projekt in `E:\GitHub\TT`, GitHub Desktop.
 ## Prüfen mit Godot
 
 - Godot kommt von GitHub: `godotengine/godot`, Release `4.7.2-stable`, `Godot_v4.7.2-stable_linux.x86_64.zip`; die Prüfsumme gegen `SHA512-SUMS.txt` prüfen. Ist GitHub gesperrt, braucht Claude die Datei in einem verbundenen Ordner.
-- **Fertige Prüfläufe:** `bash docs/pruefung/pruefen.sh` in einer Kopie des Repos, vorher `export GODOT=/pfad/zu/godot`. Allgemein: `import`, dann `laden` (alles laden, Warnungen als Fehler), `speichern` (verliert der Editor beim Speichern Werte? Am Ende muss `FEHLER GESAMT 0` stehen), `level` (jede Szene starten). Durchspielen mit echten Tasten: `play_stone_age.gd`, `play_harbor.gd`, `play_temple.gd`, `play_cyclops.gd`, `play_village.gd`, `play_castle.gd`, `play_treasury.gd`, `play_city.gd`, `play_factory.gd`, `play_clock_tower.gd`, `play_industrial_age.gd` (Level 4 am Stück), `play_return.gd` (zurück in die Steinzeit, den Wolf mitnehmen) und `play_oak.gd` (die Eiche über vier Reisen). Im Einzelnen: `harbor.gd`, `temple.gd` und `cyclops.gd` (die Antike, im Level und im passenden Hof der Testkammer), `city.gd`, `factory.gd` und `clock_tower.gd` (die Industriezeit, im Level und in Werkhof, Werkhalle und Uhrwerk der Testkammer), `village.gd`, `castle.gd`, `treasury.gd`, `contest.gd` (wie oft Prüf-Spieler gegen Herkules gewinnen), `capsule.gd` (Raum, Kiste, Karte, Begleiter), `admin.gd` (Admin-Modus, jeder Raum, jede Pflichtmission), `workshop.gd` (Werkbank, Laden und Heiltrank, in der Zeitkapsel und im Kapselraum der Testkammer), `senses.gd` (was der Wolf wittert), `hints.gd`, `animals.gd`, `travel.gd`, `pictures.gd` (Bilder). Szene und Angaben – etwa `ganz`, `kurz`, `sterben`, überall `admin` – stehen oben im Skript. Neue Skripte erben `check_base.gd`: warten, Tasten, gehen, zählen.
+- **Fertige Prüfläufe:** `bash docs/pruefung/pruefen.sh` in einer Kopie des Repos, vorher `export GODOT=/pfad/zu/godot`. Allgemein: `import`, dann `laden` (alles laden, Warnungen als Fehler), `speichern` (verliert der Editor beim Speichern Werte? Am Ende muss `FEHLER GESAMT 0` stehen), `level` (jede Szene starten). Durchspielen mit echten Tasten: `play_….gd`, je Ort eins, dazu `play_industrial_age.gd` (Level 4 am Stück), `play_return.gd` (zurück in die Steinzeit, den Wolf mitnehmen) und `play_oak.gd` (die Eiche über vier Reisen). Im Einzelnen ein Skript je Ort oder Sache, etwa `castle.gd`, `animals.gd`, `hints.gd`, `travel.gd`, `admin.gd` (jeder Raum, jede Pflichtmission), `contest.gd` (wie oft Prüf-Spieler gegen Herkules gewinnen); `pictures.gd` macht Bilder. Alle Aufrufe mit Szene und Angaben – etwa `ganz`, `kurz`, `sterben`, überall `admin` – stehen oben in `pruefen.sh`. Neue Skripte erben `check_base.gd`: warten, Tasten, gehen, zählen.
 - Nur in einer Kopie des Repos arbeiten; im Ordner des Nutzers macht `docs/pruefung/in_kopie.sh` sie selbst, mit eigenen Spielständen. Eine `override.cfg` dort trägt Prüf-Autoload, Hauptszene, Pixel-Snap und Warnungen ein; sie wird nie geliefert, ebenso `.godot/`.
 - Nach neuen Bildern immer zuerst `godot --headless --path . --import`, sonst fehlen sie im Lauf.
 - Ohne Fenster: `godot --headless --fixed-fps 60 --path . res://levels/stone_age/stone_age.tscn`. Zeiten über die Summe der Schritte messen, nicht über die Uhr. Mausbewegungen prüft man nur ohne Fenster, zielen mit `aim()` und `strike()`.
@@ -116,7 +117,7 @@ Grafik kommt mit jedem Level gleich mit. Vom Grafik-Plan sind A0, A1 und A2 fert
 - **Bär:** kommt an der Eiche, folgt und gibt Tipps – Sprechblase oder ansehen und E. Texte in `data/hints/levels/stone_age.tres`, ein Vorschlag von Claude.
 - **Figur:** nur der Dash, aus der Schriftrolle unter der Kapsel. Keine Waffen – ausweichen statt kämpfen. Nur Tiere sind Gegner, die Menschen der Sippe sind Freunde.
 - **Natur:** `Clearing/Nature` mit 17 Gruppen nach Gegend und `Backdrop` hinter dem Rand; jedes Ding liegt einzeln im Level, der Nutzer kann alles verschieben. Rote Pilze stehen nur um die Eiche. Zwischen festen Dingen gar keine oder mindestens 26 Pixel Lücke.
-- **Noch Platzhalter:** Boden und Wasser als Farbflächen. Zwischenbilder aus dem Paket oder von Claude: Bär, Höhlenzeichen, Bienenstock, Höhleneingang, Dornen, Schilf, Wolf, Werwolf, Wildschwein, Affe, Bienen, Ameisen.
+- **Noch Platzhalter:** Boden und Wasser als Farbflächen. Zwischenbilder: Bär, Wolf, Werwolf, Wildschwein, Affe, Bienen, Ameisen.
 
 Die Werte der Tiere stehen im Archiv, `regeln.md`, „Werte der Tiere in der Steinzeit“, die Orte aller Level dort unter „Orte in den Leveln“. Die Figur läuft 80, sprintet 130, dasht 64 Pixel in 0,2 s mit 0,8 s Pause. Alle Werte liegen in `data/enemies/`, `data/animals/` und `data/player/`.
 
@@ -161,7 +162,7 @@ Zwischenbilder von Claude: Nr. 149 bis 259 der Asset-Liste.
 - **`free_dragon`:** durch den Weinkeller an zwei Wachen vorbei, dann drei Kettenpfeiler, die zerbrechen, wenn der Hauptmann dagegen rennt. Hauptmann: 150 Leben, Schwert 10, Ansturm 20. Dafür Drachenschuppe; zwei Truhen: Breitschwert, 10 Münzen.
 - **Danach** fliegt die Mutter einen auf Wunsch ins Dorf und wohnt dort mit dem Kleinen, und die Zeitkapsel ist bereit.
 
-Zwischenbilder von Claude: Nr. 35 bis 85 der Asset-Liste. Boden: echte Kacheln, Terrains „Weg“ und „Pflaster“, drinnen `interior.tres`.
+Zwischenbilder von Claude: was in der Asset-Liste zwischen Nr. 35 und 85 noch offen ist; Burg, Brunnen, Steg und Getreide sind vom Nutzer. Boden: echte Kacheln, Terrains „Weg“ und „Pflaster“, drinnen `interior.tres`.
 
 ## Level 4 – Industriezeit
 
@@ -223,7 +224,7 @@ Entschieden vom Nutzer oder nach seinem Test bestätigt. Das Warum und die Zahle
 - **Zyklop (L2c, im Test):** wird nie verletzt, die Treffer kitzeln. Er sieht nichts, hört aber Rennen, Dash und Aufschläge; wer geht, ist für ihn nicht da. Am Ende ist er ein Freund.
 - **Seile (L2c, im Test):** Kunai schneiden sie durch, Shuriken nicht.
 - **Stun (L4a, im Test):** Taste 3, ein Blitz vier Kacheln rundum. Gegner stehen 2 s still, Maschinen und Pförtner 3 s. Blitz und Funken sieht man in allen Leveln.
-- **Energie (L4a, im Test):** lädt sich langsam von selbst auf, 4 je Sekunde, dazu wie bisher 10 je Treffer; Ladesäulen füllen sie ganz. Im Konzept kommt sie nur durch Treffer – das soll der Nutzer noch bestätigen.
+- **Energie (L4a, im Test):** lädt sich langsam von selbst auf, 4 je Sekunde, dazu wie bisher 10 je Treffer; Ladesäulen füllen sie ganz. Noch zu bestätigen, siehe „Offene Punkte“.
 - **Bänder, Retouren, Zeitschlösser (L4b, im Test):** Bänder tragen alles, mit 60 Pixeln je Sekunde. Wer in die Klappe fährt oder unter den Stempel gerät, ist ohne Schaden zurück am Eingang. Ein Zeitschloss öffnet, wenn der Stun den Zeiger auf der Sechs anhält; nach jedem Fehlversuch läuft er langsamer.
 - **Abgrund und Zahnräder (L4c, im Test):** Wer fällt, verliert ein halbes Herz und steht wieder am Rand. Zahnräder tragen im Kreis, der Dash trägt über Lücken. Beute fällt nie hinein, Geworfenes ist weg.
 - **Taktgeber (L4c, im Test):** wird nie verletzt, er läuft nur ab; danach ist er ein Freund. Der Kuckuck, die Pendel, der Abgrund und die Taschenuhr sind von Claude.
@@ -239,7 +240,7 @@ Entschieden vom Nutzer oder nach seinem Test bestätigt. Das Warum und die Zahle
 - **NPC-Arten:** Statisten beleben nur, interaktive NPCs sprechen und geben Missionen, Gegner greifen an. Gehende NPCs zum Ansprechen kommen später für alle Epochen mit Menschen.
 - **Karte:** gibt es nicht, auf Wunsch ganz entfernt. M zeigt nur Missionen.
 - **Admin-Modus (27.12.2026, im Test):** P macht schnell, gleitend und unverletzlich, O öffnet das Admin-Fenster, T gehalten ist der Zeitraffer. Nur im Debug-Build. „Level von vorn“ setzt dieses Level und alle späteren zurück.
-- **Eigene Bilder des Nutzers:** bleiben im Original, ein Maßstab für alle – 10 Bildpunkte sind 1 Pixel der Welt. Figuren, Dinge und Effekte aus dem Paket sind doppelt so fein gerechnet. Nur die Oberfläche bleibt grob.
+- **Eigene Bilder (Mittelweg, 27.12.2026, im Test):** Form und Details vom Nutzer, dazu eine Pixelgröße für alles – 2 Bildpunkte sind 1 Pixel der Welt –, dunkler Rand, wenige Töne, Farben des Pakets. In `assets/nature/` sind 10 Bildpunkte 1 Pixel der Welt, dort ist jeder gemalte Pixel 5 × 5 groß. Nur die Oberfläche bleibt grob.
 - **Texte:** deutsch, ohne ß, „, – und …: Die Schrift `NormalFont` hat diese Zeichen nicht. Statt ß steht ss.
 
 ## Regeln beim Bauen
@@ -336,7 +337,7 @@ Entschieden vom Nutzer oder nach seinem Test bestätigt. Das Warum und die Zahle
 **Grafik**
 
 - Das Paket unter `assets/ninja_adventure/` wird nie verändert. Feine Fassungen rechnet `tools/refine_sprites.py` nach `assets/ninja_adventure_fine/` – nach jedem neuen Skin, Ding, Effekt oder Gegenstand aufrufen, sonst zeigt eine Figur halbe Bilder.
-- Eigene Bilder: bereinigen mit `tools/clean_pixel_art.py`, eine Zeile in `tools/make_nature_scenes.py`, dann entsteht die Szene in `world/nature/`. Nie das Bild aus `assets/nature/` direkt ins Level.
+- Bilder aus der Bild-KI: Der Nutzer legt sie nach `assets/art_new/`, benannt wie auf der Prompt-Seite. `tools/fit_images.py` macht daraus Bilder in Spielgröße, siehe `ai_art/LIESMICH.md`. Natur braucht dazu eine Zeile in `tools/make_nature_scenes.py`, dann entsteht die Szene in `world/nature/`. Nie ein Bild aus `assets/nature/` direkt ins Level.
 - Häuser und Kleinkram aus dem Paket: eine Zeile in `THINGS` in `tools/make_village.py`, dann entsteht die Szene in `world/village/`; Möbel ebenso mit `tools/make_interior.py` in `world/interior/`, die Antike mit `tools/make_town.py` in `world/town/`.
 - Hohe Dinge bekommen `SeeThrough`. Was an einem Bild mit `pixel_density` hängt, erbt dessen Maßstab und braucht den Gegenwert.
 - Zäune und Mauern: ein `StripBody` mit `length` statt vieler Stücke, am Kartenrand ein Stück darüber hinaus. Fenster und Uhren leuchten nachts mit `WindowGlow`.
@@ -367,7 +368,8 @@ Jedes Skript beginnt mit einem Kommentar, der sagt, was es tut und wie man es ab
 | `levels/` | `boot` Startszene, `prologue`, `stone_age`, `antiquity`, `middle_ages`, `industrial_age`, die Platzhalter-Epoche `future`, `time_capsule` Lobby, `test_chamber`, `test_field`, `level_frame` |
 | `ui/` | `hud` mit Münzanzeige, Heiltrank, Wettspiel, Punktetafel und Anzeige für große Kämpfe, `inventory`, `dialog`, `missions`, `menus/`, `crosshair`, `debug`, `theme` |
 | `data/` | alle Werte: `abilities`, `animals`, `companions`, `costumes`, `creatures`, `destructibles`, `dialogs`, `effects`, `enemies`, `hints`, `items`, `loot`, `missions`, `npcs`, `player`, `skins`, `story`, `tiles`, `trades`, `ui`, `unlocks`, `upgrades`, `world` |
-| `tools/` | Python: `clean_pixel_art`, `make_nature_scenes`, `make_village`, `make_interior`, `make_town`, `refine_sprites` |
+| `tools/` | Python: `clean_pixel_art`, `fit_images`, `make_nature_scenes`, `make_village`, `make_interior`, `make_town`, `refine_sprites` |
+| `ai_art/` | Aufträge für die Bild-KI: `jobs.json`, Stil-Bild, Vorlagen; `assets/art_new/` die Bögen des Nutzers. Beides übergeht Godot |
 | `docs/` | diese Datei, der Grafik-Katalog, `archiv/`, `pruefung/`; von Godot ignoriert, ebenso `CLAUDE.md`, `.claude/` und `.devcontainer/` |
 
 **Meldungen im EventBus** (`autoload/event_bus.gd`, dort jede mit Erklärung)
@@ -404,14 +406,14 @@ Jedes Skript beginnt mit einem Kommentar, der sagt, was es tut und wie man es ab
 - Zwei Knoten mit gleichem Namen unter demselben Elternknoten: Der Editor wirft beim Speichern Werte weg. `pruefen.sh speichern` findet es.
 - Ein festes Teil am Rand eines Raums sperrt auch Durchgänge, die dort liegen – so das Tor zum Thronsaal. Neue Tore einmal zu Fuß durchgehen.
 - Selten meldet Godot gelb „edge error(s)“ zur Navigation: harmlos, ein Baum ein paar Pixel verschoben behebt es.
-- Prologe und Menüs haben keinen `SharpView`. Kommen dort eigene Bilder dazu, braucht die Szene einen.
+- Prologe und Menüs haben keinen `SharpView`. Ein Bild dort ist genau 480 × 270 groß, wie das Titelbild, oder die Szene braucht einen.
 
 ## Offene Punkte
 
 **Beim Nutzer**
 
 - Alles prüfen, siehe oben.
-- Bilder und Töne: alles, was fehlt oder nur ein Zwischenbild ist, steht sortiert in der Asset-Liste. Die Antike beginnt dort mit Nr. 200, Werkbank und Laden mit Nr. 264, die Industriezeit mit Nr. 271; „Status“ und „Quelle und Lizenz“ füllt der Nutzer aus. Dazu gehört `asset_bilder.pdf` mit denselben Nummern: So sieht es jetzt aus. Was er schickt, trägt Claude dort und im Grafik-Katalog ein. Vier Blumen-Bilder sind leer und müssten neu exportiert werden. Quelle und Lizenz der Natur-Bilder fehlen.
+- Bilder und Töne: alles, was fehlt oder nur ein Zwischenbild ist, steht sortiert in der Asset-Liste. Die Antike beginnt dort mit Nr. 200, Werkbank und Laden mit Nr. 264, die Industriezeit mit Nr. 271; „Status“ und „Quelle und Lizenz“ füllt der Nutzer aus. Was er schickt, trägt Claude dort und im Grafik-Katalog ein. Die vier leeren Blumen hat Claude nach der blauen gezeichnet. Quelle und Lizenz der Natur-Bilder fehlen.
 - Texte, bisher Platzhalter: der Prolog (`data/story/prologue.tres`), die Zeichen der Höhle, Begrüßung und Tipps des Bären. Alle anderen Texte in Level 2 bis 4 sind ein Vorschlag von Claude.
 - Spielname: Das Plan-Dokument heißt „Chronos Drift – Game Design Document“, im Spiel steht TimeTraveller.
 - **Eine Frage ist offen,** gestellt am 26.12.2026: Darf sich die Energie langsam von selbst aufladen? Im Konzept kommt sie nur durch Treffer. Falls nein, braucht das Zifferblatt eine Ladesäule in der Arena, denn im Kampf ist das Gitter zu.
