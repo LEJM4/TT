@@ -294,10 +294,10 @@ position = Vector2(404, 412)
 position = Vector2(352, 338)
 
 [node name="HouseTerraceB" parent="Town/Houses" instance=ExtResource("4_house_terrace")]
-position = Vector2(500, 352)
+position = Vector2(500, 356)
 
 [node name="HouseDomeA" parent="Town/Houses" instance=ExtResource("5_house_dome")]
-position = Vector2(708, 346)
+position = Vector2(712, 346)
 
 [node name="HouseLong" parent="Town/Houses" instance=ExtResource("6_house_long")]
 position = Vector2(822, 404)
@@ -306,13 +306,13 @@ position = Vector2(822, 404)
 position = Vector2(404, 548)
 
 [node name="HouseCorner" parent="Town/Houses" instance=ExtResource("7_house_corner")]
-position = Vector2(812, 530)
+position = Vector2(808, 530)
 
 [node name="HouseDomeCorner" parent="Town/Houses" instance=ExtResource("8_house_dome_corner")]
 position = Vector2(982, 424)
 
 [node name="HouseFlatB" parent="Town/Houses" instance=ExtResource("3_house_flat")]
-position = Vector2(988, 520)
+position = Vector2(988, 524)
 
 [node name="Fountain" parent="Town/Market" instance=ExtResource("9_fountain_face")]
 position = Vector2(608, 446)
@@ -327,7 +327,7 @@ position = Vector2(690, 436)
 position = Vector2(516, 506)
 
 [node name="FruitA" parent="Town/Market" instance=ExtResource("13_basket_fruit")]
-position = Vector2(488, 438)
+position = Vector2(481, 438)
 
 [node name="FigsA" parent="Town/Market" instance=ExtResource("14_basket_figs")]
 position = Vector2(718, 438)
@@ -336,13 +336,13 @@ position = Vector2(718, 438)
 position = Vector2(730, 446)
 
 [node name="FruitB" parent="Town/Market" instance=ExtResource("13_basket_fruit")]
-position = Vector2(540, 508)
+position = Vector2(547, 508)
 
 [node name="Workshop" parent="Town/WorkshopYard" instance=ExtResource("15_workshop")]
-position = Vector2(234, 532)
+position = Vector2(238, 546)
 
 [node name="HayA" parent="Town/WorkshopYard" instance=ExtResource("16_hay_bale")]
-position = Vector2(188, 436)
+position = Vector2(176, 436)
 
 [node name="HayB" parent="Town/WorkshopYard" instance=ExtResource("16_hay_bale")]
 position = Vector2(122, 392)
@@ -351,10 +351,10 @@ position = Vector2(122, 392)
 position = Vector2(730, 652)
 
 [node name="ShipB" parent="Town/Harbor" instance=ExtResource("18_ship_left")]
-position = Vector2(540, 742)
+position = Vector2(540, 756)
 
 [node name="StallGreen" parent="Town/Harbor" instance=ExtResource("19_stall_green")]
-position = Vector2(546, 558)
+position = Vector2(541, 558)
 
 [node name="FishNet" parent="Town/Harbor" instance=ExtResource("20_fish_net")]
 position = Vector2(788, 553)
@@ -366,10 +366,10 @@ position = Vector2(742, 550)
 position = Vector2(754, 545)
 
 [node name="Rowboat" parent="Town/Harbor" instance=ExtResource("22_rowboat")]
-position = Vector2(1026, 668)
+position = Vector2(1020, 668)
 
 [node name="Temple" parent="Town/TempleHill" instance=ExtResource("23_temple")]
-position = Vector2(608, 144)
+position = Vector2(608, 150)
 
 [node name="Stairs" parent="Town/TempleHill" instance=ExtResource("24_temple_stairs")]
 position = Vector2(608, 272)
@@ -411,13 +411,13 @@ position = Vector2(94, 226)
 position = Vector2(1112, 640)
 
 [node name="RockA" parent="Town/Pier" instance=ExtResource("31_rock_small_a")]
-position = Vector2(1067, 652)
+position = Vector2(1064, 652)
 
 [node name="RockB" parent="Town/Pier" instance=ExtResource("32_rock_small_b")]
 position = Vector2(1184, 658)
 
 [node name="Lion" parent="Town/Pier" instance=ExtResource("33_lion_statue")]
-position = Vector2(1148, 560)
+position = Vector2(1142, 560)
 
 [node name="Lights" type="Node2D" parent="Town"]
 editor_description = "Feuerschalen, sie brennen abends, nachts und morgens. Abschalten: Knoten löschen."
@@ -436,10 +436,10 @@ position = Vector2(474, 388)
 position = Vector2(742, 388)
 
 [node name="FireBowlMarketC" parent="Town/Lights" instance=ExtResource("34_fire_bowl")]
-position = Vector2(472, 502)
+position = Vector2(465, 502)
 
 [node name="FireBowlMarketD" parent="Town/Lights" instance=ExtResource("34_fire_bowl")]
-position = Vector2(744, 502)
+position = Vector2(743, 461)
 
 [node name="FireBowlHarborLeft" parent="Town/Lights" instance=ExtResource("34_fire_bowl")]
 position = Vector2(592, 554)
@@ -448,10 +448,10 @@ position = Vector2(592, 554)
 position = Vector2(688, 554)
 
 [node name="FireBowlWorkshop" parent="Town/Lights" instance=ExtResource("34_fire_bowl")]
-position = Vector2(274, 528)
+position = Vector2(293, 547)
 
 [node name="FireBowlRoad" parent="Town/Lights" instance=ExtResource("34_fire_bowl")]
-position = Vector2(942, 430)
+position = Vector2(931, 431)
 
 [node name="FireBowlStadium" parent="Town/Lights" instance=ExtResource("34_fire_bowl")]
 position = Vector2(1008, 304)
@@ -479,7 +479,7 @@ position = Vector2(462, 428)
 position = Vector2(664, 344)
 
 [node name="Amphora4" parent="Town/Amphorae" instance=ExtResource("35_amphora")]
-position = Vector2(770, 410)
+position = Vector2(762, 414)
 
 [node name="Amphora5" parent="Town/Amphorae" instance=ExtResource("35_amphora")]
 position = Vector2(622, 560)
@@ -488,13 +488,13 @@ position = Vector2(622, 560)
 position = Vector2(838, 560)
 
 [node name="Amphora7" parent="Town/Amphorae" instance=ExtResource("35_amphora")]
-position = Vector2(938, 430)
+position = Vector2(1036, 428)
 
 [node name="Amphora8" parent="Town/Amphorae" instance=ExtResource("35_amphora")]
 position = Vector2(1040, 528)
 
 [node name="Amphora9" parent="Town/Amphorae" instance=ExtResource("35_amphora")]
-position = Vector2(300, 86)
+position = Vector2(312, 88)
 
 [node name="Amphora10" parent="Town/Amphorae" instance=ExtResource("35_amphora")]
 position = Vector2(224, 96)
@@ -506,7 +506,7 @@ position = Vector2(540, 188)
 position = Vector2(1140, 646)
 
 [node name="Amphora13" parent="Town/Amphorae" instance=ExtResource("35_amphora")]
-position = Vector2(196, 528)
+position = Vector2(265, 461)
 
 [node name="Chests" type="Node2D" parent="Town"]
 editor_description = "Truhen für alle, die um die Ecke schauen. Abschalten: Knoten löschen."
@@ -528,7 +528,7 @@ table = ExtResource("37_town_chest")
 position = Vector2(116, 502)
 
 [node name="TargetNear" parent="Town/WorkshopYard" instance=ExtResource("39_throw_target")]
-position = Vector2(188, 462)
+position = Vector2(176, 462)
 
 [node name="MissionCue" parent="Town/WorkshopYard/TargetNear" instance=ExtResource("40_mission_cue")]
 event = &"target_hit"
@@ -553,7 +553,7 @@ source_name = ""
 signal_name = "counted"
 
 [node name="Basket" parent="Town/WorkshopYard" instance=ExtResource("41_ammo_basket")]
-position = Vector2(196, 548)
+position = Vector2(199, 547)
 
 [node name="BasketHarbor" parent="Town/Harbor" instance=ExtResource("41_ammo_basket")]
 position = Vector2(1086, 652)
@@ -569,7 +569,7 @@ y_sort_enabled = true
 position = Vector2(38, 668)
 
 [node name="Gear2" parent="Town/Beach" instance=ExtResource("42_gear_pickup")]
-position = Vector2(100, 604)
+position = Vector2(114, 598)
 
 [node name="Gear3" parent="Town/Beach" instance=ExtResource("42_gear_pickup")]
 position = Vector2(118, 688)
@@ -628,7 +628,7 @@ meadow = NodePath("../Meadow")
 pen = NodePath("../SheepPen")
 
 [node name="Sheep3" parent="Town/Pasture" node_paths=PackedStringArray("meadow", "pen") instance=ExtResource("46_sheep")]
-position = Vector2(360, 258)
+position = Vector2(418, 276)
 meadow = NodePath("../Meadow")
 pen = NodePath("../SheepPen")
 
@@ -719,7 +719,7 @@ position = Vector2(286, 560)
 
 [node name="InventorWorkshop" type="Marker2D" parent="Town/People"]
 editor_description = "Hier steht die Erfinderin, sobald sie ihre Zahnräder hat."
-position = Vector2(234, 552)
+position = Vector2(228, 577)
 
 [node name="Inventor" parent="Town/People" instance=ExtResource("55_inventor")]
 position = Vector2(214, 668)
@@ -767,7 +767,7 @@ position = Vector2(700, 512)
 
 [node name="GuardLeft" parent="Town/People" instance=ExtResource("64_puppet")]
 editor_description = "Bronzewächter vor dem Tempel (L2a), noch nur Kulisse; gekämpft wird mit L2b."
-position = Vector2(580, 154)
+position = Vector2(580, 160)
 skin = ExtResource("65_bronze_guard")
 
 [node name="Body" type="StaticBody2D" parent="Town/People/GuardLeft"]
@@ -779,7 +779,7 @@ shape = SubResource("RectangleShape2D_12x10")
 
 [node name="GuardRight" parent="Town/People" instance=ExtResource("64_puppet")]
 editor_description = "Bronzewächter vor dem Tempel (L2a), noch nur Kulisse; gekämpft wird mit L2b."
-position = Vector2(636, 154)
+position = Vector2(636, 160)
 skin = ExtResource("65_bronze_guard")
 
 [node name="Body" type="StaticBody2D" parent="Town/People/GuardRight"]
@@ -824,7 +824,7 @@ position = Vector2(640, 380)
 position = Vector2(720, 480)
 
 [node name="CitizenAHome" type="Marker2D" parent="Town/Extras"]
-position = Vector2(706, 362)
+position = Vector2(712, 362)
 
 [node name="CitizenA" parent="Town/Extras" node_paths=PackedStringArray("route", "sleep_spot") instance=ExtResource("52_wanderer")]
 position = Vector2(640, 480)
@@ -1002,10 +1002,10 @@ position = Vector2(24, 646)
 position = Vector2(44, 556)
 
 [node name="Palm3" parent="Town/Nature/Shore" instance=ExtResource("78_palm")]
-position = Vector2(384, 628)
+position = Vector2(404, 634)
 
 [node name="Palm4" parent="Town/Nature/Shore" instance=ExtResource("78_palm")]
-position = Vector2(352, 668)
+position = Vector2(356, 684)
 
 [node name="Sprout" parent="Town/Nature/Shore" instance=ExtResource("81_sprout")]
 position = Vector2(300, 664)
@@ -1023,22 +1023,22 @@ position = Vector2(222, 706)
 position = Vector2(128, 628)
 
 [node name="Agave" parent="Town/Nature/Shore" instance=ExtResource("85_agave")]
-position = Vector2(412, 560)
+position = Vector2(430, 562)
 
 [node name="AgaveWide" parent="Town/Nature/Shore" instance=ExtResource("86_agave_wide")]
 position = Vector2(150, 604)
 
 [node name="Palm5" parent="Town/Nature/Shore" instance=ExtResource("78_palm")]
-position = Vector2(1064, 612)
+position = Vector2(1058, 612)
 
 [node name="SproutSmall2" parent="Town/Nature/Shore" instance=ExtResource("82_sprout_small")]
 position = Vector2(1180, 612)
 
 [node name="PalmDark2" parent="Town/Nature/Shore" instance=ExtResource("79_palm_dark")]
-position = Vector2(966, 560)
+position = Vector2(934, 570)
 
 [node name="Agave2" parent="Town/Nature/Shore" instance=ExtResource("85_agave")]
-position = Vector2(1040, 548)
+position = Vector2(1021, 546)
 
 [node name="RockSmallA" parent="Town/Nature/Shore" instance=ExtResource("31_rock_small_a")]
 position = Vector2(912, 556)
@@ -1063,19 +1063,19 @@ position = Vector2(678, 348)
 position = Vector2(866, 412)
 
 [node name="TreeOlive4" parent="Town/Nature/InTown" instance=ExtResource("26_tree_olive")]
-position = Vector2(890, 480)
+position = Vector2(893, 480)
 
 [node name="CushionBush" parent="Town/Nature/InTown" instance=ExtResource("87_cushion_bush")]
 position = Vector2(910, 512)
 
 [node name="TreePine" parent="Town/Nature/InTown" instance=ExtResource("88_tree_pine")]
-position = Vector2(1052, 404)
+position = Vector2(1055, 404)
 
 [node name="AgaveWide" parent="Town/Nature/InTown" instance=ExtResource("86_agave_wide")]
 position = Vector2(846, 548)
 
 [node name="CushionBush2" parent="Town/Nature/InTown" instance=ExtResource("87_cushion_bush")]
-position = Vector2(438, 551)
+position = Vector2(454, 552)
 
 [node name="Agave3" parent="Town/Nature/InTown" instance=ExtResource("85_agave")]
 position = Vector2(362, 418)
@@ -1093,7 +1093,7 @@ position = Vector2(866, 306)
 position = Vector2(1074, 470)
 
 [node name="CushionBush3" parent="Town/Nature/InTown" instance=ExtResource("87_cushion_bush")]
-position = Vector2(1052, 522)
+position = Vector2(1060, 522)
 
 [node name="TreePine2" parent="Town/Nature/InTown" instance=ExtResource("88_tree_pine")]
 position = Vector2(1142, 470)
@@ -1354,7 +1354,7 @@ position = Vector2(722, 94)
 position = Vector2(885, 294)
 
 [node name="GrasPatch2N6" parent="Town/Nature/Grass" instance=ExtResource("94_gras_patch_2")]
-position = Vector2(362, 258)
+position = Vector2(362, 224)
 
 [node name="GrasPatch9" parent="Town/Nature/Grass" instance=ExtResource("92_gras_patch")]
 position = Vector2(78, 384)
@@ -1465,10 +1465,10 @@ position = Vector2(294, 221)
 position = Vector2(62, 177)
 
 [node name="GrasPatch2N16" parent="Town/Nature/Grass" instance=ExtResource("94_gras_patch_2")]
-position = Vector2(304, 28)
+position = Vector2(338, 28)
 
 [node name="FlowerPatch6" parent="Town/Nature/Grass" instance=ExtResource("93_flower_patch")]
-position = Vector2(310, 70)
+position = Vector2(324, 70)
 
 [node name="GrasPatch32" parent="Town/Nature/Grass" instance=ExtResource("92_gras_patch")]
 position = Vector2(515, 22)
@@ -1486,7 +1486,7 @@ position = Vector2(858, 73)
 position = Vector2(52, 290)
 
 [node name="GrasPatch36" parent="Town/Nature/Grass" instance=ExtResource("92_gras_patch")]
-position = Vector2(313, 278)
+position = Vector2(289, 278)
 
 [node name="FlowerPatch8" parent="Town/Nature/Grass" instance=ExtResource("93_flower_patch")]
 position = Vector2(335, 102)
@@ -1534,7 +1534,7 @@ position = Vector2(698, 540)
 position = Vector2(492, 544)
 
 [node name="AgaveWide" parent="Town/Nature/Grass" instance=ExtResource("86_agave_wide")]
-position = Vector2(492, 295)
+position = Vector2(424, 316)
 
 [node name="Agave4" parent="Town/Nature/Grass" instance=ExtResource("85_agave")]
 position = Vector2(133, 539)
@@ -1546,7 +1546,7 @@ position = Vector2(916, 498)
 position = Vector2(169, 454)
 
 [node name="AgaveWide2" parent="Town/Nature/Grass" instance=ExtResource("86_agave_wide")]
-position = Vector2(844, 484)
+position = Vector2(870, 502)
 
 [node name="Agave7" parent="Town/Nature/Grass" instance=ExtResource("85_agave")]
 position = Vector2(270, 436)
@@ -1564,7 +1564,7 @@ position = Vector2(448, 404)
 position = Vector2(807, 247)
 
 [node name="AgaveWide6" parent="Town/Nature/Grass" instance=ExtResource("86_agave_wide")]
-position = Vector2(1006, 478)
+position = Vector2(1044, 486)
 
 [node name="AgaveWide7" parent="Town/Nature/Grass" instance=ExtResource("86_agave_wide")]
 position = Vector2(753, 354)
@@ -1597,7 +1597,7 @@ position = Vector2(1246, 306)
 position = Vector2(1248, 35)
 
 [node name="AgaveWide11" parent="Town/Nature/Grass" instance=ExtResource("86_agave_wide")]
-position = Vector2(989, 305)
+position = Vector2(980, 307)
 
 [node name="Agave15" parent="Town/Nature/Grass" instance=ExtResource("85_agave")]
 position = Vector2(433, 97)
@@ -2127,7 +2127,7 @@ mission_id = &"owl_eye"
 objective = 0
 
 [node name="TempleOpen" parent="Town/TempleHill" instance=ExtResource("98_temple_open")]
-position = Vector2(608, 144)
+position = Vector2(608, 150)
 
 [node name="MissionGate" parent="Town/TempleHill/TempleOpen" instance=ExtResource("96_mission_gate")]
 show_when_met = true
@@ -2138,9 +2138,9 @@ objective = 0
 
 [node name="TempleDoor" parent="Town/TempleHill/TempleOpen" instance=ExtResource("95_passage")]
 editor_description = "Hinein in den Tempel, sobald die Priesterin aufgeschlossen hat. Abschalten: Knoten löschen."
-position = Vector2(0, -28)
+position = Vector2(0, -38)
 target = NodePath("../../../../TempleInside/TempleExit")
-arrival_offset = Vector2(0, 36)
+arrival_offset = Vector2(0, 46)
 show_placeholder = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Town/TempleHill/TempleOpen/TempleDoor"]
@@ -2207,11 +2207,11 @@ shape = SubResource("RectangleShape2D_30x10")
 position = Vector2(856, 606)
 
 [node name="TraderBoat" parent="Town/Harbor" instance=ExtResource("106_trader_boat")]
-position = Vector2(875, 612)
+position = Vector2(880, 612)
 
 [node name="Rope" parent="Town/Harbor" node_paths=PackedStringArray("cargo") instance=ExtResource("107_rope")]
 editor_description = "Das Seil am Kran (L2c): Ein Kunai schneidet es durch, dann fällt das Boot ins Wasser. Abschalten: Knoten löschen - dann kommt niemand zur Insel."
-position = Vector2(875, 561)
+position = Vector2(880, 557)
 cargo = NodePath("../TraderBoat")
 
 [node name="StateCue" parent="Town/Harbor/Rope" instance=ExtResource("108_state_cue")]
@@ -2223,7 +2223,7 @@ position = Vector2(812, 547)
 
 [node name="AnchorPier" parent="Town/Harbor" instance=ExtResource("69_time_anchor")]
 editor_description = "Zeitanker am Steg des Händlers (L2c): Geht die Überfahrt schief, geht es hier weiter - auch ohne E, sobald das Boot schwimmt (activate_on_event). Abschalten: Knoten löschen."
-position = Vector2(880, 536)
+position = Vector2(891, 536)
 activate_on_event = &"boat_cut"
 
 [node name="FerryHome" type="Marker2D" parent="Town/Harbor"]

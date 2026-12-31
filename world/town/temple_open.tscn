@@ -1,19 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/harbor/temple_open.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/temple_open.png" id="1_image"]
 [ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/temple_open_front.png" id="3_front"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
-size = Vector2(53, 48)
+size = Vector2(54.5, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
-size = Vector2(24, 14)
+size = Vector2(24, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
-size = Vector2(120, 62)
+size = Vector2(128, 84)
 
 [node name="TempleOpen" type="Node2D"]
-editor_description = "Tempel der Eule mit offener Tür (L2b). Man kann die Stufen hinauf bis in die Tür gehen: Dort liegt im Level der Durchgang hinein. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Tempel der Eule mit offener Tür (L2b). Man geht die Stufen hinauf und zwischen den mittleren Säulen hindurch bis vor die Tür: Dort liegt im Level der Durchgang hinein. Bild des Nutzers vom 30.12.2026 im Cozy-Stil: Steps und Porch sind der Boden unter den Figuren, House ist alles, was vor ihnen steht (Bild ohne diesen Boden, tools/make_cozy_things.py). Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
 y_sort_enabled = true
 
 [node name="Steps" type="Sprite2D" parent="."]
@@ -21,36 +22,50 @@ z_index = -4
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-132, -40)
+offset = Vector2(-137, -39)
 region_enabled = true
-region_rect = Rect2(0, 196, 264, 40)
+region_rect = Rect2(0, 264, 274, 39)
+
+[node name="Porch" type="Sprite2D" parent="."]
+z_index = -4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_image")
+centered = false
+offset = Vector2(-23, -108)
+region_enabled = true
+region_rect = Rect2(114, 195, 46, 69)
 
 [node name="House" type="StaticBody2D" parent="."]
 position = Vector2(0, -20)
 collision_mask = 0
 
 [node name="Left" type="CollisionShape2D" parent="House"]
-position = Vector2(-38.5, -4)
+position = Vector2(-38.75, -21)
 shape = SubResource("RectangleShape2D_side")
 
 [node name="Right" type="CollisionShape2D" parent="House"]
-position = Vector2(38.5, -4)
+position = Vector2(38.75, -21)
 shape = SubResource("RectangleShape2D_side")
 
 [node name="Back" type="CollisionShape2D" parent="House"]
-position = Vector2(0, -21)
+position = Vector2(0, -31)
 shape = SubResource("RectangleShape2D_back")
 
 [node name="Image" type="Sprite2D" parent="House"]
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_image")
+texture = ExtResource("3_front")
 centered = false
-offset = Vector2(-132, -196)
-region_enabled = true
-region_rect = Rect2(0, 0, 264, 196)
+offset = Vector2(-137, -263)
 
 [node name="SeeThrough" parent="House" instance=ExtResource("2_see_through")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="House/SeeThrough"]
-position = Vector2(0, -62)
+position = Vector2(0, -84)
+shape = SubResource("RectangleShape2D_behind")
+
+[node name="SeeThroughPorch" parent="House" instance=ExtResource("2_see_through")]
+image = NodePath("../../Porch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="House/SeeThroughPorch"]
+position = Vector2(0, -84)
 shape = SubResource("RectangleShape2D_behind")

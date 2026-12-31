@@ -1,30 +1,56 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/village/house_stone.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/village/house_stone.png" id="1_image"]
 [ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
+[ext_resource type="Texture2D" path="res://assets/cozy/village/house_stone_glow.png" id="3_glow"]
+[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="4_window_glow"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="5_light"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
-size = Vector2(60, 32)
+size = Vector2(82, 48)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
-size = Vector2(58, 13)
+size = Vector2(80, 18)
 
 [node name="HouseStone" type="StaticBody2D"]
-editor_description = "Haus, Strohdach und Steinwände (L3a), aus Kacheln des Pakets mit tools/make_village.py. Fest (Ebene world); wer hinter dem Dach steht, bleibt zu sehen (Kind SeeThrough). Abschalten: Knoten löschen."
+editor_description = "Haus aus Feldstein mit Strohdach, Bank und Blumenkasten. Bild des Nutzers vom 29.12.2026 im Cozy-Stil. Fest (Ebene world); wer hinter dem Dach steht, bleibt zu sehen (Kind SeeThrough). Gemalt ist nur der Tag: Nachts leuchten die Scheiben (WindowGlow) und werfen warmes Licht (NightLight). Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -16)
+position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_foot")
 
 [node name="Image" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-64, -96)
+offset = Vector2(-92, -141)
+
+[node name="WindowGlow" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_unshaded")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_glow")
+centered = false
+offset = Vector2(-92, -141)
+script = ExtResource("4_window_glow")
 
 [node name="SeeThrough" parent="." instance=ExtResource("2_see_through")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
-position = Vector2(0, -38.5)
+position = Vector2(0, -57)
 shape = SubResource("RectangleShape2D_behind")
+
+[node name="WindowLight1" parent="." instance=ExtResource("5_light")]
+position = Vector2(-27.5, -15)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.28
+full_energy = 0.7
+
+[node name="WindowLight2" parent="." instance=ExtResource("5_light")]
+position = Vector2(28.5, -16)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.28
+full_energy = 0.7

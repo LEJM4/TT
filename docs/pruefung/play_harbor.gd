@@ -2,7 +2,8 @@ extends "res://docs/pruefung/check_base.gd"
 ## Spielt die Hafenstadt der Antike einmal mit echten Tasten durch (L2a): Landung, Erfinderin,
 ## Zahnräder, Zielscheiben, der Verdacht - dann Schafe, Rätsel, Möwennest und alle Leute.
 ## Stadion und Tempel spielt play_temple.gd (L2b).
-## Angaben: kurz - nur die Pflichtmissionen bis zum Verdacht.
+## Angaben: kurz - nur die Pflichtmissionen bis zum Verdacht; warte=30 - so viele Bilder später zum Strand,
+## dann stehen die Krabben anders. Wer am Strand etwas ändert, probiert mehrere Werte.
 ## Szene: levels/antiquity/antiquity.tscn
 
 const AMMO := "shuriken"
@@ -55,6 +56,7 @@ func _landing() -> void:
 
 
 func _gears() -> void:
+	await wait(int(argument("warte")))
 	var health := player.get_node("Health") as Health
 	for step in 12:
 		var next: Node2D = null

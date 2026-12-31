@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Backgrounds/Tilesets/TilesetFloor.png" id="1_floor"]
+[ext_resource type="Texture2D" path="res://assets/cozy/ground/village_floor.png" id="1_floor"]
 [ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Backgrounds/Tilesets/Interior/TilesetInteriorFloor.png" id="2_cobble"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor"]

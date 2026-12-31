@@ -1,12 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/temple/column.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/column.png" id="1_image"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
 size = Vector2(16, 10)
 
 [node name="Column" type="StaticBody2D"]
-editor_description = "Säule im Tempel (L2b): hält Figuren und Würfe auf. Zwischenbild von Claude. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Säule im Tempel (L2b): hält Figuren und Würfe auf. Bild des Nutzers vom 30.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -17,4 +17,4 @@ shape = SubResource("RectangleShape2D_foot")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-22, -106)
+offset = Vector2(-17, -114)

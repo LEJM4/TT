@@ -112,6 +112,7 @@
 [ext_resource type="Resource" path="res://data/dialogs/sign_oak_bed.tres" id="c2_sign_oak_bed"]
 [ext_resource type="PackedScene" path="res://components/flag_gate/flag_gate.tscn" id="c3_flag_gate"]
 [ext_resource type="Resource" path="res://data/dialogs/sign_oak_planted.tres" id="c4_sign_oak_planted"]
+[ext_resource type="PackedScene" path="res://world/village/hand_cart.tscn" id="200_hand_cart"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edge_h"]
 size = Vector2(1120, 16)
@@ -172,7 +173,7 @@ title = "Dorf"
 size = Vector2i(1120, 864)
 draw_floor = true
 show_grid = false
-floor_color = Color(0.678, 0.737, 0.227, 1)
+floor_color = Color(0.5412, 0.6588, 0.2902, 1)
 
 [node name="Walls" type="StaticBody2D" parent="Village"]
 editor_description = "Unsichtbarer Rand des Dorfs. Abschalten: Knoten löschen - dann läuft man hinaus."
@@ -358,10 +359,10 @@ position = Vector2(574, 540)
 position = Vector2(262, 592)
 
 [node name="Shed" parent="Village/Houses" instance=ExtResource("16_shed")]
-position = Vector2(180, 598)
+position = Vector2(165, 598)
 
 [node name="Stable" parent="Village/Houses" instance=ExtResource("17_stable")]
-position = Vector2(372, 592)
+position = Vector2(392, 592)
 
 [node name="Mill" parent="Village/Houses" instance=ExtResource("11_house_stone")]
 position = Vector2(812, 604)
@@ -392,26 +393,26 @@ position = Vector2(614, 374)
 position = Vector2(550, 372)
 
 [node name="Bread" parent="Village/Market" instance=ExtResource("24_crate_bread")]
-position = Vector2(716, 540)
+position = Vector2(688, 534)
 
 [node name="Flour" parent="Village/Market" instance=ExtResource("25_barrel_flour")]
-position = Vector2(772, 534)
+position = Vector2(803, 530)
 
 [node name="SmithyYard" type="Node2D" parent="Village"]
 editor_description = "Der Platz vor der Schmiede. Abschalten: Knoten löschen."
 y_sort_enabled = true
 
 [node name="Furnace" parent="Village/SmithyYard" instance=ExtResource("26_furnace")]
-position = Vector2(934, 330)
+position = Vector2(941, 330)
 
 [node name="Anvil" parent="Village/SmithyYard" instance=ExtResource("27_anvil")]
 position = Vector2(848, 350)
 
 [node name="SwordRack" parent="Village/SmithyYard" instance=ExtResource("28_sword_rack")]
-position = Vector2(828, 326)
+position = Vector2(817, 326)
 
 [node name="Wood" parent="Village/SmithyYard" instance=ExtResource("29_woodpile")]
-position = Vector2(964, 326)
+position = Vector2(975, 327)
 
 [node name="TavernYard" type="Node2D" parent="Village"]
 editor_description = "Fässer am Wirtshaus. Abschalten: Knoten löschen."
@@ -428,16 +429,19 @@ editor_description = "Hof, Strohballen, Wäscheleine und Vogelscheuche. Abschalt
 y_sort_enabled = true
 
 [node name="Hay" parent="Village/FarmYard" instance=ExtResource("31_hay_bale")]
-position = Vector2(446, 592)
+position = Vector2(457, 590)
 
 [node name="HayB" parent="Village/FarmYard" instance=ExtResource("31_hay_bale")]
-position = Vector2(434, 612)
+position = Vector2(448, 610)
 
 [node name="Block" parent="Village/FarmYard" instance=ExtResource("32_chopping_block")]
 position = Vector2(222, 604)
 
 [node name="Laundry" parent="Village/FarmYard" instance=ExtResource("33_laundry_full")]
-position = Vector2(330, 530)
+position = Vector2(372, 516)
+
+[node name="Cart" parent="Village/FarmYard" instance=ExtResource("200_hand_cart")]
+position = Vector2(504, 602)
 
 [node name="Scarecrow" parent="Village/FarmYard" instance=ExtResource("34_scarecrow")]
 position = Vector2(528, 712)
@@ -456,7 +460,7 @@ position = Vector2(790, 330)
 position = Vector2(548, 470)
 
 [node name="LanternD" parent="Village/Lights" instance=ExtResource("35_street_lamp")]
-position = Vector2(786, 474)
+position = Vector2(800, 464)
 
 [node name="LanternE" parent="Village/Lights" instance=ExtResource("35_street_lamp")]
 position = Vector2(700, 190)
@@ -484,7 +488,7 @@ position = Vector2(1032, 372)
 position = Vector2(1048, 338)
 
 [node name="Barrel5" parent="Village/OldBarrels" instance=ExtResource("37_barrel")]
-position = Vector2(990, 332)
+position = Vector2(1000, 330)
 
 [node name="WheatField" type="Node2D" parent="Village"]
 editor_description = "Das Getreide des Bauern: Jedes Büschel gibt ein Bündel. Abschalten: Knoten löschen."
@@ -840,7 +844,7 @@ position = Vector2(700, 166)
 position = Vector2(716, 314)
 
 [node name="Trader" parent="Village/Extras" node_paths=PackedStringArray("route", "sleep_spot") instance=ExtResource("61_wanderer")]
-position = Vector2(700, 300)
+position = Vector2(700, 314)
 skin = ExtResource("63_villager_dark")
 route = NodePath("../TraderRoute")
 back_and_forth = true
@@ -1736,7 +1740,7 @@ y_sort_enabled = true
 position = Vector2(932, 778)
 
 [node name="GrassPatchWide1" parent="Village/Nature/Meadow" instance=ExtResource("83_gras_patch_2")]
-position = Vector2(854, 269)
+position = Vector2(806, 255)
 
 [node name="GrassPatch2" parent="Village/Nature/Meadow" instance=ExtResource("82_gras_patch")]
 position = Vector2(776, 275)
@@ -1868,7 +1872,7 @@ position = Vector2(943, 183)
 position = Vector2(383, 263)
 
 [node name="FlowerPatch13" parent="Village/Nature/Meadow" instance=ExtResource("84_flower_patch")]
-position = Vector2(507, 261)
+position = Vector2(507, 229)
 
 [node name="GrassPatchWide10" parent="Village/Nature/Meadow" instance=ExtResource("83_gras_patch_2")]
 position = Vector2(1025, 631)
@@ -1934,7 +1938,7 @@ position = Vector2(278, 70)
 position = Vector2(295, 729)
 
 [node name="GrassPatchWide17" parent="Village/Nature/Meadow" instance=ExtResource("83_gras_patch_2")]
-position = Vector2(436, 542)
+position = Vector2(454, 512)
 
 [node name="GrassPatch35" parent="Village/Nature/Meadow" instance=ExtResource("82_gras_patch")]
 position = Vector2(334, 827)

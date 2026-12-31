@@ -32,6 +32,7 @@ color = Color(0.7, 0.55, 0.2, 1)
 [node name="PropView" parent="." instance=ExtResource("3_prop_view")]
 
 [node name="Interactable" parent="." instance=ExtResource("4_interactable")]
+prompt_offset = Vector2(0, -15)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
 shape = SubResource("RectangleShape2D_reach")
@@ -40,7 +41,7 @@ shape = SubResource("RectangleShape2D_reach")
 material = SubResource("CanvasItemMaterial_unshaded")
 visible = false
 z_index = 100
-position = Vector2(0, -16)
+position = Vector2(0, -21)
 
 [node name="LootDropper" parent="." instance=ExtResource("5_loot_dropper")]
 source_name = ""

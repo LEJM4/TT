@@ -159,7 +159,7 @@ position = Vector2(356, 142)
 position = Vector2(364, 172)
 
 [node name="RockWide" parent="Rocks" instance=ExtResource("7_rock_wide")]
-position = Vector2(352, 204)
+position = Vector2(345, 206)
 
 [node name="RockBig3" parent="Rocks" instance=ExtResource("4_rock_big")]
 position = Vector2(56, 238)
@@ -236,7 +236,7 @@ position = Vector2(150, 276)
 activate_on_event = &"island_reached"
 
 [node name="KunaiBasket" parent="." instance=ExtResource("20_kunai_basket")]
-position = Vector2(238, 270)
+position = Vector2(247, 275)
 
 [node name="SignPost" parent="." instance=ExtResource("22_sign_post")]
 position = Vector2(226, 300)

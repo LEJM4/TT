@@ -136,7 +136,7 @@ position = Vector2(236, 103)
 position = Vector2(28, 152)
 
 [node name="Crate" parent="Furniture" instance=ExtResource("10_crate_bread")]
-position = Vector2(44, 154)
+position = Vector2(51, 154)
 
 [node name="Apples" parent="Furniture" instance=ExtResource("11_barrel_apple")]
 position = Vector2(262, 152)
@@ -189,7 +189,7 @@ position = Vector2(-98, 16)
 position = Vector2(-60, -100)
 
 [node name="DragonSeat" parent="Ambush/Spots"]
-position = Vector2(-120, -8)
+position = Vector2(-120, -12)
 
 [node name="Blocker" parent="Ambush"]
 position = Vector2(-60, 64)

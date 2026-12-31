@@ -1,20 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/interior/table_small.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/interior/table_small.png" id="1_image"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
-size = Vector2(16, 10)
+size = Vector2(19, 12)
 
 [node name="TableSmall" type="StaticBody2D"]
-editor_description = "Kleiner Tisch (L3b), aus Kacheln des Pakets mit tools/make_interior.py. Fester Körper am Fuß (Ebene world). Abschalten: Knoten löschen."
+editor_description = "Kleiner Tisch (L3b). Bild des Nutzers vom 29.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Fester Körper am Fuß (Ebene world). Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -5)
+position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_foot")
 
 [node name="Image" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-16, -30)
+offset = Vector2(-21, -52)

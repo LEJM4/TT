@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/harbor/fire_bowl.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/fire_bowl.png" id="1_image"]
 [ext_resource type="SpriteFrames" path="res://data/effects/fire_frames.tres" id="2_fire"]
 [ext_resource type="PackedScene" path="res://components/day_phase_gate/day_phase_gate.tscn" id="3_gate"]
 [ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="4_light"]
@@ -12,7 +12,7 @@ size = Vector2(14, 7)
 light_mode = 1
 
 [node name="FireBowl" type="StaticBody2D"]
-editor_description = "Feuerschale (L2a): brennt abends, nachts und morgens und gibt warmes Licht. Zwischenbild von Claude. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Feuerschale (L2a): brennt abends, nachts und morgens und gibt warmes Licht. Bild des Nutzers vom 30.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -23,7 +23,7 @@ shape = SubResource("RectangleShape2D_foot")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-18, -40)
+offset = Vector2(-17, -34)
 
 [node name="Flames" type="Node2D" parent="."]
 position = Vector2(0, -18)

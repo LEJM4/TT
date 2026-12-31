@@ -47,10 +47,10 @@ position = Vector2(0, 2)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("19_plan")
 centered = false
-offset = Vector2(-16, -30)
+offset = Vector2(-16, -50)
 
 [node name="Interactable" parent="." instance=ExtResource("13_interactable")]
-prompt_offset = Vector2(0, -20)
+prompt_offset = Vector2(0, -32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
 shape = SubResource("CircleShape2D_reach")

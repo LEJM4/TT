@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/temple/candle.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/candle.png" id="1_image"]
 [ext_resource type="Texture2D" path="res://assets/test_art/temple/candle_flame.png" id="2_flame"]
 [ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="3_light"]
 
@@ -44,13 +44,13 @@ animations = [{
 }]
 
 [node name="Candle" type="Node2D"]
-editor_description = "Die Kerze der Priesterin im Tempel (L2b): Sie brennt seit Wochen. Nur fürs Auge, mit einem kleinen Licht. Zwischenbild von Claude. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Die Kerze der Priesterin im Tempel (L2b): Sie brennt seit Wochen. Nur fürs Auge, mit einem kleinen Licht. Bild des Nutzers vom 30.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
 
 [node name="Image" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-8, -30)
+offset = Vector2(-9, -23)
 
 [node name="Flame" type="AnimatedSprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_unshaded")

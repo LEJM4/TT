@@ -499,7 +499,7 @@ func _companion() -> void:
 	await wait(240)
 	ok(_gap(bear) > 8.0 and _gap(bear) < 60.0, "am Kran bleibt er in der Nähe, Abstand %.0f" % _gap(bear))
 	await walk(Vector2(842, 580), "zurück am Kran vorbei")
-	await walk(Vector2(760, 470), "zum Markt")
+	await walk(Vector2(730, 474), "zum Markt")
 	await wait(240)
 	ok(_gap(bear) < 60.0, "er ist mitgekommen, Abstand %.0f" % _gap(bear))
 	EventBus.teleport_requested.emit(1, (find("CyclopsIslandInside").get_node("Arrival") as Node2D).global_position)

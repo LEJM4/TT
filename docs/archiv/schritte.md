@@ -55,6 +55,12 @@ Aus der großen Stand-Datei vom 24.12.2026 unverändert übernommen. Verweise wi
 - L4c – Industriezeit, Teil 3: Uhrturm und Taktgeber (26.12.2026)
 - Laptop – Container für Claude Code (27.12.2026)
 - Wettwerfen – 30 Sekunden und Abzug (27.12.2026)
+- Mittelweg der Grafik und Prompts (27.12.2026)
+- Neue Bilder vom Nutzer (28.12.2026)
+- L5 – Zukunft: Vorschlag (28.12.2026)
+- Mehr zum Selbermachen: 57 neue Prompts (28.12.2026)
+- Samuraizeit: Vorschlag (28.12.2026)
+- Cozy-Stil: Häuser, Licht und neue Prompts (28.12.2026)
 - Admin-Modus und Prüfliste für alles (27.12.2026)
 
 ## Plan für M18 – Räume & Levelwechsel
@@ -2645,7 +2651,254 @@ Auch dieser und der nächste Schritt stehen vor dem Admin-Modus, damit die Prüf
 
 **Mehrspieler:** nur Bilder und Fußflächen, nichts entscheidet hier etwas.
 
-**Prüfliste:** Q1 bis Q8 in der Prüfliste für alles, unten.
+**Prüfliste:** Q1 bis Q8 in der Prüfliste für alles, unten. **Ergebnis,** 28.12.2026: „passt alles“ – bestanden, damit gilt auch der Mittelweg.
+
+## L5 – Zukunft: Vorschlag (28.12.2026)
+
+**Auftrag,** wörtlich: „passt alles... erstelle das konzept für die Zukunft und gib noch mehr sachen zum erstellen also klein oder groß“. Der Vorschlag steht mit Skizzen und Karte im Plan-Dokument, Tab „Level 5 – Zukunft“; hier das Wichtigste. Gebaut wird er erst nach dem Ja des Nutzers.
+
+**Ergebnis,** 28.12.2026: „okay zukunft passt erstmal das Grundgerüst, ich würde es später zu einem anderen Zeitpunkt gerne weitermachen“ – angenommen und zurückgestellt. Offen bleibt, ob der Zeitreisende aus dieser Stadt kommt. Kommt vorher die Samuraizeit dazu, braucht das Museum einen fünften Saal, und Einladungen und Andenken je eins mehr.
+
+**Handlung**
+
+Dieselbe Stadt wie im Mittelalter und in der Industriezeit, dreihundert Jahre später. Hier ist jeder ein Ninja, weil alle so sein wollen wie der auf dem alten Denkmal. Niemand ist zu sehen: Seit hundert Tagen spielen alle Verstecken. Gesucht wird von Argus, einem gutmütigen Roboter, so groß wie ein Haus. Wer gewinnt, wählt das nächste Spiel, und er gewinnt immer.
+
+1. **Die Stadt (L5a):** Landung in einer Bucht, in die die Kapsel genau passt, auf dem Schild steht „Reserviert für den Zeitreisenden“. Nova in der Mülltonne erklärt das Spiel. Professor Flimmer hat seiner Katze Schrödinger die Tarnkappe aufgesetzt und findet beide nicht mehr: Spuren sind ein Haufen Kirschblüten mit Ohren, nasse Pfoten, eine Socke, die spazieren geht. Danach ist die Unsichtbarkeit frei.
+2. **Das Museum (L5b):** Seine Tür schließt sich, sobald sie jemanden sieht. Vier Säle, einer je alter Epoche, jeder mit der Fähigkeit von damals; der Audioguide weiß alles falsch. Im letzten Saal die Blitzstiefel von Turbo, der Schildkröte. Alarm, die Schnelligkeit ist frei, Flucht in 40 Sekunden durch alle Säle.
+3. **Dächer, Argus und das Ende (L5c):** Platten brechen weg, Drohnen kreisen. Dann das letzte Spiel, drei Runden: Zählt er, zählen Treffer, er verzählt sich. Sucht er, hilft nur ein Versteck, Unsichtbarkeit oder Tempo. Zum Schluss ein Wettlauf zum Denkmal, dem Freimal. Danach darf er sich einmal selbst verstecken: hinter einer Laterne, im Teich, mitten auf dem Platz mit den Händen vor dem Auge. Fest und Abspann.
+
+**Drei Regeln in der ganzen Stadt:** Zählt Argus – 20 s –, darfst du rennen; sucht er – 40 s –, musst du weg sein. Wer gefunden wird, steht wieder am letzten Startfeld. Wer gewinnt, wählt das nächste Spiel.
+
+**Neben:** zwölf Ninjas in zwölf Verstecken, dafür die Suchlinse; Mama friert im Kühlschrank, dafür der Schlüssel zum eigenen Zimmer mit einem Andenken je gelöstem Geheimnis; ein Rennen gegen Hase 2.0 um den Kehrstern. **Geheim:** vier Einladungen in die alten Epochen, dann sind beim nächsten Fest alle da.
+
+**Das Ende der ganzen Geschichte, zu entscheiden:** Der Zeitreisende stammt aus dieser Stadt. Im allerersten Spiel hatte er das beste Versteck, eine Zeitkapsel, und drückte den falschen Knopf. Der neue Prolog zählt darum hinauf bis hundert. Lehnt der Nutzer das ab, ist Nova nur ein Mädchen aus der Stadt.
+
+**Neu zu bauen, jedes zuerst in der Testkammer:** Wechsel von Zählen und Suchen, Lichtkegel, Lichtschranken, schnelle Tore, Platten, die wegbrechen, Statuen, die sich nur bewegen, wenn man wegsieht, Fänger, Argus. Schon da: beide Fähigkeiten, Verstecke, Wachen, die zurückbringen, Abprallen, Förderbänder, Abgrund, Uhr für Wettspiele, Merker über Epochen hinweg.
+
+## Mehr zum Selbermachen: 57 neue Prompts (28.12.2026)
+
+Zweiter Teil desselben Auftrags. Auf der Prompt-Seite stehen jetzt 101 Prompts, 16 erledigt, 85 offen: 45 kleine und 40 große, mit Filter nach Größe und Level und einer Liste „Womit anfangen“.
+
+- **30 für die Zukunft:** Argus in sechs Haltungen und im Lauf, Häuser, Turm, Museum, Labor, Schwebebahn, Böden, Verstecke, Straße, Park, Dächer, Leute, Gegner, Gegenstände, Fest, Zimmer, Andenken. Vorlagen sind Skizzen von Claude.
+- **9 ganze Bilder:** drei für den Prolog, eins je Epoche für die Ankunft, das Schlussbild. Prolog und Reise zeigen heute nur Schrift oder Schwarz; der Einbau ist noch zu bauen.
+- **18 für die alten Level,** was bisher als zu heikel galt: Bär, Wildschwein, Affe, Schaf, Möwe und Taube, König, Taktgeber, 15 Porträts, Häuser und Fabrik, Stadion, Zeitkapsel innen, Zeitraum, Zeichen der Epochen, Symbole der Fähigkeiten.
+
+**Werkzeug `fit_images.py`,** drei Ergänzungen: Porträts auf einem gemeinsamen Bogen trennt es an den Stegen aus Magenta; der Zeitraum (`sky`) behält seine Sterne und setzt sich weich fort; ein Pixelraster gilt nur, wenn es die Mehrheit der Dinge eines Bogens zeigt – vorher hielt es die Pfosten einer Haltestelle für Pixel.
+
+**Asset-Liste:** 32 neue Einträge, Nr. 365 bis 396; Nr. 157 bis 160 sind jetzt Böden, Wände, Ninjas und Statue; Nr. 148, Prolog, genauer.
+
+**Prüfungen,** nicht beim Nutzer: Die 16 fertigen Bögen ergeben mit dem neuen Werkzeug Bildpunkt für Bildpunkt dasselbe wie vorher. Alle 57 neuen Aufträge mit künstlichen Bögen durchgerechnet, jedes Ding landet in seiner Datei. Seite im Browser geprüft: Filter, Suche, Kopieren, hell, dunkel, Handy.
+
+## Samuraizeit: Vorschlag (28.12.2026)
+
+**Auftrag,** wörtlich: „okay zukunft passt erstmal das Grundgerüst, ich würde es später zu einem anderen Zeitpunkt gerne weitermachen. Zu einer anderen Zeitepoche und zwar Samurei / Asien: Ich möchte das du folgendes für die ERstellung des Levels beachtest: * es soll realistisch sein also am Zeitgeschehen: * ich schlage vor ein großer Tempel und Umgebung des Tempels (Tempel bzw. Kloster) * viele verschiedene und sag mir hier was wir alles brauchen * zu Missionen auf jedenfall etwas mit Nahkampf (z.b. Katana) und Shuriken / Kunai“
+
+Der Vorschlag steht mit Karte, Skizzen, Quellen und der Bedarfsliste im Plan-Dokument, Tab „Samuraizeit“; hier das Wichtigste und was beim Nachsehen im Code herauskam. Gebaut wird erst auf das „weiter“ des Nutzers.
+
+**Das Ereignis ist echt.** Am 21. Juni 1582 stürzt General Akechi Mitsuhide in Kyoto seinen Herrn Oda Nobunaga. Dessen Verbündeter Tokugawa Ieyasu ist mit nur 34 Leuten in Sakai und flieht durch die Berge von Iga nach Hause, unter ihnen Hattori Hanzo. Eine Nacht soll er in einem Tempel in Tsuge geschlafen haben. Erfunden sind das Kloster Kumodera, der Rote Samurai und alle Gespräche. Zu jeder Behauptung steht im Tab eine Quelle.
+
+**Handlung**
+
+1. **Das Kloster bei Tag (J1):** Die Zeitkapsel landet im frisch geharkten Steingarten, du harkst ihn neu, ohne in die eigenen Linien zu treten; Abt Unkai: „Sechzehn. Passt.“ Weil dich jeder ansieht, hilfst du Bäuerin Oto beim Reispflanzen und bekommst blaue Arbeitskleidung. Im Teehaus sitzt Herr Take mit 34 Trägern, die nichts tragen; er leiht dir sein Katana. Meisterin Suzu bringt dir in der Schwertschule die Parade bei: Strohmatten schneiden, dreimal abwehren, dann gegen ihre Schüler Ichi, Ni und San.
+2. **Die Nacht (J2):** Der Gärtner, der in jeder Szene stand, ist Hanzo. Bei ihm löschst du fünf Kerzen mit Wurfsternen und lernst, was Kunai wirklich sind: „Schaufeln.“ Mit ihnen kletterst du außen auf die Pagode, vorbei an Krähen. Oben hunderte Lichter: Glühwürmchen und eine lange Reihe Soldaten. Licht aus! Sie sehen dich nur, wo es hell ist. Der Gong ruft zum Essen, und weil in der Mönchshalle niemand sprechen darf, gehst du hinter ihrem Rücken mit allen vorbei.
+3. **Flucht und Duell (J3):** Im Morgengrauen durch den Bambuswald mit Räubern und Samurai ohne Herrn, über die Rankenbrücke, die du mit vier Kunai kappst, dann das Duell am Pass. Herr Take verrät seinen echten Namen, und das Katana gehört dir.
+
+**Drei Regeln im Kloster:** Beim Essen, im Bad und auf dem Klo spricht niemand, dort reden alle mit Händen und Füßen. In der Großen Halle wird nicht gekämpft, dorthin folgt auch kein Gegner. Wer verliert, setzt sich hin, verbeugt sich und sagt danke. **Respekt:** Gelacht wird über Leute, nie über ihren Glauben.
+
+**Duell mit Akagane,** dem Roten Samurai, `Actor/Boss/GiantRedSamurai`: Vor jeder Runde verbeugt er sich; wer sich mit E zurückverbeugt, hat den ersten Hieb. Runde 1 zwei Schwerter, 80 Leben, offen nur nach einer Parade. Runde 2 Regen, 110 Leben, man sieht nur die Klingen aufblitzen, und Bambus kippt um. Runde 3 ohne Schwert: seine Klinge mit bloßen Händen fangen. Am Ende hältst du ihn an der Schlucht fest, und er wird ein Freund. Nach einer Niederlage geht es mit derselben Runde weiter.
+
+**Werte, nur ein Anfang**
+
+| Gegner | Leben | Schaden | Eigenheit |
+| --- | --- | --- | --- |
+| Fußsoldat | 30 | 10 | sticht mit dem Speer weit geradeaus |
+| Bogenschütze | 20 | 10 | zielt lange, der Pfeil lässt sich wegschlagen |
+| Schütze mit Luntenflinte | 20 | 20 | eine Linie zeigt den Schuss, bei Regen geht die Lunte aus |
+| Räuber | 24 | 10 | klaut Münzen, sie fallen heraus, wenn man ihn trifft |
+| Samurai ohne Herrn | 40 | 10 | blockt von vorn, offen erst nach einer Parade |
+| Krähe | 8 | – | stößt ein Dach tiefer |
+
+**Neben:** Schule ohne Schwert – der Angeber Gonbei auf der Fähre, 15 Münzen; der Wassergeist, der nur Mochi ist, dafür Reisbällchen; such den Gärtner an zehn Stellen, dafür der Fuchs-Anhänger. **Geheim:** der fünfzehnte Stein; „Familientradition“ mit dem Gärtner der Industriestadt, dafür der Fächer.
+
+**Im Code nachgesehen, für den Bau**
+
+- **Eine sechste Epoche:** ein Eintrag in `data/world/epochs.tres` (`id`, `title`, `title_after`, Zeichen 20 × 20, `level_id`, `unlocks`) und einer in `data/world/travel.tres`. Die Stationen der Zeitkarte verteilen sich von selbst; der Strom braucht andere Werte in `data/ui/time_map.tres`, bei 400 Bildpunkten Breite `stream_start` 33,3 und `stream_step` 66,7 statt 40 und 80, und ein neues Bild `time_stream.png`.
+- **Alte Spielstände:** `GameState.is_level_open()` öffnet eine Epoche erst nach der vorigen. Wer das Mittelalter fertig und die Industriezeit angefangen hat, stünde dort vor einer geschlossenen Tür. Beim Bau darauf achten: Was schon betreten ist, bleibt offen.
+- **Parade:** ein neuer Baustein an der Figur. Trifft im richtigen Moment eine Klinge, nimmt die `Hurtbox` sie kurz nicht an (`accepted_kinds`, `block_hit`, Signal `hit_blocked`), und der Angreifer bekommt `Stunnable.apply_stun`. Nur für `Hitbox.Kind.BLADE` und für Pfeile. Neue Freischaltung `parry` in `data/unlocks/unlocks.tres`. **Das Zeichen:** Auf Wunsch des Nutzers schlagen Gegner seit M13 ohne Ausholen und ohne Blinken zu. Für die Parade muss die Klinge vorher kurz aufblitzen, etwa mit dem Effekt `data/effects/glint.tres` – nur bei den Schwertkämpfern dieses Levels, sonst bleibt es, wie es ist. Im Tab steht das unter „Das entscheidest du“.
+- **Katana:** `data/items/katana.tres`, 10 Schaden alle 0,25 s; heute im Laden, `data/trades/capsule_shop.tres`, nach `middle_ages` für 35 Münzen. Wer es dort schon gekauft hat, behält es und bekommt am Ende die Münzen zurück.
+- **Kunai** schneiden Seile schon (`cut_damage` 10, Kunai 15, Shuriken 6). Neu: Sie bleiben in Ritzen stecken und tragen.
+- **Schon da:** Hiebe zur Maus, Verkleiden mit V, Verstecke mit E, Schleichen, Lärm und Glocken, Wettspiele mit Uhr, der Fährmann, Tag und Nacht, große Kämpfe in Runden, Merker über Epochen hinweg.
+
+**Neu zu bauen, jedes zuerst in der Testkammer:** Parade, Schneiden an einer Linie, Harken, Laternen zum Löschen, Wachen, die nur im Licht sehen, Klettern mit Kunai, Gong und stille Halle, die Schlange aus 34 Trägern, Regen, das Duell.
+
+**Bilder:** 60 neue Einträge in der Asset-Liste, Nr. 397 bis 456, für 49 davon ein Prompt. Auf der Prompt-Seite stehen dafür 50 neue Karten, 27 kleine und 23 große, zusammen jetzt 151 und davon 135 offen; Vorlagen sind Skizzen von Claude. Alles liegt später unter `assets/test_art/samurai/`. Aus dem Paket kommen der Rote Samurai, die Samurai ohne Herrn, die Leute im Dorf, Regen, Funken und drei Stücke Musik. Für den Anfang taugen auch das kleine rote Tor, die Steinfiguren, die Banner und der Bambus aus dem Paket; die Zellen stehen im Grafik-Katalog, letzte Tabelle.
+
+**Prüfungen,** nicht beim Nutzer: Alle 50 neuen Aufträge mit künstlichen Bögen durchgerechnet, 182 Dateien, jedes Ding landet in seiner Datei. Die alten 101 Aufträge und ihre Vorlagen sind unverändert. Die 60 Einträge stimmen Zelle für Zelle mit den Aufträgen überein. Seite im Browser geprüft: Filter, Suche, Startliste, Kopieren, drei Breiten. Am Spiel selbst wurde nichts geändert.
+
+## Cozy-Stil: Häuser, Licht und neue Prompts (28.12.2026)
+
+**Auftrag,** wörtlich, mit sechs Bildern – Wirtshaus, kleine Hütte, normales Haus, je bei Tag und bei Nacht: „hey, es gibt ein kleines Problem bei den Grafiken. Ich würde die Grafiken gerne in so einem COzy-realistic-style machen und wenn ich die vorlagen einfüge dann kommt immer was anderes raus. Ich würde dir mal die Bilder geben (welchen Style ich mir vorstelle) und dann kannst du die Prompts nochmal überarbeiten und dann gehen wir nochmal alle gegenstände durch (ich würde später aber nur ein Tag bild generieren sodass man das mit licht einfach in godot machen könnte, oder wäre Tag und nacht beides sinvoll?)“
+
+**Woran es lag:** Bei jedem Prompt gingen drei Stile durcheinander: das alte Stil-Bild aus flachen Paketbildern, eine grobe Skizze von Claude und ein Text, der „3 bis 5 Töne“ und „keine feine Struktur“ verlangte. Dazu bis zu zwölf Dinge auf einem Bogen. Jedes Mal gewann ein anderer Teil.
+
+**Gemessen an seinen Bildern:** 200 × 200 gemalte Pixel, beim normalen Haus 400 × 400. Das passt genau zum Spiel, wo 2 Bildpunkte 1 Pixel der Welt sind: Das Wirtshaus wird 82 × 81 Pixel der Welt, die Tür ist etwas höher als die Figur. Tag und Nacht decken sich, nur hat das Wirtshaus nachts eine Laterne, die am Tag fehlt. Der Hintergrund ist ein gemaltes Schachbrett.
+
+**Tag oder Tag und Nacht?** Beides im Spiel nebeneinander aufgenommen: Das Tagbild mit Tönung, leuchtenden Scheiben und kleinen Lichtern sieht nachts fast aus wie das gemalte Nachtbild, nur weniger blau, und passt besser zu Fässern und Laternen daneben. Darum nur Tagbilder, die Gründe stehen in `regeln.md`. Der Vergleich ist auf der Prompt-Seite zu sehen, mit Regler.
+
+**Gebaut**
+
+- **Drei Häuser im Dorf,** in ihren vorhandenen Szenen: Wirtshaus in `world/village/tavern.tscn`, Hütte in `house_thatch.tscn`, normales Haus in `house_gable.tscn`. Bilder in `assets/cozy/village/`: `inn` 165 × 162, `small_hut` 149 × 115, `cottage` 164 × 133, dazu je ein Nachtblatt `_glow` – seit dem Nachtrag unten andere Bilder und Maße. Neu daran: `WindowGlow`, neun kleine `NightLight`, `ChimneySmoke` an Wirtshaus und Haus. Fußfläche 74 × 62, 60 × 40 und 73 × 48. Die alten Paketbilder bleiben liegen; die Hütte des Narren im Burghof benutzt noch eins.
+- **Boden:** `tools/make_cozy_ground.py` färbt das Bodenblatt um, Gras `#8aa84a` und `#6d8b3c`, Weg `#bd9264` und `#a87d54`, nach `assets/cozy/ground/village_floor.png`. `data/tiles/middle_ages.tres` zeigt darauf, `floor_color` in Dorf und Burghof ist dasselbe Grün. Kacheln und Terrains sind unverändert.
+- **Die 16 Bögen** neu gerechnet mit ihren eigenen Farben, 67 Dateien, alle gleich groß wie vorher.
+- **`tools/fit_images.py`:** entfernt ein gemaltes Schachbrett; `cozy` behält die Farben des Bilds; doppelt so feine Bilder werden halbiert, dabei bleiben dunkle Linien stehen; Bilder ohne festen Platz werden so groß wie das Ding; hellblaue Scheiben ergeben das Nachtblatt (`panes`); Folgebilder behalten den Maßstab des ersten (`like`).
+- **`tools/make_cozy_house.py`,** neu: schreibt die Szene eines Hauses mit Fuß, Durchsicht, Nachtblatt, Lichtern und Rauch aus einer Zeile in `HOUSES`; ohne Namen misst es nur. `tools/make_village.py` schreibt die drei Szenen nicht mehr, auch nicht mit `--neu`.
+
+**Prompts:** 214 Karten statt 135, dafür je Bild nur ein bis vier Dinge, nach zwölf Orten sortiert. Ein einziges Stil-Bild aus seinen eigenen Bildern, `ai_art/anhang/stil.png`, seit dem Nachtrag `stil_2.png`, immer dasselbe Gerüst: Stil, Ding, Ort, Ansicht, Licht, Pixel, Hintergrund. Tiere haben Folgebilder, zum Beispiel `wolf_step`: das fertige Bild anhängen, nur den Schritt ändern. Neu dabei sind die Dinge aus dem Paket, die bisher als „passt“ galten: Häuser, Fässer, Zäune, Möbel, Hafenstadt, Truhen. Weggefallen sind Bögen mit Laufbildern von Leuten, Gesichter, Böden und Zeichen der Oberfläche; die macht Claude. Vier Sätze zum Nachbessern stehen auf der Seite.
+
+**Alle Gegenstände durchgegangen:** In der Asset-Liste steht je Eintrag neu in Spalte E, wer das Bild macht, und in Spalte F die Karte: 181 mit Prompt, 130 macht Claude, 52 sind fertig, 19 bleiben aus dem Paket; bei zweien fehlt nur die Quelle, 74 sind Ton. Neu sind Nr. 457, Truhen, und Nr. 458, kleine Dinge in allen Leveln.
+
+**Entscheidungen von Claude:** Scheiben und Lampenglas am Tag hellblau, auch an seinen Häusern; die Laterne vom Nachtbild hängt am Wirtshaus jetzt auch am Tag; Rauch nur aus zwei Schornsteinen; der ruhigere Boden vorerst nur in Dorf und Burghof; das Dorf als erster Ort; die Reihenfolge der übrigen.
+
+**Grenze:** Claude kann keine Bild-KI aufrufen. Ob die neuen Prompts treffen, zeigt erst der Versuch des Nutzers mit den drei ersten Karten.
+
+**Prüfungen** mit Godot für Linux, nicht beim Nutzer
+
+- `import` ohne Fehler, `laden` 1980 Dateien und 0 Fehler, `speichern` ohne Verlust, `level` alle Szenen gestartet mit den vier bekannten gelben Warnungen.
+- Durchgespielt ohne Fehler: `play_village.gd`, `play_castle.gd`, `play_treasury.gd`, `play_stone_age.gd`, `play_oak.gd`, `play_return.gd`; dazu `village.gd`, `castle.gd`, `treasury.gd`, `animals.gd`, `senses.gd` und `travel.gd`.
+- Alle 16 Läufe noch einmal mit dem fertigen ZIP auf einer frischen Kopie des Repos, wieder ohne Fehler. `fit_images.py`, `make_cozy_house.py` und `make_cozy_ground.py` rechnen dort Bildpunkt für Bildpunkt dasselbe.
+- Bilder angesehen: Dorf zu allen vier Tageszeiten, Übersicht von Dorf und Burghof, Küche, Thronsaal, Keller, Schatzkammer, Steinzeit, Eiche.
+- Alle 214 neuen Aufträge mit künstlichen Bildern durchgerechnet, jedes fünfte mit Schachbrett: Alle 589 Dinge landen in der richtigen Datei, Größe und Zeile.
+- Seite im Browser geprüft: Karte, Suche, Orte, Haken, hell, dunkel, Handy.
+
+**Mehrspieler:** nur Bilder, Lichter und Fußflächen, nichts entscheidet hier etwas.
+
+**Prüfliste:** R1 bis R5 in der Prüfliste für alles, unten.
+
+### Nachtrag: eine Kamera für alles (28.12.2026)
+
+**Hinweis des Nutzers,** wörtlich: „Eine Sache, die häuser sehen im Vergleich zu den anderen Assets ziehmlich gerade aus, dass heißt von der perspective her passen sie noch nicht ganz (würde ich sagen) man müsste da auch nochmal den Prompt anpassen (glaube ich) oder was ist deine Meinung zur Perspective“
+
+**Befund:** Er hat recht, und der Fehler steckte auch in den Prompts. Seine Häuser sind auf Augenhöhe und über Eck gemalt: Man sieht Front und Seitenwand zugleich, darunter läuft aber eine gerade Linie, links schaut man unter das Dach, der Schornstein ist oben zu. In die Fässer daneben schaut man dagegen etwa 39 Grad von oben hinein, in seinen eigenen Brunnen 20 bis 30. Claude hatte diese Ansicht für alle Häuser sogar vorgeschrieben – „the right side wall can be seen“ – und zwei seiner Häuser ins Stil-Bild gesetzt; daraus hätte die Bild-KI jedes weitere Haus genauso gemalt.
+
+**Umgebaut:** Wirtshaus, Hütte und normales Haus aus seinen eigenen Bildpunkten. Wand, Tür, Fenster, Laterne, Schild und Efeu stammen aus seinen Bildern, die rechte Wand ist aufgehellt, weil sie jetzt vorn steht. Dach, Quergiebel, First und Schornstein hat Claude in seinen Farben und nach seinen Ziegeln neu gezeichnet, gerechnet für 40 Grad: Der Giebel wird flacher, sein First läuft nach hinten ins Hauptdach. Jetzt 166 × 173, 144 × 124 und 162 × 134 Bildpunkte, Fußflächen 64 × 62, 60 × 40 und 73 × 48. Weggefallen sind die kleinen Kisten und das Fass am Wirtshaus – sie wären im Spiel nur kniehoch, und richtige Fässer stehen daneben –, das Giebelfenster am normalen Haus ist kleiner. Die Ausgangsbilder in `assets/art_new/` sind die umgebauten; seine eigenen liegen bei ihm. Will er sie selbst neu malen lassen, ersetzt ein Bild mit demselben Namen sie wieder.
+
+**Prompts:** 152 der 214 Karten haben einen neuen Text. Alle 45 Karten mit Häusern, Türmen und Toren haben jetzt dieselbe Ansicht mit einem Satz zum Dach, passend zur Bauart: ein Geschoss, zwei Geschosse, tiefes Strohdach, Giebel, Flachdach, Kuppel, Turm, mehrere Dächer. Vorher galten dafür zwei verschiedene. Kleine Dinge folgen Brunnen und Kessel, Fahrzeuge zeigen einen Streifen Dach. Acht Häuser im Dorf und in der Burg dürfen etwas höher werden. Das Stil-Bild heißt neu `ai_art/anhang/stil_2.png`, damit niemand das alte anhängt. Fünfter Satz zum Nachbessern: „Haus steht zu gerade oder über Eck“. Auf der Seite zeigt ein Regler die Häuser vorher und jetzt.
+
+**Werkzeug:** Liegen zu einem Auftrag zwei Bilder da, nimmt `tools/fit_images.py` das jüngere. Die alten Dateinamen seiner drei Bilder stehen nicht mehr in `jobs.json`, sonst kämen die Häuser auf Augenhöhe zurück.
+
+**Grenze:** Wachhaus, Burgmauer und Bühne sind ebenfalls ganz von vorn gemalt. Er hat sie abgenommen, darum bleiben sie; Prompts dafür gibt es auf Wunsch. Ob die Bild-KI die neue Ansicht trifft, zeigt erst sein Versuch.
+
+**Prüfungen** mit Godot für Linux, nicht beim Nutzer
+
+- Alle 16 Läufe mit dem fertigen ZIP auf einer frischen Kopie des Repos ohne Fehler: `import`, `laden` mit 1980 Dateien, `speichern`, `level` mit den vier bekannten gelben Warnungen, dazu die Abläufe von Dorf, Burg, Schatzkammer, Steinzeit, Eiche, Rückreise und Reisen.
+- Bilder angesehen: alte und neue Häuser an derselben Stelle, Dorf bei Tag und Nacht, die Figur hinter allen drei Häusern.
+- `fit_images.py` macht aus den umgebauten Ausgangsbildern wieder genau die Bilder im Spiel. Die acht höheren Häuser und vier weitere Aufträge mit künstlichen Bildern durchgerechnet.
+- Seite im Browser in drei Breiten geprüft.
+
+
+## 26 Bilder vom Nutzer: Dorf, Innenräume, Hafenhäuser (29.12.2026)
+
+**Auftrag,** wörtlich: „yo, ich habe jetzt ein Teil der Art neu hinzugefügt bitte schau dir das mal an“
+
+**Angesehen:** 26 Bilder in `assets/art_new/`, Commit `a6f096f`. Alle 26 passen: Blick von oben, gerade Front, Stil, Rand, vollständig, je gemaltem Pixel genau 8 oder 16 Bildpunkte. Von den 18 Karten fürs Dorf fehlt nur die Mühle. Szenen hatte der Nutzer nicht geändert. `cozy_stil.zip` vom 28.12.2026 lag noch nicht im Repo, darum steckt es in dieser Lieferung mit drin; sie heißt wieder `cozy_stil.zip`.
+
+**Gebaut**
+
+- **Häuser,** 12 Szenen: im Dorf Schmiede, Bäckerei, Bauernhaus, Stall, Schuppen und Haus aus Feldstein, das auch das Gesindehaus der Burg und vorläufig die Mühle ist; im Burghof Narrenhütte und Küche; in der Hafenstadt `house_flat`, `house_long`, `house_corner` und `house_terrace`. Fuß, Durchsicht, leuchtende Scheiben und Lichter wie bei den drei Häusern vom 28.12.2026. Neu ist die **Glut** in Esse, Backofen und Schmelzofen: Sie brennt auch am Tag, nachts kommt rötliches Licht dazu.
+- **Kleine Dinge im Dorf:** Marktstände, vier Fässer mit Inhalt, drei Kisten, Heuballen, Holzstoß, Hackklotz, Vogelscheuche, Amboss, Ofen, zwei Waffenständer, Zäune, Laterne, Wäscheleine, Drachennest und neu ein Handkarren am Hof, `world/village/hand_cart.tscn`.
+- **Innenräume:** Betten, Schrank, Tische, Stuhl, Truhe, Regale, Kommode, Pflanze, Krug, Matte und Vorhänge. Sie stehen in Narrenhütte, Wachstube, Küche, Thronsaal und Zeitkapsel.
+- **In allen Leveln:** Truhen, Zeitanker, Hebel, Druckplatte, Holztür, Gitter, Wegweiser, Fels, Kiste, Fass, Krug, Lagerfeuer und der Kühlkrug der Zeitkapsel, 14 Skins in `data/skins/`.
+- **Werkzeuge:** `tools/make_cozy_things.py`, neu, setzt kleine Dinge in ihre Szenen ein und rechnet abgeleitete Bilder. `tools/make_cozy_house.py` kann mehrere Füße, Glut und ein Nachtblatt von einem anderen Haus. `tools/fit_images.py` hat vier neue Schalter: `wide`, `embers`, `no_pink` und `panes` mit Feldern. `make_village.py`, `make_interior.py` und `make_town.py` lassen Szenen mit Bildern des Nutzers auch mit `--neu` in Ruhe.
+
+**Von Claude aus seinen Bildern abgeleitet,** weil es sie nur in einem Zustand gab
+
+- Hebel: zwei Stellungen, der Knauf aus rot und an blau, damit man sie unterscheidet. Druckplatte: gedrückt.
+- Fass: offen, als Versteck. Wagen der Dorfmagd: gespiegelt, und einmal ohne Heu.
+- Zaun: langes und kurzes Stück, zwei Enden, von der Seite, das Gatter des Pferchs offen und zu.
+- Narrenhütte mit offener Tür. Die Burgküche ist seine Bäckerei mit offener Tür und einem Kessel statt der Brezel auf dem Schild.
+
+**Verschoben,** weil die neuen Häuser und Dinge größer sind
+
+- Dorf: Stall, Schuppen, Handkarren, Heu, Wäscheleine, Mehl- und Brotstand, eine Laterne, Schwertständer, Schmelzofen, Holz, ein altes Fass, der Händler hinter seinem Stand.
+- Burg: Küche mit ihren Vorräten und dem Schild, Gesindehaus, Kinderwäsche, eine Kiste, ein Busch; in der Wachstube eine Kiste, im Keller der Zeitanker, in der Narrenhütte der Vorhang.
+- Hafenstadt: drei Häuser um höchstens 4 Pixel, der Zeitanker am Steg um 11, eine Feuerschale, zwei Amphoren, ein Schaf.
+- Gras und Agaven, die sonst hinter den Häusern verschwunden wären.
+
+**Entscheidungen von Claude:** wo der Handkarren steht; Glut auch am Tag; Hebel mit rotem und blauem Knauf; Kessel auf dem Schild der Burgküche; Größen der kleinen Dinge – ein Fass ist 18 Pixel der Welt breit, eine Kiste 20 –, gemessen an der Figur. Bett in Rot, Ladentisch, leere Wäscheleine und das Regal `shelf` zeigen das neue Bild, stehen aber in keinem Level.
+
+**Fehler unterwegs, vor der Lieferung behoben**
+
+- Gesindehaus, Busch und Brotkiste versperrten den Schleichweg an der Burgmauer, und der Bär kam nicht mehr zwischen Eckhaus und Zeitanker durch. Gefunden haben es `play_castle.gd` und `cyclops.gd`: Nach größeren Häusern immer die Abläufe laufen lassen, nicht nur Bilder ansehen.
+- Blaue Türen und Fensterläden der Hafenhäuser galten als leuchtende Scheiben. Jetzt nennt der Auftrag die Felder.
+- Der Krug, den Herkules wirft, sah in der Luft anders aus als am Boden.
+
+**Grenze:** In der Hafenstadt stehen neue Häuser neben alten Kuppelhäusern, Ständen und Bäumen, bis der Nutzer sie malt. Im Dorf fehlen die Mühle und ihr Rad; das Rad macht Claude, sobald das Bild da ist.
+
+**Prüfungen** mit Godot für Linux, nicht beim Nutzer
+
+- Alle Läufe mit dem fertigen ZIP auf frischen Kopien des Repos, 44 Stück, ohne Fehler: `import`, `laden` mit 1981 Dateien, `speichern`, `level` mit den vier bekannten gelben Warnungen; durchgespielt Dorf, Burg, Schatzkammer, Steinzeit, Eiche, Rückreise, Hafenstadt, Tempel, Zyklop und die ganze Industriezeit; dazu die Einzelprüfungen aller Orte, der Testkammer, der Zeitkapsel und des Admin-Modus.
+- Neu ist `lights.gd`: Es zählt nachts die Lichter im Bild. Godot beleuchtet ein Bildelement mit höchstens 16, und der Boden eines Raums ist eins; wären es mehr, fehlte dem Gras der Schein mancher Laterne. Im Dorf sind es höchstens 11, in der Hafenstadt 12, am meisten hat das Presswerk mit 16. Übersichtsbilder, die mehr zeigen als die Kamera im Spiel, haben den Fehler trotzdem.
+- Glut, Nachtblätter, Rauch, Handkarren und ganze Häuser mitten im Spiel gelöscht: Nichts stürzt ab.
+- `fit_images.py`, `make_cozy_things.py` und `make_cozy_house.py` machen aus allen 45 Originalen wieder genau dieselben Bilder und Szenen.
+- Bilder angesehen: Dorf, Burghof und Hafenstadt bei Tag und Nacht, alle Innenräume mit neuen Möbeln, die Figur hinter jedem Haus, Verstecke in Fass und Wagen, Türen, Schalter, Truhen, Pferch, Steinzeit, Zeitkapsel, Testkammer.
+- Prompt-Seite im Browser in drei Breiten geprüft.
+
+**Mehrspieler:** nur Bilder, Lichter, Fußflächen und Orte, nichts entscheidet hier etwas.
+
+**Prüfliste:** R1 bis R9 in der Prüfliste für alles, unten.
+
+## 22 Bilder vom Nutzer: die Antike, und die Figuren bleiben (30.12.2026)
+
+**Auftrag,** wörtlich: „Okay ich habe einige assets der antike angepasst“ und „zum allgemeinen würde ich die SPielfiguren in dem Style lassen nur die Gebäude und Umgebung ändern“
+
+**So verstanden:** Mit „Spielfiguren“ sind alle Menschen, Tiere, Gegner und Bosse gemeint. Sie bleiben im Stil des Pakets, auch neue; der Cozy-Stil gilt für Gebäude und Umgebung. Darum sind 33 Karten für Figuren von der Prompt-Seite genommen und ihre Aufträge aus `ai_art/jobs.json`, dazu der Junge mit der Schale auf der Karte der kleinen Steinfiguren. In der Asset-Liste macht diese Figuren jetzt Claude.
+
+**Angesehen:** 22 Bilder in `assets/assets_new/`, Commit `01b2b72`. Das sind alle Karten der Antike bis auf Schaf und Möwe. Alle 22 passen in Stil und Blick. `cozy_stil.zip` vom 29.12.2026 lag noch nicht im Repo, darum steckt es wieder mit in dieser Lieferung. Der Ordner heißt anders als bisher und hatte keine `.gdignore`; das Werkzeug liest jetzt beide Ordner, und die `.gdignore` kommt mit.
+
+**Einschränkung:** Das Stadion ist fast das alte Bild geblieben, dieselbe Form mit dicken schwarzen Strichen. Vermutlich hing das alte Bild mit am Prompt. Es ist eingebaut, nur der Sand ist gesäubert. Will der Nutzer es feiner, malt er es noch einmal, nur mit dem Stil-Bild als Anhang.
+
+**Gebaut**
+
+- **Gebäude:** `house_dome`, `house_dome_corner`, `workshop` und `lighthouse` mit Fuß, Durchsicht, leuchtenden Scheiben und Lichtern, `lighthouse_lit` mit Feuer unter dem Dach. Tempel zu und offen, Stadion zu und offen, die Höhle des Zyklopen, groß und von weitem.
+- **Umgebung:** vier Marktstände, Brunnen, Löwe, Brunnen der Weide, Trog, Ölbaum, Pinie, Orangenbaum, Agaven, vier Palmen, vier große Felsen, kleine Steine, Busch, Körbe, Netz, Feuerschalen, zwei Eulen, Tonkrug des Philosophen, Nest der Möwe.
+- **Hafen und Überfahrt:** Kran, Boot am Seil, Segelschiffe, Ruderboot, das große Boot der Überfahrt mit Rudern und Schaum.
+- **Stadion und Tempel innen:** Zielscheiben, goldene Scheibe, der Wurfstern des Herkules, Säulen, Kerzen, Glocken, die steinerne Eule mit und ohne Auge.
+
+**Von Claude aus seinen Bildern abgeleitet**
+
+- Das offene Tor des Stadions, das Schiff nach links, Schiffe und Boote mit Wasserlinie und Schaum, der Kran nach rechts, lange Ruder.
+- Aus dem Tempel die Treppe davor; aus der Höhle die zugenagelte am Hang und die kleine von weitem; aus der Palme zwei junge; die Kiste am Seil; die breite Agave.
+
+**Verschoben,** weil die neuen Dinge eine andere Größe haben
+
+- Tempel um 6 Pixel nach unten, mit Wächtern und Tür; die Werkstatt um 14, dazu Heu und Scheibe. Der Korb steht links neben ihrer Tür, die Feuerschale rechts am Weg, die Erfinderin zwei Schritte weiter vorn.
+- Obstkörbe, drei Feuerschalen, zwei Amphoren, der grüne Stand, das Kuppelhaus an der Treppe um 4 Pixel, ein Segelschiff, Ruderboot, Seil und Boot am Kran, Löwe.
+- Am Strand zwei Palmen und ein Zahnrad, denn die neuen Kronen sind höher und hätten Zahnräder und Krabben verdeckt. Dazu Palmen an der Mole, Agaven, zwei Büsche, ein Ölbaum, eine Pinie, auf der Insel ein Fels und der Korb mit Kunai.
+
+**Fehler unterwegs, vor der Lieferung behoben**
+
+- Zwischen der Erfinderin und ihrer größeren Werkstatt blieben 11 Pixel: Der Prüf-Spieler klemmte dort in jedem dritten Lauf fest. Die Wegkarte kennt sie nicht, weil sie erst später dorthin geht. Jetzt sind es 25.
+- Der Korb vor der Werkstatt fing Würfe auf die fahrende Scheibe ab, wenn man rechts stand. Er ist jetzt aus der Schusslinie.
+- Der Prüf-Spieler schaffte den Strand bisher nur, weil er immer zur selben Zeit losging. Mit 20 verschiedenen Startzeiten starb er schon in der alten Fassung 16-mal: Er wich einer Krabbe aus, bis er zwischen ihr und dem Ufer feststeckte. Jetzt läuft er dann erst ein Stück ins Freie. `play_harbor.gd` kennt dafür die Angabe `warte=`.
+- „vor das Tor“ in `play_temple.gd` und `play_cyclops.gd` hing. Die Wegkarte entsteht beim Start des Levels, und wo da Herkules steht, bleibt ein Loch, auch wenn er später im Stadion ist. Der Prüf-Spieler geht jetzt daneben; für den Spieler ändert das nichts.
+- Blaue Kuppeln, Türen und Sonnensegel galten als leuchtende Scheiben; der Auftrag nennt jetzt Felder und die dunkelste Scheibe.
+- Zwei Felsen waren doppelt so grob gemalt wie der Rest; Raster und Rand stehen jetzt im Auftrag.
+
+**Grenze:** Böden, Felskanten, Stege, das Meer und die Räume von Tempel und Stadion innen, dazu Schilde und Gitter, sind noch die alten; die macht Claude. Im Dorf fehlen Mühle und Mühlrad.
+
+**Prüfungen** mit Godot für Linux, nicht beim Nutzer
+
+- Alle Läufe mit dem fertigen ZIP auf frischen Kopien des Repos, 44 Stück: `import`, `laden` mit 1981 Dateien, `speichern`, `level` mit den vier bekannten gelben Warnungen; durchgespielt Dorf, Burg, Schatzkammer, Steinzeit, Eiche, Rückreise, Hafenstadt, Tempel, Zyklop und die ganze Industriezeit; dazu die Einzelprüfungen aller Orte, der Testkammer, der Zeitkapsel und des Admin-Modus. 43 ohne Fehler. Beim Eichenlauf blieb der Prüf-Spieler in der Steinzeit einmal eine Sekunde hängen, danach achtmal hintereinander nicht; an der Steinzeit ist nichts geändert.
+- Den Pflichtweg der Hafenstadt mit 40 verschiedenen Startzeiten: 40-mal geschafft. Fünfmal hielt eine Krabbe den Prüf-Spieler ein paar Sekunden auf. Am Strand allein gegen die Fassung davor: 40 von 40 gegen 38 von 40, das Level ist also nicht schwerer geworden.
+- `lights.gd`: In der Hafenstadt liegen nachts höchstens 14 Lichter auf einem Bildelement, erlaubt sind 16.
+- Häuser, Leuchtturm, Kran, Boot, Seil, Brunnen, Tempel, Stadion, Höhle, Nest, Tonkrug, Flammen, Lichter und Durchsichten mitten im Spiel gelöscht: Nichts stürzt ab.
+- `fit_images.py`, `make_cozy_things.py` und `make_cozy_house.py` machen aus allen Originalen wieder genau dieselben Bilder und Szenen.
+- Bilder angesehen: die ganze Hafenstadt bei Tag und Nacht, die Figur hinter jedem Gebäude, Tempel zu, offen und innen, Stadion, Überfahrt, Insel, das Boot am Seil, im Fallen und im Wasser, die Eule mit und ohne Auge, Scheiben, Glocke, Testkammer.
+- Prompt-Seite im Browser in drei Breiten geprüft.
+
+**Mehrspieler:** nur Bilder, Lichter, Fußflächen und Orte, nichts entscheidet hier etwas.
+
+**Prüfliste:** R9 bis R13 in der Prüfliste für alles, unten.
 
 ## Admin-Modus und Prüfliste für alles (27.12.2026)
 
@@ -2898,7 +3151,7 @@ Hin: O, „Testkammer“. Dort steht jede Mechanik einzeln: Dorfhof, Übungshof,
 
 - O1 Was in einem Level hakt, hier noch einmal probieren. So sehen wir, ob es an der Mechanik oder am Level liegt.
 
-**Q – Neue Bilder vom 28.12.2026**
+**Q – Neue Bilder vom 28.12.2026** – bestanden am selben Tag: „passt alles“
 
 Am schnellsten mit Admin-Modus: P an, mit O in die Räume springen.
 
@@ -2910,6 +3163,24 @@ Am schnellsten mit Admin-Modus: P an, mit O in die Räume springen.
 - Q6 Küche, Thronsaal, Weinkeller, Schatzkammer: Bleibst du an einem Möbel hängen, wo keins zu sehen ist?
 - Q7 Inventar: Erkennst du Honigwabe, Sense, Suppe, Beeren, Gewürz und Lederrüstung?
 - Q8 Industriezeit, nach M4: die uralte Eiche mit der Schaukel.
+
+**R – Cozy-Stil vom 28. bis 30.12.2026**
+
+Hin: O, „Mittelalter“, du landest im Dorf. N schaltet die Tageszeit weiter, in die Burg und ihre Räume springst du mit O.
+
+- R1 Dorf bei Tag: Passen alle Häuser und Dinge in Größe, Farbe und Blickwinkel zusammen und zur Figur?
+- R2 N drücken bis zur Nacht: Leuchten Fenster, Laternen, Esse und Backofen so, wie du es dir vorstellst? Oder soll die Nacht blauer sein?
+- R3 Um die Häuser herum und hinter ihnen durchgehen: Bleibst du irgendwo hängen, wo nichts steht?
+- R4 Gefällt dir der ruhigere Boden im Dorf und im Burghof? Dann bekommt ihn die Steinzeit auch.
+- R5 Burg, Küche, Keller, Schatzkammer: Deine Bögen haben jetzt ihre eigenen Farben. Besser so?
+- R6 Burghof: in die Hütte des Narren und in die Küche gehen, dich im offenen Fass verstecken, im Westen an der Mauer entlangschleichen.
+- R7 Wachstube, Narrenhütte und Küche von innen: Passen die Möbel, kommst du überall durch?
+- R8 Eine Truhe öffnen, an einem Zeitanker speichern. In der Testkammer Hebel, Druckplatte, Holztür und Gitter: Sieht man, was an ist und was aus?
+- R9 Beladener Wagen im Dorf: Sieht man deine Augen im Heu?
+- R10 O, „Antike“: einmal durch die ganze Stadt, dann mit N dasselbe bei Nacht. Passen Häuser, Stände, Bäume und Schiffe in der Größe zusammen und zu den Figuren? Bleibst du irgendwo hängen, wo nichts steht?
+- R11 Hinter Tempel, Kuppelhäusern, Werkstatt und Leuchtturm durchgehen: Werden sie blass, damit du dich siehst?
+- R12 O, „Mission erfüllen“, bis „Der Reif aus Bronze“ dran ist: Geht das Tor am Stadion auf? Am Tempel die Stufen hoch, zwischen den Säulen durch und hinein: Glocken, Kerzen, die Eule mit ihrem Auge.
+- R13 Am Kran mit einem Kunai das Seil durchschneiden, dann hinüberfahren: Fällt das Boot richtig, liegt es gut im Wasser, passen Ruder und Schaum? Auf der Insel die Höhle.
 
 **P – Wenn alles passt**
 

@@ -1,12 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/village/furnace.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/village/furnace.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/village/furnace_embers.png" id="2_embers"]
+[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="3_window_glow"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="4_light"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
 size = Vector2(28, 14)
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
 [node name="Furnace" type="StaticBody2D"]
-editor_description = "Schmelzofen (L3a), aus Kacheln des Pakets mit tools/make_village.py. Fester Körper am Fuß (Ebene world). Abschalten: Knoten löschen."
+editor_description = "Schmelzofen (L3a). Bild des Nutzers vom 29.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Die Glut (Embers) brennt Tag und Nacht, nachts leuchtet sie (FireLight). Fester Körper am Fuß (Ebene world). Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -17,4 +23,21 @@ shape = SubResource("RectangleShape2D_foot")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-30, -58)
+offset = Vector2(-31, -69)
+
+[node name="Embers" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_unshaded")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_embers")
+centered = false
+offset = Vector2(-31, -69)
+script = ExtResource("3_window_glow")
+strength = 1.0
+day_strength = 1.0
+
+[node name="FireLight" parent="." instance=ExtResource("4_light")]
+position = Vector2(0, -5)
+color = Color(1, 0.56, 0.28, 1)
+texture_scale = 0.42
+full_energy = 0.9
+flicker = 0.1

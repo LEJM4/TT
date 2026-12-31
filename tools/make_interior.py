@@ -4,6 +4,8 @@
 # Ninja Adventure Packs zusammengesetzt und doppelt so fein gemacht. Ergebnis:
 #   assets/ninja_adventure_fine/interior/NAME.png   2 Bildpunkte = 1 Pixel der Welt
 #   world/interior/NAME.tscn                        Ort: Mitte der Unterkante
+# Seit dem 29.12.2026 zeigen die Möbel Bilder des Nutzers aus assets/cozy/ (make_cozy_things.py). Solche Szenen
+# lässt dieses Skript in Ruhe, auch mit --neu.
 # Die Arten sind dieselben: solid steht fest, stand hält niemanden auf, flat liegt am Boden.
 #
 # Aufruf im Projektordner:
@@ -68,7 +70,7 @@ def main():
         target = IMAGES + name + ".png"
         if again or not os.path.exists(target):
             Image.fromarray(picture(name, kind, parts)).save(target)
-        if not again and os.path.exists(SCENES + name + ".tscn"):
+        if not again and os.path.exists(SCENES + name + ".tscn") or village.shows_own_picture(SCENES + name + ".tscn"):
             continue
         size = Image.open(target).size
         text = village.scene(name, title, kind, foot, size)

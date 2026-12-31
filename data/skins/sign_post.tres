@@ -1,14 +1,13 @@
 [gd_resource type="Resource" script_class="PropSkin" format=3]
 
 [ext_resource type="Script" path="res://components/prop_view/prop_skin.gd" id="1_skin"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/props/sign_post.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/cozy/props/sign_post.png" id="2_sheet"]
 
 [resource]
 script = ExtResource("1_skin")
 texture = ExtResource("2_sheet")
 pixel_density = 2
-frame_size = Vector2i(32, 32)
+frame_size = Vector2i(30, 36)
 off_cell = Vector2i(0, 0)
 on_cell = Vector2i(0, 0)
-offset = Vector2i(0, 0)
-metadata/fine_source = "assets/ninja_adventure/Backgrounds/Tilesets/TilesetElement.png 16,16 0,2 0,2"
+offset = Vector2i(0, -4)

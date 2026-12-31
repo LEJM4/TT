@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://world/wagon/wagon.gd" id="1_wagon"]
 [ext_resource type="Resource" path="res://data/world/wagon.tres" id="2_settings"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/village/cart_empty.png" id="3_empty"]
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/village/cart_loaded.png" id="4_loaded"]
+[ext_resource type="Texture2D" path="res://assets/cozy/village/wagon_empty.png" id="3_empty"]
+[ext_resource type="Texture2D" path="res://assets/cozy/village/wagon_loaded.png" id="4_loaded"]
 [ext_resource type="PackedScene" path="res://components/character_view/character_view.tscn" id="5_view"]
 [ext_resource type="Resource" path="res://data/skins/donkey.tres" id="6_donkey"]
 [ext_resource type="Resource" path="res://data/skins/village_maid.tres" id="7_maid"]
@@ -12,19 +12,19 @@
 [ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="10_talk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
-size = Vector2(48, 10)
+size = Vector2(52, 10)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
 radius = 15.0
 
 [node name="Wagon" type="StaticBody2D"]
-editor_description = "Wagen der Dorfmagd (L3a): Ist die Bedingung am Kind Condition erfüllt, ist er beladen, und die Figur kann sich darin verstecken. Dann fährt er über route zur Wache und durchs Tor; ausgestiegen wird bei destination. Im Level einstellen: route, stop_dialog, gate_channel, destination, driver. Ort: unter der Achse. Werte in data/world/wagon.tres. Abschalten: Knoten löschen."
+editor_description = "Wagen der Dorfmagd (L3a): Ist die Bedingung am Kind Condition erfüllt, ist er beladen, und die Figur kann sich darin verstecken. Dann fährt er über route zur Wache und durchs Tor; ausgestiegen wird bei destination. Im Level einstellen: route, stop_dialog, gate_channel, destination, driver. Bild des Nutzers vom 29.12.2026 im Cozy-Stil, gespiegelt, und einmal ohne Heu (tools/make_cozy_things.py). Ort: vorn neben dem Rad. Werte in data/world/wagon.tres. Abschalten: Knoten löschen."
 collision_mask = 0
 script = ExtResource("1_wagon")
 settings = ExtResource("2_settings")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(11, -5)
+position = Vector2(9, -5)
 shape = SubResource("RectangleShape2D_foot")
 
 [node name="Body" type="Node2D" parent="."]
@@ -33,14 +33,14 @@ shape = SubResource("RectangleShape2D_foot")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_empty")
 centered = false
-offset = Vector2(-27, -54)
+offset = Vector2(-37, -58)
 
 [node name="Loaded" type="Sprite2D" parent="Body"]
 visible = false
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_loaded")
 centered = false
-offset = Vector2(-27, -56)
+offset = Vector2(-37, -58)
 
 [node name="Donkey" type="Node2D" parent="."]
 position = Vector2(24, -6)
@@ -68,7 +68,7 @@ prompt_offset = Vector2(0, -24)
 shape = SubResource("CircleShape2D_reach")
 
 [node name="Eyes" parent="HideSpot"]
-position = Vector2(-1, -11)
+position = Vector2(2, -13)
 
 [node name="LeavePrompt" parent="HideSpot"]
 position = Vector2(0, -26)

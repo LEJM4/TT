@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/interior/straw_mat.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/interior/straw_mat.png" id="1_image"]
 
 [node name="StrawMat" type="Node2D"]
-editor_description = "Strohmatte (L3b), aus Kacheln des Pakets mit tools/make_interior.py. Ohne Kollision; liegt unter den Figuren. Abschalten: Knoten löschen."
+editor_description = "Strohmatte (L3b). Bild des Nutzers vom 29.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Ohne Kollision; liegt unter den Figuren. Abschalten: Knoten löschen."
 z_index = -5
 
 [node name="Image" type="Sprite2D" parent="."]

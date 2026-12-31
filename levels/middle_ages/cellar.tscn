@@ -243,7 +243,7 @@ position = Vector2(42, 104)
 
 [node name="TimeAnchor" parent="." instance=ExtResource("16_time_anchor")]
 editor_description = "Zeitanker vor der Schatzkammer: Von hier geht es nach einem Tod im Kampf weiter - auch ohne E, sobald die Tür offen ist (activate_on_event). Abschalten: Knoten löschen."
-position = Vector2(456, 96)
+position = Vector2(453, 96)
 activate_on_event = &"vault_opened"
 
 [node name="RoomAmbient" parent="." instance=ExtResource("17_room_ambient")]

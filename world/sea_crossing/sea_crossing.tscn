@@ -7,9 +7,9 @@
 [ext_resource type="Script" path="res://world/sea_crossing/scrolling_sea.gd" id="5_sea"]
 [ext_resource type="Texture2D" path="res://assets/test_art/sea/open_sea.png" id="6_sea"]
 [ext_resource type="Texture2D" path="res://assets/test_art/sea/streaks.png" id="7_streaks"]
-[ext_resource type="Texture2D" path="res://assets/test_art/sea/ferry.png" id="8_ferry"]
-[ext_resource type="Texture2D" path="res://assets/test_art/sea/ferry_foam.png" id="9_foam"]
-[ext_resource type="Texture2D" path="res://assets/test_art/sea/oar.png" id="10_oar"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/ferry.png" id="8_ferry"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/ferry_foam.png" id="9_foam"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/oar_long.png" id="10_oar"]
 [ext_resource type="PackedScene" path="res://entities/npcs/extras/puppet/puppet.tscn" id="11_puppet"]
 [ext_resource type="Resource" path="res://data/skins/harbor_trader.tres" id="12_skin"]
 [ext_resource type="PackedScene" path="res://world/ammo_basket/ammo_basket.tscn" id="13_basket"]
@@ -43,27 +43,27 @@ z_index = -7
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_ferry")
 centered = false
-offset = Vector2(-160, -82)
+offset = Vector2(-154, -64)
 
 [node name="Oars" type="Node2D" parent="."]
 
 [node name="OarFront" type="Sprite2D" parent="Oars"]
 z_index = -6
-position = Vector2(-39, 24)
+position = Vector2(-40, 20)
 rotation = 1.12
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("10_oar")
 centered = false
-offset = Vector2(-8, -8)
+offset = Vector2(-22, -5)
 
 [node name="OarBack" type="Sprite2D" parent="Oars"]
 z_index = -9
-position = Vector2(-39, -21)
+position = Vector2(-40, -27)
 rotation = -1.12
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("10_oar")
 centered = false
-offset = Vector2(-8, -8)
+offset = Vector2(-22, -5)
 
 [node name="Rower" parent="." instance=ExtResource("11_puppet")]
 position = Vector2(-50, -1)

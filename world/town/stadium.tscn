@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/harbor/stadium.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/stadium_clean.png" id="1_image"]
 
 [node name="Stadium" type="StaticBody2D"]
-editor_description = "Das Stadion (L2a), 272 x 200 Pixel, das Tor vorn ist noch zu. Rundum fest. Der Wettkampf kommt mit L2b. Zwischenbild von Claude. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Das Stadion (L2a), 272 x 200 Pixel, das Tor vorn ist noch zu. Rundum fest. Der Wettkampf kommt mit L2b. Bild des Nutzers vom 30.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
@@ -14,4 +14,4 @@ z_index = -4
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-272, -400)
+offset = Vector2(-272, -399)

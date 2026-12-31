@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/village/barrel_open.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/village/barrel_open.png" id="1_image"]
 [ext_resource type="PackedScene" path="res://world/hide_spot/hide_spot.tscn" id="2_spot"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
-size = Vector2(12, 8)
+size = Vector2(13, 8)
 
 [node name="HidingBarrel" type="StaticBody2D"]
 editor_description = "Leeres Holzfass, in dem man sich verstecken kann (L3a): E davor. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
@@ -18,13 +18,19 @@ shape = SubResource("RectangleShape2D_foot")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-16, -40)
+offset = Vector2(-18, -50)
 
 [node name="HideSpot" parent="." node_paths=PackedStringArray("picture") instance=ExtResource("2_spot")]
 position = Vector2(0, -4)
 picture = NodePath("../Image")
 
+[node name="Interactable" parent="HideSpot"]
+prompt_offset = Vector2(0, -25)
+
 [node name="Eyes" parent="HideSpot"]
-position = Vector2(0, -8)
+position = Vector2(0, -15)
+
+[node name="LeavePrompt" parent="HideSpot"]
+position = Vector2(0, -27)
 
 [editable path="HideSpot"]

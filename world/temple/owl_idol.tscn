@@ -14,7 +14,7 @@ size = Vector2(46, 14)
 size = Vector2(40, 16)
 
 [node name="OwlIdol" instance=ExtResource("1_base")]
-editor_description = "Die steinerne Eule im Tempel (L2b): Ein Auge ist ein Kristall. Sie ist eine Truhe (Chest) mit anderem Bild - E nimmt das Auge heraus. Zwischenbild von Claude. Ort: Mitte der Unterkante, 6 Pixel darüber. Abschalten: Knoten löschen."
+editor_description = "Die steinerne Eule im Tempel (L2b): Ein Auge ist ein Kristall. Sie ist eine Truhe (Chest) mit anderem Bild - E nimmt das Auge heraus. Bild des Nutzers vom 30.12.2026 im Cozy-Stil. Ort: Mitte der Unterkante, 6 Pixel darüber. Abschalten: Knoten löschen."
 
 [node name="CollisionShape2D" parent="."]
 position = Vector2(0, -1)
@@ -31,7 +31,7 @@ shape = SubResource("RectangleShape2D_reach")
 table = ExtResource("3_loot")
 
 [node name="OpenEffect" parent="."]
-position = Vector2(-7, -36)
+position = Vector2(-5.5, -40.5)
 
 [node name="MissionCue" parent="." instance=ExtResource("4_cue")]
 event = &"owl_eye_taken"
@@ -39,7 +39,7 @@ source_name = ""
 signal_name = "opened"
 
 [node name="EyeLight" parent="." instance=ExtResource("5_light")]
-position = Vector2(-7, -36)
+position = Vector2(-5.5, -40.5)
 color = Color(0.5, 0.92, 1, 1)
 texture_scale = 1.1
 full_energy = 0.9

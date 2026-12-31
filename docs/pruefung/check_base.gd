@@ -104,6 +104,12 @@ func walk(goal: Vector2, text: String, near := 4.0, sprint := false, limit := 45
 	var index := 0
 	var around := 0
 	var side := 1.0
+	# Wer einem Gegner nur ausweicht, bleibt leicht zwischen ihm und dem Ufer hängen. Kommt er kurz
+	# nicht voran, läuft er wie ein Mensch erst ein Stück ins Freie: Der Gegner kommt nach, der Weg ist frei.
+	var shortest := INF
+	var waited := 0
+	var free_spot := Vector2.ZERO
+	var running := 0
 	if sprint:
 		Input.action_press("sprint")
 	while frames < limit * 60.0 and is_instance_valid(player):
@@ -113,6 +119,14 @@ func walk(goal: Vector2, text: String, near := 4.0, sprint := false, limit := 45
 		if frames % 20 == 0:
 			way = NavigationServer2D.map_get_path(player.get_world_2d().navigation_map, here, goal, true)
 			index = 1
+			var left := _length(way)
+			waited = 0 if left < shortest - 4.0 else waited + 1
+			shortest = minf(shortest, left)
+			if avoid_enemies and waited >= 2 and running <= 0:
+				free_spot = _free_spot(here, goal)
+				running = 36
+				waited = 0
+				shortest = INF
 		while index < way.size() - 1 and here.distance_to(way[index]) < 3.0:
 			index += 1
 		var aim := way[mini(index, way.size() - 1)] if way.size() > 0 else goal
@@ -122,7 +136,12 @@ func walk(goal: Vector2, text: String, near := 4.0, sprint := false, limit := 45
 		if around > 0:
 			direction = direction.orthogonal() * side
 			around -= 1
-		steer(_dodge(here, direction) if avoid_enemies and around <= 0 else direction)
+		if running > 0 and here.distance_to(free_spot) > 5.0:
+			direction = (free_spot - here).normalized()
+		elif avoid_enemies and around <= 0:
+			direction = _dodge(here, direction)
+		running -= 1
+		steer(direction)
 		await wait(1)
 		frames += 1
 		var hit := player.get_last_slide_collision() if is_instance_valid(player) else null
@@ -139,6 +158,39 @@ func walk(goal: Vector2, text: String, near := 4.0, sprint := false, limit := 45
 	var there := is_instance_valid(player) and player.global_position.distance_to(goal) <= near + 0.5
 	ok(there and stuck == 0, "%s: %s nach %.1f s, hängen geblieben %d s%s" % [text, "angekommen" if there else "NICHT angekommen", frames / 60.0, stuck, stuck_at])
 	return there
+
+
+func _length(way: PackedVector2Array) -> float:
+	var sum := 0.0
+	for index in range(1, way.size()):
+		sum += way[index].distance_to(way[index - 1])
+	return sum
+
+
+# Ein begehbarer Fleck, bis 64 Pixel weg: weit von den Gegnern, nicht an ihnen vorbei, eher Richtung Ziel.
+func _free_spot(here: Vector2, goal: Vector2) -> Vector2:
+	var map := player.get_world_2d().navigation_map
+	var best := here
+	var best_score := -INF
+	for step in 48:
+		var reach: float = [64.0, 42.0, 24.0][step % 3]
+		var spot := here + Vector2.from_angle(floorf(step / 3.0) * TAU / 16.0) * reach
+		if NavigationServer2D.map_get_closest_point(map, spot).distance_to(spot) > 3.0:
+			continue
+		if player.test_move(player.global_transform, (spot - here).normalized() * 10.0):
+			continue
+		var score := -0.5 * spot.distance_to(goal)
+		for node in get_tree().get_nodes_in_group("enemies"):
+			var at := (node as Node2D).global_position
+			if at.distance_to(here) > 120.0 or node.get("is_dead") == true:
+				continue
+			score += minf(spot.distance_to(at), 80.0)
+			if Geometry2D.get_closest_point_to_segment(at, here, spot).distance_to(at) < 14.0:
+				score -= 100.0
+		if score > best_score:
+			best_score = score
+			best = spot
+	return best
 
 
 # Die Richtung, in die ein Mensch liefe: möglichst zum Ziel, aber um Gegner herum und nicht

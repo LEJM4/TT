@@ -1,30 +1,63 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/town/house_corner.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/house_corner.png" id="1_image"]
 [ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/house_corner_glow.png" id="3_glow"]
+[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="4_window_glow"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="5_light"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot_1"]
-size = Vector2(60, 34)
+size = Vector2(51, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot_2"]
+size = Vector2(56, 52)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
-size = Vector2(58, 27)
+size = Vector2(100, 16)
 
 [node name="HouseCorner" type="StaticBody2D"]
-editor_description = "Haus mit grünem Tor (L2a), aus Kacheln des Pakets mit tools/make_town.py. Fest (Ebene world); wer hinter dem Dach steht, bleibt zu sehen (Kind SeeThrough). Abschalten: Knoten löschen."
+editor_description = "Haus mit Hof, Olivenbaum und grünem Tor. Bild des Nutzers vom 29.12.2026 im Cozy-Stil. Fest (Ebene world); wer hinter dem Dach steht, bleibt zu sehen (Kind SeeThrough). Gemalt ist nur der Tag: Nachts leuchten die Scheiben (WindowGlow) und werfen warmes Licht (NightLight). Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -17)
+position = Vector2(-29, -34)
 shape = SubResource("RectangleShape2D_foot_1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(20.5, -26)
+shape = SubResource("RectangleShape2D_foot_2")
 
 [node name="Image" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-64, -128)
+offset = Vector2(-110, -176)
+
+[node name="WindowGlow" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_unshaded")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_glow")
+centered = false
+offset = Vector2(-110, -176)
+script = ExtResource("4_window_glow")
 
 [node name="SeeThrough" parent="." instance=ExtResource("2_see_through")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
-position = Vector2(0, -47.5)
+position = Vector2(-4, -68)
 shape = SubResource("RectangleShape2D_behind")
+
+[node name="WindowLight1" parent="." instance=ExtResource("5_light")]
+position = Vector2(-29, -39)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.45
+full_energy = 0.7
+
+[node name="WindowLight2" parent="." instance=ExtResource("5_light")]
+position = Vector2(6.5, -36.5)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.28
+full_energy = 0.6

@@ -74,7 +74,7 @@ func _stadium() -> void:
 	await walk(_place("Crier") + Vector2(0, 17), "zum Ausrufer", 4.0, true)
 	var lines := await chat()
 	ok(lines.size() == 3, "er ruft: %s" % str(lines))
-	await walk(Vector2(1056, 306), "vor das Tor")
+	await walk(Vector2(1056, 295), "vor das Tor")      # hinter dem Platz, an dem Herkules bis eben stand
 	await _push(Vector2.UP, 40)
 	var arena := find("ArenaInside") as Node2D
 	ok(player.global_position.distance_to(arena.global_position + Vector2(160, 184)) < 30.0, "im Stadion bei %s" % str((player.global_position - arena.global_position).round()))

@@ -1105,7 +1105,7 @@ Eine neue Fähigkeit ist ein Ordner mit Szene, Skript und Werte-Datei; das Skrip
 | `entities/enemies/timekeeper/timekeeper.tscn`, `entities/creatures/mouse_family/mouse_family.tscn` | `timekeeper.gd`, `mouse_family.gd` | der Taktgeber mit Kuckuck, die sieben Mäuse (L4c) |
 | `entities/npcs/city/mother_city.tscn`, `director_city.tscn`, `timekeeper_bench.tscn`, `gardener_oak.tscn`, `pigeon.tscn` | `npc.gd` | wer nach dem Feierabend oder unter der Eiche steht, und die Taube im Turm (L4c) |
 | `world/castle/castle_wall.tscn`, `castle_tower.tscn`, `castle_gate.tscn`, `banner.tscn` | Tor: `door.gd` | Burgmauer, Turm, Tor an einem Kanal, Banner (L3a), Bilder von Claude |
-| `world/village/<name>.tscn` | keins | 40 Szenen fürs Dorf (L3a): Häuser, Marktbuden, Fässer, Kisten, Zäune, Schmiede, Laterne, Brunnen, Steg, Wasserrad. Häuser sind bis kurz unter den First fest und werden dahinter durchsichtig. 36 davon schreibt `tools/make_village.py` |
+| `world/village/<name>.tscn` | keins | 40 Szenen fürs Dorf (L3a): Häuser, Marktbuden, Fässer, Kisten, Zäune, Schmiede, Laterne, Brunnen, Steg, Wasserrad. Häuser sind bis kurz unter den First fest und werden dahinter durchsichtig. Seit dem 29.12.2026 zeigen fast alle Bilder des Nutzers: Häuser schreibt `tools/make_cozy_house.py`, Bild und Fuß der kleinen Dinge setzt `tools/make_cozy_things.py`. `tools/make_village.py` fasst sie nicht mehr an. Neu ist `hand_cart.tscn`, der Handkarren |
 | `entities/npcs/village/<name>.tscn` | `quest_giver.gd`, `trader.gd`, `npc.gd` | Dorfmagd und Bauer mit Auftrag, Fischhändler als Händler, Schmied, Marktfrau, Wirt, Müller, zwei Wachen, die Magd in der Burg (L3a) |
 | `ui/hud/coin_counter.tscn` | `coin_counter.gd` | Münzanzeige (L3a): `item`; `bind(figur)`; ohne Münzen unsichtbar |
 | `ui/menus/time_travel/time_travel_window.tscn` | `time_travel_window.gd` | Zeitreise-Fenster (M21): Ebene 107, `Window` mit `Title` „Zeitreise“, `Epochs` – die Zeilen baut das Skript –, `TestTitle`, `Tests`, `Stay` „Hierbleiben“; seit Z der Rückfall hinter der Zeitkarte |
@@ -1656,3 +1656,32 @@ Eine neue Fähigkeit ist ein Ordner mit Szene, Skript und Werte-Datei; das Skrip
 - `MissionTracker.finish(mission, figur)`, `HintGuide` mit `goal_requested`, `LevelNavigation.closest_spot(ort, abstand)`, `Stamina.refill()`.
 - `SwitchCue`: `signal_name` und `value_name`. An einer `MissionCondition` mit `met_changed` und `is_met` öffnet er eine Tür, sobald eine Mission erfüllt ist – so die Schranke am Fabriktor (`City/Factory/GateDone`).
 - `data/loot/debug_items.tres` enthält jetzt auch das Schwert.
+
+**Nachträge zum Cozy-Stil (28.12.2026)**
+
+- `world/village/tavern.tscn`, `house_thatch.tscn`, `house_gable.tscn`: Bilder aus `assets/cozy/village/`, Knoten wie vorher `CollisionShape2D`, `Image`, `SeeThrough`; neu `WindowGlow` mit dem Blatt `_glow`, je Scheibe oder Laterne ein `NightLight` in warmem Orange – `texture_scale` 0,26 bis 0,5, `full_energy` 0,6 bis 0,9 –, an Wirtshaus und Giebelhaus `ChimneySmoke` aus `world/city/`. Jedes Teil lässt sich einzeln löschen.
+- `tools/make_cozy_house.py` schreibt diese Szenen aus der Tabelle `HOUSES`. Ohne Namen aufgerufen zeigt es nur Maße: Fuß und Lichter, wie es sie am Bild misst. Was in der Tabelle `None` ist, nimmt es aus der Messung. Seit dem Umbau auf die Kamera von oben: Fuß 64 × 62, 60 × 40 und 73 × 48, Bilder 166 × 173, 144 × 124 und 162 × 134.
+- `tools/make_cozy_ground.py` färbt Bodenblätter um, Tabelle `GROUNDS`; `data/tiles/middle_ages.tres` zeigt auf `assets/cozy/ground/village_floor.png`.
+- `tools/fit_images.py`, neue Schalter in `ai_art/jobs.json`: `cozy`, `like`, `panes`, `mirrors`; Felder ohne `file` werden übergangen, Teile ohne `canvas` ergeben ein neues Bild in der Größe des Dings. Alle Schalter in `ai_art/LIESMICH.md`. Liegen zu einem Auftrag zwei Bilder da, etwa `inn.png` und `inn.jpeg`, gilt das jüngere.
+
+**Nachträge zu den Bildern vom 29.12.2026**
+
+- `tools/make_cozy_things.py`: Tabelle `DERIVED` rechnet abgeleitete Bilder, `SCENES` tauscht in einer Szene nur Bild, Lage und Fuß, `SKINS` schreibt PropSkins mit gemeinsamem Rahmen für beide Zustände. Ohne Namen alles, mit Namen nur das Genannte. Zweimal aufgerufen ändert es nichts.
+- `tools/make_cozy_house.py`: `feet` statt `foot` für mehrere feste Rechtecke, etwa links und rechts einer offenen Tür; `behind` auf Wunsch mit Mitte und Unterkante; `sheet` nennt das Nachtblatt eines anderen Hauses – die Burgküche nutzt das der Bäckerei. Gibt es `NAME_embers.png`, kommt der Knoten `Embers` dazu, ein Licht mit Namen `FireLight` leuchtet rötlich.
+- `WindowGlow.day_strength`: wie viel am hellen Tag bleibt, 0 für Scheiben, 1 für Glut.
+- `tools/fit_images.py`: `wide` feste Breite, `embers` Felder mit Ofenlöchern, `panes` auch als Liste von Feldern, `no_pink` füllt rosa Reste. Felder sind Anteile am fertigen Bild: links, oben, rechts, unten.
+- `tools/make_village.py`, `make_interior.py`, `make_town.py`: `shows_own_picture()` – zeigt eine Szene ein Bild aus `assets/cozy/`, bleibt sie, auch mit `--neu`.
+- Höhere Bilder, darum höhere E-Hinweise: `prompt_offset` an Truhe, Zeitanker, Hebel, Schild, Tür, Kühlsystem und Burgplan. Der Plan liegt jetzt auf der Tischplatte (`world/ambush/guard_ambush.tscn`).
+- `world/campfire/campfire.tscn`: vierte Flamme `Front`. `world/village/street_lamp.tscn`: `WindowGlow` für das Glas, das Licht sitzt am Ausleger. `world/wagon/wagon.tscn`: Fuß 52 × 10. `world/contest/flying_jug.tscn`: derselbe Krug wie am Boden.
+
+**Nachträge zu den Bildern vom 30.12.2026**
+
+- `tools/fit_images.py`: liest `assets/art_new/` und `assets/assets_new/`; liegt ein Bild in beiden, gilt das jüngere. Neu je Auftrag oder Teil: `raster` bekannte Rasterweite, `peel` nimmt grob gemalten Rand weg, `darkest_pane` die dunkelste Scheibe, die noch leuchtet, `outline` `ropes` für Dinge an dünnen Seilen.
+- `tools/make_cozy_things.py`: unter `SCENES` neu `behind` (Fläche der Durchsicht), `lift` und `foot` mit bis zu vier Zahlen: Breite, Tiefe, Mitte, Vorderkante. Neue Ableitungen `afloat` (Wasserlinie und Schaum), `ferry_foam`, `oar_long`, `temple_front`, `temple_stairs`, `boarded_cave`, `stadium_clean`, `stadium_open`, `crate_hanging`, `young_palm`.
+- `tools/make_cozy_house.py`: Kuppelhäuser, Werkstatt und Leuchtturm stehen in `HOUSES`. Von Hand gebaut und von keinem Werkzeug angefasst: `temple`, `temple_open`, `lighthouse_lit`, `cyclops_cave`, `boarded_cave`, `trader_boat`, `sailing_ship`.
+- `world/town/temple_open.tscn`: `Steps` und `Porch` liegen unter der Figur, `House` darüber, zwei Durchsichten `SeeThrough` und `SeeThroughPorch`. Die Tür zum Tempel liegt bei (0, -38), man kommt 46 Pixel davor heraus.
+- `world/town/lighthouse_lit.tscn`: `Flames` brennt abends, nachts und morgens (`DayGate`). `NightLight` sitzt am Feuer, Energie 0,8, die zwei Fenster haben nur 0,3; mehr wäscht die helle Wand aus.
+- `world/sea_crossing/sea_crossing.tscn`: Boot, Ruder und Schaum mit neuen Lagen, die Flächen zum Stehen sind gleich geblieben.
+- `entities/npcs/barrel_man/barrel_man.tscn` zeigt jetzt einen liegenden Tonkrug; Name und Verhalten bleiben. `world/temple/owl_idol.tscn` und `world/bell/bell.tscn`: neue Bilder, Fuß und Trefferfläche wie vorher.
+- `docs/pruefung/play_temple.gd`: Das Ziel „vor das Tor“ liegt bei (1056, 295), siehe `regeln.md`, Orte der Hafenstadt.
+- `docs/pruefung/check_base.gd`: Weicht der Prüf-Spieler Gegnern aus (`avoid_enemies`) und kommt nicht voran, läuft er bis zu 64 Pixel ins Freie (`_free_spot`) und geht dann weiter. `play_harbor.gd … warte=30` lässt ihn 30 Bilder später zum Strand gehen; wer dort etwas ändert, probiert mehrere Werte.

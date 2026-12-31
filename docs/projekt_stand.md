@@ -8,8 +8,8 @@ Diese Datei führt Claude. Sie sagt, wo das Projekt steht, was es im Code gibt u
 | Einzelheiten und Geschichte | Archiv im Repo unter `docs/archiv/`, vier Dateien – siehe ganz unten |
 | Plan, Fahrplan, Konzept, Grafik-Plan | Plan-Dokument: https://claude.ai/artifact/VsJhWxFHsnRPmCMFcH483R |
 | Pfade, Maße, Aufteilung aller Grafiken | `docs/asset_katalog.md`, gleich im Projektwissen |
-| Was an Bildern und Tönen fehlt | Asset-Liste, eine Tabelle: https://claude.ai/artifact/JoLH2veyFRVAKy2oKQw5US – 364 Einträge; Status, Quelle und Lizenz trägt der Nutzer ein |
-| Prompts für eine Bild-KI | https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz – 44 Stück nach Nummern der Asset-Liste, 16 sind erledigt |
+| Was an Bildern und Tönen fehlt | Asset-Liste, eine Tabelle: https://claude.ai/artifact/JoLH2veyFRVAKy2oKQw5US – 458 Einträge; Status, Quelle und Lizenz trägt der Nutzer ein |
+| Prompts für eine Bild-KI | https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz – im Cozy-Stil, 181 Karten für Gebäude und Umgebung, 48 davon im Spiel |
 | Code | https://github.com/LEJM4/TT – öffentlich, Zweig `main`, Claude liest nur |
 
 Der Plan ist eine Richtlinie: Der Nutzer darf jederzeit vorziehen, einschieben, ändern. „Der Nutzer“ ist Jan; „Claude“ ist jeder Chat.
@@ -20,22 +20,19 @@ Der Plan ist eine Richtlinie: Der Nutzer darf jederzeit vorziehen, einschieben, 
 
 | | |
 | --- | --- |
-| Stand vom | 28.12.2026 |
+| Stand vom | 30.12.2026 |
 | Fertig | Phasen 0 bis 4 mit Gate G1 und G2; aus Phase 5 M21, A4a, A4b, L1a, L1b, L1c und N |
-| Beim Nutzer im Test | Alles aus `pruefen_komplett.zip` vom 27.12.2026, am selben Tag hochgeladen: G3, L3a bis L3c, Z, L2a bis L2c, Z2, L4a bis L4c und der Admin-Modus. Dazu das neue Wettwerfen, Nummer D1. **Eine Prüfliste für alles,** Nummern A1 bis P1, zum Abhaken im Plan-Dokument, Tab „Prüfen“, und im Archiv, `schritte.md`, ganz unten; sie ersetzt alle älteren. Was er nicht nennt, gilt als gut. Neu dabei, Nummern Q1 bis Q8: `neue_bilder.zip` vom 28.12.2026 mit seinen 16 Bögen aus der Bild-KI |
-| Als Nächstes | Rückmeldungen zur Prüfliste nachbessern, dann G3, Phase 5 und die geprüften Schritte abschließen. Danach Level 5 – Zukunft, zuerst als Vorschlag in einem eigenen Tab wie für Level 4: Ablauf, Karte, Figuren, Gegner, Bauschritte; neu frei werden Unsichtbarkeit und Schnelligkeit. Neue Bilder legt er nach `assets/art_new/`, Claude baut sie ein |
-| Danach | Phase 7 mit dem Ton, dann der Mehrspieler. Der Fähigkeitsbaum ist seit dem 24.12.2026 ein Bonus |
-| Repo | nachgesehen am 28.12.2026: `7263b8b`, mit dem neuen Wettwerfen und den 16 Bögen; `neue_bilder.zip` kommt noch dazu |
+| Beim Nutzer im Test | Neu: R1 bis R13, seine Bilder in Dorf und Burg und die ganze Antike. Dazu alles aus `pruefen_komplett.zip` vom 27.12.2026: G3, L3a bis L3c, Z, L2a bis L2c, Z2, L4a bis L4c, Admin-Modus, Wettwerfen. **Eine Prüfliste für alles** im Plan-Dokument, Tab „Prüfen“, und im Archiv, `schritte.md`, ganz unten. Was er nicht nennt, gilt als gut. Q1 bis Q8 sind bestanden: „passt alles“; ob das auch A1 bis P1 meint, ist gefragt |
+| Als Nächstes | **Grafik im Cozy-Stil,** Ort für Ort: Die Antike ist fertig, im Dorf fehlt nur die Mühle, Karte `mill`; mit ihr macht Claude das Mühlrad neu. Danach die Zeitkapsel mit sechs Karten, dann die Industriezeit. Was er schickt, baut Claude ein. Noch alt in der Antike und Sache von Claude: Böden, Stege, Felskanten, die Räume innen. Auf „weiter“ ohne Bilder beginnt J1 der Samuraizeit, zuerst die Parade in der Testkammer. Rückmeldungen zur Prüfliste gehen vor |
+| Danach | Level 5 – Zukunft, auf Wunsch des Nutzers vom 28.12.2026 erst später; dann Phase 7 mit dem Ton und der Mehrspieler |
+| Repo | nachgesehen am 30.12.2026: `01b2b72`; es fehlt `cozy_stil.zip` vom 30.12.2026, darin steckt auch alles vom 28. und 29.12.2026 |
 
 Die letzten Schritte, neueste zuerst; Einzelheiten je Schritt in `docs/archiv/schritte.md`:
 
 | Datum | Schritt | Ergebnis |
 | --- | --- | --- |
-| 28.12.2026 | 16 Bögen vom Nutzer eingebaut – Burg, Dorf, Höhle, Furt, uralte Eiche, sechs Gegenstände, Titelbild –, dazu der Mittelweg der Grafik mit `fit_images` | im Test |
-| 27.12.2026 | Wettwerfen gegen Herkules: 30 statt 60 Sekunden, ein Fehlwurf kostet einen Punkt | im Test |
-| 27.12.2026 | Laptop: Container für Claude Code, `CLAUDE.md`, Prüfläufe in einer Kopie | fertig |
-| 27.12.2026 | Admin-Modus und eine Prüfliste für alles: P schnell, gleitend und ohne Schaden, O Fenster zum Springen und Überspringen, T Zeitraffer | im Test |
-| 26.12.2026 | L4c – Industriezeit, Teil 3: Uhrturm und Taktgeber | im Test, Level 4 ist damit einmal ganz spielbar |
+| 30.12.2026 | Antike im Cozy-Stil: 22 Bilder des Nutzers, vom Tempel bis zum Ruder. Alle Figuren bleiben, wie sie sind | im Test |
+| 29.12.2026 | 26 Bilder des Nutzers: Dorf, Burg, Innenräume, vier Häuser der Hafenstadt, Truhen, Zeitanker und Schalter | im Test |
 
 ## So beginnt ein neuer Chat
 
@@ -60,8 +57,8 @@ Die Projektanweisungen gelten immer. Dazu, was sich eingespielt hat:
 - Die ausführliche Prüfliste steht im Plan-Dokument und im Abschnitt des Schritts, im Chat eine kurze.
 - Nach einem bestandenen Test schließt Claude ab: Status hier, Abschnitt im Archiv, Plan-Dokument (Stand, nächste Schritte, Prüfliste, Verlauf), Projektwissen. Diese Datei und den Grafik-Katalog schreibt Claude selbst ins Projektwissen.
 - Wünsche des Nutzers wörtlich festhalten, im Abschnitt des Schritts.
-- **Plan-Dokument bearbeiten**, ohne es ganz zu lesen – es ist sehr lang: Projekt `e9c5fa65-09bf-4fa5-ba0b-f0edd7fca560`, Tabs „Plan & Status“ `373e412d-ae27`, „Grafik & Assets“ `e834d2a2-23be`, „Konzept“ `66a2310e-e284`, „Prüfen“ `3a0f0db3-bc69`, „Level 2 – Antike“ `35cac50c-40f1` und „Level 4 – Industriezeit“ `4465b23f-0b5e`, die letzten drei kurz genug zum Ganzlesen; Level 4 ist das Muster für Level 5. Alle Blöcke beginnen mit `m8znyesz5bx`. Im ersten Tab: Stand `.63465`, nächste Schritte `.42802` mit den offenen Tests `.373307` und `.457519` und dem Vorschlag für Level 5 `.447737`, Phasen-Tabelle `.32265` und darunter der Bonus `.386398`, Asset-Liste `.414567`, Schritt L4c `.450063` bis `.451403`, Ende von „Außer der Reihe“ `.456485`, Entscheidungen – neue Zeilen unter `.456949` –, Verlauf – neue Zeile über `.457187`. Die Stellen der älteren Schritte stehen im Archiv, `regeln.md`, „Stellen im Plan-Dokument“. Im Tab „Grafik & Assets“ die Tabelle `.3706`, neue Zeilen über `.22074`, ganz oben der Satz zur Asset-Liste `.17472`, Mittelweg `.22831`, neue Bilder `.23199`. Nach jeder Änderung hier nachziehen.
-- **Asset-Liste lesen und nachtragen:** eine Tabelle, Projekt `9023733d-fbe5-4e4c-9d0c-e0eb484c8ae7`, Arbeitsmappe `d4e3d19f-3076`, Zugang über Claude Docs mit engine `workbook`, vorher die Anleitung `topic.sheets`. Blatt „Asset-Liste“, Kopf in Zeile 4, Einträge ab Zeile 5, Spalte A die Nummer, C Prio, D Status, N Quelle und Lizenz. Ist ein Bild eingebaut: Status „im Spiel“, dazu eine Zeile im Grafik-Katalog. Neue Einträge in ihren Bereich einfügen, mit der nächsten freien Nummer – zuletzt vergeben ist 364 –; Nummern nie neu vergeben. Die Bilder dazu in `asset_bilder.pdf`, das nicht im Repo liegt.
+- **Plan-Dokument bearbeiten**, ohne es ganz zu lesen – es ist sehr lang: Projekt `e9c5fa65-09bf-4fa5-ba0b-f0edd7fca560`, Tabs „Plan & Status“ `373e412d-ae27`, „Grafik & Assets“ `e834d2a2-23be`, „Konzept“ `66a2310e-e284`, „Prüfen“ `3a0f0db3-bc69`, „Level 2 – Antike“ `35cac50c-40f1`, „Level 4 – Industriezeit“ `4465b23f-0b5e`, „Level 5 – Zukunft“ `a320deea-dd19` und „Samuraizeit“ `ee0e464f-5c2e`, die letzten fünf kurz genug zum Ganzlesen. Alle Blöcke beginnen mit `m8znyesz5bx`. Im ersten Tab: Stand `.63465`, nächste Schritte `.42802` mit dem offenen Test `.373307` und dem Cozy-Stil `.462448`, Phasen-Tabelle `.32265` und darunter der Bonus `.386398`, Asset-Liste `.414567`, Ende von „Außer der Reihe“ `.467801`, Entscheidungen – neue Zeilen unter `.458674`, der Cozy-Stil `.463717` –, Verlauf – neue Zeile über `.468889`. Die Stellen der älteren Schritte stehen im Archiv, `regeln.md`, „Stellen im Plan-Dokument“. Im Tab „Grafik & Assets“ die Tabelle `.3706`, neue Zeilen über `.26369`, ganz oben der Satz zur Asset-Liste `.17472`, Cozy-Stil `.22831`, neue Bilder `.23199`. Nach jeder Änderung hier nachziehen.
+- **Asset-Liste lesen und nachtragen:** eine Tabelle, Projekt `9023733d-fbe5-4e4c-9d0c-e0eb484c8ae7`, Arbeitsmappe `d4e3d19f-3076`, Zugang über Claude Docs mit engine `workbook`, vorher die Anleitung `topic.sheets`. Blatt „Asset-Liste“, Kopf in Zeile 4, Einträge ab Zeile 5, Spalte A die Nummer, C Prio, D Status, E wer es macht, F die Karte, P Quelle und Lizenz. Ist ein Bild eingebaut: Status „im Spiel“, dazu eine Zeile im Grafik-Katalog. Neue Einträge in ihren Bereich einfügen, mit der nächsten freien Nummer – zuletzt vergeben ist 458 –; Nummern nie neu vergeben. Die Bilder dazu in `asset_bilder.pdf`, das nicht im Repo liegt.
 - Nie sagen, etwas sei getestet: Claudes Prüfläufe ersetzen den Test des Nutzers nicht.
 - `README.md` und `assets/README.md` mitpflegen, wenn sich Ordner ändern.
 
@@ -70,14 +67,14 @@ Umgebung des Nutzers: PC mit Windows, Projekt in `E:\GitHub\TT`, GitHub Desktop.
 ## Prüfen mit Godot
 
 - Godot kommt von GitHub: `godotengine/godot`, Release `4.7.2-stable`, `Godot_v4.7.2-stable_linux.x86_64.zip`; die Prüfsumme gegen `SHA512-SUMS.txt` prüfen. Ist GitHub gesperrt, braucht Claude die Datei in einem verbundenen Ordner.
-- **Fertige Prüfläufe:** `bash docs/pruefung/pruefen.sh` in einer Kopie des Repos, vorher `export GODOT=/pfad/zu/godot`. Allgemein: `import`, dann `laden` (alles laden, Warnungen als Fehler), `speichern` (verliert der Editor beim Speichern Werte? Am Ende muss `FEHLER GESAMT 0` stehen), `level` (jede Szene starten). Durchspielen mit echten Tasten: `play_….gd`, je Ort eins, dazu `play_industrial_age.gd` (Level 4 am Stück), `play_return.gd` (zurück in die Steinzeit, den Wolf mitnehmen) und `play_oak.gd` (die Eiche über vier Reisen). Im Einzelnen ein Skript je Ort oder Sache, etwa `castle.gd`, `animals.gd`, `hints.gd`, `travel.gd`, `admin.gd` (jeder Raum, jede Pflichtmission), `contest.gd` (wie oft Prüf-Spieler gegen Herkules gewinnen); `pictures.gd` macht Bilder. Alle Aufrufe mit Szene und Angaben – etwa `ganz`, `kurz`, `sterben`, überall `admin` – stehen oben in `pruefen.sh`. Neue Skripte erben `check_base.gd`: warten, Tasten, gehen, zählen.
+- **Fertige Prüfläufe:** `bash docs/pruefung/pruefen.sh` in einer Kopie des Repos, vorher `export GODOT=/pfad/zu/godot`. Allgemein: `import`, dann `laden` (alles laden, Warnungen als Fehler), `speichern` (verliert der Editor beim Speichern Werte? Am Ende muss `FEHLER GESAMT 0` stehen), `level` (jede Szene starten). Durchspielen mit echten Tasten: `play_….gd`, je Ort eins, dazu `play_industrial_age.gd` (Level 4 am Stück), `play_return.gd` (zurück in die Steinzeit, den Wolf mitnehmen) und `play_oak.gd` (die Eiche über vier Reisen). Im Einzelnen ein Skript je Ort oder Sache, etwa `castle.gd`, `admin.gd` (jeder Raum, jede Pflichtmission) und `contest.gd`; `pictures.gd` macht Bilder. Alle Aufrufe mit Szene und Angaben – etwa `ganz`, `kurz`, `sterben`, überall `admin` – stehen oben in `pruefen.sh`. Neue Skripte erben `check_base.gd`: warten, Tasten, gehen, zählen.
 - Nur in einer Kopie des Repos arbeiten; im Ordner des Nutzers macht `docs/pruefung/in_kopie.sh` sie selbst, mit eigenen Spielständen. Eine `override.cfg` dort trägt Prüf-Autoload, Hauptszene, Pixel-Snap und Warnungen ein; sie wird nie geliefert, ebenso `.godot/`.
 - Nach neuen Bildern immer zuerst `godot --headless --path . --import`, sonst fehlen sie im Lauf.
 - Ohne Fenster: `godot --headless --fixed-fps 60 --path . res://levels/stone_age/stone_age.tscn`. Zeiten über die Summe der Schritte messen, nicht über die Uhr. Mausbewegungen prüft man nur ohne Fenster, zielen mit `aim()` und `strike()`.
-- Mit Bild: `xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --audio-driver Dummy --rendering-driver opengl3 --fixed-fps 60 <Szene>`. Level kommen in 1440 × 810, Menüs und Prolog in 480 × 270. `frame_post_draw` gibt es nur mit Bildschirm. Viele Bilder aus einem Ablauf gehen schnell, wenn `RenderingServer.render_loop_enabled` nur für das Foto an ist.
+- Mit Bild: `xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --audio-driver Dummy --rendering-driver opengl3 --fixed-fps 60 <Szene>`. Level kommen in 1440 × 810, Menüs und Prolog in 480 × 270. `frame_post_draw` gibt es nur mit Bildschirm. Viele Bilder gehen schnell, wenn `RenderingServer.render_loop_enabled` nur für das Foto an ist.
 - Vor jedem Ablauf die Spielstände unter `~/.local/share/godot/app_userdata/TimeTraveller/saves` löschen.
 - Ein Prüf-Spieler reagiert sofort, ein Mensch nicht. Alles, was gegen die Zeit geht, darum mit Bedenkzeit messen: erst eine Sekunde warten, dann gehen statt sprinten. In Wettkämpfen gehört einer dazu, der blind drückt: Er darf nicht gewinnen.
-- Was vom Zufall abhängt – umherstreifende Tiere vor allem –, zwanzigmal hintereinander laufen lassen. Einen großen Kampf zehnmal, einmal flink, einmal langsam, und je Treffer mitschreiben, was es war.
+- Was vom Zufall abhängt – umherstreifende Tiere vor allem –, zwanzigmal hintereinander laufen lassen. Einen großen Kampf zehnmal, flink und langsam, und je Treffer mitschreiben, was es war.
 - **Der Prüf-Spieler sieht nichts.** Er wirft auch auf Scheiben, die unter einer Anzeige oder außerhalb des Bildes liegen – so blieben eine falsch gelenkte Kamera (L2b) und ein Tresor unter der Missionsliste (L4b) unentdeckt, bis jemand die Bilder ansah. Nach der letzten Änderung am Ablauf immer noch einmal Bilder machen, und was man sehen muss, am Ausschnitt der Kamera prüfen, wie `temple.gd` es tut.
 - Zu jeder Lieferung: alle Skripte, Szenen und Werte-Dateien mit Warnungen als Fehler laden; jede Level-Szene einige Sekunden laufen lassen; den neuen Ablauf mit echten Tasten; jedes neue Teil einmal löschen, vor dem Start und mitten im Spiel (abschaltbar); Bilder ansehen; das ZIP auf einer frischen Kopie wiederholen.
 
@@ -100,13 +97,14 @@ Umgebung des Nutzers: PC mit Windows, Projekt in `E:\GitHub\TT`, GitHub Desktop.
 | | Level 4, Industriezeit: L4a Die Stadt – Kupfer vom Schrottplatz, Stun, Fabriktor, Zeitungen | im Test |
 | | L4b Die Fabrik – Förderbänder, Dampf, Pressen, Wachroboter, der Direktor | im Test |
 | | L4c Uhrturm und Taktgeber, das Ende, die Eiche über drei Epochen | im Test |
-| | Level 5, Zukunft: zuerst der Vorschlag | als Nächstes |
+| | Samuraizeit, nach dem Mittelalter: J1 Das Kloster bei Tag, J2 Die Nacht, J3 Flucht und Duell | Vorschlag liegt vor |
+| | Level 5, Zukunft: L5a Die Stadt, L5b Das Museum, L5c Dächer, Argus und das Ende | Grundgerüst angenommen, später |
 | 7 – Feinschliff | A3 Ton, Abstimmung über alle Level, Builds | offen |
 | 8 – Mehrspieler | Online, jeder am eigenen PC | offen |
 
 **Bonus**, ohne festen Platz im Fahrplan: der Fähigkeitsbaum – Vorschlag F steht im Plan-Dokument, auf Wunsch des Nutzers vom 24.12.2026 zurückgestellt –, Ameisen, die Blätter tragen, die Fledermäuse, weitere geheime Missionen, eine neue Animation beim Speichern am Zeitanker.
 
-Grafik kommt mit jedem Level gleich mit. Vom Grafik-Plan sind A0, A1 und A2 fertig, A4 bis A6 wachsen mit den Leveln, A3 – Ton kommt auf Wunsch des Nutzers erst fast am Ende.
+Grafik kommt mit jedem Level mit, der Ton (A3) auf Wunsch des Nutzers erst fast am Ende.
 
 ## Level 1 – Steinzeit
 
@@ -117,7 +115,7 @@ Grafik kommt mit jedem Level gleich mit. Vom Grafik-Plan sind A0, A1 und A2 fert
 - **Bär:** kommt an der Eiche, folgt und gibt Tipps – Sprechblase oder ansehen und E. Texte in `data/hints/levels/stone_age.tres`, ein Vorschlag von Claude.
 - **Figur:** nur der Dash, aus der Schriftrolle unter der Kapsel. Keine Waffen – ausweichen statt kämpfen. Nur Tiere sind Gegner, die Menschen der Sippe sind Freunde.
 - **Natur:** `Clearing/Nature` mit 17 Gruppen nach Gegend und `Backdrop` hinter dem Rand; jedes Ding liegt einzeln im Level, der Nutzer kann alles verschieben. Rote Pilze stehen nur um die Eiche. Zwischen festen Dingen gar keine oder mindestens 26 Pixel Lücke.
-- **Noch Platzhalter:** Boden und Wasser als Farbflächen. Zwischenbilder: Bär, Wolf, Werwolf, Wildschwein, Affe, Bienen, Ameisen.
+- **Noch Platzhalter:** Boden und Wasser als Farbflächen.
 
 Die Werte der Tiere stehen im Archiv, `regeln.md`, „Werte der Tiere in der Steinzeit“, die Orte aller Level dort unter „Orte in den Leveln“. Die Figur läuft 80, sprintet 130, dasht 64 Pixel in 0,2 s mit 0,8 s Pause. Alle Werte liegen in `data/enemies/`, `data/animals/` und `data/player/`.
 
@@ -128,7 +126,7 @@ Die Werte der Tiere stehen im Archiv, `regeln.md`, „Werte der Tiere in der Ste
 - **Handlung:** Ein kurzsichtiger Zyklop bewirft vor einer griechischen Hafenstadt jedes Schiff. Eine Erfinderin baut ihm eine Brille mit einem Glas, der Spieler setzt sie ihm auf.
 - **Neun Pflichtmissionen** in `data/missions/antiquity.tres`: `find_inventor`, `gears`, `targets`, `suspicion`, dann `contest` und `owl_eye` in beliebiger Folge, `glasses`, `boat`, `cyclops`. Danach ist die Zeitkapsel bereit.
 
-**Die Hafenstadt** (L2a): Landung (170, 664), die Erfinderin kommt angelaufen. `gears`: sechs Zahnräder am Strand bei den Krabben, danach ist der **Fernkampf** frei. `targets`: drei Scheiben im Hof der Werkstatt (234, 532). `suspicion`: Blick zum Zyklopen, der danebenwirft. Freiwillig: `sheep` – fünf Schafe mit Lärm in den Pferch –, `barrel_man` – drei Rätsel am Fass, dafür die Laterne. Geheim: das Nest der Möwe.
+**Die Hafenstadt** (L2a): Landung (170, 664), die Erfinderin kommt angelaufen. `gears`: sechs Zahnräder am Strand bei den Krabben, danach ist der **Fernkampf** frei. `targets`: drei Scheiben im Hof der Werkstatt (238, 546). `suspicion`: Blick zum Zyklopen, der danebenwirft. Freiwillig: `sheep` – fünf Schafe mit Lärm in den Pferch –, `barrel_man` – drei Rätsel am Fass, dafür die Laterne. Geheim: das Nest der Möwe.
 
 **Stadion und Tempel** (L2b): `arena.tscn` 320 × 220 bei (1820, 240), `owl_temple.tscn` 288 × 624 bei (2640, 160)
 
@@ -142,8 +140,6 @@ Die Werte der Tiere stehen im Archiv, `regeln.md`, „Werte der Tiere in der Ste
 - **Der Kampf,** drei Runden: Er wirft dorthin, wo es laut war, 20 Schaden; Glocken drehen ihn weg, von hinten zählt es doppelt. Ist er schwindlig, setzt man ihm mit E die Brille auf. Werte in `data/enemies/cyclops.tres`, Regie in `data/world/cyclops_fight.tres`.
 - **Ende:** Kiesel-Anhänger und 30 Münzen, er wirft einen auf Wunsch zurück in den Hof. **Geheim, `golden_fleece`:** Schere beim Schmied im Mittelalter, dann das goldene Schaf auf der Insel: Goldenes Vlies, 7 Rüstung.
 - **Danach** gibt es in der Zeitkapsel Werkbank und Händler. Die Pflicht bringt 40 Münzen, mit allem sind es bis etwa 95.
-
-Zwischenbilder von Claude: Nr. 149 bis 259 der Asset-Liste.
 
 ## Level 3 – Mittelalter
 
@@ -162,7 +158,7 @@ Zwischenbilder von Claude: Nr. 149 bis 259 der Asset-Liste.
 - **`free_dragon`:** durch den Weinkeller an zwei Wachen vorbei, dann drei Kettenpfeiler, die zerbrechen, wenn der Hauptmann dagegen rennt. Hauptmann: 150 Leben, Schwert 10, Ansturm 20. Dafür Drachenschuppe; zwei Truhen: Breitschwert, 10 Münzen.
 - **Danach** fliegt die Mutter einen auf Wunsch ins Dorf und wohnt dort mit dem Kleinen, und die Zeitkapsel ist bereit.
 
-Zwischenbilder von Claude: was in der Asset-Liste zwischen Nr. 35 und 85 noch offen ist; Burg, Brunnen, Steg und Getreide sind vom Nutzer. Boden: echte Kacheln, Terrains „Weg“ und „Pflaster“, drinnen `interior.tres`.
+Boden: echte Kacheln, Terrains „Weg“ und „Pflaster“, drinnen `interior.tres`. Gras und Weg färbt `tools/make_cozy_ground.py`; die `floor_color` von Dorf und Burghof ist dasselbe Grün.
 
 ## Level 4 – Industriezeit
 
@@ -172,7 +168,6 @@ Zwischenbilder von Claude: was in der Asset-Liste zwischen Nr. 35 und 85 noch of
 - **Drei Regeln:** Was stillsteht, tut dir nichts. Was stillsteht, hält nichts mehr fest. Förderbänder tragen alles, auch dich.
 - **Pflicht** in `data/missions/industrial_age.tres`: `find_fritzi`, `copper` – sechs Spulen vom Schrottplatz, dafür der **Stun** –, nebeneinander `first_spark` – drei Maschinen zugleich anhalten – und `factory_gate` – beide Pförtner zugleich –, dann `find_mother`, `director`, `tower_key`, `clock_tower` und `mice`. Danach ist die Zeitkapsel bereit.
 - **Freiwillig:** `newspapers` – in 45 s vor sechs Türen je eine Zeitung werfen, dafür Rollschuhe und 12 Münzen –, `lunch` – Mamas Brot zu Fritzi, 8 Münzen. Geheim: `five_hundred_years`.
-- **Orte der Stadt** (L4a): Kapsel am Bahnsteig (752, 866), Fritzi (728, 384), Fabriktor (816, 352), Frau Funke (210, 546) mit Maschinen und Ladesäule, Schrottplatz oben links mit Magnetkran und Kehrern, Kalle (646, 384), Gärtner am Beet (520, 568), Fabrikhof (816, 300).
 
 **Die Fabrik** (L4b): `packing_hall.tscn` „Packhalle“ 528 × 504 bei (1600, 0), `boiler_house.tscn` „Kesselhaus“ 400 × 360 bei (1600, 800), `press_hall.tscn` „Presswerk“ 560 × 304 bei (2420, 0), `office.tscn` „Büro“ 304 × 208 bei (2420, 620). Begleiter warten im Hof.
 
@@ -188,7 +183,22 @@ Zwischenbilder von Claude: was in der Asset-Liste zwischen Nr. 35 und 85 noch of
 - **Taktgeber,** drei Runden mit 72, 96 und 120 Leben: Bei Tick leuchten Felder, bei Tack schlägt es ein, 20 Schaden, die Zeiger 10. Nur ein Stun öffnet seine Tür, drei Sekunden lang. Gewonnene Runden bleiben nach dem Tod. Werte in `data/enemies/timekeeper.tres`, Regie in `data/world/timekeeper_fight.tres`.
 - **Ende:** Um sechs erklärt der Kuckuck in seinem Dach alles; Lohn ist die Taschenuhr, 40 Energie mehr. `mice`: Sieben Mäuse laufen mit zur Straßenbahn (158, 531), 25 Münzen, dann schlägt es sechs (`data/world/closing_time.tres`), und alle in der Stadt stehen woanders.
 - **Geheim:** Hat der Gärtner von seinem Baum erzählt, liegt in der Steinzeit eine Eichel (207, 209). In das Beet des Bauern im Mittelalter damit (236, 640), dann steht in der Stadt eine alte Eiche. Lohn: der Bogen und 12 Pfeile.
-- **Zwischenbilder von Claude:** fast alles, Nr. 153 bis 156, 271 bis 296, 305 bis 322 und 334 bis 357 der Asset-Liste. Die Leute sind aus dem Paket, manche umgefärbt.
+
+## Samuraizeit
+
+Noch nicht gebaut. Vorschlag vom 28.12.2026 nach den Vorgaben des Nutzers; Karte, Regeln, Werte, Quellen und Bedarfsliste im Plan-Dokument, Tab „Samuraizeit“, Hinweise für den Bau im Archiv, `schritte.md`.
+
+- **Platz:** nach dem Mittelalter, vor der Industriezeit, damit sechs Epochen. Kennung `samurai_age`.
+- **Handlung:** Juni 1582, das Kloster Kumodera in Iga. Herr Take, in Wahrheit Tokugawa Ieyasu, flieht mit 34 Leuten vor Soldaten, und du bringst ihn über die Berge. Fast jeder dort ist ein Ninja, man sieht es nur keinem an.
+- **Fähigkeit:** die **Parade**, ein Hieb im richtigen Moment, ohne neue Taste. Wurfsterne löschen Lichter, Kunai werden zu Stufen.
+- **Bilder:** Nr. 397 bis 456, Prompts auf der Seite unter „Kloster 1582“ und „Dorf 1582“. Alle Figuren macht Claude aus dem Paket.
+
+## Level 5 – Zukunft
+
+Noch nicht gebaut, `levels/future/future.tscn` ist ein Platzhalter. Am 28.12.2026: „zukunft passt erstmal das Grundgerüst“, der Bau kommt auf seinen Wunsch später. Alles dazu im Plan-Dokument, Tab „Level 5 – Zukunft“.
+
+- **Kurz:** In der Stadt aus Level 4, dreihundert Jahre später, spielen alle Verstecken gegen den Roboter Argus. Zählt er, darf man rennen, sucht er, muss man weg sein. Frei werden **Unsichtbarkeit** und **Schnelligkeit**.
+- **Bilder:** Nr. 157 bis 160 und 365 bis 396, Prompts unter „Zukunft“; alle Figuren macht Claude.
 
 ## Zeitkapsel
 
@@ -221,26 +231,22 @@ Entschieden vom Nutzer oder nach seinem Test bestätigt. Das Warum und die Zahle
 - **Werfen (L2a, im Test):** Shuriken, Kunai und Pfeile bleiben liegen und lassen sich aufheben, im Wasser versinken sie. Körbe füllen kostenlos auf zehn auf. Geschosse enden an Wänden – das taten sie bis L2a wegen eines Fehlers nicht.
 - **Lärm (L2a bis L2c, im Test):** Jeder Wurf ist im Flug und beim Aufschlag zu hören, eine Glocke 16 Kacheln weit. Schafe laufen davon, Bronzewächter gehen nachsehen – von vorn sind sie nicht zu treffen –, der Zyklop wirft dorthin.
 - **Abprallen (L2b, im Test):** Shuriken prallen bis zu dreimal von Bronze ab, Kunai und Pfeile nie. Zielt man auf Bronze, zeigen Punkte den Weg – die Punkte und eine Zielhilfe von 13 Grad sind von Claude.
-- **Zyklop (L2c, im Test):** wird nie verletzt, die Treffer kitzeln. Er sieht nichts, hört aber Rennen, Dash und Aufschläge; wer geht, ist für ihn nicht da. Am Ende ist er ein Freund.
+- **Große Gegner (im Test):** Zyklop (L2c) und Taktgeber (L4c) werden nie verletzt und sind am Ende Freunde. Der Zyklop hört nur: Rennen, Dash, Aufschläge. Der Hauptmann (L3c) ist der einzige harte Kampf im Mittelalter.
 - **Seile (L2c, im Test):** Kunai schneiden sie durch, Shuriken nicht.
 - **Stun (L4a, im Test):** Taste 3, ein Blitz vier Kacheln rundum. Gegner stehen 2 s still, Maschinen und Pförtner 3 s. Blitz und Funken sieht man in allen Leveln.
 - **Energie (L4a, im Test):** lädt sich langsam von selbst auf, 4 je Sekunde, dazu wie bisher 10 je Treffer; Ladesäulen füllen sie ganz. Noch zu bestätigen, siehe „Offene Punkte“.
-- **Bänder, Retouren, Zeitschlösser (L4b, im Test):** Bänder tragen alles, mit 60 Pixeln je Sekunde. Wer in die Klappe fährt oder unter den Stempel gerät, ist ohne Schaden zurück am Eingang. Ein Zeitschloss öffnet, wenn der Stun den Zeiger auf der Sechs anhält; nach jedem Fehlversuch läuft er langsamer.
 - **Abgrund und Zahnräder (L4c, im Test):** Wer fällt, verliert ein halbes Herz und steht wieder am Rand. Zahnräder tragen im Kreis, der Dash trägt über Lücken. Beute fällt nie hinein, Geworfenes ist weg.
-- **Taktgeber (L4c, im Test):** wird nie verletzt, er läuft nur ab; danach ist er ein Freund. Der Kuckuck, die Pendel, der Abgrund und die Taschenuhr sind von Claude.
 - **Missionsliste (L4c, im Test):** macht in großen Kämpfen, Wettkämpfen und bei einem gelenkten Blick Platz, in allen Leveln.
 - **Verstecken (L3a, im Test):** mit E ins Versteck, mit E, Dash oder beim Loslaufen heraus. Versteckte bemerkt und trifft niemand.
-- **Ende des Mittelalters:** In der Schatzkammer liegt die Mutter des Babydrachen in Ketten, und man befreit sie – vom Nutzer bestätigt, gebaut mit L3c, im Test. Danach wohnen beide im Dorf.
 - **Verkleiden (L3b, im Test):** Verkleidungen sind Gegenstände, V zieht sie an und aus. Hieb, Geschoss, Fähigkeit oder ein Treffer lassen sie auffliegen; wen eine Wache schon verfolgt, den erkennt sie trotzdem.
 - **Wachen und König (L3b und L3c, im Test):** packen statt verletzen und setzen einen am Tor ab; der König schickt Ertappte zurück an die Tür, so oft man will.
-- **Hauptmann (L3c, im Test):** der einzige harte Kampf im Mittelalter; sein Ansturm zerbricht die Ketten. Ergänzung von Claude, wie der Weinkeller und der Heimflug.
 - **Ein Pflicht-Gegenstand, der verloren gehen kann,** muss sich noch einmal finden lassen – so das Gewürz im Mehl, Reif und Kristall vor Stadion und Tempel, die Brille am Zeitanker der Insel.
-- **Tag & Nacht:** 12 Minuten je Tag, davon 4 Nacht; jede Reise beginnt am Morgen, in der Kapsel steht die Uhr.
-- **Begleiter:** Einer kommt mit, gewählt in der Zeitkapsel (Z, bestätigt am 25.12.2026: „Ja alles passt“, Test steht aus); ohne Wahl der Bär. Sie folgen überallhin – vor kleinen Räumen warten sie –, kämpfen nicht, lassen sich nicht verletzen. Der Bär gibt Tipps, der Wolf wittert Gefahr, nie mit einem Fenster von allein, nur mit einer Sprechblase. Wer sich unterwegs anschließt, bleibt bis zum Ende des Levels neben dem anderen.
+- **Tag & Nacht:** 12 Minuten je Tag, davon 4 Nacht; jede Reise beginnt am Morgen.
+- **Begleiter:** Einer kommt mit, gewählt in der Zeitkapsel (Z, im Test); ohne Wahl der Bär. Sie folgen überallhin – vor kleinen Räumen warten sie –, kämpfen nicht, lassen sich nicht verletzen. Der Bär gibt Tipps, der Wolf wittert Gefahr, nie mit einem Fenster von allein, nur mit einer Sprechblase. Wer sich unterwegs anschließt, bleibt bis zum Ende des Levels neben dem anderen.
 - **NPC-Arten:** Statisten beleben nur, interaktive NPCs sprechen und geben Missionen, Gegner greifen an. Gehende NPCs zum Ansprechen kommen später für alle Epochen mit Menschen.
 - **Karte:** gibt es nicht, auf Wunsch ganz entfernt. M zeigt nur Missionen.
 - **Admin-Modus (27.12.2026, im Test):** P macht schnell, gleitend und unverletzlich, O öffnet das Admin-Fenster, T gehalten ist der Zeitraffer. Nur im Debug-Build. „Level von vorn“ setzt dieses Level und alle späteren zurück.
-- **Eigene Bilder (Mittelweg, 27.12.2026, im Test):** Form und Details vom Nutzer, dazu eine Pixelgröße für alles – 2 Bildpunkte sind 1 Pixel der Welt –, dunkler Rand, wenige Töne, Farben des Pakets. In `assets/nature/` sind 10 Bildpunkte 1 Pixel der Welt, dort ist jeder gemalte Pixel 5 × 5 groß. Nur die Oberfläche bleibt grob.
+- **Grafik im Cozy-Stil (28.12.2026, Wunsch des Nutzers, im Test):** Maß sind seine drei Häuser: Materialien, die man erkennt, 4 bis 6 Töne je Material, fast schwarzer Rand `#08070e`, warmes Licht von links oben. **Eine Kamera für alles,** etwa 40 Grad von oben: Häuser mit gerader Front ohne Seitenwand, das Dach gut die halbe Höhe, Oberseiten sind zu sehen. **Gemalt wird nur der Tag;** Nacht, Licht, Feuer und Rauch macht das Spiel. 2 Bildpunkte bleiben 1 Pixel der Welt, in `assets/nature/` 10. **Nur Gebäude und Umgebung** (30.12.2026): Menschen, Tiere, Gegner und Bosse bleiben im Stil des Pakets, auch neue. Figuren, Böden und Bewegtes macht Claude, die Oberfläche bleibt grob.
 - **Texte:** deutsch, ohne ß, „, – und …: Die Schrift `NormalFont` hat diese Zeichen nicht. Statt ß steht ss.
 
 ## Regeln beim Bauen
@@ -337,8 +343,8 @@ Entschieden vom Nutzer oder nach seinem Test bestätigt. Das Warum und die Zahle
 **Grafik**
 
 - Das Paket unter `assets/ninja_adventure/` wird nie verändert. Feine Fassungen rechnet `tools/refine_sprites.py` nach `assets/ninja_adventure_fine/` – nach jedem neuen Skin, Ding, Effekt oder Gegenstand aufrufen, sonst zeigt eine Figur halbe Bilder.
-- Bilder aus der Bild-KI: Der Nutzer legt sie nach `assets/art_new/`, benannt wie auf der Prompt-Seite. `tools/fit_images.py` macht daraus Bilder in Spielgröße, siehe `ai_art/LIESMICH.md`. Natur braucht dazu eine Zeile in `tools/make_nature_scenes.py`, dann entsteht die Szene in `world/nature/`. Nie ein Bild aus `assets/nature/` direkt ins Level.
-- Häuser und Kleinkram aus dem Paket: eine Zeile in `THINGS` in `tools/make_village.py`, dann entsteht die Szene in `world/village/`; Möbel ebenso mit `tools/make_interior.py` in `world/interior/`, die Antike mit `tools/make_town.py` in `world/town/`.
+- Bilder aus der Bild-KI: Der Nutzer schickt sie im Chat oder legt sie nach `assets/art_new/` oder `assets/assets_new/`, benannt wie auf der Prompt-Seite. `tools/fit_images.py` macht daraus Bilder in Spielgröße, siehe `ai_art/LIESMICH.md`; neue Dinge kommen nach `assets/cozy/`. Aus hellblauen Scheiben wird das Nachtblatt `…_glow.png` für `WindowGlow`, aus Ofenlöchern die Glut `…_embers.png`. Natur braucht eine Zeile in `tools/make_nature_scenes.py`. Nie ein Bild aus `assets/nature/` direkt ins Level.
+- Im Cozy-Stil bekommt ein Haus eine Zeile in `HOUSES` in `tools/make_cozy_house.py`, alles andere eine in `tools/make_cozy_things.py`. Reihenfolge: `fit_images`, `make_cozy_things`, `make_cozy_house`. Danach die Abläufe der Level laufen lassen: Größere Häuser versperren Wege. Aus dem Paket bauen `make_village`, `make_interior` und `make_town`, Tabelle `THINGS`; Szenen mit eigenen Bildern lassen sie in Ruhe.
 - Hohe Dinge bekommen `SeeThrough`. Was an einem Bild mit `pixel_density` hängt, erbt dessen Maßstab und braucht den Gegenwert.
 - Zäune und Mauern: ein `StripBody` mit `length` statt vieler Stücke, am Kartenrand ein Stück darüber hinaus. Fenster und Uhren leuchten nachts mit `WindowGlow`.
 - Test-Tasten nie auf F5 bis F10, die gehören dem Editor.
@@ -368,8 +374,8 @@ Jedes Skript beginnt mit einem Kommentar, der sagt, was es tut und wie man es ab
 | `levels/` | `boot` Startszene, `prologue`, `stone_age`, `antiquity`, `middle_ages`, `industrial_age`, die Platzhalter-Epoche `future`, `time_capsule` Lobby, `test_chamber`, `test_field`, `level_frame` |
 | `ui/` | `hud` mit Münzanzeige, Heiltrank, Wettspiel, Punktetafel und Anzeige für große Kämpfe, `inventory`, `dialog`, `missions`, `menus/`, `crosshair`, `debug`, `theme` |
 | `data/` | alle Werte: `abilities`, `animals`, `companions`, `costumes`, `creatures`, `destructibles`, `dialogs`, `effects`, `enemies`, `hints`, `items`, `loot`, `missions`, `npcs`, `player`, `skins`, `story`, `tiles`, `trades`, `ui`, `unlocks`, `upgrades`, `world` |
-| `tools/` | Python: `clean_pixel_art`, `fit_images`, `make_nature_scenes`, `make_village`, `make_interior`, `make_town`, `refine_sprites` |
-| `ai_art/` | Aufträge für die Bild-KI: `jobs.json`, Stil-Bild, Vorlagen; `assets/art_new/` die Bögen des Nutzers. Beides übergeht Godot |
+| `tools/` | Python: `clean_pixel_art`, `fit_images`, `make_cozy_house`, `make_cozy_things`, `make_cozy_ground`, `make_nature_scenes`, `make_village`, `make_interior`, `make_town`, `refine_sprites` |
+| `ai_art/` | Aufträge für die Bild-KI: `jobs.json`, `anhang/` mit dem Stil-Bild; `assets/art_new/` und `assets/assets_new/` die Bilder des Nutzers. Alle drei übergeht Godot |
 | `docs/` | diese Datei, der Grafik-Katalog, `archiv/`, `pruefung/`; von Godot ignoriert, ebenso `CLAUDE.md`, `.claude/` und `.devcontainer/` |
 
 **Meldungen im EventBus** (`autoload/event_bus.gd`, dort jede mit Erklärung)
@@ -387,7 +393,7 @@ Jedes Skript beginnt mit einem Kommentar, der sagt, was es tut und wie man es ab
 
 ## Stolperfallen
 
-- Ein neues PNG kennt Godot erst nach dem Import. Neue Skripte bekommen beim Nutzer eine `.uid`-Datei, die ins Repo gehört.
+- Neue Skripte bekommen beim Nutzer eine `.uid`-Datei, die ins Repo gehört.
 - Der Stopp-Knopf des Editors beendet ohne Speichern; das X am Fenster oder Ende speichert.
 - Freischaltungen gelten für den ganzen Spielstand. Wer Pos1 gedrückt hat, testet die Steinzeit nur mit einem leeren Platz richtig.
 - Geerbte Szenen: Kinder der Grundszene nicht dort löschen, wo sie eine geerbte überschreibt.
@@ -412,12 +418,14 @@ Jedes Skript beginnt mit einem Kommentar, der sagt, was es tut und wie man es ab
 
 **Beim Nutzer**
 
-- Alles prüfen, siehe oben.
-- Bilder und Töne: alles, was fehlt oder nur ein Zwischenbild ist, steht sortiert in der Asset-Liste. Die Antike beginnt dort mit Nr. 200, Werkbank und Laden mit Nr. 264, die Industriezeit mit Nr. 271; „Status“ und „Quelle und Lizenz“ füllt der Nutzer aus. Was er schickt, trägt Claude dort und im Grafik-Katalog ein. Die vier leeren Blumen hat Claude nach der blauen gezeichnet. Quelle und Lizenz der Natur-Bilder fehlen.
-- Texte, bisher Platzhalter: der Prolog (`data/story/prologue.tres`), die Zeichen der Höhle, Begrüßung und Tipps des Bären. Alle anderen Texte in Level 2 bis 4 sind ein Vorschlag von Claude.
+- **Cozy-Stil:** Gefallen die Häuser und der ruhigere Boden im Dorf? Dann bekommt ihn auch die Steinzeit. Passt, was Claude abgeleitet hat: Hebel, offenes Fass, Burgküche, Stadiontor? Malt er das Stadion neu, ohne das alte als Vorlage? Wünscht er die Nacht blauer, ist das ein Wert in `data/world/day_night.tres`.
+- **Samuraizeit,** gefragt am 28.12.2026: Platz nach dem Mittelalter; Katana geschenkt statt im Laden; Klingen blitzen dort vor dem Treffer kurz auf, sonst schlagen Gegner ohne Vorwarnung zu. Schweigt er, gilt alles drei.
+- **Level 5,** erst wenn es dort weitergeht: Kommt der Zeitreisende aus dieser Stadt, und ist Nova seine Schwester? Dazu gehört ein neuer Prolog, der bis hundert zählt.
+- Bilder und Töne: Was fehlt, steht nach Leveln in der Asset-Liste. Quelle und Lizenz seiner Bilder nennt der Nutzer noch, Claude trägt sie nach.
+- Texte, bisher Platzhalter: der Prolog (`data/story/prologue.tres`), die Zeichen der Höhle, Begrüßung und Tipps des Bären. Alle anderen sind ein Vorschlag von Claude.
 - Spielname: Das Plan-Dokument heißt „Chronos Drift – Game Design Document“, im Spiel steht TimeTraveller.
 - **Eine Frage ist offen,** gestellt am 26.12.2026: Darf sich die Energie langsam von selbst aufladen? Im Konzept kommt sie nur durch Treffer. Falls nein, braucht das Zifferblatt eine Ladesäule in der Arena, denn im Kampf ist das Gitter zu.
-- **Von Claude ergänzt, noch nicht bestätigt.** Mittelalter: Wachstube mit Burgplan, Wachen, die einen ans Tor zurückbringen, der leichte Schlaf des Königs, Weinkeller, Hauptmann, Heimflug. Antike: die goldene Scheibe, das Nachlassen des Herkules, kein Abzug für eine Scheibe, die er wegschnappt, das Erstarren der Wächter, die Stampfwelle, Kiesel-Anhänger und 30 Münzen als Lohn, Werte von Schere und Vlies. Zeitkapsel: Bronze und Wolle im Laden, drei Einzelstücke, die Lagerkiste zahlt mit, eigene Werte fürs Katana, alle Preise. Industriezeit: Kalle, Ladesäulen, Rollschuhe als Lohn, Retouren und Fundsachen, Stechkarte, das Zeitschloss an der Bürotür, das Brot, Abgrund und Pendel, der Kuckuck, die Taschenuhr, der Bogen als Lohn der Eiche.
+- **Von Claude ergänzt, noch nicht bestätigt:** Liste je Level im Archiv, `regeln.md`, letzter Abschnitt.
 
 **Später gemeinsam**
 

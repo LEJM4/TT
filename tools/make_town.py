@@ -10,6 +10,8 @@
 #      flat   liegt am Boden, man läuft darüber.
 #      float  schwimmt: fest auf der Ebene "world", unter den Figuren gezeichnet wird nichts.
 #      picture  nur das Bild; die Szene ist von Hand gebaut.
+# Szenen, die Bilder des Nutzers aus assets/cozy/ zeigen, lässt das Skript in Ruhe, auch mit --neu. Seit dem
+# 30.12.2026 sind das alle bis auf die Kräne crane und crane_left, die in keinem Level mehr stehen.
 # Der Ort jeder Szene ist die Mitte ihrer Unterkante; danach sortiert Godot, wer vor wem steht.
 #
 # Aufruf im Projektordner:
@@ -176,7 +178,7 @@ def main():
         if again or not os.path.exists(target):
             Image.fromarray(picture(parts, colors, name in MIRRORED)).save(target)
         size = Image.open(target).size
-        if kind == "picture":
+        if kind == "picture" or village.shows_own_picture(SCENES + name + ".tscn"):
             continue
         if again or not os.path.exists(SCENES + name + ".tscn"):
             with open(SCENES + name + ".tscn", "w", encoding="utf-8", newline="\n") as file:

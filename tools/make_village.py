@@ -10,6 +10,8 @@
 #      stand  steht, hält aber niemanden auf - Wäscheleine, Dach einer Bude.
 #      flat   liegt am Boden, man läuft darüber.
 #      picture  nur das Bild; die Szene ist von Hand gebaut.
+# Seit dem 29.12.2026 zeigen alle Szenen von unten Bilder des Nutzers aus assets/cozy/, eingesetzt von
+# make_cozy_house.py und make_cozy_things.py. Solche Szenen lässt dieses Skript in Ruhe, auch mit --neu.
 # Der Ort jeder Szene ist die Mitte ihrer Unterkante; danach sortiert Godot, wer vor wem steht.
 #
 # Aufruf im Projektordner:
@@ -35,11 +37,11 @@ HOUSE, ELEMENT, CAMP = "TilesetHouse.png", "TilesetElement.png", "tileset_camp.p
 THINGS = {
     # Häuser - die Höhe des Fußes ist, wie weit das Haus nach hinten fest ist.
     "farmhouse": ("Bauernhaus mit Strohdach", "house", (60, 62), [(HOUSE, (25, 7, 4, 3), (0, 0)), (HOUSE, (25, 12, 4, 2), (0, 3))]),
-    "tavern": ("Wirtshaus, Fachwerk mit steilem Dach", "house", (60, 60), [(HOUSE, (25, 14, 4, 5), (0, 0))]),
+    "tavern": ("Wirtshaus, Fachwerk mit steilem Dach", "picture", None, [(HOUSE, (25, 14, 4, 5), (0, 0))]),
     "smithy": ("Schmiede", "house", (62, 32), [(HOUSE, (19, 0, 4, 3), (0, 0))]),
-    "house_thatch": ("Haus, Strohdach und Fachwerk", "house", (60, 32), [(HOUSE, (0, 0, 4, 3), (0, 0))]),
+    "house_thatch": ("Haus, Strohdach und Fachwerk", "picture", None, [(HOUSE, (0, 0, 4, 3), (0, 0))]),
     "house_stone": ("Haus, Strohdach und Steinwände", "house", (60, 32), [(HOUSE, (8, 0, 4, 3), (0, 0))]),
-    "house_gable": ("Kleines Haus mit Giebel", "house", (46, 32), [(HOUSE, (26, 0, 3, 3), (0, 0))]),
+    "house_gable": ("Kleines Haus mit Giebel", "picture", None, [(HOUSE, (26, 0, 3, 3), (0, 0))]),
     "bakery": ("Backhaus", "house", (46, 32), [(HOUSE, (23, 0, 3, 3), (0, 0))]),
     "shed": ("Schuppen", "house", (46, 32), [(HOUSE, (19, 19, 3, 3), (0, 0))]),
     "stable": ("Stall", "house", (94, 22), [(HOUSE, (22, 14, 3, 2), (0, 0)), (HOUSE, (22, 14, 3, 2), (3, 0))]),
@@ -148,6 +150,14 @@ def scene(name, title, kind, foot, size):
     return "\n".join(lines) + "\n"
 
 
+def shows_own_picture(path):
+    """Zeigt die Szene schon ein Bild des Nutzers aus assets/cozy/? Dann bleibt sie, auch mit --neu (29.12.2026)."""
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as file:
+        return "res://assets/cozy/" in file.read()
+
+
 def main():
     if not os.path.isdir(SHEETS):
         sys.exit("Bitte im Projektordner starten - dort, wo assets/ und world/ liegen.")
@@ -159,7 +169,7 @@ def main():
         if again or not os.path.exists(target):
             Image.fromarray(picture(parts, name in MIRRORED)).save(target)
         size = Image.open(target).size
-        if kind == "picture":
+        if kind == "picture" or shows_own_picture(SCENES + name + ".tscn"):
             continue
         if again or not os.path.exists(SCENES + name + ".tscn"):
             with open(SCENES + name + ".tscn", "w", encoding="utf-8", newline="\n") as file:

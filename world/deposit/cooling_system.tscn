@@ -12,6 +12,9 @@ needed = 1
 [node name="PropView" parent="."]
 skin = ExtResource("3_skin")
 
+[node name="Interactable" parent="."]
+prompt_offset = Vector2(0, -18)
+
 [node name="MissionCue" parent="." instance=ExtResource("4_mission_cue")]
 event = &"coolant_water"
 source_name = ""

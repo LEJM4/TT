@@ -1,6 +1,6 @@
 # Grafik-Katalog – Ninja Adventure Asset Pack
 
-Stand: 28.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 26.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende · eigene Grafik des Nutzers unter „Eigene Testgrafik“ und „Eigene Grafik – Natur der Steinzeit“, seit C4 dort auch zwei Symbole von Claude, seit A4c drei Höhlenmalereien und der umgefärbte Bär, seit L3a Burg, Brunnen, Steg, Getreide und Drachenflügel, seit Z die Zeitkapsel innen und die Zeitkarte, seit L2a die Antike, seit L4a die Industriestadt; seit dem 28.12.2026 Bilder des Nutzers aus der Bild-KI, siehe dort
+Stand: 30.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 26.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende · eigene Grafik des Nutzers unter „Eigene Testgrafik“ und „Eigene Grafik – Natur der Steinzeit“, seit C4 dort auch zwei Symbole von Claude, seit A4c drei Höhlenmalereien und der umgefärbte Bär, seit L3a Burg, Brunnen, Steg, Getreide und Drachenflügel, seit Z die Zeitkapsel innen und die Zeitkarte, seit L2a die Antike, seit L4a die Industriestadt; seit dem 28.12.2026 Bilder des Nutzers aus der Bild-KI, siehe dort, zuletzt seine drei Häuser im Cozy-Stil. Am selben Tag für die Samuraizeit durchgesehen, was das Paket schon hat
 
 - Quelle: https://pixel-boy.itch.io/ninja-adventure-asset-pack – Lizenz CC0
 - Ablage im Projekt: `assets/ninja_adventure/` (alle Pfade unten sind relativ dazu)
@@ -59,6 +59,7 @@ Am 18.11.2026 für M14 geprüft: `Cavegirl` hat dieselben Blätter wie `Caveman`
   Eingebaut mit L3a am 24.12.2026: `Woman` Dorfmagd, `Monk2` Schmied, `OldMan2` Fischhändler, `OldMan3` Bauer, `OldMan` Müller, `Villager4` Wirt, `Villager5` Marktfrau, `Knight` Wache, `Boy`, `EggBoy`, `EggGirl` Kinder, `Villager` und `Villager3` Dorfbewohner; dazu `Actor/Monster/Dragon/SpriteSheet.png` als Babydrache mit eigenen Flügeln.
 - **Dorfbewohner:** Villager, Villager2 bis Villager6, Village6, Boy, Child, Woman, OldWoman, OldMan, OldMan2, OldMan3, ManGreen
 - **Japan:** NinjaBlue, NinjaBlue2, NinjaBomb, NinjaDark, NinjaEskimo, NinjaFire, NinjaGray, NinjaGreen, NinjaLeaf, NinjaMageBlack, NinjaMageOrange, NinjaMasked, NinjaRed, NinjaRed2, NinjaThunder, NinjaWater, NinjaYellow, RedNinja3, Samurai, SamuraiBlue, SamuraiRed, Master, Tengu, Tengu2, FighterRed, FighterWhite
+  Am 28.12.2026 für die Samuraizeit vergrößert angesehen, noch nicht eingebaut: `Samurai` – Strohhut, langes schwarzes Haar, rotes Gewand; der Körper endet am unteren Bildrand, Füße sieht man nicht – und `SamuraiRed` – gelber Strohhut mit weißem Punkt, langes weißes Haar, ein Auge zu, mit Füßen –, beide 4 × 4 à 16 wie üblich, dazu `Attack` 64 × 16: vorgesehen als Samurai ohne Herrn und als Angeber Gonbei. Für das Dorf sind `Hunter`, `ManGreen` und die `Villager` vorgesehen, umgefärbt. `Monk2` ist ein Mönch mit Glatze, trägt im Mittelalter aber schon den Schmied; in Schwarz oder Violett umgefärbt taugt er für die Mönche im Hintergrund
 - **Modern, Zukunft:** RobotGreen, RobotGrey, RobotCamouflage, CamouflageGreen, CamouflageRed, Inspector
 - **Fabelwesen und Sonstige:** DemonGreen, DemonRed, EggBoy, EggGirl, Eskimo, Flam, GoldStatue, Statue, GreenPig, Pig, Lion, LionBoy, LionOrange, LionYellow, MaskFrog, MaskRacoon, MaskGoldRacoon, Monkey, MonkeyBoxerBlue, MonkeyBoxerRed, Spirit
 
@@ -139,7 +140,7 @@ Jede Animation ist ein waagerechter Streifen. Die Bildgröße stammt aus der zug
 | GiantFrog, GiantFrog2 | 40 × 40 | Idle 5, Jump 6, Attack 3, Charge 7, Hit 3 |
 | GiantRacoon, GiantRacoonGold | 60 × 60 | Idle 6, Jump 5, Attack 4, Charge 2 |
 | GiantSlime, GiantSlime2 | 62 × 52 | Idle 5, Jump 13, Hit 5 |
-| GiantBlueSamurai, GiantRedSamurai | 96 × 48, Angriff 96 × 96 | Idle 6, Walk 6, Hit 4, AttackLeft/Right 4, ChargeLeft/Right 3 |
+| GiantBlueSamurai, GiantRedSamurai | 96 × 48, Angriff 96 × 96 | Idle 6, Walk 6, Hit 4, AttackLeft/Right 4, ChargeLeft/Right 3 – `GiantRedSamurai` am 28.12.2026 angesehen: rund, rote Rüstung, goldener Mond am Helm, in jeder Hand ein Schwert, Blick nach vorn; `Charge` hebt ein Schwert, `Attack` schlägt einen weiten Bogen mit weißer Spur. Vorgesehen als Akagane, Gegner am Ende der Samuraizeit |
 | SquidGreen, SquidRed | 76 × 79 | Idle 4, Walk 4, Attack 6, AttackLoop 4, Shoot 5, Hit 4 |
 | TenguRed | 82 × 82 | Idle 6, Walk 10, Attack 15, Trans 11, Hit 8 |
 | TenguBlue | 68 × 68, Walk und Attack 82 × 82 | Idle 6, Walk 10, Attack 15, Trans 11, Hit 8 |
@@ -231,7 +232,7 @@ Geprüft am 16.11.2026: `Attack/SlashCurved`, `Attack/Cut`, `Smoke/Smoke` und `M
 
 **Geschosse** in `FX/Projectile/`: `Arrow.png` 13 × 5 (zeigt nach rechts – geprüft), `Kunai.png` 14 × 5 (zeigt nach rechts – geprüft am 17.11.2026), `BigKunai.png` 35 × 9, `Shuriken.png` und `ShurikenMagic.png` 32 × 16 (2 à 16; bei `Shuriken.png` zwei Drehbilder – geprüft am 17.11.2026), `BigShuriken.png` 46 × 23 (2 à 23), `Fireball.png`, `EnergyBall.png` und `SpriteSheetRock.png` 64 × 16 (4 à 16; `SpriteSheetRock.png` geprüft am 18.11.2026: vier Drehbilder eines großen Felsbrockens, fast 16 × 14 – als geworfener Stein zu groß), `BigEnergyBall.png` 96 × 24 (4 à 24), `CanonBall.png` 80 × 16 (5 à 16), `IceSpike.png` 144 × 10, `PlantSpike.png` 96 × 20.
 
-**Partikel** in `FX/Particle/` als schmale Streifen: Bamboo, Clouds, Fire, Grass, Leaf, LeafPink, Rain, RainOnFloor, Rock, RockGray, Snow, Spark, Vase, Wood. Geprüft am 17.11.2026: Die meisten sind keine Animationen, sondern einzelne Bruchstücke nebeneinander – `Wood.png` 6 à 16, `Vase.png` 6 à 14, `Leaf.png` und `LeafPink.png` 6 à 12 × 7, `Grass.png` 6 à 12 × 13, `Rock.png` und `RockGray.png` 5 à 16, `Bamboo.png` 6 à 16; `Spark.png` sind 7 à 10 × 8 Funken von klein über groß zu klein. Geprüft am 10.12.2026: `Fire.png` sind 12 à 8 × 12 – eine Flamme von schmal und hoch über groß zu klein; Bild 3 bis 7 (Index 2 bis 6) ergeben eine lodernde Flamme. So nachgemessen am 24.12.2026: Vorher standen hier 8 à 12 × 12, und das Lagerfeuer zeigte je Bild anderthalb Flammen. `FX/Elemental/Flam/` ist ein Feuerstoß wie eine Explosion, kein Feuer, das brennt. `AllPreview.png` zeigt alle zusammen. Eingebaut mit M9: `Vase.png`, `Wood.png`, `Leaf.png` und `RockGray.png` als Splitter in `data/effects/debris_*.tres` – `RockGray.png` ist beige und wird dort graugrün gefärbt –, `Spark.png` als Funke beim Abprallen in `data/effects/spark.tres`. Eingebaut mit M14: Bild 5 von `Rock.png` (Index 4) – ein runder orangefarbener Stein, etwa 10 × 10 Pixel – als geworfener Stein der Steinwerferin in `data/enemies/stone_thrower_throw.tres`. Seit M19 funkelt `Spark.png` auch an den Fundstücken, langsamer mit 12 Bildern je Sekunde (`data/effects/unlock_twinkle.tres`).
+**Partikel** in `FX/Particle/` als schmale Streifen: Bamboo, Clouds, Fire, Grass, Leaf, LeafPink, Rain, RainOnFloor, Rock, RockGray, Snow, Spark, Vase, Wood. Geprüft am 17.11.2026: Die meisten sind keine Animationen, sondern einzelne Bruchstücke nebeneinander – `Wood.png` 6 à 16, `Vase.png` 6 à 14, `Leaf.png` und `LeafPink.png` 6 à 12 × 7, `Grass.png` 6 à 12 × 13, `Rock.png` und `RockGray.png` 5 à 16, `Bamboo.png` 6 à 16; `Spark.png` sind 7 à 10 × 8 Funken von klein über groß zu klein. Geprüft am 10.12.2026: `Fire.png` sind 12 à 8 × 12 – eine Flamme von schmal und hoch über groß zu klein; Bild 3 bis 7 (Index 2 bis 6) ergeben eine lodernde Flamme. So nachgemessen am 24.12.2026: Vorher standen hier 8 à 12 × 12, und das Lagerfeuer zeigte je Bild anderthalb Flammen. `FX/Elemental/Flam/` ist ein Feuerstoß wie eine Explosion, kein Feuer, das brennt. `AllPreview.png` zeigt alle zusammen. Eingebaut mit M9: `Vase.png`, `Wood.png`, `Leaf.png` und `RockGray.png` als Splitter in `data/effects/debris_*.tres` – `RockGray.png` ist beige und wird dort graugrün gefärbt –, `Spark.png` als Funke beim Abprallen in `data/effects/spark.tres`. Eingebaut mit M14: Bild 5 von `Rock.png` (Index 4) – ein runder orangefarbener Stein, etwa 10 × 10 Pixel – als geworfener Stein der Steinwerferin in `data/enemies/stone_thrower_throw.tres`. Für die Samuraizeit am 28.12.2026 gemessen: `Rain.png` und `RainOnFloor.png` je 24 × 8, drei Bilder à 8 – ein fallender Tropfen, ein Ring am Boden, der aufplatzt –, noch nicht eingebaut. Seit M19 funkelt `Spark.png` auch an den Fundstücken, langsamer mit 12 Bildern je Sekunde (`data/effects/unlock_twinkle.tres`).
 
 **Umgebung** in `FX/Environment/`: `Fog.png` 320 × 180, `Raylight.png` 216 × 102.
 
@@ -281,12 +282,15 @@ Geprüft am 16.11.2026: `Attack/SlashCurved`, `Attack/Cut`, `Smoke/Smoke` und `M
 
 ## Bilder des Nutzers aus der Bild-KI
 
-Der Nutzer macht sie mit den Prompts unter https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz und legt die Bögen nach `assets/art_new/`; Godot übergeht den Ordner. `tools/fit_images.py` rechnet daraus die Bilder im Spiel. 2 Bildpunkte sind 1 Pixel der Welt, dunkler Rand `#141b1b`, Farben nah am Paket. Was hier steht, ist kein Zwischenbild mehr, auch wenn weiter unten noch „von Claude gezeichnet“ dabeisteht; Maße und Einbau dort gelten weiter, außer wo hier andere stehen. Quelle und Lizenz trägt der Nutzer in der Asset-Liste ein.
+Der Nutzer macht sie mit den Prompts unter https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz und schickt sie im Chat oder legt sie nach `assets/art_new/` oder `assets/assets_new/`; Godot übergeht beide Ordner. **Seit dem 30.12.2026 nur Gebäude und Umgebung:** Alle Figuren bleiben im Stil des Pakets. `tools/fit_images.py` rechnet daraus die Bilder im Spiel. 2 Bildpunkte sind 1 Pixel der Welt. **Seit dem 28.12.2026 im Cozy-Stil:** Die Farben des Bilds bleiben, Rand fast schwarz, `#08070e`, 20 bis 64 Töne, gemalt ist nur der Tag, gesehen wird alles etwa 40 Grad von oben. Was hier steht, ist kein Zwischenbild mehr, auch wenn weiter unten noch „von Claude gezeichnet“ dabeisteht; Maße und Einbau dort gelten weiter, außer wo hier andere stehen. Quelle und Lizenz trägt der Nutzer in der Asset-Liste ein.
 
-Alle eingebaut am 28.12.2026, angesehen in Godot unter Xvfb.
+Eingebaut vom 28. bis 30.12.2026, angesehen in Godot unter Xvfb. Die ersten 16 Bögen sind am 28.12.2026 noch einmal mit ihren eigenen Farben gerechnet; Dateien und Maße blieben gleich.
 
 | Bogen | Nr. | Bilder im Spiel | Bemerkung |
 | --- | --- | --- | --- |
+| `inn.png` | 91 | `cozy/village/inn`, 166 × 173, und `inn_glow` | `world/village/tavern.tscn`; Claude hat sein Bild „Wirtshaus“ umgebaut, damit man das Haus von oben sieht: gerade Front, großes Dach, ohne die kleinen Kisten; Scheiben hellblau, die Laterne stammt aus dem Nachtbild |
+| `small_hut.png` | 91 | `cozy/village/small_hut`, 144 × 124, und `small_hut_glow` | `world/village/house_thatch.tscn`; ebenso umgebaut |
+| `cottage.png` | 91 | `cozy/village/cottage`, 162 × 134, und `cottage_glow` | `world/village/house_gable.tscn`; ebenso umgebaut, das Giebelfenster ist kleiner; war 400 × 400 gemalt und ist halbiert |
 | `castle.png` | 53–57 | `test_art/castle/`: `castle_wall`, `castle_tower`, `banner`, `castle_gate`, `guardhouse` | Maße wie bisher; die Mauer hat links und rechts keinen Rand und lässt sich aneinandersetzen |
 | `castle_yard.png` | 59–61, 64 | `test_art/castle/`: `stage_back`, `stage_floor`, `pennants`, `fountain`, `laundry_kids`, `window` | dazu `laundry_kids_empty`, 78 × 44, von Claude: die Leine ohne Kleider |
 | `kitchen.png` | 65–70 | `test_art/castle/`: `hearth`, `cauldron`, `spice_shelf`, `kitchen_table`, `pans`, `flour_sack` | Herd, Tisch, Regal und Pfannen sind schmaler als ihre Vorgänger, die Dateien gleich groß |
@@ -303,6 +307,59 @@ Alle eingebaut am 28.12.2026, angesehen in Godot unter Xvfb.
 | `ancient_oak.jpeg` | 349 | `test_art/tower/ancient_oak`, 256 × 256 | `world/city/ancient_oak.tscn`; die Schaukel ist weiter von Claude |
 | `6_small_items.jpeg` | 131–136 | `test_art/items/`: `honeycomb`, `scythe`, `royal_soup`, `berries`, `spice`, `leather_armor`, je 16 × 16 und `_fine` 32 × 32 | `data/items/`; ersetzen Bilder aus dem Paket |
 | `titelbild.jpeg` | 138 | `test_art/ui/title_background`, 480 × 270 | `ui/menus/main_menu/main_menu.tscn`; 1 Bildpunkt ist 1 Pixel der Oberfläche |
+
+**Vom 29.12.2026,** 26 Bilder, im Repo seit `a6f096f`. Maße in Bildpunkten, die Szene heißt wie das Bild und liegt in `world/village/`, `world/interior/` oder `world/town/`, wenn nichts anderes dabeisteht. `_glow` ist das Nachtblatt, `_embers` die Glut.
+
+| Bogen | Nr. | Bilder in `assets/cozy/` | Bemerkung |
+| --- | --- | --- | --- |
+| `smithy.png` | 91 | `village/smithy` 175 × 170, `_embers` | offene Werkstatt, man geht nicht hinein |
+| `bakery.jpeg` | 91 | `village/bakery` 190 × 156, `_glow`, `_embers` | daraus `village/kitchen_house`: Tür offen, Kessel auf dem Schild, `world/castle/kitchen_house.tscn` |
+| `farmhouse.png` | 91 | `village/farmhouse` 212 × 192, `_glow` | |
+| `house_stone.png` | 91 | `village/house_stone` 184 × 141, `_glow` | auch Gesindehaus der Burg und vorläufig die Mühle |
+| `stable.png`, `shed.png` | 91 | `village/stable` 218 × 128, `village/shed` 100 × 99 | |
+| `jester_hut.png` | 91 | `village/jester_hut` 150 × 164, `_glow` | daraus `village/jester_hut_open`, `world/castle/jester_house.tscn` |
+| `market.png` | 92, 93 | `village/`: `stall_light`, `stall_dark` 102 × 79, `counter` 102 × 54, `cart_loaded` 90 × 63 | aus dem Wagen `wagon_loaded` und `wagon_empty`, gespiegelt, `world/wagon/wagon.tscn` |
+| `barrels.png`, `crates.png` | 92 | `village/`: `barrel_apple`, `barrel_cabbage`, `barrel_fish`, `barrel_flour`, `barrel_closed` 36 breit, `crate_bread`, `crate_carrot`, `crate_beet` 40 × 43 | aus dem geschlossenen Fass `barrel_open`, das Versteck `world/hide_spot/hiding_barrel.tscn`; `barrel_closed` ist der Skin `barrel` |
+| `yard.png` | 92 | `village/`: `hay_bale` 52 × 41, `woodpile` 54 × 34, `chopping_block` 34 × 38, `scarecrow` 42 × 56 | |
+| `forge_things.png` | 92 | `village/`: `anvil` 33 × 37, `furnace` 62 × 69 mit `_embers`, `weapon_rack` 54 × 45, `sword_rack` 54 × 34 | |
+| `fences.png` | 92, 458 | `village/`: `fence` 64 × 26, `fence_post` 8 × 26, `lantern` 31 × 52 mit `_glow`; `props/sign_post` 30 × 36 | aus dem Zaun `fence_long`, `fence_short`, `fence_end_left`, `fence_end_right`, `fence_side`, `pen_gate_closed`, `pen_gate_open`; die Laterne steckt in `street_lamp.tscn` |
+| `yard_2.png` | 92, 93 | `village/`: `laundry_full` 120 × 55, `laundry` 80 × 50, `cart_empty` 74 × 66, `nest` 79 × 59 | `hand_cart.tscn`, `world/hoard/dragon_nest.tscn`; die leere Leine steht in keinem Level |
+| `beds.png`, `tables.png` | 94 | `interior/`: `bed_blue`, `bed_red`, `bed_patched` 34 × 59, `cabinet` 34 × 49, `table_long` 96 × 52, `table_small` 42 × 52, `chair` 24 × 39, `trunk` 40 × 35 | `chair_right` ist gespiegelt |
+| `shelves.png`, `room_things.png` | 94 | `interior/`: `shelf`, `bookshelf` 54 × 52, `dresser` 54 × 44, `plant` 32 × 46, `jug` 22 × 24, `straw_mat` 94 × 96, `curtain_wide` 64 × 30, `curtain_small` 34 × 26 | |
+| `camp.png` | 34, 458 | `props/`: `campfire_pit` 63 × 57, `cooling_jar`, `cooling_jar_full` 40 × 44, `pot` 36 × 41 | `world/campfire/campfire.tscn`, Skins `cooling_system` und `pot` |
+| `chests.png` | 457 | `props/`: `chest_big_closed`, `_open` 48 × 51, `chest_small_closed`, `_open` 40 × 43 | Skins `chest_big`, `chest_small`; zu und offen haben denselben Rahmen |
+| `common.png` | 115, 458 | `props/`: `time_anchor_off`, `_on` 42 × 49, `rock` 42 × 41, `crate` 36 × 44 | Skins gleichen Namens |
+| `switches.png` | 458 | `props/`: `lever` 26 × 31, `pressure_plate` 34 × 29, `door_wood`, `gate_bars` 40 × 45 | daraus `lever_off`, `lever_on`, `pressure_plate_down`; Skins `lever`, `pressure_plate`, `door_wood`, `gate_bars` |
+| `house_flat.png`, `house_long.png` | 219 | `harbor/house_flat` 160 × 152, `harbor/house_long` 220 × 162, je `_glow` | |
+| `house_corner.png`, `house_terrace.png` | 219 | `harbor/house_corner` 220 × 176, `harbor/house_terrace` 170 × 179, je `_glow` | |
+
+**Vom 30.12.2026,** 22 Bilder für die Antike, im Repo seit `01b2b72` unter `assets/assets_new/`. Alle Bilder in `assets/cozy/harbor/`, Maße in Bildpunkten; die Szene heißt wie das Bild und liegt in `world/town/`, wenn nichts anderes dabeisteht.
+
+| Bogen | Nr. | Bilder in `assets/cozy/harbor/` | Bemerkung |
+| --- | --- | --- | --- |
+| `house_dome.png`, `house_dome_corner.png` | 219 | `house_dome` 116 × 151, `house_dome_corner` 172 × 168, je `_glow` | |
+| `workshop.png` | 203 | `workshop` 196 × 149, `_glow` | Werkstatt der Erfinderin |
+| `lighthouse.png` | 219 | `lighthouse` 96 × 235, `_glow` | `lighthouse_lit.tscn` mit Feuer und Licht |
+| `temple.png`, `temple_open.png` | 200 | je 274 × 303 | daraus `temple_open_front`, das Vorderteil mit Durchgang, und `temple_stairs` 132 × 176 |
+| `stadium.png` | 202 | `stadium` 544 × 399 | fast das alte Bild; daraus `stadium_clean` mit sauberem Sand, das zeigt `stadium.tscn`, und `stadium_open` |
+| `cyclops_cave.png` | 249 | `cave` 204 × 154 | `cyclops_cave_big.tscn`; daraus `cave_far` 102 × 77 für `cyclops_cave.tscn` und `boarded_cave` 78 × 59 |
+| `ferry.png` | 251 | `ferry` 310 × 131 | `world/sea_crossing/sea_crossing.tscn`; daraus `ferry_foam` 1760 × 164, 4 Bilder zu 440 |
+| `ship.png` | 219 | `ship` 190 × 156 | daraus `ship_afloat`, `ship_afloat_left`; `ship`, `ship_left`, `sailing_ship` |
+| `harbour_stalls.png` | 219 | `stall_blue`, `stall_green`, `stall_red`, `stall_yellow` je 84 × 79 | |
+| `fountains.png` | 219 | `fountain_face` 74 × 108, `lion_statue` 54 × 109, `well_arch` 64 × 80, `basin` 72 × 70 | |
+| `harbour_trees.png` | 219 | `tree_olive` 94 × 92, `tree_pine` 96 × 99, `tree_round` 74 × 84 ein Orangenbaum, `agave` 46 × 36 | `agave_wide` ist gespiegelt |
+| `palms.png` | 219 | `palm` 75 × 91, `palm_dark` 75 × 93, `palm_group` 106 × 101, `palm_group_wide` 118 × 85 | daraus `sprout` 34 × 33 und `sprout_small` 27 × 26 |
+| `harbour_rocks.png`, `harbour_small.png` | 219 | `rock_big` 68 × 70, `rock_round` 68 × 60, `rock_tall` 68 × 101, `rock_wide` 122 × 89, `rock_small_a` 33 × 33, `_b` 39 × 30, `_c` 39 × 34, `cushion_bush` 37 × 32 | `rock_big` und `rock_round` sind doppelt so grob gemalt, `raster` steht im Auftrag |
+| `baskets.png` | 210, 219, 254 | `basket_figs` 36 × 35, `basket_fruit` 36 × 33, `basket_gears` 40 × 34, `basket_kunai` 36 × 45 | die letzten zwei in `world/ammo_basket/` |
+| `harbour_work.png` | 207, 219 | `crane` 84 × 111, `boat_hanging` 72 × 59, `rowboat` 80 × 38, `fish_net` 72 × 50 | daraus `crane_right` für `crane_bare.tscn`, `boat_sling`, `rowboat_afloat` 80 × 41 |
+| `philosopher.png` | 204, 205, 206 | `jar_home`, `jar_home_peek` je 84 × 77, `owl_statue` 44 × 72, `fire_bowl` 34 × 34 | der Tonkrug in `entities/npcs/barrel_man/` |
+| `targets.png` | 208, 234 | `target`, `target_hit` je 34 × 57, `golden_target` 32 × 55, `rival_star` 26 × 26 | `world/throw_target/`, `world/contest/` |
+| `owl_idol.png` | 150, 226, 228 | `owl_idol`, `owl_idol_empty` je 70 × 115, `column` 34 × 114, `bell_frame` 68 × 64 | `world/temple/`, `world/bell/`, Skin `owl_idol` |
+| `temple_small.png` | 150, 215, 228, 251 | `bell` 28 × 31, `candle` 18 × 23, `gull_nest` 64 × 51, `oar` 58 × 10 | daraus `oar_long` 102 × 10 |
+
+Was „daraus“ entstand, rechnet `tools/make_cozy_things.py`. Die Bilder des Pakets für dieselben Dinge in `ninja_adventure_fine/village/`, `interior/`, `props/` und `town/` liegen noch da, das Spiel benutzt sie nicht mehr, außer dem Mühlrad. Von den Bildern in `test_art/harbor/` und `test_art/temple/` sind noch im Spiel: Boden und Felskante, Felsbrocken, Seil, Schiene, Spritzer, Aufblitzen, Kerzenflamme, Schilde, Gitter, Mauern und Boden des Tempels.
+
+**Boden im Dorf und im Burghof:** `cozy/ground/village_floor.png`, 704 × 834, ist das Blatt `ninja_adventure_fine/Backgrounds/Tilesets/TilesetFloor.png` mit vier anderen Farben, gemacht von `tools/make_cozy_ground.py`: Gras `#8aa84a` und `#6d8b3c` statt `#adbc3a` und `#a8a129`, Weg `#bd9264` und `#a87d54` statt `#d3865f` und `#bd7959`. Kacheln und Zellen sind dieselben.
 
 ## Eigene Testgrafik – `assets/test_art/`
 
@@ -476,7 +533,7 @@ Bilder des Nutzers, die ersten hochgeladen am 10.12.2026 mit Commit `98a3204`, a
 
 **Maßstab:** 10 Bildpunkte sind 1 Pixel der Welt, für alle gleich; jeder gemalte Pixel ist 5 × 5 Bildpunkte groß, im Spiel also so fein wie die feinen Paketbilder. „Im Spiel“ ist die sichtbare Größe in Pixeln der Welt; die Spielfigur ist dort 15 × 16. Ins Level kommen sie als Szenen aus `world/nature/` mit demselben Namen wie das Bild, der Beerenbusch als `world/harvestable/berry_bush.tscn`. Dazu gibt es Szenen aus mehreren Bildern: `gras_patch` (6 Büschel), `gras_patch_2` (9), `flower_patch` (7 Blumen in vier Farben, 4 Büschel), `reed_patch` (2 Schilf, 1 hohes Gras).
 
-**Mittelweg seit dem 27.12.2026:** Die Bilder hatten vorher je Bild eine andere Pixelgröße, bis zu 32 Töne und teils keinen Rand. Jetzt haben alle dasselbe Raster, 3 bis 5 Töne je Material nah an den Farben des Pakets und einen dunklen Rand. Bäume, Büsche, Farn, Stumpf und großer Stein sind so groß wie vorher, Kleines ist etwas größer. Die Originale liegen im Git-Verlauf (`98a3204`), die bereinigten Fassungen vom 10.12.2026 im Stand `2c191a2`.
+**Mittelweg seit dem 27.12.2026:** Die Bilder hatten vorher je Bild eine andere Pixelgröße, bis zu 32 Töne und teils keinen Rand. Jetzt haben alle dasselbe Raster, 3 bis 5 Töne je Material nah an den Farben des Pakets und einen dunklen Rand. Bäume, Büsche, Farn, Stumpf und großer Stein sind so groß wie vorher, Kleines ist etwas größer. Die Originale liegen im Git-Verlauf (`98a3204`), die bereinigten Fassungen vom 10.12.2026 im Stand `2c191a2`. Am 28.12.2026 haben die neun aus der Bild-KI ihre eigenen Farben zurückbekommen, die älteren sind wie am 27.12.2026; im Raster bleiben alle.
 
 | Datei | Bildpunkte | Im Spiel | Farben | Inhalt |
 | --- | --- | --- | --- | --- |
@@ -538,7 +595,7 @@ Seit dem 24.12.2026 (A4c):
 Seit dem 24.12.2026 (L3a):
 
 - Leute und Tiere des Dorfs, siehe „Figuren“ und „Tiere“, und `Actor/Monster/Dragon`
-- Häuser, Buden, Zäune und Kleinkram in `village/`, 41 Bilder von `tools/make_village.py` – die Zellen stehen dort in der Tabelle `THINGS` –, dazu das Wasserrad `village/water_wheel.png`
+- Häuser, Buden, Zäune und Kleinkram in `village/`, 41 Bilder von `tools/make_village.py`, seit dem 29.12.2026 nur noch das Wasserrad im Spiel – die Zellen stehen dort in der Tabelle `THINGS` –, dazu das Wasserrad `village/water_wheel.png`
 - Bodenblätter `Backgrounds/Tilesets/TilesetFloor.png` und `Interior/TilesetInteriorFloor.png`, nur verdoppelt, Kachel für Kachel: Kacheln zu 32 Bildpunkten, Tabelle `GROUNDS` in `tools/refine_sprites.py`
 - Beute: `Items/Treasure/GoldCoin.png` Münze, `Items/Food/Fish.png` Fisch, `Items/Object/Bag.png` Gewürz, `Items/Tool/Sickle.png` Sense, `Items/Weapons/Sword/Sprite.png` Schwert vom Schmied
 
@@ -558,7 +615,7 @@ Mit Z am 25.12.2026 kam nichts dazu: Der Wolf als Begleiter nutzt `DogBlack` wie
 Mit L2a am 25.12.2026 dazu:
 
 - Leute der Hafenstadt, siehe „Figuren“, `Actor/Monster/Cyclope/`, `Actor/Boss/DemonCyclop/` mit `Idle` und `Hit`
-- Häuser, Stände, Schiffe, Palmen, Bäume und Felsen in `town/`, 42 Bilder von `tools/make_town.py`; die Zellen stehen dort in der Tabelle `THINGS`
+- Häuser, Stände, Schiffe, Palmen, Bäume und Felsen in `town/`, 42 Bilder von `tools/make_town.py`, seit dem 30.12.2026 keins mehr in einem Level; die Zellen stehen dort in der Tabelle `THINGS`
 - Bodenblätter `TilesetWater.png`, `TilesetRelief.png`, `TilesetReliefDetail.png` und `Animated/Water Ripples/`, nur verdoppelt, Tabelle `GROUNDS`
 - `FX/Elemental/Water/SpriteSheet.png` als Fontäne
 
@@ -626,4 +683,5 @@ Am 16.11.2026 hat Claude die Blätter vergrößert angesehen, die A1 bis A4 des 
 | Industriestadt (L4a) | erledigt am 26.12.2026: `SorcererBlack`, `Inspector`, `Child`, `Monk`, `ManGreen` und `RobotGreen` vermessen, die Porträts angesehen. Ganze Karte bei Tag, alle Orte bei Tag und Nacht, Kran, Blitz, Tor und Zeitungen in Godot unter Xvfb als Bild geprüft |
 | Fabrik (L4b) | erledigt am 26.12.2026: `SamuraiBlue`, `RobotGrey`, `Woman` und `Noble` vermessen, die Porträts angesehen. Alle vier Räume ganz und im Ausschnitt des Spiels, mit Anzeigen, in Godot unter Xvfb als Bild geprüft |
 | Uhrturm (L4c) | erledigt am 26.12.2026: beide Räume ganz und im Ausschnitt des Spiels, der Kampf in allen drei Runden, Mäusezug, Feierabend, Eiche und Beet, mit Anzeigen, in Godot unter Xvfb als Bild geprüft |
+| Samuraizeit, vorgesehen | angesehen am 28.12.2026, nichts eingebaut: `Samurai`, `SamuraiRed`, `GiantRedSamurai`, `Rain`, `RainOnFloor`, siehe oben. In `TilesetHouse.png`, Zellen als (Spalte, Zeile): Haus mit rotem Ziegeldach (12,0) 4 × 3, rotes Tor (0,5) 3 × 2, Schild „DOJO“ (4,4) und liegendes Schwert (6,4) je 2 × 1, Papiertür (0,3), Steinfiguren in Beige ab (1,15) und in Grau ab (1,19) – großer Einäugiger, zwei sitzende Figuren, Frosch, Ninja mit Schwert –, sieben Banner ab (22,20) je 1 × 2; in `TilesetNature.png` ein Bambus (11,8) 1 × 3 und zwei Stücke (12,9), (12,10). Alles klein, gut für Kleinkram und für den Anfang in der Testkammer. Nicht im Paket: Pagode, Tempelhallen, Klostertor, Zedern, Steinlaternen, Soldaten mit Speer, Bogen oder Flinte. Was gebraucht wird, steht in der Asset-Liste, Nr. 397 bis 456 |
 | Töne | nur die Namen bekannt; anhören kann nur der Nutzer |

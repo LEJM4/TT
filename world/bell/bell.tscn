@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://world/bell/bell.gd" id="1_bell"]
 [ext_resource type="Resource" path="res://data/world/bell.tres" id="2_settings"]
-[ext_resource type="Texture2D" path="res://assets/test_art/temple/bell_frame.png" id="3_frame"]
-[ext_resource type="Texture2D" path="res://assets/test_art/temple/bell.png" id="4_body"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/bell_frame.png" id="3_frame"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/bell.png" id="4_body"]
 [ext_resource type="PackedScene" path="res://components/health/health.tscn" id="5_health"]
 [ext_resource type="Resource" path="res://data/creatures/untouchable_health.tres" id="6_health_stats"]
 [ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="7_hurtbox"]
@@ -18,7 +18,7 @@ size = Vector2(26, 7)
 size = Vector2(18, 22)
 
 [node name="Bell" type="StaticBody2D"]
-editor_description = "Bronzeglocke (L2b): Ein Treffer lässt sie läuten, das hört man weit. Mit einem Kanal am Kind SwitchCue öffnet sie ein Gitter: für immer (data/world/bell.tres) oder auf Zeit (bell_timed.tres). Zwischenbild von Claude. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Bronzeglocke (L2b): Ein Treffer lässt sie läuten, das hört man weit. Mit einem Kanal am Kind SwitchCue öffnet sie ein Gitter: für immer (data/world/bell.tres) oder auf Zeit (bell_timed.tres). Bild des Nutzers vom 30.12.2026 im Cozy-Stil. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_bell")
@@ -29,19 +29,19 @@ position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_foot")
 
 [node name="Body" type="Node2D" parent="."]
-position = Vector2(0, -22)
+position = Vector2(0, -25)
 
 [node name="Image" type="Sprite2D" parent="Body"]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_body")
 centered = false
-offset = Vector2(-18, -2)
+offset = Vector2(-14, -1)
 
 [node name="Frame" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_frame")
 centered = false
-offset = Vector2(-26, -58)
+offset = Vector2(-34, -64)
 
 [node name="Health" parent="." instance=ExtResource("5_health")]
 stats = ExtResource("6_health_stats")

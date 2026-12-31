@@ -1,2044 +1,4 @@
 {
- "cave_mouth": {
-  "title": "Höhleneingang",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/nature/cave/cave_mouth.png",
-    "canvas": [
-     176,
-     128
-    ],
-    "box": [
-     0,
-     0,
-     176,
-     128
-    ]
-   }
-  ],
-  "also_named": [
-   "cave_entrance"
-  ]
- },
- "wolf_walk": {
-  "title": "Wolf: läuft",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.3333,
-     0.25
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     0,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.0,
-     0.6667,
-     0.25
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     1,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.0,
-     1.0,
-     0.25
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     2,
-     0
-    ],
-    "mirror": [
-     3,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.25,
-     0.3333,
-     0.5
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     0,
-     1
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.25,
-     0.6667,
-     0.5
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     1,
-     1
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.25,
-     1.0,
-     0.5
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     2,
-     1
-    ],
-    "mirror": [
-     3,
-     1
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.5,
-     0.3333,
-     0.75
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     0,
-     2
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.5,
-     0.6667,
-     0.75
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     1,
-     2
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.5,
-     1.0,
-     0.75
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     2,
-     2
-    ],
-    "mirror": [
-     3,
-     2
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.75,
-     0.3333,
-     1.0
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     0,
-     3
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.75,
-     0.6667,
-     1.0
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     1,
-     3
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.75,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     2,
-     3
-    ],
-    "mirror": [
-     3,
-     3
-    ]
-   }
-  ],
-  "same": true
- },
- "wolf_rest": {
-  "title": "Wolf: schnuppert, schläft",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.5,
-     0.5
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     0,
-     4
-    ]
-   },
-   {
-    "field": [
-     0.5,
-     0.0,
-     1.0,
-     0.5
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     1,
-     4
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.5,
-     0.5,
-     1.0
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     2,
-     6,
-     44,
-     40
-    ],
-    "frame": [
-     48,
-     48,
-     2,
-     4
-    ],
-    "mirror": [
-     3,
-     4
-    ]
-   },
-   {
-    "field": [
-     0.5,
-     0.5,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/animals/wolf.png",
-    "canvas": [
-     192,
-     288
-    ],
-    "box": [
-     4,
-     14,
-     40,
-     32
-    ],
-    "frame": [
-     48,
-     48,
-     0,
-     5
-    ],
-    "copies": [
-     [
-      1,
-      5
-     ],
-     [
-      2,
-      5
-     ],
-     [
-      3,
-      5
-     ]
-    ]
-   }
-  ],
-  "same": true
- },
- "wolf_face": {
-  "title": "Wolf: Porträt",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/animals/wolf_face.png",
-    "canvas": [
-     38,
-     38
-    ],
-    "box": [
-     0,
-     0,
-     38,
-     38
-    ],
-    "full": true
-   }
-  ]
- },
- "werewolf_walk": {
-  "title": "Werwolf: läuft",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.3333,
-     0.25
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     0,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.0,
-     0.6667,
-     0.25
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     1,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.0,
-     1.0,
-     0.25
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     2,
-     0
-    ],
-    "mirror": [
-     3,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.25,
-     0.3333,
-     0.5
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     0,
-     1
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.25,
-     0.6667,
-     0.5
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     1,
-     1
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.25,
-     1.0,
-     0.5
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     2,
-     1
-    ],
-    "mirror": [
-     3,
-     1
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.5,
-     0.3333,
-     0.75
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     0,
-     2
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.5,
-     0.6667,
-     0.75
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     1,
-     2
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.5,
-     1.0,
-     0.75
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     2,
-     2
-    ],
-    "mirror": [
-     3,
-     2
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.75,
-     0.3333,
-     1.0
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     0,
-     3
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.75,
-     0.6667,
-     1.0
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     1,
-     3
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.75,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     2,
-     3
-    ],
-    "mirror": [
-     3,
-     3
-    ]
-   }
-  ],
-  "same": true
- },
- "werewolf_attack": {
-  "title": "Werwolf: schlägt zu",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.3333,
-     0.3333
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     0,
-     4
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.0,
-     0.6667,
-     0.3333
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     1,
-     4
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.0,
-     1.0,
-     0.3333
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     2,
-     4
-    ],
-    "mirror": [
-     3,
-     4
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.3333,
-     0.3333,
-     0.6667
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     0,
-     5
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.3333,
-     0.6667,
-     0.6667
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     1,
-     5
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.3333,
-     1.0,
-     0.6667
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     2,
-     5
-    ],
-    "mirror": [
-     3,
-     5
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.6667,
-     0.3333,
-     1.0
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     0,
-     6
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.6667,
-     0.6667,
-     1.0
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     1,
-     6
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.6667,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/animals/werewolf.png",
-    "canvas": [
-     256,
-     448
-    ],
-    "box": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "frame": [
-     64,
-     64,
-     2,
-     6
-    ],
-    "mirror": [
-     3,
-     6
-    ]
-   }
-  ],
-  "same": true
- },
- "forest_floor": {
-  "title": "Waldboden: Stamm, Knochen, Fell, Ameisenhaufen, Schilf",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.3333,
-     0.5
-    ],
-    "file": "assets/nature/medium/log.png",
-    "canvas": [
-     384,
-     384
-    ],
-    "box": [
-     30,
-     170,
-     320,
-     200
-    ],
-    "zoom": 5
-   },
-   {
-    "field": [
-     0.3333,
-     0.0,
-     0.6667,
-     0.5
-    ],
-    "file": "assets/nature/small/skull.png",
-    "canvas": [
-     160,
-     160
-    ],
-    "box": [
-     15,
-     25,
-     130,
-     125
-    ],
-    "zoom": 5
-   },
-   {
-    "field": [
-     0.6667,
-     0.0,
-     1.0,
-     0.5
-    ],
-    "file": "assets/nature/small/bones.png",
-    "canvas": [
-     256,
-     256
-    ],
-    "box": [
-     50,
-     120,
-     155,
-     125
-    ],
-    "zoom": 5
-   },
-   {
-    "field": [
-     0.0,
-     0.5,
-     0.3333,
-     1.0
-    ],
-    "file": "assets/nature/medium/fur.png",
-    "canvas": [
-     384,
-     384
-    ],
-    "box": [
-     50,
-     100,
-     280,
-     270
-    ],
-    "zoom": 5
-   },
-   {
-    "field": [
-     0.3333,
-     0.5,
-     0.6667,
-     1.0
-    ],
-    "file": "assets/nature/small/ant_hill.png",
-    "canvas": [
-     48,
-     32
-    ],
-    "box": [
-     0,
-     2,
-     48,
-     30
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.5,
-     1.0,
-     1.0
-    ],
-    "file": "assets/nature/medium/reed.png",
-    "canvas": [
-     384,
-     384
-    ],
-    "box": [
-     85,
-     90,
-     210,
-     280
-    ],
-    "zoom": 5
-   }
-  ],
-  "also_named": [
-   "waldboden"
-  ]
- },
- "stepping_stones": {
-  "title": "Furt: Trittsteine",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.3333,
-     1.0
-    ],
-    "file": "assets/nature/small/step_stone_1.png",
-    "canvas": [
-     256,
-     256
-    ],
-    "box": [
-     20,
-     105,
-     220,
-     140
-    ],
-    "zoom": 5
-   },
-   {
-    "field": [
-     0.3333,
-     0.0,
-     0.6667,
-     1.0
-    ],
-    "file": "assets/nature/small/step_stone_2.png",
-    "canvas": [
-     384,
-     384
-    ],
-    "box": [
-     70,
-     220,
-     240,
-     150
-    ],
-    "zoom": 5
-   },
-   {
-    "field": [
-     0.6667,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/nature/small/step_stone_3.png",
-    "canvas": [
-     256,
-     256
-    ],
-    "box": [
-     20,
-     105,
-     220,
-     140
-    ],
-    "zoom": 5
-   }
-  ],
-  "also_named": [
-   "Furt"
-  ]
- },
- "items_missing": {
-  "title": "Sechs Gegenstände, die nur halb passen",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.3333,
-     0.5
-    ],
-    "file": "assets/test_art/items/honeycomb_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     1,
-     1,
-     30,
-     30
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.3333,
-     0.0,
-     0.6667,
-     0.5
-    ],
-    "file": "assets/test_art/items/scythe_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     1,
-     1,
-     30,
-     30
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.6667,
-     0.0,
-     1.0,
-     0.5
-    ],
-    "file": "assets/test_art/items/royal_soup_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     1,
-     1,
-     30,
-     30
-    ],
-    "icon": true,
-    "single": true
-   },
-   {
-    "field": [
-     0.0,
-     0.5,
-     0.3333,
-     1.0
-    ],
-    "file": "assets/test_art/items/berries_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     1,
-     1,
-     30,
-     30
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.3333,
-     0.5,
-     0.6667,
-     1.0
-    ],
-    "file": "assets/test_art/items/spice_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     1,
-     1,
-     30,
-     30
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.6667,
-     0.5,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/items/leather_armor_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     1,
-     1,
-     30,
-     30
-    ],
-    "icon": true
-   }
-  ],
-  "also_named": [
-   "6_small_items"
-  ]
- },
- "title_background": {
-  "title": "Titelbild",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/ui/title_background.png",
-    "canvas": [
-     480,
-     270
-    ],
-    "box": [
-     0,
-     0,
-     480,
-     270
-    ],
-    "full": true
-   }
-  ],
-  "scene": true,
-  "also_named": [
-   "titelbild"
-  ]
- },
- "title_logo": {
-  "title": "Schriftzug",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/ui/title_logo.png",
-    "canvas": [
-     240,
-     60
-    ],
-    "box": [
-     2,
-     2,
-     236,
-     56
-    ]
-   }
-  ]
- },
- "app_icon": {
-  "title": "Programm-Symbol",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/ui/app_icon.png",
-    "canvas": [
-     256,
-     256
-    ],
-    "box": [
-     0,
-     0,
-     256,
-     256
-    ],
-    "full": true
-   }
-  ],
-  "scene": true
- },
- "forest_canopy": {
-  "title": "Waldrand von oben",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/nature/ground/forest_edge.png",
-    "canvas": [
-     256,
-     256
-    ],
-    "box": [
-     0,
-     0,
-     256,
-     256
-    ],
-    "tex": 256
-   }
-  ]
- },
- "ground_textures": {
-  "title": "Böden, Wasser, Höhle als Flächen",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.3333,
-     0.3333
-    ],
-    "file": "assets/nature/ground/grass.png",
-    "canvas": [
-     128,
-     128
-    ],
-    "box": [
-     0,
-     0,
-     128,
-     128
-    ],
-    "tex": 128
-   },
-   {
-    "field": [
-     0.3333,
-     0.0,
-     0.6667,
-     0.3333
-    ],
-    "file": "assets/nature/ground/dirt.png",
-    "canvas": [
-     128,
-     128
-    ],
-    "box": [
-     0,
-     0,
-     128,
-     128
-    ],
-    "tex": 128
-   },
-   {
-    "field": [
-     0.6667,
-     0.0,
-     1.0,
-     0.3333
-    ],
-    "file": "assets/nature/ground/shore.png",
-    "canvas": [
-     128,
-     128
-    ],
-    "box": [
-     0,
-     0,
-     128,
-     128
-    ],
-    "tex": 128
-   },
-   {
-    "field": [
-     0.0,
-     0.3333,
-     0.3333,
-     0.6667
-    ],
-    "file": "assets/nature/ground/shallow.png",
-    "canvas": [
-     128,
-     128
-    ],
-    "box": [
-     0,
-     0,
-     128,
-     128
-    ],
-    "tex": 128
-   },
-   {
-    "field": [
-     0.3333,
-     0.3333,
-     0.6667,
-     0.6667
-    ],
-    "file": "assets/nature/ground/water.png",
-    "canvas": [
-     128,
-     128
-    ],
-    "box": [
-     0,
-     0,
-     128,
-     128
-    ],
-    "tex": 128
-   },
-   {
-    "field": [
-     0.6667,
-     0.3333,
-     1.0,
-     0.6667
-    ],
-    "file": "assets/nature/ground/water_deep.png",
-    "canvas": [
-     128,
-     128
-    ],
-    "box": [
-     0,
-     0,
-     128,
-     128
-    ],
-    "tex": 128
-   },
-   {
-    "field": [
-     0.0,
-     0.6667,
-     0.3333,
-     1.0
-    ],
-    "file": "assets/nature/cave/cave_floor.png",
-    "canvas": [
-     128,
-     128
-    ],
-    "box": [
-     0,
-     0,
-     128,
-     128
-    ],
-    "tex": 128
-   },
-   {
-    "field": [
-     0.3333,
-     0.6667,
-     0.6667,
-     1.0
-    ],
-    "file": "assets/nature/cave/cave_top.png",
-    "canvas": [
-     128,
-     128
-    ],
-    "box": [
-     0,
-     0,
-     128,
-     128
-    ],
-    "tex": 128
-   },
-   {
-    "field": [
-     0.6667,
-     0.6667,
-     1.0,
-     1.0
-    ],
-    "file": "assets/nature/cave/cave_wall.png",
-    "canvas": [
-     128,
-     128
-    ],
-    "box": [
-     0,
-     0,
-     128,
-     128
-    ],
-    "tex": 128
-   }
-  ]
- },
- "tree_2": {
-  "title": "Zweiter Laubbaum",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/nature/trees/tree_normal_2.png",
-    "canvas": [
-     1024,
-     1024
-    ],
-    "box": [
-     105,
-     85,
-     810,
-     880
-    ],
-    "zoom": 5
-   }
-  ]
- },
- "ancient_oak": {
-  "title": "Uralte Eiche",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/tower/ancient_oak.png",
-    "canvas": [
-     256,
-     256
-    ],
-    "box": [
-     0,
-     0,
-     256,
-     256
-    ]
-   }
-  ]
- },
- "brambles": {
-  "title": "Dornen und Bienenstock",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.3333,
-     1.0
-    ],
-    "file": "assets/test_art/nature/bramble.png",
-    "canvas": [
-     40,
-     44
-    ],
-    "box": [
-     0,
-     1,
-     40,
-     43
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.0,
-     0.6543,
-     1.0
-    ],
-    "file": "assets/test_art/nature/bramble_branch.png",
-    "canvas": [
-     40,
-     44
-    ],
-    "box": [
-     6,
-     0,
-     28,
-     44
-    ]
-   },
-   {
-    "field": [
-     0.6543,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/nature/beehive.png",
-    "canvas": [
-     40,
-     44
-    ],
-    "box": [
-     2,
-     2,
-     36,
-     42
-    ]
-   }
-  ],
-  "glow": 4
- },
- "cave_paintings": {
-  "title": "Höhlenzeichen",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.3509,
-     1.0
-    ],
-    "file": "assets/test_art/cave/cave_sign_1.png",
-    "canvas": [
-     76,
-     48
-    ],
-    "box": [
-     10,
-     6,
-     56,
-     41
-    ],
-    "outline": "none"
-   },
-   {
-    "field": [
-     0.3509,
-     0.0,
-     0.6491,
-     1.0
-    ],
-    "file": "assets/test_art/cave/cave_sign_2.png",
-    "canvas": [
-     76,
-     48
-    ],
-    "box": [
-     24,
-     6,
-     44,
-     40
-    ],
-    "outline": "none"
-   },
-   {
-    "field": [
-     0.6491,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/cave/cave_sign_3.png",
-    "canvas": [
-     76,
-     48
-    ],
-    "box": [
-     11,
-     7,
-     56,
-     40
-    ],
-    "outline": "none"
-   }
-  ],
-  "painting": true
- },
- "bear_sleep": {
-  "title": "Bär schläft",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/animals/bear_sleep.png",
-    "canvas": [
-     128,
-     64
-    ],
-    "box": [
-     3,
-     10,
-     58,
-     50
-    ],
-    "frame": [
-     64,
-     64,
-     0,
-     0
-    ],
-    "copies": [
-     [
-      1,
-      0
-     ]
-    ],
-    "squash": [
-     1,
-     0
-    ]
-   }
-  ]
- },
- "village": {
-  "title": "Dorf: Brunnen, Steg, Beet, Getreide",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.3129,
-     0.5918
-    ],
-    "file": "assets/test_art/objects/village_well.png",
-    "canvas": [
-     68,
-     90
-    ],
-    "box": [
-     1,
-     0,
-     66,
-     88
-    ]
-   },
-   {
-    "field": [
-     0.3129,
-     0.0,
-     1.0,
-     0.5918
-    ],
-    "file": "assets/test_art/objects/footbridge.png",
-    "canvas": [
-     176,
-     72
-    ],
-    "box": [
-     0,
-     0,
-     176,
-     72
-    ],
-    "fill": true
-   },
-   {
-    "field": [
-     0.0,
-     0.5918,
-     0.3061,
-     1.0
-    ],
-    "file": "assets/test_art/tower/oak_bed.png",
-    "canvas": [
-     144,
-     72
-    ],
-    "box": [
-     3,
-     35,
-     66,
-     34
-    ],
-    "frame": [
-     72,
-     72,
-     0,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.3061,
-     0.5918,
-     0.6122,
-     1.0
-    ],
-    "file": "assets/test_art/tower/oak_bed.png",
-    "canvas": [
-     144,
-     72
-    ],
-    "box": [
-     3,
-     17,
-     66,
-     52
-    ],
-    "frame": [
-     72,
-     72,
-     1,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.6122,
-     0.5918,
-     0.8129,
-     1.0
-    ],
-    "file": "assets/test_art/objects/wheat.png",
-    "canvas": [
-     72,
-     44
-    ],
-    "box": [
-     0,
-     2,
-     35,
-     42
-    ],
-    "frame": [
-     36,
-     44,
-     0,
-     0
-    ],
-    "outline": "none"
-   },
-   {
-    "field": [
-     0.8129,
-     0.5918,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/objects/wheat.png",
-    "canvas": [
-     72,
-     44
-    ],
-    "box": [
-     3,
-     30,
-     31,
-     14
-    ],
-    "frame": [
-     36,
-     44,
-     1,
-     0
-    ],
-    "outline": "none"
-   }
-  ]
- },
  "castle": {
   "title": "Burg außen",
   "parts": [
@@ -2169,7 +129,8 @@
      150
     ]
    }
-  ]
+  ],
+  "cozy": true
  },
  "castle_yard": {
   "title": "Burghof: Bühne, Brunnen, Leine",
@@ -2288,7 +249,8 @@
      22
     ]
    }
-  ]
+  ],
+  "cozy": true
  },
  "kitchen": {
   "title": "Burgküche",
@@ -2407,7 +369,8 @@
      36
     ]
    }
-  ]
+  ],
+  "cozy": true
  },
  "throne_room": {
   "title": "Thronsaal",
@@ -2545,7 +508,8 @@
      30
     ]
    }
-  ]
+  ],
+  "cozy": true
  },
  "cellar": {
   "title": "Burgkeller",
@@ -2732,7 +696,8 @@
      0
     ]
    }
-  ]
+  ],
+  "cozy": true
  },
  "treasure": {
   "title": "Goldhaufen",
@@ -2794,1090 +759,1886 @@
      95
     ]
    }
+  ],
+  "cozy": true
+ },
+ "village": {
+  "title": "Dorf: Brunnen, Steg, Beet, Getreide",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3129,
+     0.5918
+    ],
+    "file": "assets/test_art/objects/village_well.png",
+    "canvas": [
+     68,
+     90
+    ],
+    "box": [
+     1,
+     0,
+     66,
+     88
+    ]
+   },
+   {
+    "field": [
+     0.3129,
+     0.0,
+     1.0,
+     0.5918
+    ],
+    "file": "assets/test_art/objects/footbridge.png",
+    "canvas": [
+     176,
+     72
+    ],
+    "box": [
+     0,
+     0,
+     176,
+     72
+    ],
+    "fill": true
+   },
+   {
+    "field": [
+     0.0,
+     0.5918,
+     0.3061,
+     1.0
+    ],
+    "file": "assets/test_art/tower/oak_bed.png",
+    "canvas": [
+     144,
+     72
+    ],
+    "box": [
+     3,
+     35,
+     66,
+     34
+    ],
+    "frame": [
+     72,
+     72,
+     0,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.3061,
+     0.5918,
+     0.6122,
+     1.0
+    ],
+    "file": "assets/test_art/tower/oak_bed.png",
+    "canvas": [
+     144,
+     72
+    ],
+    "box": [
+     3,
+     17,
+     66,
+     52
+    ],
+    "frame": [
+     72,
+     72,
+     1,
+     0
+    ]
+   },
+   {
+    "field": [
+     0.6122,
+     0.5918,
+     0.8129,
+     1.0
+    ],
+    "file": "assets/test_art/objects/wheat.png",
+    "canvas": [
+     72,
+     44
+    ],
+    "box": [
+     0,
+     2,
+     35,
+     42
+    ],
+    "frame": [
+     36,
+     44,
+     0,
+     0
+    ],
+    "outline": "none"
+   },
+   {
+    "field": [
+     0.8129,
+     0.5918,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/objects/wheat.png",
+    "canvas": [
+     72,
+     44
+    ],
+    "box": [
+     3,
+     30,
+     31,
+     14
+    ],
+    "frame": [
+     36,
+     44,
+     1,
+     0
+    ],
+    "outline": "none"
+   }
+  ],
+  "cozy": true
+ },
+ "cave_paintings": {
+  "title": "Höhlenzeichen",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3509,
+     1.0
+    ],
+    "file": "assets/test_art/cave/cave_sign_1.png",
+    "canvas": [
+     76,
+     48
+    ],
+    "box": [
+     10,
+     6,
+     56,
+     41
+    ],
+    "outline": "none"
+   },
+   {
+    "field": [
+     0.3509,
+     0.0,
+     0.6491,
+     1.0
+    ],
+    "file": "assets/test_art/cave/cave_sign_2.png",
+    "canvas": [
+     76,
+     48
+    ],
+    "box": [
+     24,
+     6,
+     44,
+     40
+    ],
+    "outline": "none"
+   },
+   {
+    "field": [
+     0.6491,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/cave/cave_sign_3.png",
+    "canvas": [
+     76,
+     48
+    ],
+    "box": [
+     11,
+     7,
+     56,
+     40
+    ],
+    "outline": "none"
+   }
+  ],
+  "painting": true,
+  "cozy": true
+ },
+ "brambles": {
+  "title": "Dornen und Bienenstock",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/test_art/nature/bramble.png",
+    "canvas": [
+     40,
+     44
+    ],
+    "box": [
+     0,
+     1,
+     40,
+     43
+    ]
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6543,
+     1.0
+    ],
+    "file": "assets/test_art/nature/bramble_branch.png",
+    "canvas": [
+     40,
+     44
+    ],
+    "box": [
+     6,
+     0,
+     28,
+     44
+    ]
+   },
+   {
+    "field": [
+     0.6543,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/nature/beehive.png",
+    "canvas": [
+     40,
+     44
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     42
+    ]
+   }
+  ],
+  "glow": 4,
+  "cozy": true
+ },
+ "cave_mouth": {
+  "title": "Höhleneingang",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/nature/cave/cave_mouth.png",
+    "canvas": [
+     176,
+     128
+    ],
+    "box": [
+     0,
+     0,
+     176,
+     128
+    ]
+   }
+  ],
+  "also_named": [
+   "cave_entrance"
+  ],
+  "cozy": true
+ },
+ "stepping_stones": {
+  "title": "Furt: Trittsteine",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/nature/small/step_stone_1.png",
+    "canvas": [
+     256,
+     256
+    ],
+    "box": [
+     20,
+     105,
+     220,
+     140
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/nature/small/step_stone_2.png",
+    "canvas": [
+     384,
+     384
+    ],
+    "box": [
+     70,
+     220,
+     240,
+     150
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/nature/small/step_stone_3.png",
+    "canvas": [
+     256,
+     256
+    ],
+    "box": [
+     20,
+     105,
+     220,
+     140
+    ],
+    "zoom": 5
+   }
+  ],
+  "also_named": [
+   "Furt"
+  ],
+  "cozy": true
+ },
+ "forest_floor": {
+  "title": "Waldboden: Stamm, Knochen, Fell, Ameisenhaufen, Schilf",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     0.5
+    ],
+    "file": "assets/nature/medium/log.png",
+    "canvas": [
+     384,
+     384
+    ],
+    "box": [
+     30,
+     170,
+     320,
+     200
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     0.5
+    ],
+    "file": "assets/nature/small/skull.png",
+    "canvas": [
+     160,
+     160
+    ],
+    "box": [
+     15,
+     25,
+     130,
+     125
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "file": "assets/nature/small/bones.png",
+    "canvas": [
+     256,
+     256
+    ],
+    "box": [
+     50,
+     120,
+     155,
+     125
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.0,
+     0.5,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/nature/medium/fur.png",
+    "canvas": [
+     384,
+     384
+    ],
+    "box": [
+     50,
+     100,
+     280,
+     270
+    ],
+    "zoom": 5
+   },
+   {
+    "field": [
+     0.3333,
+     0.5,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/nature/small/ant_hill.png",
+    "canvas": [
+     48,
+     32
+    ],
+    "box": [
+     0,
+     2,
+     48,
+     30
+    ]
+   },
+   {
+    "field": [
+     0.6667,
+     0.5,
+     1.0,
+     1.0
+    ],
+    "file": "assets/nature/medium/reed.png",
+    "canvas": [
+     384,
+     384
+    ],
+    "box": [
+     85,
+     90,
+     210,
+     280
+    ],
+    "zoom": 5
+   }
+  ],
+  "also_named": [
+   "waldboden"
+  ],
+  "cozy": true
+ },
+ "tree_2": {
+  "title": "Zweiter Laubbaum",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/nature/trees/tree_normal_2.png",
+    "canvas": [
+     1024,
+     1024
+    ],
+    "box": [
+     105,
+     85,
+     810,
+     880
+    ],
+    "zoom": 5
+   }
+  ],
+  "cozy": true
+ },
+ "ancient_oak": {
+  "title": "Uralte Eiche",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/tower/ancient_oak.png",
+    "canvas": [
+     256,
+     256
+    ],
+    "box": [
+     0,
+     0,
+     256,
+     256
+    ]
+   }
+  ],
+  "cozy": true
+ },
+ "items_missing": {
+  "title": "Sechs Gegenstände, die nur halb passen",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     0.3333,
+     0.5
+    ],
+    "file": "assets/test_art/items/honeycomb_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.3333,
+     0.0,
+     0.6667,
+     0.5
+    ],
+    "file": "assets/test_art/items/scythe_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.6667,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "file": "assets/test_art/items/royal_soup_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true,
+    "single": true
+   },
+   {
+    "field": [
+     0.0,
+     0.5,
+     0.3333,
+     1.0
+    ],
+    "file": "assets/test_art/items/berries_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.3333,
+     0.5,
+     0.6667,
+     1.0
+    ],
+    "file": "assets/test_art/items/spice_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.6667,
+     0.5,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/items/leather_armor_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   }
+  ],
+  "also_named": [
+   "6_small_items"
+  ],
+  "cozy": true
+ },
+ "title_background": {
+  "title": "Titelbild",
+  "parts": [
+   {
+    "field": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "file": "assets/test_art/ui/title_background.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true,
+  "also_named": [
+   "titelbild"
+  ],
+  "cozy": true
+ },
+ "inn": {
+  "title": "Wirtshaus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/village/inn.png",
+    "box": [
+     0,
+     0,
+     166,
+     173
+    ],
+    "panes": true
+   }
   ]
  },
- "baby_dragon": {
-  "title": "Babydrache",
+ "small_hut": {
+  "title": "Kleine Hütte",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.3333,
-     0.25
-    ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
-    "box": [
-     2,
-     1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
      0,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.0,
-     0.6667,
-     0.25
-    ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
-    "box": [
-     2,
-     1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
-     1,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.0,
-     1.0,
-     0.25
-    ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
-    "box": [
-     2,
-     1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
-     2,
-     0
-    ],
-    "mirror": [
-     3,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.25,
-     0.3333,
-     0.5
-    ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
-    "box": [
-     2,
-     1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
      0,
-     1
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.25,
-     0.6667,
-     0.5
-    ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
-    "box": [
-     2,
-     1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
      1,
      1
-    ]
-   },
+    ],
+    "file": "assets/cozy/village/small_hut.png",
+    "box": [
+     0,
+     0,
+     144,
+     124
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "cottage": {
+  "title": "Normales Haus",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.6667,
-     0.25,
-     1.0,
-     0.5
-    ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
-    "box": [
-     2,
+     0,
+     0,
      1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
-     2,
      1
     ],
-    "mirror": [
-     3,
+    "file": "assets/cozy/village/cottage.png",
+    "box": [
+     0,
+     0,
+     162,
+     134
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "house_stone": {
+  "title": "Haus aus Feldstein",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
      1
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.5,
-     0.3333,
-     0.75
     ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
+    "file": "assets/cozy/village/house_stone.png",
     "box": [
-     2,
-     1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
      0,
-     2
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.5,
-     0.6667,
-     0.75
-    ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
-    "box": [
-     2,
-     1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
-     1,
-     2
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.5,
-     1.0,
-     0.75
-    ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
-    "box": [
-     2,
-     1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
-     2,
-     2
-    ],
-    "mirror": [
-     3,
-     2
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.75,
-     0.3333,
-     1.0
-    ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
-    "box": [
-     2,
-     1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
      0,
-     3
-    ]
-   },
+     184,
+     141
+    ],
+    "panes": [
+     [
+      0.163,
+      0.7234,
+      0.2337,
+      0.844
+     ],
+     [
+      0.7717,
+      0.7234,
+      0.8478,
+      0.8298
+     ]
+    ],
+    "wide": 184
+   }
+  ]
+ },
+ "smithy": {
+  "title": "Schmiede",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.3333,
-     0.75,
-     0.6667,
-     1.0
+     0,
+     0,
+     1,
+     1
     ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
+    "file": "assets/cozy/village/smithy.png",
     "box": [
-     2,
-     1,
-     60,
-     46
+     0,
+     0,
+     175,
+     170
     ],
-    "frame": [
-     64,
-     48,
-     1,
-     3
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.75,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/dragon/baby_dragon.png",
-    "canvas": [
-     256,
-     192
-    ],
-    "box": [
-     2,
-     1,
-     60,
-     46
-    ],
-    "frame": [
-     64,
-     48,
-     2,
-     3
-    ],
-    "mirror": [
-     3,
-     3
+    "wide": 175,
+    "embers": [
+     [
+      0.5,
+      0.62,
+      0.74,
+      0.8
+     ]
     ]
    }
-  ],
-  "same": true
+  ]
  },
- "mother_dragon": {
-  "title": "Drachenmutter",
+ "bakery": {
+  "title": "Bäckerei",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.3333,
-     0.5
-    ],
-    "file": "assets/test_art/dragon/mother_dragon.png",
-    "canvas": [
-     960,
-     480
-    ],
-    "box": [
-     4,
-     4,
-     312,
-     232
-    ],
-    "frame": [
-     320,
-     240,
      0,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.0,
-     0.6667,
-     0.5
-    ],
-    "file": "assets/test_art/dragon/mother_dragon.png",
-    "canvas": [
-     960,
-     480
-    ],
-    "box": [
-     4,
-     4,
-     312,
-     232
-    ],
-    "frame": [
-     320,
-     240,
-     1,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.0,
-     1.0,
-     0.5
-    ],
-    "file": "assets/test_art/dragon/mother_dragon.png",
-    "canvas": [
-     960,
-     480
-    ],
-    "box": [
-     4,
-     4,
-     312,
-     232
-    ],
-    "frame": [
-     320,
-     240,
-     2,
-     0
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.5,
-     0.3333,
-     1.0
-    ],
-    "file": "assets/test_art/dragon/mother_dragon.png",
-    "canvas": [
-     960,
-     480
-    ],
-    "box": [
-     4,
-     4,
-     312,
-     232
-    ],
-    "frame": [
-     320,
-     240,
      0,
-     1
-    ]
-   },
-   {
-    "field": [
-     0.3333,
-     0.5,
-     0.6667,
-     1.0
-    ],
-    "file": "assets/test_art/dragon/mother_dragon.png",
-    "canvas": [
-     960,
-     480
-    ],
-    "box": [
-     4,
-     4,
-     312,
-     232
-    ],
-    "frame": [
-     320,
-     240,
      1,
      1
-    ]
-   },
-   {
-    "field": [
-     0.6667,
-     0.5,
-     1.0,
-     1.0
     ],
-    "file": "assets/test_art/dragon/mother_dragon.png",
-    "canvas": [
-     960,
-     480
-    ],
+    "file": "assets/cozy/village/bakery.png",
     "box": [
-     4,
-     4,
-     312,
-     232
+     0,
+     0,
+     190,
+     156
     ],
-    "frame": [
-     320,
-     240,
-     2,
-     1
+    "panes": [
+     [
+      0.5737,
+      0.5769,
+      0.6474,
+      0.6667
+     ]
+    ],
+    "wide": 190,
+    "embers": [
+     [
+      0.8,
+      0.6,
+      1.0,
+      0.9
+     ]
     ]
    }
-  ],
-  "same": true
+  ]
  },
- "items_middle_ages": {
-  "title": "Gegenstände: Steinzeit und Mittelalter",
+ "farmhouse": {
+  "title": "Bauernhaus",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.3414,
-     0.3273
+     0,
+     0,
+     1,
+     1
     ],
-    "file": "assets/test_art/items/fur_cloak_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
+    "file": "assets/cozy/village/farmhouse.png",
     "box": [
      0,
-     2,
-     32,
-     30
+     0,
+     212,
+     192
     ],
-    "icon": true
+    "panes": [
+     [
+      0.7311,
+      0.7552,
+      0.8066,
+      0.8385
+     ]
+    ],
+    "wide": 212
+   }
+  ]
+ },
+ "stable": {
+  "title": "Stall",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/village/stable.png",
+    "box": [
+     0,
+     0,
+     218,
+     128
+    ],
+    "wide": 218
+   }
+  ]
+ },
+ "shed": {
+  "title": "Schuppen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/village/shed.png",
+    "box": [
+     0,
+     0,
+     100,
+     99
+    ],
+    "wide": 100
+   }
+  ]
+ },
+ "mill": {
+  "title": "Mühle",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/village/mill.png",
+    "box": [
+     0,
+     0,
+     170,
+     176
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "market": {
+  "title": "Markt",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/village/stall_light.png",
+    "box": [
+     0,
+     0,
+     102,
+     79
+    ],
+    "wide": 102
    },
    {
     "field": [
-     0.3414,
-     0.0,
-     0.6586,
-     0.3273
+     0.5,
+     0,
+     1,
+     0.5
     ],
-    "file": "assets/test_art/items/wolf_tooth_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
+    "file": "assets/cozy/village/stall_dark.png",
     "box": [
-     2,
-     2,
-     28,
-     30
+     0,
+     0,
+     102,
+     79
     ],
-    "icon": true
+    "wide": 102
    },
    {
     "field": [
-     0.6586,
-     0.0,
-     1.0,
-     0.3273
+     0,
+     0.5,
+     0.5,
+     1
     ],
-    "file": "assets/test_art/items/jester_hat_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
+    "file": "assets/cozy/village/counter.png",
     "box": [
      0,
-     4,
+     0,
+     102,
+     54
+    ],
+    "wide": 102
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/village/cart_loaded.png",
+    "box": [
+     0,
+     0,
+     90,
+     63
+    ],
+    "wide": 90,
+    "no_pink": true
+   }
+  ]
+ },
+ "barrels": {
+  "title": "Fässer",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/village/barrel_apple.png",
+    "box": [
+     0,
+     0,
+     36,
+     42
+    ],
+    "wide": 36
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/village/barrel_cabbage.png",
+    "box": [
+     0,
+     0,
+     36,
+     44
+    ],
+    "wide": 36
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/village/barrel_fish.png",
+    "box": [
+     0,
+     0,
+     36,
+     42
+    ],
+    "wide": 36
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/village/barrel_flour.png",
+    "box": [
+     0,
+     0,
+     36,
+     44
+    ],
+    "wide": 36
+   }
+  ]
+ },
+ "crates": {
+  "title": "Kisten",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/village/crate_bread.png",
+    "box": [
+     0,
+     0,
+     40,
+     43
+    ],
+    "wide": 40
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/village/crate_carrot.png",
+    "box": [
+     0,
+     0,
+     40,
+     43
+    ],
+    "wide": 40
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/village/crate_beet.png",
+    "box": [
+     0,
+     0,
+     40,
+     43
+    ],
+    "wide": 40
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/village/barrel_closed.png",
+    "box": [
+     0,
+     0,
+     36,
+     50
+    ],
+    "wide": 36
+   }
+  ]
+ },
+ "yard": {
+  "title": "Auf dem Hof",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/village/hay_bale.png",
+    "box": [
+     0,
+     0,
+     52,
+     41
+    ],
+    "wide": 52
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/village/woodpile.png",
+    "box": [
+     0,
+     0,
+     54,
+     34
+    ],
+    "wide": 54
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/village/chopping_block.png",
+    "box": [
+     0,
+     0,
+     34,
+     38
+    ],
+    "wide": 34
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/village/scarecrow.png",
+    "box": [
+     0,
+     0,
+     42,
+     56
+    ],
+    "wide": 42
+   }
+  ]
+ },
+ "forge_things": {
+  "title": "In der Schmiede",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/village/anvil.png",
+    "box": [
+     0,
+     0,
+     33,
+     37
+    ],
+    "wide": 33
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/village/furnace.png",
+    "box": [
+     0,
+     0,
+     62,
+     69
+    ],
+    "wide": 62,
+    "embers": [
+     [
+      0.2,
+      0.6,
+      0.8,
+      1.0
+     ]
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/village/weapon_rack.png",
+    "box": [
+     0,
+     0,
+     54,
+     45
+    ],
+    "wide": 54
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/village/sword_rack.png",
+    "box": [
+     0,
+     0,
+     54,
+     34
+    ],
+    "wide": 54
+   }
+  ]
+ },
+ "fences": {
+  "title": "Zaun, Laterne, Wegweiser",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/village/fence.png",
+    "box": [
+     0,
+     0,
+     64,
+     26
+    ],
+    "wide": 64
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/village/fence_post.png",
+    "box": [
+     0,
+     0,
+     8,
+     26
+    ],
+    "wide": 8
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/village/lantern.png",
+    "box": [
+     0,
+     0,
+     31,
+     52
+    ],
+    "panes": true,
+    "wide": 31
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/props/sign_post.png",
+    "box": [
+     0,
+     0,
+     30,
+     36
+    ],
+    "wide": 30
+   }
+  ]
+ },
+ "yard_2": {
+  "title": "Wäscheleine, Karren, Nest",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/village/laundry_full.png",
+    "box": [
+     0,
+     0,
+     120,
+     55
+    ],
+    "wide": 120
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/village/laundry.png",
+    "box": [
+     0,
+     0,
+     80,
+     50
+    ],
+    "wide": 80
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/village/cart_empty.png",
+    "box": [
+     0,
+     0,
+     74,
+     66
+    ],
+    "wide": 74
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/village/nest.png",
+    "box": [
+     0,
+     0,
+     79,
+     59
+    ],
+    "wide": 79
+   }
+  ]
+ },
+ "beds": {
+  "title": "Betten und Schrank",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/interior/bed_blue.png",
+    "box": [
+     0,
+     0,
+     34,
+     59
+    ],
+    "wide": 34
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/interior/bed_red.png",
+    "box": [
+     0,
+     0,
+     34,
+     59
+    ],
+    "wide": 34
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/interior/bed_patched.png",
+    "box": [
+     0,
+     0,
+     34,
+     59
+    ],
+    "wide": 34
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/interior/cabinet.png",
+    "box": [
+     0,
+     0,
+     34,
+     49
+    ],
+    "wide": 34
+   }
+  ]
+ },
+ "tables": {
+  "title": "Tische, Stuhl, Truhe",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/interior/table_long.png",
+    "box": [
+     0,
+     0,
+     96,
+     52
+    ],
+    "wide": 96
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/interior/table_small.png",
+    "box": [
+     0,
+     0,
+     42,
+     52
+    ],
+    "wide": 42
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/interior/chair.png",
+    "box": [
+     0,
+     0,
+     24,
+     39
+    ],
+    "wide": 24
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/interior/trunk.png",
+    "box": [
+     0,
+     0,
+     40,
+     35
+    ],
+    "wide": 40
+   }
+  ]
+ },
+ "shelves": {
+  "title": "Regale",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/interior/shelf.png",
+    "box": [
+     0,
+     0,
+     54,
+     52
+    ],
+    "wide": 54
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/interior/bookshelf.png",
+    "box": [
+     0,
+     0,
+     54,
+     52
+    ],
+    "wide": 54
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/interior/dresser.png",
+    "box": [
+     0,
+     0,
+     54,
+     44
+    ],
+    "wide": 54
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/interior/plant.png",
+    "box": [
+     0,
+     0,
      32,
+     46
+    ],
+    "wide": 32
+   }
+  ]
+ },
+ "room_things": {
+  "title": "Krug, Matte, Vorhänge",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/interior/jug.png",
+    "box": [
+     0,
+     0,
+     22,
      24
     ],
-    "icon": true
+    "wide": 22
    },
    {
     "field": [
-     0.0,
-     0.3273,
-     0.3212,
-     0.6667
+     0.5,
+     0,
+     1,
+     0.5
     ],
-    "file": "assets/test_art/items/child_clothes_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
+    "file": "assets/cozy/interior/straw_mat.png",
     "box": [
-     2,
-     2,
-     28,
-     28
+     0,
+     0,
+     94,
+     96
     ],
-    "icon": true
+    "wide": 94,
+    "outline": "soft"
    },
    {
     "field": [
-     0.3212,
-     0.3273,
-     0.6545,
-     0.6667
+     0,
+     0.5,
+     0.5,
+     1
     ],
-    "file": "assets/test_art/items/servant_clothes_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
+    "file": "assets/cozy/interior/curtain_wide.png",
     "box": [
      0,
      0,
-     30,
-     32
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.6545,
-     0.3273,
-     1.0,
-     0.6667
-    ],
-    "file": "assets/test_art/items/castle_plan_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     0,
-     0,
-     32,
-     32
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.0,
-     0.6667,
-     0.3152,
-     1.0
-    ],
-    "file": "assets/test_art/items/vault_key_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     4,
-     0,
-     22,
+     64,
      30
     ],
-    "icon": true
+    "wide": 64
    },
    {
     "field": [
-     0.3152,
-     0.6667,
-     0.6424,
-     1.0
-    ],
-    "file": "assets/test_art/items/dragon_scale_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     2,
-     0,
-     24,
-     30
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.6424,
-     0.6667,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/items/wheat_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
+     0.5,
+     0.5,
      1,
-     1,
-     29,
-     31
+     1
     ],
-    "icon": true
-   }
-  ]
- },
- "items_antiquity": {
-  "title": "Gegenstände: Antike",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.2099,
-     0.5029
-    ],
-    "file": "assets/test_art/items/cyclops_glasses_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     1,
-     1,
-     31,
-     31
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.2099,
-     0.0,
-     0.4084,
-     0.5029
-    ],
-    "file": "assets/test_art/items/gear_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     2,
-     2,
-     28,
-     28
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.4084,
-     0.0,
-     0.6221,
-     0.5029
-    ],
-    "file": "assets/test_art/items/wool_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
+    "file": "assets/cozy/interior/curtain_small.png",
     "box": [
      0,
-     2,
-     32,
+     0,
+     34,
      26
     ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.6221,
-     0.0,
-     0.7901,
-     0.5029
-    ],
-    "file": "assets/test_art/items/lantern_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     4,
-     0,
-     20,
-     30
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.7901,
-     0.0,
-     1.0,
-     0.5029
-    ],
-    "file": "assets/test_art/items/bronze_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     0,
-     3,
-     31,
-     27
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.0,
-     0.5029,
-     0.2076,
-     1.0
-    ],
-    "file": "assets/test_art/items/bronze_ring_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     1,
-     2,
-     30,
-     28
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.2076,
-     0.5029,
-     0.3924,
-     1.0
-    ],
-    "file": "assets/test_art/items/owl_crystal_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     4,
-     1,
-     24,
-     29
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.3924,
-     0.5029,
-     0.5847,
-     1.0
-    ],
-    "file": "assets/test_art/items/pebble_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     3,
-     1,
-     26,
-     30
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.5847,
-     0.5029,
-     0.7847,
-     1.0
-    ],
-    "file": "assets/test_art/items/shears_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     2,
-     2,
-     28,
-     29
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.7847,
-     0.5029,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/items/golden_fleece_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     0,
-     0,
-     32,
-     30
-    ],
-    "icon": true
+    "wide": 34
    }
   ]
  },
- "items_industry": {
-  "title": "Gegenstände: Werkbank und Industriezeit",
+ "jester_hut": {
+  "title": "Hütte des Narren",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.1825,
-     0.494
-    ],
-    "file": "assets/test_art/items/amber_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     5,
+     0,
+     0,
      1,
-     22,
-     30
+     1
     ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.1825,
-     0.0,
-     0.3849,
-     0.494
-    ],
-    "file": "assets/test_art/items/throwing_glove_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     1,
-     2,
-     27,
-     29
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.3849,
-     0.0,
-     0.5873,
-     0.494
-    ],
-    "file": "assets/test_art/items/copper_coil_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     5,
-     2,
-     27,
-     29
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.5873,
-     0.0,
-     0.7976,
-     0.494
-    ],
-    "file": "assets/test_art/items/newspaper_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     2,
-     6,
-     29,
-     22
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.7976,
-     0.0,
-     1.0,
-     0.494
-    ],
-    "file": "assets/test_art/items/roller_skates_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     3,
-     2,
-     27,
-     30
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.0,
-     0.494,
-     0.1952,
-     1.0
-    ],
-    "file": "assets/test_art/items/punch_card_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     4,
-     2,
-     24,
-     28
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.1952,
-     0.494,
-     0.4063,
-     1.0
-    ],
-    "file": "assets/test_art/items/sandwich_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     2,
-     4,
-     28,
-     26
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.4063,
-     0.494,
-     0.6333,
-     1.0
-    ],
-    "file": "assets/test_art/items/tower_key_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
+    "file": "assets/cozy/village/jester_hut.png",
     "box": [
      0,
      0,
-     32,
-     32
+     150,
+     164
     ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.6333,
-     0.494,
-     0.8206,
-     1.0
+    "panes": [
+     [
+      0.1533,
+      0.7927,
+      0.24,
+      0.8963
+     ],
+     [
+      0.7533,
+      0.7927,
+      0.8467,
+      0.8963
+     ]
     ],
-    "file": "assets/test_art/items/pocket_watch_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     5,
-     1,
-     22,
-     30
-    ],
-    "icon": true
-   },
-   {
-    "field": [
-     0.8206,
-     0.494,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/items/acorn_fine.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     6,
-     2,
-     20,
-     29
-    ],
-    "icon": true
+    "wide": 150
    }
   ]
  },
- "capsule_furniture": {
-  "title": "Zeitkapsel: Möbel",
+ "camp": {
+  "title": "Lager der Sippe",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.3165,
-     0.519
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/props/campfire_pit.png",
+    "box": [
+     0,
+     0,
+     63,
+     57
+    ],
+    "wide": 63
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/props/cooling_jar.png",
+    "box": [
+     0,
+     0,
+     40,
+     44
+    ],
+    "wide": 40
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/props/cooling_jar_full.png",
+    "box": [
+     0,
+     0,
+     40,
+     44
+    ],
+    "wide": 40
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/props/pot.png",
+    "box": [
+     0,
+     0,
+     36,
+     41
+    ],
+    "wide": 36
+   }
+  ]
+ },
+ "capsule_rest": {
+  "title": "Truhe, Kissen, Korb",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
     ],
     "file": "assets/test_art/capsule/storage_chest.png",
     "canvas": [
@@ -3899,10 +2660,10 @@
    },
    {
     "field": [
-     0.3165,
-     0.0,
-     0.6329,
-     0.519
+     0.5,
+     0,
+     1,
+     0.5
     ],
     "file": "assets/test_art/capsule/storage_chest.png",
     "canvas": [
@@ -3924,10 +2685,10 @@
    },
    {
     "field": [
-     0.6329,
-     0.0,
-     1.0,
-     0.519
+     0,
+     0.5,
+     0.5,
+     1
     ],
     "file": "assets/test_art/capsule/bear_cushion.png",
     "canvas": [
@@ -3943,10 +2704,10 @@
    },
    {
     "field": [
-     0.0,
-     0.519,
-     0.3671,
-     1.0
+     0.5,
+     0.5,
+     1,
+     1
     ],
     "file": "assets/test_art/capsule/wolf_basket.png",
     "canvas": [
@@ -3959,13 +2720,19 @@
      80,
      56
     ]
-   },
+   }
+  ]
+ },
+ "capsule_furniture": {
+  "title": "Regal, Sessel, Werkbank",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.3671,
-     0.519,
-     0.7468,
-     1.0
+     0,
+     0,
+     0.5,
+     0.5
     ],
     "file": "assets/test_art/capsule/shelf.png",
     "canvas": [
@@ -3981,10 +2748,10 @@
    },
    {
     "field": [
-     0.7468,
-     0.519,
-     1.0,
-     1.0
+     0.5,
+     0,
+     1,
+     0.5
     ],
     "file": "assets/test_art/capsule/seat.png",
     "canvas": [
@@ -3997,194 +2764,13 @@
      44,
      55
     ]
-   }
-  ]
- },
- "capsule_tech": {
-  "title": "Zeitkapsel: Technik",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.4199,
-     0.5182
-    ],
-    "file": "assets/test_art/capsule/dais.png",
-    "canvas": [
-     136,
-     92
-    ],
-    "box": [
-     0,
-     2,
-     136,
-     90
-    ]
    },
    {
     "field": [
-     0.4199,
-     0.0,
-     0.6845,
-     0.5182
-    ],
-    "file": "assets/test_art/capsule/console_base.png",
-    "canvas": [
-     72,
-     52
-    ],
-    "box": [
      0,
-     2,
-     72,
-     50
-    ]
-   },
-   {
-    "field": [
-     0.6845,
-     0.0,
-     0.8422,
-     0.5182
-    ],
-    "file": "assets/ninja_adventure_fine/props/time_console.png",
-    "canvas": [
-     32,
-     32
-    ],
-    "box": [
-     2,
-     2,
-     28,
-     28
-    ]
-   },
-   {
-    "field": [
-     0.8422,
-     0.0,
-     1.0,
-     0.5182
-    ],
-    "file": "assets/test_art/capsule/lamp.png",
-    "canvas": [
-     28,
-     30
-    ],
-    "box": [
-     0,
-     0,
-     28,
-     25
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.5182,
-     0.2039,
-     1.0
-    ],
-    "file": "assets/test_art/capsule/switch_panel.png",
-    "canvas": [
-     60,
-     68
-    ],
-    "box": [
-     0,
-     0,
-     60,
-     68
-    ]
-   },
-   {
-    "field": [
-     0.2039,
-     0.5182,
-     0.3786,
-     1.0
-    ],
-    "file": "assets/test_art/capsule/water_tank.png",
-    "canvas": [
-     48,
-     80
-    ],
-    "box": [
-     0,
-     0,
-     48,
-     80
-    ]
-   },
-   {
-    "field": [
-     0.3786,
-     0.5182,
-     0.7087,
-     1.0
-    ],
-    "file": "assets/test_art/capsule/floor_hatch.png",
-    "canvas": [
-     112,
-     36
-    ],
-    "box": [
-     0,
-     0,
-     112,
-     36
-    ]
-   },
-   {
-    "field": [
-     0.7087,
-     0.5182,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/capsule/trader_hatch.png",
-    "canvas": [
-     96,
-     76
-    ],
-    "box": [
-     0,
-     0,
-     96,
-     76
-    ]
-   }
-  ]
- },
- "capsule_work": {
-  "title": "Zeitkapsel: Werkbank und Laden",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.25,
-     0.5055
-    ],
-    "file": "assets/test_art/capsule/workbench_covered.png",
-    "canvas": [
-     112,
-     78
-    ],
-    "box": [
-     0,
-     4,
-     112,
-     74
-    ]
-   },
-   {
-    "field": [
-     0.25,
-     0.0,
-     0.4926,
-     0.5055
+     0.5,
+     0.5,
+     1
     ],
     "file": "assets/test_art/capsule/workbench.png",
     "canvas": [
@@ -4200,10 +2786,200 @@
    },
    {
     "field": [
-     0.4926,
-     0.0,
-     1.0,
-     0.5055
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/capsule/workbench_covered.png",
+    "canvas": [
+     112,
+     78
+    ],
+    "box": [
+     0,
+     4,
+     112,
+     74
+    ]
+   }
+  ]
+ },
+ "capsule_console": {
+  "title": "Pult, Kristall, Schaltwand, Tank",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/capsule/console_base.png",
+    "canvas": [
+     72,
+     52
+    ],
+    "box": [
+     0,
+     2,
+     72,
+     50
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/ninja_adventure_fine/props/time_console.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     2,
+     28,
+     28
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/capsule/switch_panel.png",
+    "canvas": [
+     60,
+     68
+    ],
+    "box": [
+     0,
+     0,
+     60,
+     68
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/capsule/water_tank.png",
+    "canvas": [
+     48,
+     80
+    ],
+    "box": [
+     0,
+     0,
+     48,
+     80
+    ]
+   }
+  ]
+ },
+ "capsule_parts": {
+  "title": "Podest, Lampe, zwei Luken",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/capsule/dais.png",
+    "canvas": [
+     136,
+     92
+    ],
+    "box": [
+     0,
+     2,
+     136,
+     90
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/capsule/lamp.png",
+    "canvas": [
+     28,
+     30
+    ],
+    "box": [
+     0,
+     0,
+     28,
+     25
+    ],
+    "panes": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/capsule/floor_hatch.png",
+    "canvas": [
+     112,
+     36
+    ],
+    "box": [
+     0,
+     0,
+     112,
+     36
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/capsule/trader_hatch.png",
+    "canvas": [
+     96,
+     76
+    ],
+    "box": [
+     0,
+     0,
+     96,
+     76
+    ]
+   }
+  ]
+ },
+ "capsule_window": {
+  "title": "Fensterrahmen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
     ],
     "file": "assets/test_art/capsule/time_window_frame.png",
     "canvas": [
@@ -4216,13 +2992,19 @@
      252,
      88
     ]
-   },
+   }
+  ]
+ },
+ "trader_shop": {
+  "title": "Laden in der Luke",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.0,
-     0.5055,
+     0,
+     0,
      0.5,
-     1.0
+     1
     ],
     "file": "assets/test_art/capsule/trader_shop_back.png",
     "canvas": [
@@ -4239,9 +3021,9 @@
    {
     "field": [
      0.5,
-     0.5055,
-     1.0,
-     1.0
+     0,
+     1,
+     1
     ],
     "file": "assets/test_art/capsule/trader_shop_front.png",
     "canvas": [
@@ -4257,660 +3039,2853 @@
    }
   ]
  },
- "temple": {
-  "title": "Tempel der Eule",
+ "chests": {
+  "title": "Truhen",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
+     0,
+     0,
      0.5,
-     1.0
+     0.5
     ],
-    "file": "assets/test_art/harbor/temple.png",
-    "canvas": [
-     264,
-     236
-    ],
+    "file": "assets/cozy/props/chest_big_closed.png",
     "box": [
-     1,
-     1,
-     262,
-     233
-    ]
+     0,
+     0,
+     48,
+     38
+    ],
+    "wide": 48
    },
    {
     "field": [
      0.5,
-     0.0,
-     1.0,
-     1.0
+     0,
+     1,
+     0.5
     ],
-    "file": "assets/test_art/harbor/temple_open.png",
-    "canvas": [
-     264,
-     236
-    ],
+    "file": "assets/cozy/props/chest_big_open.png",
     "box": [
+     0,
+     0,
+     48,
+     51
+    ],
+    "wide": 48
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/props/chest_small_closed.png",
+    "box": [
+     0,
+     0,
+     40,
+     32
+    ],
+    "wide": 40
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
      1,
-     1,
-     262,
-     233
-    ]
+     1
+    ],
+    "file": "assets/cozy/props/chest_small_open.png",
+    "box": [
+     0,
+     0,
+     40,
+     43
+    ],
+    "wide": 40
    }
   ]
  },
- "harbour_town": {
-  "title": "Hafenstadt: Einzelstücke",
+ "common": {
+  "title": "Zeitanker, Fels, Kiste",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.369,
-     0.5429
+     0,
+     0,
+     0.5,
+     0.5
     ],
-    "file": "assets/test_art/harbor/workshop.png",
-    "canvas": [
-     128,
-     128
-    ],
+    "file": "assets/cozy/props/time_anchor_off.png",
     "box": [
      0,
      0,
-     128,
-     128
-    ]
+     42,
+     49
+    ],
+    "wide": 42
    },
    {
     "field": [
-     0.369,
-     0.0,
-     0.6048,
-     0.5429
+     0.5,
+     0,
+     1,
+     0.5
     ],
-    "file": "assets/test_art/harbor/barrel_home.png",
-    "canvas": [
-     76,
-     72
-    ],
+    "file": "assets/cozy/props/time_anchor_on.png",
     "box": [
-     2,
-     5,
-     72,
-     66
-    ]
+     0,
+     0,
+     42,
+     49
+    ],
+    "wide": 42
    },
    {
     "field": [
-     0.6048,
-     0.0,
-     0.8405,
-     0.5429
+     0,
+     0.5,
+     0.5,
+     1
     ],
-    "file": "assets/test_art/harbor/barrel_home_peek.png",
-    "canvas": [
-     76,
-     72
-    ],
+    "file": "assets/cozy/props/rock.png",
     "box": [
-     2,
-     5,
-     72,
-     66
-    ]
+     0,
+     0,
+     42,
+     41
+    ],
+    "wide": 42
    },
    {
     "field": [
-     0.8405,
-     0.0,
-     1.0,
-     0.5429
+     0.5,
+     0.5,
+     1,
+     1
     ],
-    "file": "assets/test_art/harbor/owl_statue.png",
-    "canvas": [
+    "file": "assets/cozy/props/crate.png",
+    "box": [
+     0,
+     0,
+     36,
+     44
+    ],
+    "wide": 36
+   }
+  ]
+ },
+ "switches": {
+  "title": "Hebel, Platte, Tür, Gitter",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/props/lever.png",
+    "box": [
+     0,
+     0,
+     26,
+     31
+    ],
+    "wide": 26
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/props/pressure_plate.png",
+    "box": [
+     0,
+     0,
+     34,
+     29
+    ],
+    "wide": 34
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/props/door_wood.png",
+    "box": [
+     0,
+     0,
      40,
-     58
-    ],
-    "box": [
-     0,
-     0,
-     40,
-     58
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.5429,
-     0.2702,
-     1.0
-    ],
-    "file": "assets/test_art/harbor/crane_bare.png",
-    "canvas": [
-     66,
-     104
-    ],
-    "box": [
-     0,
-     0,
-     66,
-     104
-    ]
-   },
-   {
-    "field": [
-     0.2702,
-     0.5429,
-     0.5357,
-     1.0
-    ],
-    "file": "assets/test_art/harbor/boat_hanging.png",
-    "canvas": [
-     64,
-     46
-    ],
-    "box": [
-     0,
-     0,
-     64,
      45
-    ]
+    ],
+    "wide": 40
    },
    {
     "field": [
-     0.5357,
-     0.5429,
-     0.7345,
-     1.0
+     0.5,
+     0.5,
+     1,
+     1
     ],
-    "file": "assets/test_art/harbor/fire_bowl.png",
-    "canvas": [
-     36,
-     40
-    ],
-    "box": [
-     0,
-     6,
-     36,
-     34
-    ]
-   },
-   {
-    "field": [
-     0.7345,
-     0.5429,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/harbor/gull_nest.png",
-    "canvas": [
-     64,
-     58
-    ],
+    "file": "assets/cozy/props/gate_bars.png",
     "box": [
      0,
      0,
-     64,
-     58
-    ]
+     40,
+     45
+    ],
+    "wide": 40
    }
   ]
  },
- "throwing_games": {
-  "title": "Wurfspiele",
+ "items_1": {
+  "title": "Umhang, Wolfszahn, Mütze, Kinderkleider",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.3363,
-     0.5658
+     0,
+     0,
+     0.5,
+     0.5
     ],
-    "file": "assets/test_art/harbor/target.png",
+    "file": "assets/test_art/items/fur_cloak_fine.png",
     "canvas": [
-     40,
-     62
+     32,
+     32
     ],
     "box": [
-     1,
      0,
-     38,
-     62
-    ]
+     2,
+     32,
+     30
+    ],
+    "icon": true
    },
    {
     "field": [
-     0.3363,
-     0.0,
-     0.6725,
-     0.5658
-    ],
-    "file": "assets/test_art/harbor/target_hit.png",
-    "canvas": [
-     40,
-     62
-    ],
-    "box": [
-     1,
+     0.5,
      0,
-     38,
-     62
-    ]
-   },
-   {
-    "field": [
-     0.6725,
-     0.0,
-     1.0,
-     0.5658
+     1,
+     0.5
     ],
-    "file": "assets/test_art/arena/golden_target.png",
+    "file": "assets/test_art/items/wolf_tooth_fine.png",
     "canvas": [
-     40,
-     62
+     32,
+     32
     ],
     "box": [
      2,
-     1,
-     36,
-     59
-    ]
+     2,
+     28,
+     30
+    ],
+    "icon": true
    },
    {
     "field": [
-     0.0,
-     0.5658,
-     0.3567,
-     1.0
+     0,
+     0.5,
+     0.5,
+     1
     ],
-    "file": "assets/test_art/harbor/throwing_basket.png",
+    "file": "assets/test_art/items/jester_hat_fine.png",
     "canvas": [
-     40,
-     36
+     32,
+     32
     ],
     "box": [
      0,
-     0,
-     40,
-     36
-    ]
-   },
-   {
-    "field": [
-     0.3567,
-     0.5658,
-     0.7047,
-     1.0
-    ],
-    "file": "assets/test_art/harbor/kunai_basket.png",
-    "canvas": [
-     40,
-     46
-    ],
-    "box": [
-     1,
      4,
-     38,
-     42
-    ]
+     32,
+     24
+    ],
+    "icon": true
    },
    {
     "field": [
-     0.7047,
-     0.5658,
-     1.0,
-     1.0
+     0.5,
+     0.5,
+     1,
+     1
     ],
-    "file": "assets/test_art/arena/rival_star.png",
+    "file": "assets/test_art/items/child_clothes_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     2,
+     28,
+     28
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_2": {
+  "title": "Frack, Burgplan, Schlüssel, Schuppe",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/servant_clothes_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     0,
+     30,
+     32
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/items/castle_plan_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     0,
+     32,
+     32
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/items/vault_key_fine.png",
     "canvas": [
      32,
      32
     ],
     "box": [
      4,
-     4,
-     26,
-     26
-    ]
+     0,
+     22,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/dragon_scale_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     0,
+     24,
+     30
+    ],
+    "icon": true
    }
   ]
  },
- "temple_inside": {
-  "title": "Tempel innen: Eule, Glocke, Säule",
+ "items_3": {
+  "title": "Getreide, Brille, Zahnrad, Wolle",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.4017,
-     0.6154
-    ],
-    "file": "assets/test_art/temple/owl_idol.png",
-    "canvas": [
-     208,
-     136
-    ],
-    "box": [
-     4,
-     30,
-     96,
-     104
-    ],
-    "frame": [
-     104,
-     136,
      0,
-     0
-    ]
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/wheat_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     29,
+     31
+    ],
+    "icon": true
    },
    {
     "field": [
-     0.4017,
-     0.0,
-     0.8034,
-     0.6154
+     0.5,
+     0,
+     1,
+     0.5
     ],
-    "file": "assets/test_art/temple/owl_idol.png",
+    "file": "assets/test_art/items/cyclops_glasses_fine.png",
     "canvas": [
-     208,
-     136
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     31,
+     31
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/items/gear_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     2,
+     28,
+     28
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/wool_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     2,
+     32,
+     26
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_4": {
+  "title": "Laterne, Bronze, Reif, Eulenauge",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/lantern_fine.png",
+    "canvas": [
+     32,
+     32
     ],
     "box": [
      4,
-     30,
-     96,
-     104
+     0,
+     20,
+     30
     ],
-    "frame": [
-     104,
-     136,
-     1,
-     0
-    ]
+    "icon": true
    },
    {
     "field": [
-     0.8034,
-     0.0,
-     1.0,
-     0.6154
+     0.5,
+     0,
+     1,
+     0.5
     ],
-    "file": "assets/test_art/temple/column.png",
+    "file": "assets/test_art/items/bronze_fine.png",
     "canvas": [
-     44,
-     108
+     32,
+     32
+    ],
+    "box": [
+     0,
+     3,
+     31,
+     27
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/items/bronze_ring_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     2,
+     30,
+     28
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/owl_crystal_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     4,
+     1,
+     24,
+     29
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_5": {
+  "title": "Kiesel, Schere, Vlies, Bernstein",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/pebble_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     3,
+     1,
+     26,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/items/shears_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     2,
+     28,
+     29
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/items/golden_fleece_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     0,
+     32,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/amber_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     5,
+     1,
+     22,
+     30
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_6": {
+  "title": "Wurfhandschuh, Kupfer, Zeitung, Rollschuhe",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/throwing_glove_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     2,
+     27,
+     29
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/items/copper_coil_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     5,
+     2,
+     27,
+     29
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/items/newspaper_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     6,
+     29,
+     22
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/roller_skates_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     3,
+     2,
+     27,
+     30
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_7": {
+  "title": "Stechkarte, Pausenbrot, Schlüssel, Taschenuhr",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/punch_card_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     4,
+     2,
+     24,
+     28
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/items/sandwich_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     2,
+     4,
+     28,
+     26
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/items/tower_key_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     0,
+     0,
+     32,
+     32
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/pocket_watch_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     5,
+     1,
+     22,
+     30
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_8": {
+  "title": "Eichel, Übungsschwert, Arbeitskleider, Robe",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/acorn_fine.png",
+    "canvas": [
+     32,
+     32
     ],
     "box": [
      6,
      2,
-     32,
-     102
-    ]
+     20,
+     29
+    ],
+    "icon": true
    },
    {
     "field": [
-     0.0,
-     0.6154,
-     0.3312,
-     1.0
+     0.5,
+     0,
+     1,
+     0.5
     ],
-    "file": "assets/test_art/temple/bell.png",
+    "file": "assets/test_art/items/practice_sword_fine.png",
     "canvas": [
-     36,
-     36
+     32,
+     32
     ],
     "box": [
-     2,
-     0,
-     31,
-     33
-    ]
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
    },
    {
     "field": [
-     0.3312,
-     0.6154,
-     0.7297,
-     1.0
+     0,
+     0.5,
+     0.5,
+     1
     ],
-    "file": "assets/test_art/temple/bell_frame.png",
+    "file": "assets/test_art/items/work_clothes_fine.png",
     "canvas": [
-     52,
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/monk_robe_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_9": {
+  "title": "Reisball, Teeschale, Gurke, Brief",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/rice_ball_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/items/tea_bowl_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/items/cucumber_item_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/crest_letter_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_10": {
+  "title": "Papierkranich, Eisenfächer, Fuchs, Tarnkappe",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/paper_crane_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/items/iron_fan_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/items/fox_charm_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/stealth_cap_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_11": {
+  "title": "Blitzstiefel, Lupe, Neonklinge, Kehrstern",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/lightning_boots_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/items/search_lens_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/items/neon_blade_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/return_star_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "items_12": {
+  "title": "Einladung, Schlüsselkarte, Suppe, Batterie",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/items/invitation_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/items/room_key_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/items/hot_soup_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true,
+    "single": true
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/items/energy_cell_fine.png",
+    "canvas": [
+     32,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     30,
+     30
+    ],
+    "icon": true
+   }
+  ]
+ },
+ "title_logo": {
+  "title": "Schriftzug",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/title_logo.png",
+    "canvas": [
+     240,
      60
     ],
     "box": [
-     0,
      2,
-     52,
+     2,
+     236,
      56
-    ]
-   },
-   {
-    "field": [
-     0.7297,
-     0.6154,
-     1.0,
-     1.0
-    ],
-    "file": "assets/test_art/temple/candle.png",
-    "canvas": [
-     16,
-     30
-    ],
-    "box": [
-     2,
-     9,
-     12,
-     21
     ]
    }
   ]
  },
- "crossing": {
-  "title": "Höhle des Zyklopen und Ruderboot",
+ "app_icon": {
+  "title": "Programm-Symbol",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.4128,
-     0.6896
+     0,
+     0,
+     1,
+     1
     ],
-    "file": "assets/test_art/cyclops/cave_big.png",
+    "file": "assets/test_art/ui/app_icon.png",
     "canvas": [
-     196,
-     150
+     256,
+     256
     ],
     "box": [
      0,
+     0,
+     256,
+     256
+    ],
+    "full": true
+   }
+  ]
+ },
+ "house_flat": {
+  "title": "Haus mit Dachterrasse",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
      1,
+     1
+    ],
+    "file": "assets/cozy/harbor/house_flat.png",
+    "box": [
+     0,
+     0,
+     160,
+     152
+    ],
+    "panes": [
+     [
+      0.175,
+      0.7171,
+      0.2562,
+      0.8224
+     ],
+     [
+      0.7438,
+      0.7171,
+      0.825,
+      0.8224
+     ]
+    ],
+    "wide": 160,
+    "no_pink": true
+   }
+  ]
+ },
+ "house_long": {
+  "title": "Langes Haus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/house_long.png",
+    "box": [
+     0,
+     0,
+     220,
+     162
+    ],
+    "panes": [
+     [
+      0.2545,
+      0.4444,
+      0.3091,
+      0.5556
+     ],
+     [
+      0.3773,
+      0.4444,
+      0.4318,
+      0.5556
+     ],
+     [
+      0.5,
+      0.4444,
+      0.5545,
+      0.5556
+     ]
+    ],
+    "wide": 220
+   }
+  ]
+ },
+ "house_terrace": {
+  "title": "Haus mit Balkon",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/house_terrace.png",
+    "box": [
+     0,
+     0,
+     170,
+     179
+    ],
+    "panes": [
+     [
+      0.1824,
+      0.4022,
+      0.2647,
+      0.4916
+     ],
+     [
+      0.4706,
+      0.4022,
+      0.5529,
+      0.4916
+     ],
+     [
+      0.1588,
+      0.743,
+      0.2471,
+      0.838
+     ],
+     [
+      0.7529,
+      0.743,
+      0.8412,
+      0.838
+     ]
+    ],
+    "wide": 170
+   }
+  ]
+ },
+ "house_corner": {
+  "title": "Haus mit Hof",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/house_corner.png",
+    "box": [
+     0,
+     0,
+     220,
+     176
+    ],
+    "panes": [
+     [
+      0.0864,
+      0.5114,
+      0.1409,
+      0.6023
+     ],
+     [
+      0.2136,
+      0.5114,
+      0.2636,
+      0.6023
+     ],
+     [
+      0.3364,
+      0.5114,
+      0.3909,
+      0.6023
+     ],
+     [
+      0.5318,
+      0.5455,
+      0.5818,
+      0.6307
+     ]
+    ],
+    "wide": 220
+   }
+  ]
+ },
+ "house_dome": {
+  "title": "Kuppelhaus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/house_dome.png",
+    "box": [
+     0,
+     0,
+     116,
+     151
+    ],
+    "wide": 116,
+    "panes": [
+     [
+      0.1552,
+      0.6424,
+      0.2328,
+      0.7417
+     ],
+     [
+      0.7672,
+      0.6424,
+      0.8448,
+      0.7351
+     ]
+    ],
+    "darkest_pane": 0.24
+   }
+  ]
+ },
+ "house_dome_corner": {
+  "title": "Kuppelhaus mit Sonnensegel",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/house_dome_corner.png",
+    "box": [
+     0,
+     0,
+     172,
+     168
+    ],
+    "wide": 172,
+    "panes": [
+     [
+      0.1047,
+      0.5952,
+      0.1686,
+      0.6845
+     ],
+     [
+      0.2558,
+      0.5952,
+      0.3198,
+      0.6845
+     ],
+     [
+      0.8372,
+      0.6548,
+      0.9012,
+      0.7202
+     ]
+    ],
+    "darkest_pane": 0.2
+   }
+  ]
+ },
+ "lighthouse": {
+  "title": "Leuchtturm",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/lighthouse.png",
+    "box": [
+     0,
+     0,
+     96,
+     235
+    ],
+    "wide": 96,
+    "panes": [
+     [
+      0.4375,
+      0.4851,
+      0.5625,
+      0.5532
+     ],
+     [
+      0.4375,
+      0.6553,
+      0.5625,
+      0.7234
+     ]
+    ]
+   }
+  ]
+ },
+ "temple": {
+  "title": "Tempel der Eule",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/temple.png",
+    "box": [
+     0,
+     0,
+     274,
+     303
+    ],
+    "wide": 274
+   }
+  ],
+  "raster": 5.12
+ },
+ "temple_open": {
+  "title": "Tempel der Eule: Tür offen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/temple_open.png",
+    "box": [
+     0,
+     0,
+     274,
+     303
+    ],
+    "wide": 274
+   }
+  ],
+  "raster": 5.12
+ },
+ "workshop": {
+  "title": "Werkstatt der Erfinderin",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/workshop.png",
+    "box": [
+     0,
+     0,
      196,
      149
-    ]
+    ],
+    "wide": 196,
+    "panes": [
+     [
+      0.1224,
+      0.604,
+      0.1837,
+      0.7047
+     ],
+     [
+      0.7296,
+      0.604,
+      0.7959,
+      0.7047
+     ]
+    ],
+    "darkest_pane": 0.24
+   }
+  ]
+ },
+ "stadium": {
+  "title": "Stadion von oben",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/stadium.png",
+    "box": [
+     0,
+     0,
+     544,
+     399
+    ],
+    "wide": 544
+   }
+  ]
+ },
+ "cyclops_cave": {
+  "title": "Höhle des Zyklopen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/cave.png",
+    "box": [
+     0,
+     0,
+     204,
+     154
+    ],
+    "wide": 204
+   }
+  ]
+ },
+ "ferry": {
+  "title": "Großes Ruderboot",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/ferry.png",
+    "box": [
+     0,
+     0,
+     310,
+     131
+    ],
+    "wide": 310
+   }
+  ],
+  "raster": 5.3333
+ },
+ "ship": {
+  "title": "Segelschiff",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/ship.png",
+    "box": [
+     0,
+     0,
+     190,
+     156
+    ],
+    "wide": 190
+   }
+  ]
+ },
+ "harbour_work": {
+  "title": "Kran, Boote, Netz",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/crane.png",
+    "box": [
+     0,
+     0,
+     84,
+     111
+    ],
+    "wide": 84
    },
    {
     "field": [
-     0.4128,
-     0.0,
-     1.0,
-     0.6896
+     0.5,
+     0,
+     1,
+     0.5
     ],
-    "file": "assets/test_art/sea/ferry.png",
+    "file": "assets/cozy/harbor/boat_hanging.png",
+    "box": [
+     0,
+     0,
+     72,
+     60
+    ],
+    "wide": 72,
+    "outline": "ropes"
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/rowboat.png",
+    "box": [
+     0,
+     0,
+     80,
+     38
+    ],
+    "wide": 80
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/fish_net.png",
+    "box": [
+     0,
+     0,
+     72,
+     50
+    ],
+    "wide": 72
+   }
+  ],
+  "raster": 5.3333
+ },
+ "philosopher": {
+  "title": "Tonkrug, Eule, Feuerschale",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/jar_home.png",
+    "box": [
+     0,
+     0,
+     84,
+     77
+    ],
+    "wide": 84
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/jar_home_peek.png",
+    "box": [
+     0,
+     0,
+     84,
+     77
+    ],
+    "wide": 84
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/owl_statue.png",
+    "box": [
+     0,
+     0,
+     44,
+     72
+    ],
+    "wide": 44
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/fire_bowl.png",
+    "box": [
+     0,
+     0,
+     34,
+     34
+    ],
+    "wide": 34
+   }
+  ]
+ },
+ "fountains": {
+  "title": "Brunnen und Löwe",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/fountain_face.png",
+    "box": [
+     0,
+     0,
+     74,
+     108
+    ],
+    "wide": 74
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/lion_statue.png",
+    "box": [
+     0,
+     0,
+     54,
+     109
+    ],
+    "wide": 54
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/well_arch.png",
+    "box": [
+     0,
+     0,
+     64,
+     80
+    ],
+    "wide": 64
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/basin.png",
+    "box": [
+     0,
+     0,
+     72,
+     70
+    ],
+    "wide": 72
+   }
+  ]
+ },
+ "harbour_stalls": {
+  "title": "Vier Marktstände",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/stall_blue.png",
+    "box": [
+     0,
+     0,
+     84,
+     79
+    ],
+    "wide": 84
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/stall_green.png",
+    "box": [
+     0,
+     0,
+     84,
+     79
+    ],
+    "wide": 84
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/stall_red.png",
+    "box": [
+     0,
+     0,
+     84,
+     79
+    ],
+    "wide": 84
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/stall_yellow.png",
+    "box": [
+     0,
+     0,
+     84,
+     79
+    ],
+    "wide": 84
+   }
+  ]
+ },
+ "baskets": {
+  "title": "Körbe",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/basket_figs.png",
+    "box": [
+     0,
+     0,
+     36,
+     35
+    ],
+    "wide": 36
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/basket_fruit.png",
+    "box": [
+     0,
+     0,
+     36,
+     33
+    ],
+    "wide": 36
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/basket_gears.png",
+    "box": [
+     0,
+     0,
+     40,
+     34
+    ],
+    "wide": 40
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/basket_kunai.png",
+    "box": [
+     0,
+     0,
+     36,
+     45
+    ],
+    "wide": 36
+   }
+  ]
+ },
+ "targets": {
+  "title": "Zielscheiben und Wurfstern",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/target.png",
+    "box": [
+     0,
+     0,
+     34,
+     57
+    ],
+    "wide": 34
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/target_hit.png",
+    "box": [
+     0,
+     0,
+     34,
+     57
+    ],
+    "wide": 34
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/golden_target.png",
+    "box": [
+     0,
+     0,
+     32,
+     55
+    ],
+    "wide": 32
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/rival_star.png",
+    "box": [
+     0,
+     0,
+     26,
+     26
+    ],
+    "wide": 26
+   }
+  ]
+ },
+ "palms": {
+  "title": "Palmen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/palm.png",
+    "box": [
+     0,
+     0,
+     75,
+     91
+    ],
+    "wide": 75
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/palm_dark.png",
+    "box": [
+     0,
+     0,
+     75,
+     93
+    ],
+    "wide": 75
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/palm_group.png",
+    "box": [
+     0,
+     0,
+     106,
+     101
+    ],
+    "wide": 106
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/palm_group_wide.png",
+    "box": [
+     0,
+     0,
+     118,
+     85
+    ],
+    "wide": 118
+   }
+  ]
+ },
+ "harbour_trees": {
+  "title": "Ölbaum, Pinie, Agave",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/tree_olive.png",
+    "box": [
+     0,
+     0,
+     94,
+     92
+    ],
+    "wide": 94
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/tree_pine.png",
+    "box": [
+     0,
+     0,
+     96,
+     99
+    ],
+    "wide": 96
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/tree_round.png",
+    "box": [
+     0,
+     0,
+     74,
+     84
+    ],
+    "wide": 74
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/agave.png",
+    "box": [
+     0,
+     0,
+     46,
+     36
+    ],
+    "wide": 46
+   }
+  ]
+ },
+ "harbour_rocks": {
+  "title": "Große Felsen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/rock_big.png",
+    "box": [
+     0,
+     0,
+     68,
+     69
+    ],
+    "wide": 68,
+    "raster": 15.98,
+    "peel": true
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/rock_round.png",
+    "box": [
+     0,
+     0,
+     68,
+     60
+    ],
+    "wide": 68,
+    "raster": 15.98,
+    "peel": true
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/rock_tall.png",
+    "box": [
+     0,
+     0,
+     68,
+     101
+    ],
+    "wide": 68
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/rock_wide.png",
+    "box": [
+     0,
+     0,
+     122,
+     89
+    ],
+    "wide": 122
+   }
+  ]
+ },
+ "harbour_small": {
+  "title": "Kleine Steine und Busch",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/rock_small_a.png",
+    "box": [
+     0,
+     0,
+     33,
+     33
+    ],
+    "wide": 33
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/rock_small_b.png",
+    "box": [
+     0,
+     0,
+     39,
+     30
+    ],
+    "wide": 39
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/rock_small_c.png",
+    "box": [
+     0,
+     0,
+     39,
+     34
+    ],
+    "wide": 39
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/cushion_bush.png",
+    "box": [
+     0,
+     0,
+     37,
+     32
+    ],
+    "wide": 37
+   }
+  ]
+ },
+ "owl_idol": {
+  "title": "Steinerne Eule, Säule, Glockenrahmen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/owl_idol.png",
+    "box": [
+     0,
+     0,
+     70,
+     115
+    ],
+    "wide": 70
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/owl_idol_empty.png",
+    "box": [
+     0,
+     0,
+     70,
+     115
+    ],
+    "wide": 70
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/column.png",
+    "box": [
+     0,
+     0,
+     34,
+     114
+    ],
+    "wide": 34
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/bell_frame.png",
+    "box": [
+     0,
+     0,
+     68,
+     64
+    ],
+    "wide": 68
+   }
+  ]
+ },
+ "temple_small": {
+  "title": "Glocke, Kerze, Nest, Ruder",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/bell.png",
+    "box": [
+     0,
+     0,
+     28,
+     31
+    ],
+    "wide": 28
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/cozy/harbor/candle.png",
+    "box": [
+     0,
+     0,
+     18,
+     23
+    ],
+    "wide": 18
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/cozy/harbor/gull_nest.png",
+    "box": [
+     0,
+     0,
+     64,
+     51
+    ],
+    "wide": 64
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/cozy/harbor/oar.png",
+    "box": [
+     0,
+     0,
+     58,
+     10
+    ],
+    "wide": 58
+   }
+  ]
+ },
+ "terrace_house": {
+  "title": "Reihenhaus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/industry/terrace_red.png",
     "canvas": [
-     328,
+     96,
      176
     ],
     "box": [
-     20,
-     30,
-     289,
-     126
-    ]
-   },
+     0,
+     0,
+     96,
+     176
+    ],
+    "edges": "x",
+    "panes": true
+   }
+  ]
+ },
+ "city_bakery": {
+  "title": "Bäckerei in der Stadt",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.0,
-     0.6896,
-     1.0,
-     1.0
+     0,
+     0,
+     1,
+     1
     ],
-    "file": "assets/test_art/sea/oar.png",
+    "file": "assets/test_art/industry/bakery.png",
     "canvas": [
-     104,
-     16
+     160,
+     192
     ],
     "box": [
+     0,
+     0,
+     160,
+     192
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "kiosk": {
+  "title": "Kiosk",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
      1,
-     1,
-     102,
-     14
+     1
+    ],
+    "file": "assets/test_art/industry/kiosk.png",
+    "canvas": [
+     80,
+     112
+    ],
+    "box": [
+     2,
+     0,
+     76,
+     112
     ]
    }
   ]
  },
- "street": {
-  "title": "Straße: Kleinkram",
+ "station": {
+  "title": "Bahnhof",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.3103,
-     0.2664
-    ],
-    "file": "assets/test_art/industry/bench.png",
-    "canvas": [
-     72,
-     44
-    ],
-    "box": [
      0,
      0,
-     72,
-     44
-    ]
-   },
-   {
-    "field": [
-     0.3103,
-     0.0,
-     0.5241,
-     0.2664
-    ],
-    "file": "assets/test_art/industry/mailbox.png",
-    "canvas": [
-     28,
-     52
-    ],
-    "box": [
-     0,
-     0,
-     28,
-     52
-    ]
-   },
-   {
-    "field": [
-     0.5241,
-     0.0,
-     0.7511,
-     0.2664
-    ],
-    "file": "assets/test_art/industry/manhole.png",
-    "canvas": [
-     36,
-     20
-    ],
-    "box": [
      1,
-     1,
-     34,
-     18
-    ]
-   },
-   {
-    "field": [
-     0.7511,
-     0.0,
-     1.0,
-     0.2664
+     1
     ],
-    "file": "assets/test_art/industry/crate.png",
+    "file": "assets/test_art/industry/station.png",
     "canvas": [
-     44,
-     44
-    ],
-    "box": [
-     0,
-     2,
-     44,
-     42
-    ]
-   },
-   {
-    "field": [
-     0.0,
-     0.2664,
-     0.1228,
-     1.0
-    ],
-    "file": "assets/test_art/industry/oil_barrel.png",
-    "canvas": [
-     36,
-     48
+     256,
+     200
     ],
     "box": [
      2,
-     1,
-     32,
-     45
-    ]
-   },
+     4,
+     252,
+     196
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "tram_home": {
+  "title": "Straßenbahn als Wohnung",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.1228,
-     0.2664,
-     0.3772,
-     1.0
+     0,
+     0,
+     1,
+     1
     ],
-    "file": "assets/test_art/industry/coal_heap.png",
+    "file": "assets/test_art/industry/tram_home.png",
     "canvas": [
-     104,
-     60
+     248,
+     152
     ],
     "box": [
-     6,
-     3,
-     92,
-     56
-    ]
-   },
+     4,
+     0,
+     240,
+     152
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "factory_hall": {
+  "title": "Fabrikhalle",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.3772,
-     0.2664,
-     0.6184,
-     1.0
+     0,
+     0,
+     1,
+     1
     ],
-    "file": "assets/test_art/industry/empty_bed.png",
+    "file": "assets/test_art/industry/factory_hall.png",
     "canvas": [
-     88,
-     64
+     352,
+     240
     ],
     "box": [
+     0,
+     10,
+     352,
+     230
+    ],
+    "edges": "x",
+    "panes": true
+   }
+  ]
+ },
+ "clock_tower": {
+  "title": "Uhrturm",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
      1,
+     1
+    ],
+    "file": "assets/test_art/industry/clock_tower.png",
+    "canvas": [
+     144,
+     400
+    ],
+    "box": [
+     4,
+     0,
+     136,
+     400
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "chimney": {
+  "title": "Schornstein",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/industry/chimney.png",
+    "canvas": [
+     64,
+     360
+    ],
+    "box": [
      2,
-     86,
-     60
+     0,
+     60,
+     360
     ]
-   },
+   }
+  ]
+ },
+ "gate_arch": {
+  "title": "Fabriktor",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.6184,
-     0.2664,
-     1.0,
-     1.0
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/industry/gate_arch.png",
+    "canvas": [
+     208,
+     156
+    ],
+    "box": [
+     0,
+     7,
+     208,
+     149
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "monument": {
+  "title": "Denkmal",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
     ],
     "file": "assets/test_art/industry/monument.png",
     "canvas": [
@@ -4926,15 +5901,16 @@
    }
   ]
  },
- "train": {
-  "title": "Dampflok und Wagen",
+ "locomotive": {
+  "title": "Dampflok",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.6314,
-     0.5191
+     0,
+     0,
+     1,
+     1
     ],
     "file": "assets/test_art/industry/locomotive.png",
     "canvas": [
@@ -4947,13 +5923,45 @@
      298,
      152
     ]
-   },
+   }
+  ]
+ },
+ "passenger_car": {
+  "title": "Personenwagen",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.6314,
-     0.0,
-     1.0,
-     0.5191
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/industry/passenger_car.png",
+    "canvas": [
+     264,
+     140
+    ],
+    "box": [
+     0,
+     0,
+     264,
+     139
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "wagons": {
+  "title": "Kohlewagen und Güterwagen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     0.5
     ],
     "file": "assets/test_art/industry/coal_car.png",
     "canvas": [
@@ -4969,29 +5977,10 @@
    },
    {
     "field": [
-     0.0,
-     0.5191,
-     0.5824,
-     1.0
-    ],
-    "file": "assets/test_art/industry/passenger_car.png",
-    "canvas": [
-     264,
-     140
-    ],
-    "box": [
      0,
-     0,
-     264,
-     139
-    ]
-   },
-   {
-    "field": [
-     0.5824,
-     0.5191,
-     1.0,
-     1.0
+     0.5,
+     1,
+     1
     ],
     "file": "assets/test_art/industry/freight_car.png",
     "canvas": [
@@ -5007,15 +5996,101 @@
    }
   ]
  },
- "rail_yard": {
-  "title": "Bahnhof und Schrottplatz",
+ "boiler": {
+  "title": "Dampfkessel",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.2337,
-     0.5113
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/factory/boiler.png",
+    "canvas": [
+     304,
+     240
+    ],
+    "box": [
+     6,
+     0,
+     292,
+     240
+    ]
+   }
+  ]
+ },
+ "factory_walls": {
+  "title": "Mauer, Zäune, Prellbock",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/industry/factory_wall.png",
+    "canvas": [
+     128,
+     88
+    ],
+    "box": [
+     0,
+     0,
+     128,
+     88
+    ],
+    "edges": "x"
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/industry/scrap_fence.png",
+    "canvas": [
+     128,
+     72
+    ],
+    "box": [
+     0,
+     4,
+     128,
+     68
+    ],
+    "edges": "x"
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/industry/iron_fence.png",
+    "canvas": [
+     64,
+     48
+    ],
+    "box": [
+     0,
+     3,
+     64,
+     45
+    ],
+    "edges": "x"
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
     ],
     "file": "assets/test_art/industry/buffer_stop.png",
     "canvas": [
@@ -5028,32 +6103,158 @@
      52,
      58
     ]
-   },
+   }
+  ]
+ },
+ "street_things": {
+  "title": "Bank, Briefkasten, Ölfass, Kiste",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.2337,
-     0.0,
-     0.4323,
-     0.5113
+     0,
+     0,
+     0.5,
+     0.5
     ],
-    "file": "assets/test_art/industry/rail_signal.png",
+    "file": "assets/test_art/industry/bench.png",
     "canvas": [
-     44,
-     120
+     72,
+     44
     ],
     "box": [
-     6,
-     8,
-     38,
-     112
+     0,
+     0,
+     72,
+     44
     ]
    },
    {
     "field": [
-     0.4323,
-     0.0,
-     0.7262,
-     0.5113
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/industry/mailbox.png",
+    "canvas": [
+     28,
+     52
+    ],
+    "box": [
+     0,
+     0,
+     28,
+     52
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/industry/oil_barrel.png",
+    "canvas": [
+     36,
+     48
+    ],
+    "box": [
+     2,
+     1,
+     32,
+     45
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/industry/crate.png",
+    "canvas": [
+     44,
+     44
+    ],
+    "box": [
+     0,
+     2,
+     44,
+     42
+    ]
+   }
+  ]
+ },
+ "street_ground": {
+  "title": "Kohle, Beet, Kanaldeckel, Koffer",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/industry/coal_heap.png",
+    "canvas": [
+     104,
+     60
+    ],
+    "box": [
+     6,
+     3,
+     92,
+     56
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/industry/empty_bed.png",
+    "canvas": [
+     88,
+     64
+    ],
+    "box": [
+     1,
+     2,
+     86,
+     60
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/industry/manhole.png",
+    "canvas": [
+     36,
+     20
+    ],
+    "box": [
+     1,
+     1,
+     34,
+     18
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
     ],
     "file": "assets/test_art/industry/luggage.png",
     "canvas": [
@@ -5066,13 +6267,19 @@
      76,
      46
     ]
-   },
+   }
+  ]
+ },
+ "scrapyard": {
+  "title": "Schrott und Signal",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.7262,
-     0.0,
-     1.0,
-     0.5113
+     0,
+     0,
+     0.5,
+     0.5
     ],
     "file": "assets/test_art/industry/scrap_heap_small.png",
     "canvas": [
@@ -5088,10 +6295,10 @@
    },
    {
     "field": [
-     0.0,
-     0.5113,
-     0.4298,
-     1.0
+     0.5,
+     0,
+     1,
+     0.5
     ],
     "file": "assets/test_art/industry/scrap_heap_mid.png",
     "canvas": [
@@ -5107,10 +6314,10 @@
    },
    {
     "field": [
-     0.4298,
-     0.5113,
-     1.0,
-     1.0
+     0,
+     0.5,
+     0.5,
+     1
     ],
     "file": "assets/test_art/industry/scrap_heap_big.png",
     "canvas": [
@@ -5123,37 +6330,38 @@
      166,
      106
     ]
-   }
-  ]
- },
- "factory_machines": {
-  "title": "Fabrik: Kessel und Kohle",
-  "parts": [
-   {
-    "field": [
-     0.0,
-     0.0,
-     0.6615,
-     0.6804
-    ],
-    "file": "assets/test_art/factory/boiler.png",
-    "canvas": [
-     304,
-     240
-    ],
-    "box": [
-     6,
-     0,
-     292,
-     240
-    ]
    },
    {
     "field": [
-     0.6615,
-     0.0,
-     1.0,
-     0.6804
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/industry/rail_signal.png",
+    "canvas": [
+     44,
+     120
+    ],
+    "box": [
+     6,
+     8,
+     38,
+     112
+    ]
+   }
+  ]
+ },
+ "coal_things": {
+  "title": "Rund um die Kohle",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
     ],
     "file": "assets/test_art/factory/coal_hopper.png",
     "canvas": [
@@ -5169,10 +6377,10 @@
    },
    {
     "field": [
-     0.0,
-     0.6804,
-     0.2874,
-     1.0
+     0.5,
+     0,
+     1,
+     0.5
     ],
     "file": "assets/test_art/factory/coal_chute.png",
     "canvas": [
@@ -5188,10 +6396,10 @@
    },
    {
     "field": [
-     0.2874,
-     0.6804,
-     0.5146,
-     1.0
+     0,
+     0.5,
+     0.5,
+     1
     ],
     "file": "assets/test_art/factory/wheelbarrow.png",
     "canvas": [
@@ -5207,29 +6415,10 @@
    },
    {
     "field": [
-     0.5146,
-     0.6804,
-     0.7401,
-     1.0
-    ],
-    "file": "assets/test_art/factory/sheet_coil.png",
-    "canvas": [
-     64,
-     64
-    ],
-    "box": [
-     2,
-     9,
-     60,
-     53
-    ]
-   },
-   {
-    "field": [
-     0.7401,
-     0.6804,
-     1.0,
-     1.0
+     0.5,
+     0.5,
+     1,
+     1
     ],
     "file": "assets/test_art/factory/gear_pallet.png",
     "canvas": [
@@ -5245,15 +6434,16 @@
    }
   ]
  },
- "factory_furniture": {
-  "title": "Fabrik: Packhalle und Büro",
+ "packing_hall": {
+  "title": "Packhalle",
+  "cozy": true,
   "parts": [
    {
     "field": [
-     0.0,
-     0.0,
-     0.3981,
-     0.4397
+     0,
+     0,
+     0.5,
+     0.5
     ],
     "file": "assets/test_art/factory/packing_table.png",
     "canvas": [
@@ -5269,10 +6459,10 @@
    },
    {
     "field": [
-     0.3981,
-     0.0,
-     0.6303,
-     0.4397
+     0.5,
+     0,
+     1,
+     0.5
     ],
     "file": "assets/test_art/factory/parcel_stack_a.png",
     "canvas": [
@@ -5288,10 +6478,10 @@
    },
    {
     "field": [
-     0.6303,
-     0.0,
-     0.8389,
-     0.4397
+     0,
+     0.5,
+     0.5,
+     1
     ],
     "file": "assets/test_art/factory/parcel_stack_b.png",
     "canvas": [
@@ -5307,29 +6497,35 @@
    },
    {
     "field": [
-     0.8389,
-     0.0,
-     1.0,
-     0.4397
+     0.5,
+     0.5,
+     1,
+     1
     ],
-    "file": "assets/test_art/factory/hall_lamp.png",
+    "file": "assets/test_art/factory/sheet_coil.png",
     "canvas": [
-     48,
-     52
+     64,
+     64
     ],
     "box": [
      2,
-     0,
-     44,
-     47
+     9,
+     60,
+     53
     ]
-   },
+   }
+  ]
+ },
+ "office": {
+  "title": "Büro und Hallenlampe",
+  "cozy": true,
+  "parts": [
    {
     "field": [
-     0.0,
-     0.4397,
-     0.4858,
-     1.0
+     0,
+     0,
+     0.5,
+     0.5
     ],
     "file": "assets/test_art/factory/desk.png",
     "canvas": [
@@ -5345,10 +6541,10 @@
    },
    {
     "field": [
-     0.4858,
-     0.4397,
-     0.8009,
-     1.0
+     0.5,
+     0,
+     1,
+     0.5
     ],
     "file": "assets/test_art/factory/file_shelf.png",
     "canvas": [
@@ -5364,10 +6560,10 @@
    },
    {
     "field": [
-     0.8009,
-     0.4397,
-     1.0,
-     1.0
+     0,
+     0.5,
+     0.5,
+     1
     ],
     "file": "assets/test_art/factory/coat_rack.png",
     "canvas": [
@@ -5380,7 +6576,5023 @@
      47,
      111
     ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/factory/hall_lamp.png",
+    "canvas": [
+     48,
+     52
+    ],
+    "box": [
+     2,
+     0,
+     44,
+     47
+    ]
    }
   ]
+ },
+ "temple_gate": {
+  "title": "Klostertor",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/gate.png",
+    "canvas": [
+     340,
+     310
+    ],
+    "box": [
+     24,
+     10,
+     293,
+     297
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "great_hall": {
+  "title": "Große Halle",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/hall.png",
+    "canvas": [
+     440,
+     320
+    ],
+    "box": [
+     24,
+     15,
+     393,
+     300
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "pagoda": {
+  "title": "Pagode",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/pagoda.png",
+    "canvas": [
+     240,
+     470
+    ],
+    "box": [
+     28,
+     2,
+     185,
+     463
+    ]
+   }
+  ]
+ },
+ "sword_school": {
+  "title": "Schwertschule",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/sword_school.png",
+    "canvas": [
+     300,
+     210
+    ],
+    "box": [
+     16,
+     14,
+     269,
+     183
+    ]
+   }
+  ]
+ },
+ "monks_hall": {
+  "title": "Mönchshalle",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/monks_hall.png",
+    "canvas": [
+     340,
+     210
+    ],
+    "box": [
+     14,
+     18,
+     313,
+     181
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "temple_kitchen": {
+  "title": "Klosterküche",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/kitchen.png",
+    "canvas": [
+     270,
+     250
+    ],
+    "box": [
+     7,
+     0,
+     257,
+     237
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "abbot_house": {
+  "title": "Haus des Abts",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/abbot_house.png",
+    "canvas": [
+     380,
+     200
+    ],
+    "box": [
+     18,
+     10,
+     345,
+     187
+    ]
+   }
+  ]
+ },
+ "tea_house": {
+  "title": "Teehaus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/tea_house.png",
+    "canvas": [
+     170,
+     160
+    ],
+    "box": [
+     9,
+     15,
+     153,
+     138
+    ]
+   }
+  ]
+ },
+ "bell_tower": {
+  "title": "Glockenturm",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/bell_tower.png",
+    "canvas": [
+     170,
+     200
+    ],
+    "box": [
+     18,
+     8,
+     135,
+     186
+    ]
+   }
+  ]
+ },
+ "temple_huts": {
+  "title": "Badehaus, Klo, Speicher, Schrein",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/bath_house.png",
+    "canvas": [
+     150,
+     140
+    ],
+    "box": [
+     12,
+     3,
+     127,
+     128
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/toilet.png",
+    "canvas": [
+     84,
+     116
+    ],
+    "box": [
+     9,
+     6,
+     67,
+     105
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/store_house.png",
+    "canvas": [
+     130,
+     150
+    ],
+    "box": [
+     9,
+     1,
+     113,
+     142
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/shrine.png",
+    "canvas": [
+     110,
+     130
+    ],
+    "box": [
+     12,
+     1,
+     87,
+     123
+    ]
+   }
+  ]
+ },
+ "temple_walls": {
+  "title": "Mauer, Gang, Treppe, rotes Tor",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/wall.png",
+    "canvas": [
+     96,
+     64
+    ],
+    "box": [
+     0,
+     0,
+     96,
+     64
+    ],
+    "edges": "x"
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/walkway.png",
+    "canvas": [
+     128,
+     120
+    ],
+    "box": [
+     0,
+     2,
+     128,
+     117
+    ],
+    "edges": "x"
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/stairs.png",
+    "canvas": [
+     128,
+     120
+    ],
+    "box": [
+     2,
+     0,
+     124,
+     120
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/torii.png",
+    "canvas": [
+     170,
+     156
+    ],
+    "box": [
+     4,
+     10,
+     163,
+     139
+    ]
+   }
+  ]
+ },
+ "gate_guards": {
+  "title": "Die zwei Wächter am Tor",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/guard_open.png",
+    "canvas": [
+     120,
+     166
+    ],
+    "box": [
+     14,
+     23,
+     93,
+     138
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/guard_closed.png",
+    "canvas": [
+     120,
+     166
+    ],
+    "box": [
+     14,
+     23,
+     93,
+     138
+    ]
+   }
+  ]
+ },
+ "golden_buddha": {
+  "title": "Statue in der Großen Halle",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/buddha.png",
+    "canvas": [
+     168,
+     176
+    ],
+    "box": [
+     19,
+     12,
+     131,
+     159
+    ]
+   }
+  ]
+ },
+ "temple_bells": {
+  "title": "Glocke und Gong",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/things/bell.png",
+    "canvas": [
+     88,
+     112
+    ],
+    "box": [
+     1,
+     1,
+     86,
+     110
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/things/cloud_gong.png",
+    "canvas": [
+     68,
+     68
+    ],
+    "box": [
+     1,
+     1,
+     66,
+     66
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/things/sounding_board.png",
+    "canvas": [
+     50,
+     62
+    ],
+    "box": [
+     1,
+     1,
+     48,
+     60
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/things/fish_board.png",
+    "canvas": [
+     120,
+     46
+    ],
+    "box": [
+     1,
+     1,
+     118,
+     44
+    ]
+   }
+  ]
+ },
+ "temple_drums": {
+  "title": "Trommeln und Klangholz",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/things/big_drum.png",
+    "canvas": [
+     98,
+     106
+    ],
+    "box": [
+     1,
+     1,
+     96,
+     104
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/things/wooden_fish.png",
+    "canvas": [
+     64,
+     54
+    ],
+    "box": [
+     1,
+     1,
+     62,
+     52
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/things/bell_beam.png",
+    "canvas": [
+     120,
+     34
+    ],
+    "box": [
+     1,
+     1,
+     118,
+     32
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/things/mallet.png",
+    "canvas": [
+     54,
+     24
+    ],
+    "box": [
+     1,
+     1,
+     52,
+     22
+    ]
+   }
+  ]
+ },
+ "temple_lanterns": {
+  "title": "Vier Laternen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/lamps/stone.png",
+    "canvas": [
+     48,
+     80
+    ],
+    "box": [
+     1,
+     1,
+     46,
+     78
+    ],
+    "panes": true
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/lamps/paper.png",
+    "canvas": [
+     40,
+     58
+    ],
+    "box": [
+     1,
+     1,
+     38,
+     56
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/lamps/floor.png",
+    "canvas": [
+     42,
+     66
+    ],
+    "box": [
+     1,
+     1,
+     40,
+     64
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/lamps/pole.png",
+    "canvas": [
+     44,
+     98
+    ],
+    "box": [
+     1,
+     1,
+     42,
+     96
+    ]
+   }
+  ]
+ },
+ "hall_things": {
+  "title": "In der Großen Halle",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/hall/altar.png",
+    "canvas": [
+     150,
+     74
+    ],
+    "box": [
+     1,
+     1,
+     148,
+     72
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/hall/incense.png",
+    "canvas": [
+     74,
+     82
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     80
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/hall/offering_box.png",
+    "canvas": [
+     106,
+     62
+    ],
+    "box": [
+     1,
+     1,
+     104,
+     60
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/hall/candle.png",
+    "canvas": [
+     38,
+     86
+    ],
+    "box": [
+     1,
+     1,
+     36,
+     84
+    ]
+   }
+  ]
+ },
+ "hall_things_2": {
+  "title": "In der Großen Halle, Teil 2",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/hall/vase.png",
+    "canvas": [
+     46,
+     86
+    ],
+    "box": [
+     1,
+     1,
+     44,
+     84
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/hall/cushion.png",
+    "canvas": [
+     54,
+     30
+    ],
+    "box": [
+     1,
+     1,
+     52,
+     28
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/hall/ornament.png",
+    "canvas": [
+     58,
+     98
+    ],
+    "box": [
+     1,
+     1,
+     56,
+     96
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/hall/scroll_desk.png",
+    "canvas": [
+     86,
+     54
+    ],
+    "box": [
+     1,
+     1,
+     84,
+     52
+    ]
+   }
+  ]
+ },
+ "stone_garden": {
+  "title": "Felsen im Steingarten",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/garden/stone_tall.png",
+    "canvas": [
+     62,
+     72
+    ],
+    "box": [
+     1,
+     1,
+     60,
+     70
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/garden/stone_wide.png",
+    "canvas": [
+     84,
+     50
+    ],
+    "box": [
+     1,
+     1,
+     82,
+     48
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/garden/stone_small.png",
+    "canvas": [
+     48,
+     40
+    ],
+    "box": [
+     1,
+     1,
+     46,
+     38
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/garden/stone_long.png",
+    "canvas": [
+     96,
+     62
+    ],
+    "box": [
+     1,
+     1,
+     94,
+     60
+    ]
+   }
+  ]
+ },
+ "garden_water": {
+  "title": "Wasserbecken und Rechen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/garden/water_basin.png",
+    "canvas": [
+     74,
+     56
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     54
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/garden/bamboo_spout.png",
+    "canvas": [
+     92,
+     82
+    ],
+    "box": [
+     1,
+     1,
+     90,
+     80
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/garden/rake.png",
+    "canvas": [
+     74,
+     98
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     96
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/garden/stone_round.png",
+    "canvas": [
+     40,
+     30
+    ],
+    "box": [
+     1,
+     1,
+     38,
+     28
+    ]
+   }
+  ]
+ },
+ "school_things": {
+  "title": "In der Schwertschule",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/school/mat_whole.png",
+    "canvas": [
+     44,
+     90
+    ],
+    "box": [
+     1,
+     1,
+     42,
+     88
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/school/mat_cut.png",
+    "canvas": [
+     70,
+     90
+    ],
+    "box": [
+     1,
+     1,
+     68,
+     88
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/school/dummy.png",
+    "canvas": [
+     66,
+     98
+    ],
+    "box": [
+     1,
+     1,
+     64,
+     96
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/school/armour.png",
+    "canvas": [
+     74,
+     102
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     100
+    ]
+   }
+  ]
+ },
+ "school_things_2": {
+  "title": "Schwertschule: Ständer und Bilder",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/school/sword_rack.png",
+    "canvas": [
+     86,
+     66
+    ],
+    "box": [
+     1,
+     1,
+     84,
+     64
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/school/practice_rack.png",
+    "canvas": [
+     142,
+     74
+    ],
+    "box": [
+     1,
+     1,
+     140,
+     72
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/school/scroll.png",
+    "canvas": [
+     46,
+     106
+    ],
+    "box": [
+     1,
+     1,
+     44,
+     104
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/school/tea_tray.png",
+    "canvas": [
+     74,
+     48
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     46
+    ]
+   }
+  ]
+ },
+ "kitchen_things": {
+  "title": "In der Klosterküche",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/kitchen/stove.png",
+    "canvas": [
+     152,
+     98
+    ],
+    "box": [
+     1,
+     1,
+     150,
+     96
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/kitchen/barrel.png",
+    "canvas": [
+     62,
+     70
+    ],
+    "box": [
+     1,
+     1,
+     60,
+     68
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/kitchen/barrel_gap.png",
+    "canvas": [
+     62,
+     78
+    ],
+    "box": [
+     1,
+     1,
+     60,
+     76
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/kitchen/pickle_barrel.png",
+    "canvas": [
+     74,
+     72
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     70
+    ]
+   }
+  ]
+ },
+ "kitchen_things_2": {
+  "title": "Klosterküche: Essen und Vorräte",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/kitchen/vegetables.png",
+    "canvas": [
+     74,
+     56
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     54
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/kitchen/rice_bales.png",
+    "canvas": [
+     106,
+     78
+    ],
+    "box": [
+     1,
+     1,
+     104,
+     76
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/kitchen/meal_tray.png",
+    "canvas": [
+     66,
+     42
+    ],
+    "box": [
+     1,
+     1,
+     64,
+     40
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/kitchen/big_pot.png",
+    "canvas": [
+     100,
+     88
+    ],
+    "box": [
+     1,
+     1,
+     98,
+     86
+    ]
+   }
+  ]
+ },
+ "tea_things": {
+  "title": "Im Teehaus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/tea/hearth.png",
+    "canvas": [
+     74,
+     60
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     58
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/tea/bowl.png",
+    "canvas": [
+     42,
+     34
+    ],
+    "box": [
+     1,
+     1,
+     40,
+     32
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/tea/tools.png",
+    "canvas": [
+     52,
+     36
+    ],
+    "box": [
+     1,
+     1,
+     50,
+     34
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/tea/sweets.png",
+    "canvas": [
+     50,
+     34
+    ],
+    "box": [
+     1,
+     1,
+     48,
+     32
+    ]
+   }
+  ]
+ },
+ "paper_doors": {
+  "title": "Papiertüren",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/doors/closed.png",
+    "canvas": [
+     86,
+     114
+    ],
+    "box": [
+     1,
+     1,
+     84,
+     112
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/doors/open.png",
+    "canvas": [
+     86,
+     114
+    ],
+    "box": [
+     1,
+     1,
+     84,
+     112
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/doors/torn.png",
+    "canvas": [
+     86,
+     114
+    ],
+    "box": [
+     1,
+     1,
+     84,
+     112
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/doors/painted.png",
+    "canvas": [
+     86,
+     114
+    ],
+    "box": [
+     1,
+     1,
+     84,
+     112
+    ]
+   }
+  ]
+ },
+ "paper_doors_2": {
+  "title": "Wandschirm, Fenster, Blume, Schwerter",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/doors/screen.png",
+    "canvas": [
+     170,
+     106
+    ],
+    "box": [
+     1,
+     1,
+     168,
+     104
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/doors/lattice.png",
+    "canvas": [
+     74,
+     66
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     64
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/tea/flower.png",
+    "canvas": [
+     34,
+     74
+    ],
+    "box": [
+     1,
+     1,
+     32,
+     72
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/tea/sword_shelf.png",
+    "canvas": [
+     90,
+     62
+    ],
+    "box": [
+     1,
+     1,
+     88,
+     60
+    ]
+   }
+  ]
+ },
+ "foxes": {
+  "title": "Füchse und Gaben",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/shrine/fox_left.png",
+    "canvas": [
+     46,
+     70
+    ],
+    "box": [
+     1,
+     1,
+     44,
+     68
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/shrine/fox_right.png",
+    "canvas": [
+     46,
+     70
+    ],
+    "box": [
+     1,
+     1,
+     44,
+     68
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/shrine/offering.png",
+    "canvas": [
+     64,
+     44
+    ],
+    "box": [
+     1,
+     1,
+     62,
+     42
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/kappa/footprints.png",
+    "canvas": [
+     98,
+     42
+    ],
+    "box": [
+     1,
+     1,
+     96,
+     40
+    ]
+   }
+  ]
+ },
+ "stone_monks": {
+  "title": "Kleine Steinfiguren",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/shrine/stone_monk_1.png",
+    "canvas": [
+     38,
+     54
+    ],
+    "box": [
+     1,
+     1,
+     36,
+     52
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/shrine/stone_monk_2.png",
+    "canvas": [
+     38,
+     54
+    ],
+    "box": [
+     1,
+     1,
+     36,
+     52
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/shrine/stone_monk_3.png",
+    "canvas": [
+     38,
+     54
+    ],
+    "box": [
+     1,
+     1,
+     36,
+     52
+    ]
+   }
+  ]
+ },
+ "farm_narrow": {
+  "title": "Schmales Bauernhaus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/farm_narrow.png",
+    "canvas": [
+     170,
+     190
+    ],
+    "box": [
+     6,
+     7,
+     159,
+     179
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "farm_wide": {
+  "title": "Breites Bauernhaus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/farm_wide.png",
+    "canvas": [
+     230,
+     190
+    ],
+    "box": [
+     6,
+     11,
+     219,
+     174
+    ]
+   }
+  ]
+ },
+ "village_smithy": {
+  "title": "Dorfschmiede 1582",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/smithy.png",
+    "canvas": [
+     210,
+     170
+    ],
+    "box": [
+     8,
+     2,
+     195,
+     155
+    ]
+   }
+  ]
+ },
+ "vine_bridge": {
+  "title": "Rankenbrücke",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/bridge.png",
+    "canvas": [
+     128,
+     104
+    ],
+    "box": [
+     0,
+     11,
+     128,
+     79
+    ],
+    "edges": "x"
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/bridge_torn.png",
+    "canvas": [
+     104,
+     120
+    ],
+    "box": [
+     8,
+     2,
+     71,
+     117
+    ]
+   }
+  ]
+ },
+ "cedars": {
+  "title": "Zedern",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/cedar_large.png",
+    "canvas": [
+     96,
+     230
+    ],
+    "box": [
+     3,
+     4,
+     91,
+     224
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/cedar_medium.png",
+    "canvas": [
+     84,
+     190
+    ],
+    "box": [
+     3,
+     4,
+     79,
+     184
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/cedar_small.png",
+    "canvas": [
+     70,
+     150
+    ],
+    "box": [
+     3,
+     4,
+     65,
+     144
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/pine_small.png",
+    "canvas": [
+     130,
+     120
+    ],
+    "box": [
+     1,
+     5,
+     128,
+     112
+    ]
+   }
+  ]
+ },
+ "pines": {
+  "title": "Kiefer und Ahorn",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/pine_large.png",
+    "canvas": [
+     190,
+     170
+    ],
+    "box": [
+     2,
+     6,
+     186,
+     164
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/maple.png",
+    "canvas": [
+     176,
+     166
+    ],
+    "box": [
+     6,
+     12,
+     165,
+     154
+    ]
+   }
+  ]
+ },
+ "bamboo": {
+  "title": "Bambus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/bamboo_large.png",
+    "canvas": [
+     84,
+     176
+    ],
+    "box": [
+     0,
+     5,
+     84,
+     163
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/bamboo_medium.png",
+    "canvas": [
+     64,
+     150
+    ],
+    "box": [
+     0,
+     2,
+     61,
+     140
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/bamboo_small.png",
+    "canvas": [
+     48,
+     120
+    ],
+    "box": [
+     0,
+     11,
+     48,
+     95
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/bamboo_cut.png",
+    "canvas": [
+     64,
+     56
+    ],
+    "box": [
+     11,
+     3,
+     44,
+     48
+    ]
+   }
+  ]
+ },
+ "june_flowers": {
+  "title": "Hortensien und Iris",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/plants/hydrangea_blue.png",
+    "canvas": [
+     62,
+     50
+    ],
+    "box": [
+     1,
+     1,
+     60,
+     48
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/plants/hydrangea_violet.png",
+    "canvas": [
+     62,
+     50
+    ],
+    "box": [
+     1,
+     1,
+     60,
+     48
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/plants/hydrangea_white.png",
+    "canvas": [
+     62,
+     50
+    ],
+    "box": [
+     1,
+     1,
+     60,
+     48
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/plants/iris.png",
+    "canvas": [
+     46,
+     66
+    ],
+    "box": [
+     1,
+     1,
+     44,
+     64
+    ]
+   }
+  ]
+ },
+ "june_plants": {
+  "title": "Farn, Lotus, Moosstein, Schilf",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/plants/fern.png",
+    "canvas": [
+     50,
+     42
+    ],
+    "box": [
+     1,
+     1,
+     48,
+     40
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/plants/lotus.png",
+    "canvas": [
+     78,
+     46
+    ],
+    "box": [
+     1,
+     1,
+     76,
+     44
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/plants/moss_stone.png",
+    "canvas": [
+     62,
+     42
+    ],
+    "box": [
+     1,
+     1,
+     60,
+     40
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/plants/reeds.png",
+    "canvas": [
+     50,
+     74
+    ],
+    "box": [
+     1,
+     1,
+     48,
+     72
+    ]
+   }
+  ]
+ },
+ "field_things": {
+  "title": "Auf dem Feld",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/village/scarecrow.png",
+    "canvas": [
+     74,
+     98
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     96
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/village/scarecrow_spy.png",
+    "canvas": [
+     74,
+     98
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     96
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/village/seedlings.png",
+    "canvas": [
+     74,
+     54
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     52
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/village/cucumbers.png",
+    "canvas": [
+     106,
+     56
+    ],
+    "box": [
+     1,
+     1,
+     104,
+     54
+    ]
+   }
+  ]
+ },
+ "village_things": {
+  "title": "Im Dorf 1582",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/village/well.png",
+    "canvas": [
+     94,
+     98
+    ],
+    "box": [
+     1,
+     1,
+     92,
+     96
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/village/straw_coat.png",
+    "canvas": [
+     66,
+     86
+    ],
+    "box": [
+     1,
+     1,
+     64,
+     84
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/village/back_frame.png",
+    "canvas": [
+     66,
+     82
+    ],
+    "box": [
+     1,
+     1,
+     64,
+     80
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/village/umbrella.png",
+    "canvas": [
+     86,
+     76
+    ],
+    "box": [
+     1,
+     1,
+     84,
+     74
+    ]
+   }
+  ]
+ },
+ "shinobi_tools": {
+  "title": "Fallen und Klappern",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/tools/caltrops.png",
+    "canvas": [
+     58,
+     38
+    ],
+    "box": [
+     1,
+     1,
+     56,
+     36
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/tools/clappers.png",
+    "canvas": [
+     142,
+     48
+    ],
+    "box": [
+     1,
+     1,
+     140,
+     46
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/tools/rope_post.png",
+    "canvas": [
+     46,
+     90
+    ],
+    "box": [
+     1,
+     1,
+     44,
+     88
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/bamboo_log.png",
+    "canvas": [
+     150,
+     50
+    ],
+    "box": [
+     3,
+     2,
+     147,
+     42
+    ]
+   }
+  ]
+ },
+ "climbing_wall": {
+  "title": "Kletterwand",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/tools/wall_cracks.png",
+    "canvas": [
+     98,
+     130
+    ],
+    "box": [
+     1,
+     1,
+     96,
+     128
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/tools/wall_steps.png",
+    "canvas": [
+     98,
+     130
+    ],
+    "box": [
+     1,
+     1,
+     96,
+     128
+    ]
+   }
+  ]
+ },
+ "army_camp": {
+  "title": "Lager der Soldaten",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/camp/curtain.png",
+    "canvas": [
+     202,
+     82
+    ],
+    "box": [
+     1,
+     1,
+     200,
+     80
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/camp/spears.png",
+    "canvas": [
+     110,
+     114
+    ],
+    "box": [
+     1,
+     1,
+     108,
+     112
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/camp/fire.png",
+    "canvas": [
+     86,
+     86
+    ],
+    "box": [
+     1,
+     1,
+     84,
+     84
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/camp/war_drum.png",
+    "canvas": [
+     82,
+     82
+    ],
+    "box": [
+     1,
+     1,
+     80,
+     80
+    ]
+   }
+  ]
+ },
+ "army_camp_2": {
+  "title": "Banner, Kiste, Rauchkugel",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/camp/banner.png",
+    "canvas": [
+     42,
+     132
+    ],
+    "box": [
+     1,
+     1,
+     40,
+     130
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/camp/armour_box.png",
+    "canvas": [
+     70,
+     66
+    ],
+    "box": [
+     1,
+     1,
+     68,
+     64
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/tools/smoke.png",
+    "canvas": [
+     98,
+     82
+    ],
+    "box": [
+     1,
+     1,
+     96,
+     80
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/bamboo_shoot.png",
+    "canvas": [
+     40,
+     48
+    ],
+    "box": [
+     7,
+     5,
+     27,
+     40
+    ]
+   }
+  ]
+ },
+ "kappa_clues": {
+  "title": "Spuren des Wassergeists",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/kappa/bowl.png",
+    "canvas": [
+     46,
+     28
+    ],
+    "box": [
+     1,
+     1,
+     44,
+     26
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/samurai/kappa/basket_shell.png",
+    "canvas": [
+     66,
+     66
+    ],
+    "box": [
+     1,
+     1,
+     64,
+     64
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/samurai/kappa/cucumber.png",
+    "canvas": [
+     44,
+     28
+    ],
+    "box": [
+     1,
+     1,
+     42,
+     26
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/samurai/kappa/leaf_skirt.png",
+    "canvas": [
+     58,
+     46
+    ],
+    "box": [
+     1,
+     1,
+     56,
+     44
+    ]
+   }
+  ]
+ },
+ "house_round": {
+  "title": "Rundes Haus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/house_round.png",
+    "canvas": [
+     132,
+     156
+    ],
+    "box": [
+     2,
+     16,
+     128,
+     133
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "house_tall": {
+  "title": "Schmales Haus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/house_tall.png",
+    "canvas": [
+     104,
+     206
+    ],
+    "box": [
+     2,
+     16,
+     100,
+     183
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "house_garden": {
+  "title": "Haus mit Dachgarten",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/house_garden.png",
+    "canvas": [
+     190,
+     140
+    ],
+    "box": [
+     6,
+     27,
+     179,
+     106
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "future_tower": {
+  "title": "Wohnturm",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/tower.png",
+    "canvas": [
+     170,
+     400
+    ],
+    "box": [
+     5,
+     2,
+     161,
+     391
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "museum_front": {
+  "title": "Museum der Zeit",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/museum.png",
+    "canvas": [
+     420,
+     280
+    ],
+    "box": [
+     6,
+     8,
+     409,
+     272
+    ]
+   }
+  ]
+ },
+ "professor_lab": {
+  "title": "Labor von Professor Flimmer",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/lab.png",
+    "canvas": [
+     330,
+     230
+    ],
+    "box": [
+     4,
+     2,
+     323,
+     221
+    ]
+   }
+  ]
+ },
+ "train_front": {
+  "title": "Schwebebahn: Triebwagen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/train_front.png",
+    "canvas": [
+     300,
+     120
+    ],
+    "box": [
+     10,
+     16,
+     283,
+     89
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "train_middle": {
+  "title": "Schwebebahn: Mittelwagen",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/train_middle.png",
+    "canvas": [
+     300,
+     120
+    ],
+    "box": [
+     8,
+     16,
+     285,
+     89
+    ],
+    "edges": "x"
+   }
+  ],
+  "like": "train_front"
+ },
+ "train_stop": {
+  "title": "Haltestelle",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/train_stop.png",
+    "canvas": [
+     220,
+     150
+    ],
+    "box": [
+     2,
+     6,
+     216,
+     141
+    ]
+   }
+  ]
+ },
+ "thousand_year_oak": {
+  "title": "Die Eiche, tausend Jahre alt",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/thousand_year_oak.png",
+    "canvas": [
+     340,
+     330
+    ],
+    "box": [
+     0,
+     0,
+     340,
+     330
+    ]
+   }
+  ]
+ },
+ "cherry_trees": {
+  "title": "Kirschbäume und Bambus",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/cherry_tree_1.png",
+    "canvas": [
+     162,
+     176
+    ],
+    "box": [
+     0,
+     0,
+     162,
+     176
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/cherry_tree_2.png",
+    "canvas": [
+     161,
+     177
+    ],
+    "box": [
+     0,
+     0,
+     161,
+     177
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/cherry_tree_small.png",
+    "canvas": [
+     57,
+     66
+    ],
+    "box": [
+     0,
+     0,
+     57,
+     66
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/park/bamboo.png",
+    "canvas": [
+     84,
+     136
+    ],
+    "box": [
+     1,
+     1,
+     82,
+     134
+    ]
+   }
+  ]
+ },
+ "dinosaur": {
+  "title": "Dinosaurier",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/museum/dinosaur.png",
+    "canvas": [
+     320,
+     230
+    ],
+    "box": [
+     1,
+     1,
+     318,
+     228
+    ]
+   }
+  ]
+ },
+ "mammoth": {
+  "title": "Mammut",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/museum/mammoth.png",
+    "canvas": [
+     260,
+     210
+    ],
+    "box": [
+     1,
+     1,
+     258,
+     208
+    ]
+   }
+  ]
+ },
+ "hideouts": {
+  "title": "Verstecke",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/hide_bin.png",
+    "canvas": [
+     60,
+     76
+    ],
+    "box": [
+     8,
+     10,
+     45,
+     61
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/hide_fridge.png",
+    "canvas": [
+     70,
+     92
+    ],
+    "box": [
+     6,
+     8,
+     59,
+     83
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/hide_flower_pot.png",
+    "canvas": [
+     84,
+     96
+    ],
+    "box": [
+     5,
+     6,
+     75,
+     85
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/hide_washing_machine.png",
+    "canvas": [
+     72,
+     84
+    ],
+    "box": [
+     6,
+     6,
+     60,
+     77
+    ]
+   }
+  ]
+ },
+ "hideouts_2": {
+  "title": "Verstecke, Teil 2",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/hide_box.png",
+    "canvas": [
+     86,
+     76
+    ],
+    "box": [
+     4,
+     4,
+     79,
+     67
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/hide_vending_machine.png",
+    "canvas": [
+     84,
+     120
+    ],
+    "box": [
+     6,
+     6,
+     72,
+     107
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/hide_rain_barrel.png",
+    "canvas": [
+     72,
+     86
+    ],
+    "box": [
+     8,
+     4,
+     57,
+     77
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/hide_laundry_basket.png",
+    "canvas": [
+     92,
+     78
+    ],
+    "box": [
+     8,
+     3,
+     77,
+     70
+    ]
+   }
+  ]
+ },
+ "street_future": {
+  "title": "Straße der Zukunft",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/street_lamp.png",
+    "canvas": [
+     44,
+     190
+    ],
+    "box": [
+     7,
+     16,
+     31,
+     172
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/screen_pillar.png",
+    "canvas": [
+     76,
+     104
+    ],
+    "box": [
+     4,
+     6,
+     69,
+     96
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/hover_bench.png",
+    "canvas": [
+     100,
+     54
+    ],
+    "box": [
+     6,
+     6,
+     88,
+     48
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/drinking_fountain.png",
+    "canvas": [
+     56,
+     78
+    ],
+    "box": [
+     6,
+     9,
+     45,
+     66
+    ]
+   }
+  ]
+ },
+ "street_future_2": {
+  "title": "Straße der Zukunft, Teil 2",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/sign_post.png",
+    "canvas": [
+     76,
+     96
+    ],
+    "box": [
+     6,
+     5,
+     65,
+     88
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/flower_box.png",
+    "canvas": [
+     100,
+     56
+    ],
+    "box": [
+     5,
+     10,
+     92,
+     41
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/start_plate.png",
+    "canvas": [
+     92,
+     56
+    ],
+    "box": [
+     4,
+     8,
+     85,
+     45
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/park/stone_lantern.png",
+    "canvas": [
+     52,
+     84
+    ],
+    "box": [
+     1,
+     1,
+     50,
+     82
+    ],
+    "panes": true
+   }
+  ]
+ },
+ "capsule_bay": {
+  "title": "Bucht für die Zeitkapsel",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/capsule_bay.png",
+    "canvas": [
+     230,
+     150
+    ],
+    "box": [
+     7,
+     24,
+     217,
+     117
+    ]
+   }
+  ]
+ },
+ "park": {
+  "title": "Park",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/park/gate.png",
+    "canvas": [
+     168,
+     150
+    ],
+    "box": [
+     1,
+     1,
+     166,
+     148
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/park/bridge.png",
+    "canvas": [
+     176,
+     92
+    ],
+    "box": [
+     1,
+     1,
+     174,
+     90
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/park/lily_pads.png",
+    "canvas": [
+     76,
+     44
+    ],
+    "box": [
+     1,
+     1,
+     74,
+     42
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/park/koi.png",
+    "canvas": [
+     64,
+     40
+    ],
+    "box": [
+     1,
+     1,
+     62,
+     38
+    ]
+   }
+  ]
+ },
+ "museum_things": {
+  "title": "Museum: Vitrine und Schilder",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/museum/showcase.png",
+    "canvas": [
+     84,
+     104
+    ],
+    "box": [
+     1,
+     1,
+     82,
+     102
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/museum/pedestal.png",
+    "canvas": [
+     60,
+     46
+    ],
+    "box": [
+     1,
+     1,
+     58,
+     44
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/museum/rope.png",
+    "canvas": [
+     124,
+     54
+    ],
+    "box": [
+     1,
+     1,
+     122,
+     52
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/museum/do_not_touch.png",
+    "canvas": [
+     46,
+     66
+    ],
+    "box": [
+     1,
+     1,
+     44,
+     64
+    ]
+   }
+  ]
+ },
+ "museum_things_2": {
+  "title": "Museum: Rüstung, Vase, Bild",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/museum/audio_guide.png",
+    "canvas": [
+     46,
+     86
+    ],
+    "box": [
+     1,
+     1,
+     44,
+     84
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/museum/armour.png",
+    "canvas": [
+     56,
+     96
+    ],
+    "box": [
+     1,
+     1,
+     54,
+     94
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/museum/vase.png",
+    "canvas": [
+     48,
+     72
+    ],
+    "box": [
+     1,
+     1,
+     46,
+     70
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/museum/frame.png",
+    "canvas": [
+     100,
+     80
+    ],
+    "box": [
+     1,
+     1,
+     98,
+     78
+    ]
+   }
+  ]
+ },
+ "museum_security": {
+  "title": "Museum: Alarm",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/museum/fast_gate.png",
+    "canvas": [
+     128,
+     120
+    ],
+    "box": [
+     1,
+     1,
+     126,
+     118
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/museum/fast_gate_open.png",
+    "canvas": [
+     128,
+     120
+    ],
+    "box": [
+     1,
+     1,
+     126,
+     118
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/museum/shop_counter.png",
+    "canvas": [
+     168,
+     96
+    ],
+    "box": [
+     1,
+     1,
+     166,
+     94
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/museum/beam_post.png",
+    "canvas": [
+     28,
+     84
+    ],
+    "box": [
+     1,
+     1,
+     26,
+     82
+    ]
+   }
+  ]
+ },
+ "roof_things": {
+  "title": "Auf den Dächern",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/roof/plate.png",
+    "canvas": [
+     96,
+     64
+    ],
+    "box": [
+     1,
+     1,
+     94,
+     62
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/roof/plate_cracked.png",
+    "canvas": [
+     96,
+     64
+    ],
+    "box": [
+     1,
+     1,
+     94,
+     62
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/roof/plank.png",
+    "canvas": [
+     128,
+     30
+    ],
+    "box": [
+     1,
+     1,
+     126,
+     28
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/roof/vent.png",
+    "canvas": [
+     56,
+     56
+    ],
+    "box": [
+     1,
+     1,
+     54,
+     54
+    ]
+   }
+  ]
+ },
+ "roof_things_2": {
+  "title": "Auf den Dächern, Teil 2",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/roof/antenna.png",
+    "canvas": [
+     60,
+     112
+    ],
+    "box": [
+     1,
+     1,
+     58,
+     110
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/roof/water_tank.png",
+    "canvas": [
+     88,
+     108
+    ],
+    "box": [
+     1,
+     1,
+     86,
+     106
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/roof/laundry.png",
+    "canvas": [
+     170,
+     84
+    ],
+    "box": [
+     1,
+     1,
+     168,
+     82
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/roof/greenhouse.png",
+    "canvas": [
+     116,
+     92
+    ],
+    "box": [
+     1,
+     1,
+     114,
+     90
+    ]
+   }
+  ]
+ },
+ "cat_clues": {
+  "title": "Spuren der unsichtbaren Katze",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/cat/petal_heap.png",
+    "canvas": [
+     72,
+     48
+    ],
+    "box": [
+     1,
+     1,
+     70,
+     46
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/cat/petal_cat.png",
+    "canvas": [
+     64,
+     72
+    ],
+    "box": [
+     1,
+     1,
+     62,
+     70
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/cat/sock.png",
+    "canvas": [
+     44,
+     44
+    ],
+    "box": [
+     1,
+     1,
+     42,
+     42
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/cat/stealth_box.png",
+    "canvas": [
+     84,
+     72
+    ],
+    "box": [
+     1,
+     1,
+     82,
+     70
+    ]
+   }
+  ]
+ },
+ "cat_clues_2": {
+  "title": "Pfoten, Napf, Alarmlampe, Kartenleser",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/cat/paw_prints.png",
+    "canvas": [
+     96,
+     40
+    ],
+    "box": [
+     1,
+     1,
+     94,
+     38
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/cat/bowl.png",
+    "canvas": [
+     48,
+     32
+    ],
+    "box": [
+     1,
+     1,
+     46,
+     30
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/museum/alarm_lamp.png",
+    "canvas": [
+     40,
+     44
+    ],
+    "box": [
+     1,
+     1,
+     38,
+     42
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/museum/card_reader.png",
+    "canvas": [
+     34,
+     44
+    ],
+    "box": [
+     1,
+     1,
+     32,
+     42
+    ]
+   }
+  ]
+ },
+ "party": {
+  "title": "Das Fest",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/party/buffet.png",
+    "canvas": [
+     154,
+     88
+    ],
+    "box": [
+     1,
+     1,
+     152,
+     86
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/party/cake.png",
+    "canvas": [
+     76,
+     80
+    ],
+    "box": [
+     1,
+     1,
+     74,
+     78
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/party/balloons.png",
+    "canvas": [
+     68,
+     104
+    ],
+    "box": [
+     1,
+     1,
+     66,
+     102
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/party/presents.png",
+    "canvas": [
+     88,
+     74
+    ],
+    "box": [
+     1,
+     1,
+     86,
+     72
+    ]
+   }
+  ]
+ },
+ "party_2": {
+  "title": "Lichterkette und Feuerwerk",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/party/lanterns.png",
+    "canvas": [
+     224,
+     54
+    ],
+    "box": [
+     1,
+     1,
+     222,
+     52
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/party/fireworks.png",
+    "canvas": [
+     74,
+     74
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     72
+    ]
+   }
+  ]
+ },
+ "my_room": {
+  "title": "Dein Zimmer",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/room/bed.png",
+    "canvas": [
+     112,
+     132
+    ],
+    "box": [
+     1,
+     1,
+     110,
+     130
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/room/desk.png",
+    "canvas": [
+     134,
+     100
+    ],
+    "box": [
+     1,
+     1,
+     132,
+     98
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/room/telescope.png",
+    "canvas": [
+     74,
+     104
+    ],
+    "box": [
+     1,
+     1,
+     72,
+     102
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/room/beanbag.png",
+    "canvas": [
+     76,
+     64
+    ],
+    "box": [
+     1,
+     1,
+     74,
+     62
+    ]
+   }
+  ]
+ },
+ "my_room_2": {
+  "title": "Regal und Teppich",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/room/shelf.png",
+    "canvas": [
+     184,
+     114
+    ],
+    "box": [
+     1,
+     1,
+     182,
+     112
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/room/rug.png",
+    "canvas": [
+     154,
+     94
+    ],
+    "box": [
+     1,
+     1,
+     152,
+     92
+    ]
+   }
+  ]
+ },
+ "souvenirs": {
+  "title": "Andenken",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/souvenirs/acorn.png",
+    "canvas": [
+     40,
+     40
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     37
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/souvenirs/honey.png",
+    "canvas": [
+     40,
+     40
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     37
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/souvenirs/gear_star.png",
+    "canvas": [
+     40,
+     40
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     37
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/souvenirs/owl.png",
+    "canvas": [
+     40,
+     40
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     37
+    ]
+   }
+  ]
+ },
+ "souvenirs_2": {
+  "title": "Andenken, Teil 2",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "file": "assets/test_art/future/souvenirs/jester_cap.png",
+    "canvas": [
+     40,
+     40
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     37
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "file": "assets/test_art/future/souvenirs/dragon_scale.png",
+    "canvas": [
+     40,
+     40
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     37
+    ]
+   },
+   {
+    "field": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/souvenirs/newspaper.png",
+    "canvas": [
+     40,
+     40
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     37
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/souvenirs/cuckoo_clock.png",
+    "canvas": [
+     40,
+     40
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     37
+    ]
+   }
+  ]
+ },
+ "souvenirs_3": {
+  "title": "Andenken, Teil 3",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     0.5,
+     1
+    ],
+    "file": "assets/test_art/future/souvenirs/argus.png",
+    "canvas": [
+     40,
+     40
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     37
+    ]
+   },
+   {
+    "field": [
+     0.5,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/souvenirs/trophy.png",
+    "canvas": [
+     40,
+     40
+    ],
+    "box": [
+     2,
+     2,
+     36,
+     37
+    ]
+   }
+  ]
+ },
+ "prologue_1": {
+  "title": "Prolog 1: kurz vor dem Start",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/prologue_1.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "prologue_2": {
+  "title": "Prolog 2: im Zeitstrudel",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/prologue_2.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "prologue_3": {
+  "title": "Prolog 3: Absturz in der Steinzeit",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/prologue_3.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "travel_stone_age": {
+  "title": "Reisebild Steinzeit",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/travel_stone_age.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "travel_antiquity": {
+  "title": "Reisebild Antike",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/travel_antiquity.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "travel_middle_ages": {
+  "title": "Reisebild Mittelalter",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/travel_middle_ages.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "travel_industrial_age": {
+  "title": "Reisebild Industriezeit",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/travel_industrial_age.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "travel_future": {
+  "title": "Reisebild Zukunft",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/travel_future.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "travel_samurai_age": {
+  "title": "Reisebild Samuraizeit",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/travel_samurai_age.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "mountain_lights": {
+  "title": "Lichter am Berg",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/mountain_lights.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "mountain_pass": {
+  "title": "Morgen am Pass",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/mountain_pass.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "skyline_future": {
+  "title": "Blick über die Dächer",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/future/skyline.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
+ },
+ "ending": {
+  "title": "Schlussbild: das Fest",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/test_art/ui/ending.png",
+    "canvas": [
+     480,
+     270
+    ],
+    "box": [
+     0,
+     0,
+     480,
+     270
+    ],
+    "full": true
+   }
+  ],
+  "scene": true
  }
 }

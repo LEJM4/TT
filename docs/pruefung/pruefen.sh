@@ -19,7 +19,7 @@
 #   bash docs/pruefung/pruefen.sh castle.gd levels/middle_ages/middle_ages.tscn
 #   bash docs/pruefung/pruefen.sh play_treasury.gd levels/middle_ages/middle_ages.tscn [abgeben] [schwert] [sterben] [ab=keller] [ab=schatz]
 #   bash docs/pruefung/pruefen.sh treasury.gd levels/middle_ages/middle_ages.tscn
-#   bash docs/pruefung/pruefen.sh play_harbor.gd levels/antiquity/antiquity.tscn [kurz]
+#   bash docs/pruefung/pruefen.sh play_harbor.gd levels/antiquity/antiquity.tscn [kurz] [warte=30]
 #   bash docs/pruefung/pruefen.sh harbor.gd levels/antiquity/antiquity.tscn
 #   bash docs/pruefung/pruefen.sh harbor.gd levels/test_chamber/test_chamber.tscn
 #   bash docs/pruefung/pruefen.sh play_temple.gd levels/antiquity/antiquity.tscn [ganz] [tempel]
@@ -47,6 +47,7 @@
 #   bash docs/pruefung/pruefen.sh workshop.gd levels/test_chamber/test_chamber.tscn
 #   bash docs/pruefung/pruefen.sh play_return.gd levels/time_capsule/time_capsule.tscn [tag]
 #   bash docs/pruefung/pruefen.sh senses.gd levels/stone_age/stone_age.tscn
+#   bash docs/pruefung/pruefen.sh lights.gd levels/middle_ages/middle_ages.tscn   nie mehr als 16 Lichter im Bild? Geht mit jedem Level
 #   BILD=1 bash docs/pruefung/pruefen.sh pictures.gd levels/stone_age/stone_age.tscn pic=name,400,520,r
 #
 # BILD=1 startet mit Bildschirm (xvfb). ZEIT begrenzt den Lauf in Sekunden.

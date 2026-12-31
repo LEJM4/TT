@@ -38,10 +38,21 @@ Palmen und Felsen der Hafenstadt von `tools/make_town.py`; in `Backgrounds/Tiles
 Wände, Meer, Stege und Felswände, Kacheln zu 32 Bildpunkten. Die Bilder im Paket bleiben unverändert; die
 Oberfläche – Symbole, Tasten, Herzen, Sprechblasen – nimmt weiter die aus dem Paket.
 
-## Neue Bilder aus der Bild-KI – `assets/art_new/`
+## Neue Bilder aus der Bild-KI – `assets/art_new/` und `assets/assets_new/`
 
-Hierhin kommen Bögen aus der Bild-KI, so wie sie sind, benannt wie auf der Prompt-Seite. Godot übergeht den
-Ordner. `tools/fit_images.py` macht daraus die Bilder in `test_art/` und `nature/`; wie, steht in `ai_art/LIESMICH.md`.
+Hierhin kommen Bilder aus der Bild-KI, so wie sie sind, benannt wie auf der Prompt-Seite; welcher der beiden Ordner,
+ist gleich. Gemalt werden nur Gebäude und Umgebung, alle Figuren bleiben im Stil des Pakets. Godot übergeht beide
+Ordner. `tools/fit_images.py` macht daraus die Bilder in `cozy/`, `test_art/` und `nature/`; wie, steht in
+`ai_art/LIESMICH.md`.
+
+## Cozy-Stil – `assets/cozy/`
+
+Neue Dinge im Stil der drei Häuser des Nutzers, seit dem 28.12.2026. 2 Bildpunkte sind 1 Pixel der Welt, der Rand ist
+fast schwarz, gemalt ist nur der Tag, gesehen wird alles von oben. `village/` Häuser und Dinge des Dorfs: `inn` Wirtshaus, `small_hut` kleine Hütte,
+`cottage` Haus mit Giebel, die anderen heißen wie ihre Szene. `interior/` Möbel, `harbor/` die Hafenstadt, `props/`
+Dinge aus allen Leveln: Truhen, Zeitanker, Schalter, Türen. Ein Bild mit `_glow` zeigt nur die Scheiben und Laternen,
+die nachts leuchten, eins mit `_embers` die Glut in Ofen und Esse. Zweite Zustände und Zaunstücke rechnet
+`tools/make_cozy_things.py` aus den gemalten, ebenso Schiffe im Wasser. `ground/` Böden, umgefärbt aus dem Paket von `tools/make_cozy_ground.py`.
 
 ## Natur – `assets/nature/`
 
@@ -73,7 +84,7 @@ Bilder, die nicht aus dem Paket stammen und vorerst für spätere Pixelgrafik st
 - `items/vault_key.png`, `dragon_scale.png`, `servant_clothes.png`, je mit `…_fine.png` – Symbole (L3c).
 - `capsule/` – die Zeitkapsel innen (Z), gezeichnet von Claude nach dem Bild der Kapsel: der Raum als ein Bild, das Fenster mit zwölf Bildern des Zeitstrudels, der Zeitraum draußen, Lagerkiste, Kissen und Korb der Begleiter, Podest und Pult, Sessel, Tank, Regal, Schaltwand, Lampe, Bodenluke, Werkbank unter dem Tuch, Luke des Händlers. Mit Z2 dazu: die Werkbank ohne Tuch, das fallende Tuch, der Zettel und die offene Luke in zwei Bildern, hinter und vor dem Händler.
 - `ui/` – die Zeitkarte (Z): Zeichen der fünf Epochen, Rahmen der Stationen, Haken und der Zeitstrom, in Pixeln der Oberfläche.
-- `harbor/` – die Hafenstadt der Antike (L2a), 2 Bildpunkte sind 1 Pixel der Welt. Gezeichnet von Claude: Tempel, Treppe, Stadion, Fass, Eule, Feuerschale, Zielscheibe mit Schiene, Korb, Spritzer und Aufblitzen. Aus Teilen des Pakets umgebaut: Werkstatt, Kran mit Boot, Gatter, Nest, Gras auf Sand und grüne Felskante; Felsbrocken und Aufprall sind aus dem Paket, nur feiner.
+- `harbor/` – die Hafenstadt der Antike (L2a), 2 Bildpunkte sind 1 Pixel der Welt. Gezeichnet von Claude: Tempel, Treppe, Stadion, Fass, Eule, Feuerschale, Zielscheibe mit Schiene, Korb, Spritzer und Aufblitzen. Aus Teilen des Pakets umgebaut: Werkstatt, Kran mit Boot, Gatter, Nest, Gras auf Sand und grüne Felskante; Felsbrocken und Aufprall sind aus dem Paket, nur feiner. Seit dem 30.12.2026 zeigt das Spiel davon nur noch Boden, Felskante, Felsbrocken, Schiene, Seil und Effekte; alles andere kommt aus `cozy/harbor/`.
 - `animals/sheep.png`, `sheep_gold.png`, `gull.png` – Schaf, goldenes Schaf und Möwe (L2a), gezeichnet von Claude, Blick nach rechts.
 - `characters/bronze_guard_idle.png`, `bronze_guard_walk.png` – Bronzewächter (L2a), der Gladiator des Pakets in Bronze.
 - `items/gear.png`, `wool.png`, `lantern.png`, je mit `…_fine.png` – Zahnrad, Wolle und Laterne (L2a).

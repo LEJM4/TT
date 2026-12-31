@@ -28,6 +28,7 @@ color = Color(0.75, 0.5, 0.3, 1)
 skin = ExtResource("4_skin")
 
 [node name="Interactable" parent="." instance=ExtResource("5_interactable")]
+prompt_offset = Vector2(0, -15)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
 shape = SubResource("RectangleShape2D_reach")

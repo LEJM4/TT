@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/harbor/temple_stairs.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/temple_stairs.png" id="1_image"]
 
 [node name="TempleStairs" type="Node2D"]
-editor_description = "Treppe zum Tempel hinauf (L2a), 66 x 88 Pixel; man läuft darüber. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Treppe zum Tempel hinauf (L2a), 66 x 88 Pixel; man läuft darüber. Bild des Nutzers vom 30.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
 z_index = -4
 
 [node name="Image" type="Sprite2D" parent="."]

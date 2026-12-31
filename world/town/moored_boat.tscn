@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/town/rowboat.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/rowboat_afloat.png" id="1_image"]
 [ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="2_interactable"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
@@ -13,7 +13,7 @@ editor_description = "Das Ruderboot des Händlers, festgemacht (L2c): E an ihm f
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-32, -32)
+offset = Vector2(-40, -37)
 
 [node name="Interactable" parent="." instance=ExtResource("2_interactable")]
 position = Vector2(-4, -6)

@@ -6,6 +6,8 @@ extends Sprite2D
 ## hellen Scheiben, an derselben Stelle wie im Bild, und ist "Unshaded": Am Tag sieht man keinen
 ## Unterschied, nachts bleiben sie hell. Wird das Haus durchsichtig, weil jemand dahinter steht
 ## (SeeThrough), wird er es mit.
+## Glut in Ofen und Esse brennt auch am Tag: dieselbe Hilfe mit day_strength 1 und eigenem Blatt
+## (29.12.2026, Knoten "Embers").
 ## Rein fürs Auge - er entscheidet nichts.
 ##
 ## Abschalten: Knoten löschen - nachts sind die Fenster dunkel.
@@ -14,6 +16,8 @@ extends Sprite2D
 @export var image: NodePath = ^"../Image"
 ## So hell leuchtet er bei voller Dunkelheit.
 @export_range(0.0, 1.0, 0.05) var strength := 0.9
+## So viel davon bleibt am hellen Tag: 0 für Scheiben, 1 für Glut.
+@export_range(0.0, 1.0, 0.05) var day_strength := 0.0
 
 var _picture: CanvasItem
 var _darkness := 0.0
@@ -35,7 +39,7 @@ func _on_day_time_changed(_seconds: float, _phase: StringName, darkness: float) 
 
 
 func _update() -> void:
-	var alpha := clampf(_darkness * 1.6, 0.0, 1.0) * strength
+	var alpha := maxf(clampf(_darkness * 1.6, 0.0, 1.0), day_strength) * strength
 	if is_instance_valid(_picture):
 		alpha *= _picture.self_modulate.a
 	self_modulate.a = alpha

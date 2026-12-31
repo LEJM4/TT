@@ -125,7 +125,7 @@ position = Vector2(50, 142)
 position = Vector2(112, 120)
 
 [node name="Curtain" parent="Furniture" instance=ExtResource("11_curtain_wide")]
-position = Vector2(128, 27)
+position = Vector2(128, 29)
 
 [node name="CurtainLeft" parent="Furniture" instance=ExtResource("12_curtain_small")]
 position = Vector2(100, 27)

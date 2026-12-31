@@ -2,16 +2,21 @@
 #
 # Eine Bild-KI trifft den Stil, aber selten das Pixelraster: Jedes Bild hat andere "Pixel", weiche
 # Kanten und Tausende Farbtöne. Das Skript bringt alle auf dasselbe Maß:
-#   1. Hintergrund weg - Magenta oder schon durchsichtig.
+#   1. Hintergrund weg - Magenta, ein gemaltes Schachbrett oder schon durchsichtig.
 #   2. Ein Bogen wird in seine Dinge zerlegt; was über sein Feld ragt, bleibt ganz.
 #   3. Jedes Ding bekommt genau die Größe und den Platz, die sein Bild im Spiel hat:
 #      2 Bildpunkte sind 1 Pixel der Welt, wie bei den feinen Paketbildern. Hat die KI schon fast
 #      in dieser Größe gemalt, bleibt jeder ihrer Pixel stehen.
-#   4. Farben: Laub, Holz und Stein folgen den Verläufen des Pakets, der Rest rückt an die
-#      nächste Paketfarbe. Wenige Töne, keine einzelnen Pünktchen.
-#   5. Dunkler Rand wie im Paket, bei dünnen Halmen nur ein dunklerer Ton.
+#   4. Farben: Im Cozy-Stil (28.12.2026, "cozy" im Auftrag) bleiben die Farben des Bilds, mit vielen
+#      Tönen und fast schwarzem Rand, wie bei den drei Häusern des Nutzers. Ohne "cozy" gilt der
+#      Mittelweg vom 27.12.2026: Laub, Holz und Stein folgen den Verläufen des Pakets, der Rest rückt an
+#      die nächste Paketfarbe.
+#   5. Dunkler Rand, bei dünnen Halmen nur ein dunklerer Ton.
+#   6. Gemalt wird nur der Tag. Hellblaue Scheiben und Lampengläser findet das Skript und schreibt sie
+#      warm leuchtend nach NAME_glow.png - das Blatt für components/window_glow ("panes" im Auftrag).
+#      Glut in Ofen und Esse kommt auf ein eigenes Blatt, NAME_embers.png ("embers": die Felder mit dem dunklen Loch).
 #
-# Die Bilder liegen in assets/art_new/ und heißen wie ihr Auftrag. Welcher Auftrag was enthält und
+# Die Bilder liegen in assets/art_new/ oder assets/assets_new/ und heißen wie ihr Auftrag. Welcher Auftrag was enthält und
 # wohin es gehört, steht in ai_art/jobs.json. Prompts und Ablauf: ai_art/LIESMICH.md.
 #
 # Aufruf im Projektordner:
@@ -27,7 +32,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-from clean_pixel_art import bounds, detect_grid, image_palette, nearest, to_oklab
+from clean_pixel_art import bounds, detect_grid, edge_strength, image_palette, nearest, phase, to_oklab
 from refine_sprites import M1_BACK, M2_BACK, beside, scale2x
 
 
@@ -36,6 +41,9 @@ def colors(text):
 
 
 LINE = colors("141b1b")[0]
+INK = colors("08070e")[0]       # Rand im Cozy-Stil, gemessen an den drei Häusern des Nutzers
+GLOW = colors("ffe08a ffc45e f2914a")       # Licht hinter einer Scheibe, von oben nach unten
+EMBERS = colors("7a2a1c c2461f f08a2e ffd06a")       # Glut in Ofen und Esse, von oben nach unten
 # Verläufe von dunkel nach hell, aus den Farben des Pakets
 RAMPS = {
     "leaf": colors("28504a 2f6b48 4d9240 78a938 a9be3c c9d552"),
@@ -103,8 +111,43 @@ def without_glow(a, depth):
     return out
 
 
+def light_grey(a):
+    return (a[..., :3].mean(-1) > 128) & (a[..., :3].max(-1) - a[..., :3].min(-1) < 26)
+
+
+def cut_checkerboard(a):
+    """Manche Bild-KI malt "durchsichtig" als graues Karomuster. Es wird vom Bildrand her entfernt, der dunkle
+    Rand des Dings hält auf. Ringsum eingeschlossene Stücke nur, wenn beide Grautöne des Musters darin liegen -
+    oder wenn sie klein sind und genau einen davon haben, wie zwischen einem Schild und seiner Stange."""
+    grey = light_grey(a)
+    border = np.zeros(grey.shape, bool)
+    border[0], border[-1], border[:, 0], border[:, -1] = True, True, True, True
+    empty = spread(border, grey)
+    light = a[..., :3].mean(-1)
+    dark_tone, light_tone = np.percentile(light[empty], (15, 85))
+    middle = (dark_tone + light_tone) / 2
+    rest = islands(grey & ~empty & (light > dark_tone - 12))
+    names, size = np.unique(rest, return_counts=True)
+    for name, count in zip(names, size):
+        if name == 0 or count < rest.size / 60000:
+            continue
+        spot = rest == name
+        share = (light[spot] > middle).mean()
+        own = np.minimum(abs(np.median(light[spot]) - dark_tone), abs(np.median(light[spot]) - light_tone))
+        colourless = np.median((a[..., :3].max(-1) - a[..., :3].min(-1))[spot]) < 7      # eine Scheibe ist bläulich
+        if 0.25 < share < 0.75 or (count < rest.size / 3000 and own < 7 and colourless):
+            empty |= spot
+    # Der Saum ist aus Grau und Rand gemischt
+    pale = (light > 96) & (a[..., :3].max(-1) - a[..., :3].min(-1) < 40)
+    for _ in range(max(1, round(min(grey.shape) / 1000))):
+        empty |= beside(empty) & pale
+    out = a.copy()
+    out[..., 3] = np.where(empty, 0, 255)
+    return out
+
+
 def cut_background(a, glow=1):
-    """Ein einfarbiger Hintergrund wird durchsichtig; ein schon durchsichtiger bleibt."""
+    """Ein einfarbiger Hintergrund wird durchsichtig, ein gemaltes Schachbrett auch; ein schon durchsichtiger bleibt."""
     if (a[..., 3] < 20).mean() > 0.02:
         return a
     h, w = a.shape[:2]
@@ -114,6 +157,9 @@ def cut_background(a, glow=1):
     back = to_oklab(np.median(edge[:, :3], axis=0)[None])[0]
     lab = to_oklab(a[..., :3])
     away = np.sqrt(((lab - back) ** 2).sum(-1))
+    tones = np.percentile(edge[:, :3].mean(-1), (10, 90))
+    if light_grey(edge).mean() > 0.9 and 8 < tones[1] - tones[0]:
+        return cut_checkerboard(a)
     if np.sqrt(((to_oklab(edge[:, :3]) - back) ** 2).sum(-1)).mean() > 0.08:
         return a   # kein einfarbiger Rand, also ein Bild ohne Hintergrund zum Entfernen
     border = np.zeros((h, w), bool)
@@ -141,15 +187,35 @@ def whole(lines, size):
     return lines[:-1] if lines[-1] - lines[-2] < size * 0.5 else lines
 
 
-def one_per_cell(a):
+def one_raster(pieces):
+    """Je Ding das Raster, in dem die KI gemalt hat. Ein Bogen hat nur eine Pixelgröße: Zeigt sie weniger als
+    die Hälfte der Dinge, ist es Zufall - etwa die gleichmäßigen Pfosten eines Zauns."""
+    grids = [None if a is None else detect_grid(a) for a in pieces]
+    sizes = [grid["px"] for grid in grids if grid]
+    if len(sizes) * 2 <= sum(a is not None for a in pieces):
+        return [None] * len(pieces)
+    usual = np.median(sizes)
+    return [grid if grid and abs(grid["px"] - usual) < 0.1 * usual else None for grid in grids]
+
+
+def known_raster(a, size):
+    """Das Raster, wenn die Weite schon feststeht ("raster" im Auftrag): Gesucht wird nur noch, wo es anfängt."""
+    across, down = edge_strength(a)
+    return {"px": size, "py": size, "fx": phase(across, size), "fy": phase(down, size)}
+
+
+def one_per_cell(a, grid):
     """Gemalte Pixel, die mehrere Bildpunkte groß sind, werden je ein Bildpunkt."""
-    grid = detect_grid(a)
     if not grid or grid["px"] < 2:
         return a
     h, w = a.shape[:2]
     bx, by = whole(bounds(w, grid["px"], grid["fx"]), grid["px"]), whole(bounds(h, grid["py"], grid["fy"]), grid["py"])
     cx, cy = ((bx[:-1] + bx[1:]) // 2).clip(0, w - 1), ((by[:-1] + by[1:]) // 2).clip(0, h - 1)
-    return a[np.ix_(cy, cx)]
+    if grid["px"] < 5:
+        return a[np.ix_(cy, cx)]
+    # Aus der Mitte jeder Zelle der mittlere Wert von 3 x 3 Bildpunkten: ohne das Rauschen eines JPEG
+    around = [a[np.ix_((cy + dy).clip(0, h - 1), (cx + dx).clip(0, w - 1))] for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+    return np.median(np.stack(around), axis=0)
 
 
 def trim(a):
@@ -157,17 +223,41 @@ def trim(a):
     return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 
 
-def painted(piece, single):
-    """Das Ding allein, je gemaltem Pixel ein Bildpunkt; dazu, ob die KI ein sauberes Raster gemalt hat."""
+def only_thing(piece, single):
+    """Das Ding allein, ohne leeren Rand; None, wenn das Feld leer ist."""
+    if not (piece[..., 3] >= 128).any():
+        return None
     if single:      # nur das größte Stück, ohne Dampf und Funken
         label = islands(piece[..., 3] >= 128)
         count = np.bincount(label.ravel())
         count[0] = 0
         piece = piece.copy()
         piece[label != count.argmax(), 3] = 0
-    piece = trim(piece)
-    dots = trim(one_per_cell(piece))
+    else:           # Krümel weit weg vom Ding zählen nicht zu seiner Größe
+        label = islands(piece[..., 3] >= 128)
+        count = np.bincount(label.ravel())
+        count[0] = 0
+        if (count > 0).sum() > 1:
+            piece = piece.copy()
+            piece[(count[label] < 0.0006 * count.max()) & (label > 0), 3] = 0
+    return trim(piece)
+
+
+def painted(piece, grid):
+    """Je gemaltem Pixel ein Bildpunkt; dazu, ob die KI ein sauberes Raster gemalt hat."""
+    if piece is None:
+        return None, False
+    dots = trim(one_per_cell(piece, grid))
     return dots, dots.shape[1] < 0.6 * piece.shape[1]
+
+
+def peeled(dots):
+    """Ohne den gemalten Rand, wenn er gröber ist als im Spiel ("peel" im Auftrag): draw_outline zieht einen neuen."""
+    out = dots.copy()
+    mask = np.pad(out[..., 3] >= 128, 1)
+    edge = (mask & beside(~mask))[1:-1, 1:-1]
+    out[edge & (to_oklab(np.clip(out[..., :3], 0, 255))[..., 0] < 0.42), 3] = 0
+    return trim(out)
 
 
 def enlarge(a, width):
@@ -180,6 +270,22 @@ def enlarge(a, width):
     while out.shape[1] < width:
         out = scale2x(out)
     return out.astype(float)
+
+
+def halve(a):
+    """Doppelt so fein gemalt: je 2 x 2 Punkte werden einer. Dunkle Linien bleiben Linien, statt grau zu werden."""
+    h, w = a.shape[0] // 2 * 2, a.shape[1] // 2 * 2
+    four = a[:h, :w].reshape(h // 2, 2, w // 2, 2, 4).transpose(0, 2, 1, 3, 4).reshape(h // 2, w // 2, 4, 4)
+    there = four[..., 3] >= 128
+    line = there & (four[..., :3].mean(-1) < 34)
+    count = line.sum(-1)
+    use = np.where((count >= 2)[..., None], line, there & ~line)
+    use = np.where(use.any(-1, keepdims=True), use, there).astype(float)
+    out = np.zeros((h // 2, w // 2, 4))
+    out[..., :3] = (four[..., :3] * use[..., None]).sum(2) / np.maximum(use.sum(-1), 1e-6)[..., None]
+    out[count == 1, :3] *= 0.72
+    out[..., 3] = np.where(there.sum(-1) >= 2, 255, 0)
+    return out
 
 
 def resize(a, width, height):
@@ -307,8 +413,11 @@ def merge_specks(index, mask, smallest, pal, bold=0.16, alone=2):
 
 
 # --- Alles zusammen ----------------------------------------------------------------------------
-def fit(a, width, height, tones=None, outline="auto", nature=False, raster=False):
-    """a: ein Ding aus painted(). Ergebnis: width x height Bildpunkte, 2 Bildpunkte sind 1 Pixel der Welt."""
+def fit(a, width, height, tones=None, outline="auto", nature=False, raster=False, cozy=False):
+    """a: ein Ding aus painted(). Ergebnis: width x height Bildpunkte, 2 Bildpunkte sind 1 Pixel der Welt.
+    cozy: Die Farben des Bilds bleiben, mit vielen Tönen; sonst rücken sie an die des Pakets."""
+    if cozy and raster and a.shape[1] // 2 == width and a.shape[0] // 2 == height:
+        a = halve(a)
     exact = raster and a.shape[:2] == (height, width)      # die KI hat schon in Spielgröße gemalt
     shrink = a.shape[1] / width
     if raster and shrink < 0.95:
@@ -322,29 +431,53 @@ def fit(a, width, height, tones=None, outline="auto", nature=False, raster=False
     mask &= count[label] >= max(3, 0.004 * mask.sum())
     lab = to_oklab(np.clip(a[..., :3], 0, 255))
     if shrink > 1.5:
-        lab = sharpen(lab, mask, 0.35 if raster else 0.7)
+        lab = sharpen(lab, mask, (0.35 if raster else 0.7) * (0.8 if cozy else 1))
     if exact:
         lab = smooth(lab, mask, 1, 0.012, 1)      # nur das Rauschen
+    elif cozy:
+        lab = smooth(lab, mask, 1, 0.018, 1)
     elif nature:      # Laub und Stein sind bei einer Bild-KI voller Pünktchen
         lab = smooth(lab, mask, 1 if min(width, height) < 50 else 2, 0.035, 1)
     else:
         lab = smooth(lab, mask, 1, 0.028, 1)
-    lab = recolor(lab, mask, nature)
+    if not cozy:
+        lab = recolor(lab, mask, nature)
     rgb = to_rgb(lab)
     size = np.sqrt(mask.sum())
-    if tones is None:
+    if tones is None and cozy:
+        tones = np.clip(18 + size / 3, 20, 64)
+    elif tones is None:
         tones = np.clip(4 + size / 9, 5, 14) if nature else np.clip(12 + size / 4, 16, 48) if exact else np.clip(9 + size / 5, 9, 36)
-    pal = image_palette(rgb[mask], int(tones)) if nature else palette(rgb[mask], int(tones))
+    pal = image_palette(rgb[mask], int(tones)) if nature and not cozy else palette(rgb[mask], int(tones))
     index = nearest(rgb, pal)
-    index = merge_specks(index, mask, 2, pal, 0.07, 1) if exact else merge_specks(index, mask, 3, pal)
+    index = merge_specks(index, mask, 2, pal, 0.07 if exact else 0.1, 1) if exact or cozy else merge_specks(index, mask, 3, pal)
     out = np.zeros((height, width, 4), np.uint8)
     out[mask, :3] = pal[index[mask]]
     out[mask, 3] = 255
-    return draw_outline(out, outline)
+    return draw_outline(out, outline, INK if cozy else LINE)
 
 
-def draw_outline(out, way):
-    """way: "in" dunkler Rand, "soft" dunklerer Ton, "none" keiner, "auto" nach der Dicke der Form."""
+def without_pink(sprite):
+    """Kleine Löcher im Ding, etwa zwischen Blättern oder Speichen, malt die KI manchmal rosa statt magenta.
+    Sie nehmen den Ton ihrer Umgebung an. Nur auf Wunsch ("no_pink"): Rosa Blüten sähen genauso aus."""
+    out = sprite.astype(float)
+    r, g, b = out[..., 0], out[..., 1], out[..., 2]
+    pink = (out[..., 3] > 0) & (np.minimum(r, b) - g > 28) & (np.abs(r - b) < 75)
+    while pink.any():
+        known = (out[..., 3] > 0) & ~pink
+        count = sum(shifted(known, y, x) for y in (-1, 0, 1) for x in (-1, 0, 1))
+        total = sum(shifted(out[..., :3] * known[..., None], y, x) for y in (-1, 0, 1) for x in (-1, 0, 1))
+        ready = pink & (count > 0)
+        if not ready.any():
+            break
+        out[ready, :3] = total[ready] / count[ready][:, None]
+        pink &= ~ready
+    return out.astype(np.uint8)
+
+
+def draw_outline(out, way, ink=LINE):
+    """way: "in" dunkler Rand, "soft" dunklerer Ton, "none" keiner, "auto" nach der Dicke der Form,
+    "ropes" dunkler Rand, nur dünne Seile behalten ihre Farbe."""
     if way == "none":
         return out
     mask = out[..., 3] > 0
@@ -352,11 +485,15 @@ def draw_outline(out, way):
     inside = mask & ~edge
     if way == "auto":
         way = "in" if inside.sum() >= 0.5 * mask.sum() else "soft"
-    if way == "in":
+    thin = edge & ~beside(inside)       # Striche ohne Fläche dahinter
+    ropes = out[thin, :3].copy() if way == "ropes" else None
+    if way in ("in", "ropes"):
         drawn = (to_oklab(out[edge, :3])[:, 0] < 0.4).mean() > 0.5      # die KI hat schon einen Rand gemalt
         second = inside & beside(edge) & (not drawn)
-        out[second, :3] = np.round(out[second, :3] * 0.66 + LINE * 0.34)
-        out[edge, :3] = LINE
+        out[second, :3] = np.round(out[second, :3] * 0.66 + ink * 0.34)
+        out[edge, :3] = ink
+        if ropes is not None:
+            out[thin, :3] = ropes
     else:   # dünne Halme: Der Rand ist nur ein dunklerer Ton, sonst bliebe nichts übrig
         lab = to_oklab(out[edge, :3])
         lab[:, 0] = np.minimum(lab[:, 0], 0.42)
@@ -399,8 +536,8 @@ def field_of(a, field):
 
 
 # --- Flächen ---------------------------------------------------------------------------------------
-def texture(a, size):
-    """Eine Bodenfläche: ohne Rand, wenige Töne, setzt sich an allen vier Seiten fort."""
+def texture(a, size, sky=False):
+    """Eine Bodenfläche: ohne Rand, wenige Töne, setzt sich an allen vier Seiten fort. sky: Sterne bleiben stehen."""
     empty = is_magenta(a)
     rows, cols = np.where((~empty).mean(1) > 0.6)[0], np.where((~empty).mean(0) > 0.6)[0]
     a = a[rows.min():rows.max() + 1, cols.min():cols.max() + 1, :]
@@ -414,9 +551,16 @@ def texture(a, size):
     for _ in range(2):
         jag = np.clip(np.cumsum(rng.integers(-1, 2, size + lap)), 1 - lap // 2, lap // 2 - 1) + lap // 2
         take = np.arange(lap)[None] >= jag[:, None]
+        if sky:      # Wolken haben keine Kante: gepunktet überblenden
+            dots = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
+            take = np.arange(lap)[None] / lap > np.tile(dots, (size, size))[:size + lap, :lap]
         big[:, :lap] = np.where(take[..., None], big[:, :lap], big[:, size:size + lap])
         big = big.transpose(1, 0, 2)
     big = big[:size, :size]
+    if sky:
+        rgb = np.clip(big, 0, 255)
+        pal = palette(rgb.reshape(-1, 3), 24)
+        return np.dstack([pal[nearest(rgb, pal)], np.full((size, size), 255, np.uint8)]).astype(np.uint8)
     mask = np.ones((size, size), bool)
     lab = recolor(smooth(to_oklab(np.clip(big, 0, 255)), mask, 1, 0.03, 1), mask, False)
     middle = np.median(lab.reshape(-1, 3), axis=0)
@@ -449,12 +593,20 @@ def place(sheet, part, sprite, frame, middle, alone):
     spot[sprite[..., 3] > 0] = sprite[sprite[..., 3] > 0]
 
 
-def scale_for(shape, box, zoom, room=None, stretch=0.12):
+def scale_for(shape, box, zoom, room=None, stretch=0.12, cozy=False, free=False):
     """Größe im Feld box; weicht das Seitenverhältnis kaum ab, füllt das Ding sein Feld ganz.
-    room: so viel Platz ist im ganzen Bild. Hat die KI schon fast in Spielgröße gemalt, bleibt jeder ihrer Pixel."""
+    room: so viel Platz ist im ganzen Bild. Hat die KI schon fast in Spielgröße gemalt, bleibt jeder ihrer Pixel.
+    cozy: auch bei doppelt so feinen Bildern, dann werden je 2 x 2 einer. free: ein neues Bild ohne festen Platz,
+    es darf ein Viertel größer oder kleiner sein als gedacht - Hauptsache, die Pixel bleiben scharf."""
     h, w = shape
     bw, bh = box[2] // zoom, box[3] // zoom
     k = min(bw / w, bh / h)
+    if cozy and room:
+        for step in (1, 2):
+            sw, sh = w // step, h // step
+            fits = free or (sw <= room[0] // zoom and sh <= room[1] // zoom)
+            if fits and (0.75 if free else 0.9) <= k * step <= (1.34 if free else 1.15):
+                return sw, sh
     if room and 0.92 <= k <= 1.12 and w <= room[0] // zoom and h <= room[1] // zoom:
         return w, h
     nw, nh = w * k, h * k
@@ -463,46 +615,135 @@ def scale_for(shape, box, zoom, room=None, stretch=0.12):
     return max(2, round(nw)), max(2, round(nh))
 
 
-def run(name, job, source, probe):
-    parts = job["parts"]
+def glow_sheet(sheet, spots=None, darkest=0.5):
+    """Das Nachtblatt eines Hauses: nur die hellblauen Scheiben und Lampengläser, warm von oben nach unten.
+    spots: Felder (Anteile am fertigen Bild), in denen die Scheiben liegen - nötig, wenn auch Türen, Läden oder
+    Stoffe blau sind. Dort zählen auch dunklere und graue Stellen des Glases, bis zur Helligkeit darkest."""
+    lab = to_oklab(sheet[..., :3].astype(float))
+    hue = np.degrees(np.arctan2(lab[..., 2], lab[..., 1])) % 360
+    blue = (hue > 200) & (hue < 262)
+    pane = (sheet[..., 3] > 0) & (lab[..., 0] > 0.62) & (np.hypot(lab[..., 1], lab[..., 2]) > 0.03) & blue
+    if spots:
+        high, wide = sheet.shape[:2]
+        field = np.zeros(pane.shape, bool)
+        for x0, y0, x1, y1 in spots:
+            field[round(y0 * high):round(y1 * high), round(x0 * wide):round(x1 * wide)] = True
+        pane = field & (sheet[..., 3] > 0) & (lab[..., 0] > darkest) & (np.hypot(lab[..., 1], lab[..., 2]) > 0.012) & (hue > 175) & (hue < 290)
+    label = islands(pane)
+    out = np.zeros_like(sheet)
+    for name in np.unique(label[pane]):
+        ys, xs = np.where(label == name)
+        if len(ys) < 3:
+            continue
+        down = (ys - ys.min()) / max(1, ys.max() - ys.min())
+        out[ys, xs, :3] = np.round(np.stack([np.interp(down, (0, 0.5, 1), GLOW[:, i]) for i in range(3)], 1))
+        out[ys, xs, 3] = 255
+    return out
+
+
+def ember_sheet(sheet, spots):
+    """Glut für Ofen und Esse: In jedem Feld aus spots (Anteile am fertigen Bild) wird das größte dunkle Loch
+    unten zu Glut. Oben bleibt es dunkel, damit es ein Loch bleibt."""
+    high, wide = sheet.shape[:2]
+    out = np.zeros_like(sheet)
+    dark = (sheet[..., 3] > 0) & (to_oklab(sheet[..., :3].astype(float))[..., 0] < 0.36)
+    for x0, y0, x1, y1 in spots:
+        field = np.zeros(dark.shape, bool)
+        field[round(y0 * high):round(y1 * high), round(x0 * wide):round(x1 * wide)] = True
+        label = islands(dark & field)
+        count = np.bincount(label.ravel())
+        count[0] = 0
+        ys, xs = np.where(label == count.argmax())
+        inside = ~beside(~(label == count.argmax()))[ys, xs]      # der dunkle Rand bleibt stehen
+        down = (ys - ys.min()) / max(1, ys.max() - ys.min())
+        lit = inside & (down > 0.38 + 0.07 * np.sin(xs * 1.7) + 0.04 * np.cos(xs * 3.1))
+        step = np.clip(((down - 0.38) / 0.62 * 4).astype(int), 0, 3)
+        out[ys[lit], xs[lit], :3] = EMBERS[step[lit]]
+        out[ys[lit], xs[lit], 3] = 255
+    return out
+
+
+def common_scale(parts, pieces):
+    """Alle Haltungen eines Tiers bekommen denselben Maßstab; Bildpunkte im Spiel je Bildpunkt der KI."""
+    used = [piece.shape for part, piece in zip(parts, pieces) if piece is not None and part.get("file")]
+    if not used:
+        return None
+    box = next(part["box"] for part in parts if part.get("file"))
+    return min(box[2] / max(s[1] for s in used), box[3] / max(s[0] for s in used))
+
+
+def run(name, job, source, probe, base=None):
+    """base: Auftrag und Bild, von dem dieses hier nur eine Änderung ist ("like") - es behält dessen Maßstab."""
+    parts, cozy = job["parts"], job.get("cozy", False)
     raw = np.asarray(Image.open(source).convert("RGBA"), float)
     plain = any(p.get("tex") or p.get("full") for p in parts)
-    pieces = [field_of(raw, p["field"]) for p in parts] if plain else split(cut_background(raw, job.get("glow", 1)), [p["field"] for p in parts])
     sheets, common = {}, None
-    things = [(piece, False) if plain else painted(piece, part.get("single")) if (piece[..., 3] >= 128).any() else (None, False)
-              for part, piece in zip(parts, pieces)]
+    if plain:
+        things = [(field_of(raw, part["field"]), False) for part in parts]
+    else:
+        pieces = split(cut_background(raw, job.get("glow", 1)), [part["field"] for part in parts])
+        pieces = [only_thing(piece, part.get("single")) for part, piece in zip(parts, pieces)]
+        grids = one_raster(pieces)
+        for i, part in enumerate(parts):      # am Bild gemessen, wo die Suche nichts findet oder ein Ding gröber gemalt ist
+            size = part.get("raster", job.get("raster"))
+            if size and pieces[i] is not None:
+                grids[i] = known_raster(pieces[i], size)
+        things = [painted(piece, grid) for piece, grid in zip(pieces, grids)]
     if job.get("same"):
-        tall, wide = (max(t.shape[i] for t, _ in things if t is not None) for i in (0, 1))
-        box = parts[0]["box"]
-        common = min(box[2] / wide, box[3] / tall)
+        common = common_scale(parts, pieces)
+        if base:
+            first = np.asarray(Image.open(base[1]).convert("RGBA"), float)
+            before = split(cut_background(first, base[0].get("glow", 1)), [part["field"] for part in base[0]["parts"]])
+            common = common_scale(base[0]["parts"], [only_thing(piece, False) for piece in before]) * first.shape[1] / raw.shape[1]
+        dot = next((grid["px"] for grid in grids if grid), None)
+        for step in (1, 0.5):       # fast genau ein gemalter Pixel je Bildpunkt oder zwei: Dann ganz genau
+            if cozy and dot and common and abs(common * dot / step - 1) < 0.08:
+                common = step / dot
     for number, (part, (piece, raster)) in enumerate(zip(parts, things), 1):
+        if not part.get("file"):
+            continue        # eine Zugabe der KI, die das Spiel nicht braucht
         if piece is None:
             print("  Feld %d ist leer, %s bleibt wie bisher" % (number, part["file"]))
             continue
         path = part["file"]
+        if part.get("peel"):
+            piece = peeled(piece)
+        if "canvas" not in part:      # neues Bild: so groß wie das Ding selbst
+            if part.get("wide"):      # im Spiel erprobte Breite; ein neu gemaltes Bild wird wieder so groß
+                w, h = part["wide"], max(2, round(piece.shape[0] * part["wide"] / piece.shape[1]))
+            else:
+                w, h = scale_for(piece.shape[:2], part["box"], 1, part["box"][2:] if raster else None, cozy=cozy, free=True)
+            sprite = fit(piece, w, h, outline=part.get("outline", "auto"), raster=raster, cozy=cozy)
+            if part.get("no_pink"):
+                sprite = without_pink(sprite)
+            save(sprite, path, probe)
+            save_glow(sprite, part, path, probe)
+            continue
         if path not in sheets:
             width, height = part["canvas"]
             old = np.asarray(Image.open(path).convert("RGBA")).copy() if os.path.exists(path) else None
             sheets[path] = old if old is not None and old.shape[:2] == (height, width) else np.zeros((height, width, 4), np.uint8)
         sheet = sheets[path]
         if part.get("tex"):
-            sheet[:] = texture(piece, part["tex"])
+            sheet[:] = texture(piece, part["tex"], job.get("sky", False))
             continue
         zoom = part.get("zoom", 1)
         if part.get("full"):
-            sheet[:] = picture(middle_cut(piece, part["canvas"]), job.get("scene", False))
+            alone = piece if len(parts) == 1 else inside_bars(piece)
+            sheet[:] = picture(middle_cut(alone, part["canvas"]), job.get("scene", False))
             continue
         frame = part.get("frame")
         room = (frame or part["canvas"])[:2] if raster and not part.get("fill") else None
-        w, h = (max(2, round(piece.shape[1] * common)), max(2, round(piece.shape[0] * common))) if common else scale_for(piece.shape[:2], part["box"], zoom, room)
-        alone = sum(other["file"] == path for other in parts) == 1
+        whole = pieces[number - 1].shape if common else None
+        w, h = (max(2, round(whole[1] * common)), max(2, round(whole[0] * common))) if common else scale_for(piece.shape[:2], part["box"], zoom, room, cozy=cozy)
+        alone = sum(other.get("file") == path for other in parts) == 1
         middle = part.get("icon", False)
-        sprite = fit(piece, w, h, outline=part.get("outline", "auto"), nature=path.startswith("assets/nature/"), raster=raster)
+        sprite = fit(piece, w, h, outline=part.get("outline", "auto"), nature=path.startswith("assets/nature/"), raster=raster, cozy=cozy)
         if part.get("edges") == "x":      # links und rechts geht es im nächsten Stück weiter: kein Rand
             sprite[:, :2], sprite[:, -2:] = sprite[:, 2:3], sprite[:, -3:-2]
         place(sheet, part, sprite, frame, middle, alone)
-        if part.get("mirror"):
-            place(sheet, part, sprite[:, ::-1], frame[:2] + part["mirror"], middle, alone)
+        for spot in [part["mirror"]] if part.get("mirror") else part.get("mirrors", []):
+            place(sheet, part, sprite[:, ::-1], frame[:2] + spot, middle, alone)
         for copy in part.get("copies", []):
             flat = sprite
             if copy == part.get("squash"):        # ausgeatmet: ein paar Zeilen niedriger
@@ -510,9 +751,30 @@ def run(name, job, source, probe):
                 flat = sprite[rows]
             place(sheet, part, flat, frame[:2] + copy, middle, alone)
         if part.get("icon"):
-            save_small_icon(piece, raster, path, probe)
+            save_small_icon(piece, raster, path, probe, cozy)
     for path, sheet in sheets.items():
         save(sheet, path, probe)
+        save_glow(sheet, next(part for part in parts if part.get("file") == path), path, probe)
+
+
+def save_glow(sheet, part, path, probe):
+    if part.get("panes"):
+        glow = glow_sheet(sheet, part["panes"] if part["panes"] is not True else None, part.get("darkest_pane", 0.5))
+        if glow[..., 3].any():
+            save(glow, path[:-4] + "_glow.png", probe)
+        else:
+            print("  keine hellblauen Scheiben gefunden, %s leuchtet nachts nicht von selbst" % path)
+    if part.get("embers"):
+        save(ember_sheet(sheet, part["embers"]), path[:-4] + "_embers.png", probe)
+
+
+def inside_bars(a):
+    """Porträts auf einem gemeinsamen Bogen trennen Stege aus Magenta: Nur das Bild dazwischen zählt."""
+    filled = ~is_magenta(a)
+    rows, cols = filled.mean(1), filled.mean(0)
+    ys, xs = np.where(rows > rows.max() * 0.7)[0], np.where(cols > cols.max() * 0.7)[0]
+    seam = 1 + min(len(ys), len(xs)) // 100       # der Saum mischt sich mit dem Steg
+    return a[ys.min() + seam:ys.max() + 1 - seam, xs.min() + seam:xs.max() + 1 - seam]
 
 
 def middle_cut(a, canvas):
@@ -534,14 +796,14 @@ def picture(a, scene):
     return np.dstack([pal[nearest(rgb, pal)], np.full(mask.shape, 255, np.uint8)]).astype(np.uint8)
 
 
-def save_small_icon(piece, raster, path, probe):
+def save_small_icon(piece, raster, path, probe, cozy=False):
     """Gegenstände haben neben dem feinen Bild mit 32 x 32 ein kleines mit 16 x 16 fürs Inventar."""
     small = path.replace("_fine.png", ".png")
     if small == path:
         return
     w, h = scale_for(piece.shape[:2], [0, 0, 14, 14], 1)
     icon = np.zeros((16, 16, 4), np.uint8)
-    sprite = fit(piece, w, h, tones=9, raster=raster)
+    sprite = fit(piece, w, h, tones=12 if cozy else 9, raster=raster, cozy=cozy)
     top, left = (16 - sprite.shape[0]) // 2, (16 - sprite.shape[1]) // 2
     icon[top:top + sprite.shape[0], left:left + sprite.shape[1]] = sprite
     save(icon, small, probe)
@@ -556,7 +818,7 @@ def save(pixels, path, probe):
 
 
 FOLDER = "ai_art"
-SOURCES = (FOLDER, "assets/art_new")      # hier liegen die Bilder aus der Bild-KI
+SOURCES = (FOLDER, "assets/art_new", "assets/assets_new")      # hier liegen die Bilder aus der Bild-KI
 PICTURES = (".png", ".jpg", ".jpeg", ".webp")
 
 
@@ -567,10 +829,14 @@ def pictures(jobs):
     for folder in SOURCES:
         for file in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
             name, ending = os.path.splitext(file)
-            if ending.lower() not in PICTURES or name == "style":
+            if ending.lower() not in PICTURES or name.lower().startswith(("style", "stil")):
                 continue
             if name.lower() in names:
-                found[names[name.lower()]] = os.path.join(folder, file)
+                job, path = names[name.lower()], os.path.join(folder, file)
+                if job in found:  # etwa inn.png und inn.jpeg: Das jüngere Bild gilt.
+                    path = max(found[job], path, key=os.path.getmtime)
+                    print("%s: zwei Bilder da, genommen wird das neuere, %s." % (job, os.path.basename(path)))
+                found[job] = path
             else:
                 print("%s: zu diesem Namen gibt es keinen Auftrag. Er muss heißen wie auf der Karte, zum Beispiel cave_mouth.png." % file)
     return found
@@ -595,7 +861,8 @@ def main():
             print("%s: kein Bild da" % name)
             continue
         print("%s - %s" % (name, jobs[name]["title"]))
-        run(name, jobs[name], found[name], probe)
+        like = jobs[name].get("like")
+        run(name, jobs[name], found[name], probe, (jobs[like], found[like]) if like in found else None)
 
 
 if __name__ == "__main__":

@@ -1,16 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ninja_adventure_fine/Backgrounds/Tilesets/TilesetReliefDetail.png" id="1_sheet"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cave"]
-atlas = ExtResource("1_sheet")
-region = Rect2(96, 224, 96, 80)
+[ext_resource type="Texture2D" path="res://assets/cozy/harbor/cave_far.png" id="1_image"]
 
 [node name="CyclopsCave" type="Node2D"]
-editor_description = "Höhle des Zyklopen auf seiner Insel (L2a), aus der Ferne - nur Bild. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Höhle des Zyklopen auf seiner Insel (L2a), aus der Ferne - nur Bild. Bild des Nutzers vom 30.12.2026 im Cozy-Stil, halb so groß wie aus der Nähe (cyclops_cave_big). Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
 
 [node name="Image" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
-texture = SubResource("AtlasTexture_cave")
+texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-48, -80)
+offset = Vector2(-51, -76)
