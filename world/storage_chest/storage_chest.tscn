@@ -9,10 +9,10 @@
 [ext_resource type="Resource" path="res://data/world/storage_chest.tres" id="7_stats"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(36, 12)
+size = Vector2(28, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
-size = Vector2(36, 14)
+size = Vector2(32, 14)
 
 [node name="StorageChest" type="StaticBody2D"]
 editor_description = "Die Lagerkiste (Z). Ort: Mitte der Unterkante. E öffnet das Lagerfenster. Plätze in data/world/storage_chest.tres, Bild in data/skins/storage_chest.tres. Abschalten: Knoten löschen - der Inhalt bleibt im Spielstand."

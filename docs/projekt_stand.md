@@ -9,7 +9,7 @@ Diese Datei führt Claude. Sie sagt, wo das Projekt steht, was es im Code gibt u
 | Plan, Fahrplan, Konzept, Grafik-Plan | Plan-Dokument: https://claude.ai/artifact/VsJhWxFHsnRPmCMFcH483R |
 | Pfade, Maße, Aufteilung aller Grafiken | `docs/asset_katalog.md`, gleich im Projektwissen |
 | Was an Bildern und Tönen fehlt | Asset-Liste, eine Tabelle: https://claude.ai/artifact/JoLH2veyFRVAKy2oKQw5US – 458 Einträge; Status, Quelle und Lizenz trägt der Nutzer ein |
-| Prompts für eine Bild-KI | https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz – im Cozy-Stil, 181 Karten für Gebäude und Umgebung, 48 davon im Spiel |
+| Prompts für eine Bild-KI | https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz – im Cozy-Stil, 181 Karten für Gebäude und Umgebung, 67 davon im Spiel |
 | Code | https://github.com/LEJM4/TT – öffentlich, Zweig `main`, Claude liest nur |
 
 Der Plan ist eine Richtlinie: Der Nutzer darf jederzeit vorziehen, einschieben, ändern. „Der Nutzer“ ist Jan; „Claude“ ist jeder Chat.
@@ -20,19 +20,19 @@ Der Plan ist eine Richtlinie: Der Nutzer darf jederzeit vorziehen, einschieben, 
 
 | | |
 | --- | --- |
-| Stand vom | 30.12.2026 |
+| Stand vom | 31.12.2026 |
 | Fertig | Phasen 0 bis 4 mit Gate G1 und G2; aus Phase 5 M21, A4a, A4b, L1a, L1b, L1c und N |
-| Beim Nutzer im Test | Neu: R1 bis R13, seine Bilder in Dorf und Burg und die ganze Antike. Dazu alles aus `pruefen_komplett.zip` vom 27.12.2026: G3, L3a bis L3c, Z, L2a bis L2c, Z2, L4a bis L4c, Admin-Modus, Wettwerfen. **Eine Prüfliste für alles** im Plan-Dokument, Tab „Prüfen“, und im Archiv, `schritte.md`, ganz unten. Was er nicht nennt, gilt als gut. Q1 bis Q8 sind bestanden: „passt alles“; ob das auch A1 bis P1 meint, ist gefragt |
-| Als Nächstes | **Grafik im Cozy-Stil,** Ort für Ort: Die Antike ist fertig, im Dorf fehlt nur die Mühle, Karte `mill`; mit ihr macht Claude das Mühlrad neu. Danach die Zeitkapsel mit sechs Karten, dann die Industriezeit. Was er schickt, baut Claude ein. Noch alt in der Antike und Sache von Claude: Böden, Stege, Felskanten, die Räume innen. Auf „weiter“ ohne Bilder beginnt J1 der Samuraizeit, zuerst die Parade in der Testkammer. Rückmeldungen zur Prüfliste gehen vor |
+| Beim Nutzer im Test | Neu: R1 bis R18, seine Bilder in Dorf, Burg, Antike, Zeitkapsel und Industriestadt. Dazu alles aus `pruefen_komplett.zip` vom 27.12.2026: G3, L3a bis L3c, Z, L2a bis L2c, Z2, L4a bis L4c, Admin-Modus, Wettwerfen. **Eine Prüfliste für alles** im Plan-Dokument, Tab „Prüfen“, und im Archiv, `schritte.md`, ganz unten. Was er nicht nennt, gilt als gut. Q1 bis Q8 sind bestanden: „passt alles“; ob das auch A1 bis P1 meint, ist gefragt |
+| Als Nächstes | **Grafik im Cozy-Stil,** Ort für Ort: Antike und Zeitkapsel sind fertig. Es fehlen acht Karten der Industriezeit und im Dorf die Mühle, `mill`; mit ihr macht Claude das Mühlrad neu. Was er schickt, baut Claude ein; Böden, Räume innen und Bewegtes macht Claude. Auf „weiter“ ohne Bilder beginnt J1 der Samuraizeit, zuerst die Parade in der Testkammer. Rückmeldungen zur Prüfliste gehen vor |
 | Danach | Level 5 – Zukunft, auf Wunsch des Nutzers vom 28.12.2026 erst später; dann Phase 7 mit dem Ton und der Mehrspieler |
-| Repo | nachgesehen am 30.12.2026: `01b2b72`; es fehlt `cozy_stil.zip` vom 30.12.2026, darin steckt auch alles vom 28. und 29.12.2026 |
+| Repo | nachgesehen am 31.12.2026: `92076b5`; es fehlt `cozy_stil.zip` vom selben Tag |
 
 Die letzten Schritte, neueste zuerst; Einzelheiten je Schritt in `docs/archiv/schritte.md`:
 
 | Datum | Schritt | Ergebnis |
 | --- | --- | --- |
+| 31.12.2026 | 21 Bilder des Nutzers für Zeitkapsel und Industriestadt | im Test |
 | 30.12.2026 | Antike im Cozy-Stil: 22 Bilder des Nutzers, vom Tempel bis zum Ruder. Alle Figuren bleiben, wie sie sind | im Test |
-| 29.12.2026 | 26 Bilder des Nutzers: Dorf, Burg, Innenräume, vier Häuser der Hafenstadt, Truhen, Zeitanker und Schalter | im Test |
 
 ## So beginnt ein neuer Chat
 
@@ -57,7 +57,7 @@ Die Projektanweisungen gelten immer. Dazu, was sich eingespielt hat:
 - Die ausführliche Prüfliste steht im Plan-Dokument und im Abschnitt des Schritts, im Chat eine kurze.
 - Nach einem bestandenen Test schließt Claude ab: Status hier, Abschnitt im Archiv, Plan-Dokument (Stand, nächste Schritte, Prüfliste, Verlauf), Projektwissen. Diese Datei und den Grafik-Katalog schreibt Claude selbst ins Projektwissen.
 - Wünsche des Nutzers wörtlich festhalten, im Abschnitt des Schritts.
-- **Plan-Dokument bearbeiten**, ohne es ganz zu lesen – es ist sehr lang: Projekt `e9c5fa65-09bf-4fa5-ba0b-f0edd7fca560`, Tabs „Plan & Status“ `373e412d-ae27`, „Grafik & Assets“ `e834d2a2-23be`, „Konzept“ `66a2310e-e284`, „Prüfen“ `3a0f0db3-bc69`, „Level 2 – Antike“ `35cac50c-40f1`, „Level 4 – Industriezeit“ `4465b23f-0b5e`, „Level 5 – Zukunft“ `a320deea-dd19` und „Samuraizeit“ `ee0e464f-5c2e`, die letzten fünf kurz genug zum Ganzlesen. Alle Blöcke beginnen mit `m8znyesz5bx`. Im ersten Tab: Stand `.63465`, nächste Schritte `.42802` mit dem offenen Test `.373307` und dem Cozy-Stil `.462448`, Phasen-Tabelle `.32265` und darunter der Bonus `.386398`, Asset-Liste `.414567`, Ende von „Außer der Reihe“ `.467801`, Entscheidungen – neue Zeilen unter `.458674`, der Cozy-Stil `.463717` –, Verlauf – neue Zeile über `.468889`. Die Stellen der älteren Schritte stehen im Archiv, `regeln.md`, „Stellen im Plan-Dokument“. Im Tab „Grafik & Assets“ die Tabelle `.3706`, neue Zeilen über `.26369`, ganz oben der Satz zur Asset-Liste `.17472`, Cozy-Stil `.22831`, neue Bilder `.23199`. Nach jeder Änderung hier nachziehen.
+- **Plan-Dokument bearbeiten**, ohne es ganz zu lesen – es ist sehr lang: Projekt `e9c5fa65-09bf-4fa5-ba0b-f0edd7fca560`, Tabs „Plan & Status“ `373e412d-ae27`, „Grafik & Assets“ `e834d2a2-23be`, „Konzept“ `66a2310e-e284`, „Prüfen“ `3a0f0db3-bc69`, „Level 2 – Antike“ `35cac50c-40f1`, „Level 4 – Industriezeit“ `4465b23f-0b5e`, „Level 5 – Zukunft“ `a320deea-dd19` und „Samuraizeit“ `ee0e464f-5c2e`, die letzten fünf kurz genug zum Ganzlesen. Alle Blöcke beginnen mit `m8znyesz5bx`. Im ersten Tab: Stand `.63465`, nächste Schritte `.42802` mit dem offenen Test `.373307` und dem Cozy-Stil `.462448`, Phasen-Tabelle `.32265` und darunter der Bonus `.386398`, Asset-Liste `.414567`, Ende von „Außer der Reihe“ `.469317`, Entscheidungen – neue Zeilen unter `.458674`, der Cozy-Stil `.463717` –, Verlauf – neue Zeile über `.470288`. Die Stellen der älteren Schritte stehen im Archiv, `regeln.md`, „Stellen im Plan-Dokument“. Im Tab „Grafik & Assets“ die Tabelle `.3706`, neue Zeilen über `.26909`, ganz oben der Satz zur Asset-Liste `.17472`, Cozy-Stil `.22831`, neue Bilder `.23199`. Nach jeder Änderung hier nachziehen.
 - **Asset-Liste lesen und nachtragen:** eine Tabelle, Projekt `9023733d-fbe5-4e4c-9d0c-e0eb484c8ae7`, Arbeitsmappe `d4e3d19f-3076`, Zugang über Claude Docs mit engine `workbook`, vorher die Anleitung `topic.sheets`. Blatt „Asset-Liste“, Kopf in Zeile 4, Einträge ab Zeile 5, Spalte A die Nummer, C Prio, D Status, E wer es macht, F die Karte, P Quelle und Lizenz. Ist ein Bild eingebaut: Status „im Spiel“, dazu eine Zeile im Grafik-Katalog. Neue Einträge in ihren Bereich einfügen, mit der nächsten freien Nummer – zuletzt vergeben ist 458 –; Nummern nie neu vergeben. Die Bilder dazu in `asset_bilder.pdf`, das nicht im Repo liegt.
 - Nie sagen, etwas sei getestet: Claudes Prüfläufe ersetzen den Test des Nutzers nicht.
 - `README.md` und `assets/README.md` mitpflegen, wenn sich Ordner ändern.
@@ -177,11 +177,11 @@ Boden: echte Kacheln, Terrains „Weg“ und „Pflaster“, drinnen `interior.t
 - **`tower_key`:** dasselbe schneller am Tresor (258, 84).
 - **Wachroboter:** 30 Leben, sieht 6 Kacheln in 100°, Nieten mit 10 Schaden. Unter Pressen wird auch er platt.
 
-**Der Uhrturm** (L4c): `clock_tower.tscn` 336 × 724 bei (3220, 0), `master_clock.tscn` „Mutteruhr“ 336 × 352 bei (3800, 0), Tür im Fabrikhof (816, 236)
+**Der Uhrturm** (L4c): `clock_tower.tscn` 336 × 724 bei (3220, 0), `master_clock.tscn` „Mutteruhr“ 336 × 352 bei (3800, 0), Tür im Fabrikhof (816, 232)
 
 - **Hinauf:** über ein großes und drei kleinere Zahnräder und an drei Pendeln vorbei, darunter ein Abgrund – ein Sturz kostet ein halbes Herz. Insel mit Truhe nur mit dem Dash. Oben Zeitanker und ein Hebel für den Aufzug.
 - **Taktgeber,** drei Runden mit 72, 96 und 120 Leben: Bei Tick leuchten Felder, bei Tack schlägt es ein, 20 Schaden, die Zeiger 10. Nur ein Stun öffnet seine Tür, drei Sekunden lang. Gewonnene Runden bleiben nach dem Tod. Werte in `data/enemies/timekeeper.tres`, Regie in `data/world/timekeeper_fight.tres`.
-- **Ende:** Um sechs erklärt der Kuckuck in seinem Dach alles; Lohn ist die Taschenuhr, 40 Energie mehr. `mice`: Sieben Mäuse laufen mit zur Straßenbahn (158, 531), 25 Münzen, dann schlägt es sechs (`data/world/closing_time.tres`), und alle in der Stadt stehen woanders.
+- **Ende:** Um sechs erklärt der Kuckuck in seinem Dach alles; Lohn ist die Taschenuhr, 40 Energie mehr. `mice`: Sieben Mäuse laufen mit zur Straßenbahn (168, 533), 25 Münzen, dann schlägt es sechs (`data/world/closing_time.tres`), und alle in der Stadt stehen woanders.
 - **Geheim:** Hat der Gärtner von seinem Baum erzählt, liegt in der Steinzeit eine Eichel (207, 209). In das Beet des Bauern im Mittelalter damit (236, 640), dann steht in der Stadt eine alte Eiche. Lohn: der Bogen und 12 Pfeile.
 
 ## Samuraizeit
@@ -202,7 +202,7 @@ Noch nicht gebaut, `levels/future/future.tscn` ist ein Platzhalter. Am 28.12.202
 
 ## Zeitkapsel
 
-`levels/time_capsule/time_capsule.tscn`, ein Raum mit 320 × 208 Pixeln (Z). Boden, Wand und Hülle sind ein Bild, alles andere steht unter `Inside/Things`; Bilder in `assets/test_art/capsule/`, Dinge in `world/capsule/`.
+`levels/time_capsule/time_capsule.tscn`, ein Raum mit 320 × 208 Pixeln (Z). Boden, Wand und Hülle sind ein Bild, alles andere steht unter `Inside/Things`; Bilder in `assets/cozy/capsule/`, Dinge in `world/capsule/`.
 
 - **Lagerkiste** (42, 80): 36 Plätze, Inhalt im Spielstand unter `storages`. Fenster `ui/menus/storage_window/`.
 - **Kristall** (160, 110) mit der **Zeitkarte**: Pflicht, Neben, „Hier ist noch etwas verborgen.“, Reise auch in alte Level, Knopf für den Begleiter. Fenster `ui/menus/time_map/`, Texte `data/ui/time_map.tres`.
@@ -344,7 +344,7 @@ Entschieden vom Nutzer oder nach seinem Test bestätigt. Das Warum und die Zahle
 
 - Das Paket unter `assets/ninja_adventure/` wird nie verändert. Feine Fassungen rechnet `tools/refine_sprites.py` nach `assets/ninja_adventure_fine/` – nach jedem neuen Skin, Ding, Effekt oder Gegenstand aufrufen, sonst zeigt eine Figur halbe Bilder.
 - Bilder aus der Bild-KI: Der Nutzer schickt sie im Chat oder legt sie nach `assets/art_new/` oder `assets/assets_new/`, benannt wie auf der Prompt-Seite. `tools/fit_images.py` macht daraus Bilder in Spielgröße, siehe `ai_art/LIESMICH.md`; neue Dinge kommen nach `assets/cozy/`. Aus hellblauen Scheiben wird das Nachtblatt `…_glow.png` für `WindowGlow`, aus Ofenlöchern die Glut `…_embers.png`. Natur braucht eine Zeile in `tools/make_nature_scenes.py`. Nie ein Bild aus `assets/nature/` direkt ins Level.
-- Im Cozy-Stil bekommt ein Haus eine Zeile in `HOUSES` in `tools/make_cozy_house.py`, alles andere eine in `tools/make_cozy_things.py`. Reihenfolge: `fit_images`, `make_cozy_things`, `make_cozy_house`. Danach die Abläufe der Level laufen lassen: Größere Häuser versperren Wege. Aus dem Paket bauen `make_village`, `make_interior` und `make_town`, Tabelle `THINGS`; Szenen mit eigenen Bildern lassen sie in Ruhe.
+- Im Cozy-Stil bekommt ein Haus eine Zeile in `HOUSES` in `tools/make_cozy_house.py`, alles andere eine in `tools/make_cozy_things.py`. Reihenfolge: `fit_images`, `make_cozy_things`, `make_cozy_house`. Danach die Abläufe der Level laufen lassen: Größere Häuser versperren Wege. Schrift auf Schildern macht `tools/cozy_city.py`. Hat ein Haus ein offenes Tor, liegt sein Ort 6 Pixel hinter der Front. Aus dem Paket bauen `make_village`, `make_interior` und `make_town`, Tabelle `THINGS`; Szenen mit eigenen Bildern lassen sie in Ruhe.
 - Hohe Dinge bekommen `SeeThrough`. Was an einem Bild mit `pixel_density` hängt, erbt dessen Maßstab und braucht den Gegenwert.
 - Zäune und Mauern: ein `StripBody` mit `length` statt vieler Stücke, am Kartenrand ein Stück darüber hinaus. Fenster und Uhren leuchten nachts mit `WindowGlow`.
 - Test-Tasten nie auf F5 bis F10, die gehören dem Editor.
@@ -374,7 +374,7 @@ Jedes Skript beginnt mit einem Kommentar, der sagt, was es tut und wie man es ab
 | `levels/` | `boot` Startszene, `prologue`, `stone_age`, `antiquity`, `middle_ages`, `industrial_age`, die Platzhalter-Epoche `future`, `time_capsule` Lobby, `test_chamber`, `test_field`, `level_frame` |
 | `ui/` | `hud` mit Münzanzeige, Heiltrank, Wettspiel, Punktetafel und Anzeige für große Kämpfe, `inventory`, `dialog`, `missions`, `menus/`, `crosshair`, `debug`, `theme` |
 | `data/` | alle Werte: `abilities`, `animals`, `companions`, `costumes`, `creatures`, `destructibles`, `dialogs`, `effects`, `enemies`, `hints`, `items`, `loot`, `missions`, `npcs`, `player`, `skins`, `story`, `tiles`, `trades`, `ui`, `unlocks`, `upgrades`, `world` |
-| `tools/` | Python: `clean_pixel_art`, `fit_images`, `make_cozy_house`, `make_cozy_things`, `make_cozy_ground`, `make_nature_scenes`, `make_village`, `make_interior`, `make_town`, `refine_sprites` |
+| `tools/` | Python: `clean_pixel_art`, `fit_images`, `make_cozy_house`, `make_cozy_things`, `cozy_city`, `make_cozy_ground`, `make_nature_scenes`, `make_village`, `make_interior`, `make_town`, `refine_sprites` |
 | `ai_art/` | Aufträge für die Bild-KI: `jobs.json`, `anhang/` mit dem Stil-Bild; `assets/art_new/` und `assets/assets_new/` die Bilder des Nutzers. Alle drei übergeht Godot |
 | `docs/` | diese Datei, der Grafik-Katalog, `archiv/`, `pruefung/`; von Godot ignoriert, ebenso `CLAUDE.md`, `.claude/` und `.devcontainer/` |
 
@@ -418,7 +418,7 @@ Jedes Skript beginnt mit einem Kommentar, der sagt, was es tut und wie man es ab
 
 **Beim Nutzer**
 
-- **Cozy-Stil:** Gefallen die Häuser und der ruhigere Boden im Dorf? Dann bekommt ihn auch die Steinzeit. Passt, was Claude abgeleitet hat: Hebel, offenes Fass, Burgküche, Stadiontor? Malt er das Stadion neu, ohne das alte als Vorlage? Wünscht er die Nacht blauer, ist das ein Wert in `data/world/day_night.tres`.
+- **Cozy-Stil:** Gefallen die Häuser und der ruhigere Boden im Dorf? Dann bekommt ihn auch die Steinzeit. Passt, was Claude abgeleitet hat: Hebel, Stadiontor, Schilder, der Uhrturm ohne Kreuz? Malt er das Stadion neu, ohne das alte als Vorlage? Wünscht er die Nacht blauer, ist das ein Wert in `data/world/day_night.tres`.
 - **Samuraizeit,** gefragt am 28.12.2026: Platz nach dem Mittelalter; Katana geschenkt statt im Laden; Klingen blitzen dort vor dem Treffer kurz auf, sonst schlagen Gegner ohne Vorwarnung zu. Schweigt er, gilt alles drei.
 - **Level 5,** erst wenn es dort weitergeht: Kommt der Zeitreisende aus dieser Stadt, und ist Nova seine Schwester? Dazu gehört ein neuer Prolog, der bis hundert zählt.
 - Bilder und Töne: Was fehlt, steht nach Leveln in der Asset-Liste. Quelle und Lizenz seiner Bilder nennt der Nutzer noch, Claude trägt sie nach.

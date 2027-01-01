@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/tower/tram_mice.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/tram_mice.png" id="1_image"]
 [ext_resource type="Script" path="res://world/city/picture_flip.gd" id="2_flip"]
 
 [node name="TramMice" type="Sprite2D"]
-editor_description = "Die Mäusefamilie in den Fenstern der Strassenbahn (L4c), 60 x 12 Pixel, zwei Bilder. Ort: Mitte ihrer Unterkante. Abschalten: Knoten löschen."
+editor_description = "Die Mäusefamilie in den Fenstern der Strassenbahn (L4c), 60 x 12 Pixel, zwei Bilder, auf ihre freien Fenster verteilt (tools/cozy_city.py). Ort: Mitte ihrer Unterkante. Abschalten: Knoten löschen."
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false

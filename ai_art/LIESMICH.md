@@ -1,10 +1,10 @@
 # Bilder aus der Bild-KI
 
-Alle Prompts zum Kopieren: https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz – 181 Karten, sortiert nach Orten. Oben steht, was als Nächstes dran ist. 48 Karten sind schon im Spiel, die Antike ist fertig, im Dorf fehlt nur die Mühle.
+Alle Prompts zum Kopieren: https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz – 181 Karten, sortiert nach Orten. Oben steht, was als Nächstes dran ist. 67 Karten sind schon im Spiel. Antike und Zeitkapsel sind fertig, in der Industriezeit fehlen acht Karten, im Dorf die Mühle.
 
 **Nur Gebäude und Umgebung.** Menschen, Tiere, Gegner und Bosse bleiben, wie sie sind; fehlt eine Figur, macht Claude sie aus dem Paket.
 
-Hier liegen das Stil-Bild in `anhang/` und die Aufträge in `jobs.json`. Die fertigen Bilder kommen nach `assets/art_new/` oder `assets/assets_new/`. Alle drei Ordner übergeht Godot (`.gdignore`).
+Hier liegen das Stil-Bild in `anhang/` und die Aufträge in `jobs.json`. Die fertigen Bilder kommen nach `assets/art_new/` oder `assets/assets_new/`, gern in Unterordner je Ort. Alle drei Ordner übergeht Godot (`.gdignore`).
 
 Falls bei dir noch `ai_art/style.png`, `ai_art/templates/` oder `ai_art/anhang/stil.png` liegen: Alles drei ist überholt und kann gelöscht werden. Das Stil-Bild heißt jetzt `stil_2.png`.
 
@@ -38,6 +38,7 @@ Maß sind deine drei Häuser: Wirtshaus, kleine Hütte, Haus mit Giebel. Claude 
 - Passt es, ohne `--probe`. Vorhandene Dateien behalten Name, Größe und Platz. Ist das neue Ding schmaler oder höher als das alte, die Fußfläche in der Szene anpassen.
 - Folgebilder, etwa ein Gebäude mit offener Tür, brauchen das erste mit im Ordner, wenn der Auftrag `like` nennt: Beide werden im selben Maßstab gerechnet.
 - Kommt eine Figur, erst Jan fragen: Seit dem 30.12.2026 bleiben alle Figuren im Stil des Pakets, ihre Aufträge stehen nicht mehr in `jobs.json`.
+- Bilder ohne Karte sind willkommen. Passt eins in Stil und Blick, bekommt es einen eigenen Auftrag in `jobs.json` und einen Platz, an dem es Abwechslung bringt.
 - Heißt eine Datei anders als ihr Auftrag, meldet das Werkzeug sie. In `jobs.json` den Namen unter `also_named` eintragen, nicht die Datei umbenennen.
 
 **Einbauen,** wenn das Werkzeug „neu, muss noch eingebaut werden“ meldet. Mehr dazu in der Asset-Liste, Spalte „So kommt es ins Spiel“.
@@ -47,11 +48,12 @@ Maß sind deine drei Häuser: Wirtshaus, kleine Hütte, Haus mit Giebel. Claude 
 - **Reihenfolge:** `fit_images`, dann `make_cozy_things`, dann `make_cozy_house`.
 - **Danach gehen lassen:** Neue Häuser sind meist größer. Zwischen festen Dingen gar keine oder 26 Pixel Lücke. Die Prüfläufe des Levels zeigen, ob ein Weg zu ist, zum Beispiel `play_village.gd` und `play_castle.gd`.
 - **Nachtlicht:** Aus hellblauen Scheiben und Gläsern macht das Werkzeug `NAME_glow.png`, das Blatt für `components/window_glow`. Dazu je Laterne ein `NightLight`. Nachts ansehen, Taste N.
-- **Schilder** sind auf den Bildern leer. Die Schrift aus dem alten Bild wieder einsetzen, es liegt im Git-Verlauf.
+- **Schilder** sind auf den Bildern leer. Die Schrift setzt `write()` aus `tools/cozy_paint.py`, Vorbilder in `tools/cozy_city.py`.
+- **Türen, durch die man geht:** Das offene Tor rechnet `swung()` in `cozy_city.py` aus dem geschlossenen. Der Ort des Hauses liegt dann 6 Pixel hinter der Front, `ground` in `HOUSES`, sonst verdeckt es, wer in der Tür steht.
 - **Natur:** eine Zeile in `THINGS` in `tools/make_nature_scenes.py`, dann das Skript aufrufen.
 - **Gegenstände:** `icon` und das Bild am Boden in `data/items/NAME.tres` auf die neuen Dateien stellen.
 - **Was schwimmt,** malt Jan mit ganzem Rumpf; die Wasserlinie rechnet `afloat()` in `make_cozy_things.py`.
-- **Abgeleitete Bilder** nachziehen: aus `terrace_house` die vier anderen Farben, aus `stadium` das mit offenem Tor, aus `ship` das nach links – die Antike rechnet das Werkzeug schon von allein. Hat ein Ding zwei Zustände, müssen beide zusammenpassen, wie bei `castle/laundry_kids_empty.png`.
+- **Abgeleitete Bilder** nachziehen: etwa die vier anderen Farben des Reihenhauses, das offene Stadiontor, das Schiff nach links. Antike, Zeitkapsel und Stadt rechnen die Werkzeuge schon von allein. Hat ein Ding zwei Zustände, müssen beide zusammenpassen, wie bei `castle/laundry_kids_empty.png`.
 - **Samuraizeit** nach `assets/test_art/samurai/`, **Zukunft** nach `assets/test_art/future/`: Die Level sind noch nicht gebaut, die Bilder warten dort. Abläufe im Plan-Dokument.
 - **Ganze Bilder,** `prologue_…`, `travel_…`, `mountain_…` und `ending`: Prolog, Reise und Abspann zeigen heute noch keine Bilder. Das ist ein eigener kleiner Schritt, vorher mit Jan abstimmen.
 - **Nicht aus der Bild-KI:** alle Figuren und Gesichter, Böden und die Oberfläche. Boden färbt `tools/make_cozy_ground.py`.

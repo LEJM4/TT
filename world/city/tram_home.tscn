@@ -1,27 +1,28 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/industry/tram_home.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/tram_sign.png" id="1_image"]
 [ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
-[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="g_glow"]
-[ext_resource type="Texture2D" path="res://assets/test_art/industry/tram_home_glow.png" id="g_image"]
-[ext_resource type="PackedScene" path="res://world/city/house_smoke.tscn" id="3_smoke"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/tram_sign_glow.png" id="3_glow"]
+[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="4_window_glow"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="5_light"]
+[ext_resource type="PackedScene" path="res://world/city/house_smoke.tscn" id="6_steam"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(112, 22)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
 light_mode = 1
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot_1"]
-size = Vector2(116, 22)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
-size = Vector2(112, 46)
+size = Vector2(108, 42)
 
 [node name="TramHome" type="StaticBody2D"]
-editor_description = "Frau Funkes alte Straßenbahn, aufgebockt auf Ziegeln (L4a), 124 x 76 Pixel. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Frau Funkes alte Straßenbahn, aufgebockt auf Balken, 124 x 76 Pixel, die Tür links. Bild des Nutzers vom 31.12.2026 im Cozy-Stil; das Schild beschriftet tools/cozy_city.py. Fest (Ebene world); wer hinter dem Dach steht, bleibt zu sehen (Kind SeeThrough). Gemalt ist nur der Tag: Nachts leuchten die Scheiben (WindowGlow) und werfen warmes Licht (NightLight). HouseSmoke ist der Rauch aus dem Ofen. Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -11)
-shape = SubResource("RectangleShape2D_foot_1")
+shape = SubResource("RectangleShape2D_foot")
 
 [node name="Image" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
@@ -32,16 +33,35 @@ offset = Vector2(-124, -152)
 [node name="WindowGlow" type="Sprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_unshaded")
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("g_image")
+texture = ExtResource("3_glow")
 centered = false
 offset = Vector2(-124, -152)
-script = ExtResource("g_glow")
+script = ExtResource("4_window_glow")
 
 [node name="SeeThrough" parent="." instance=ExtResource("2_see_through")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
-position = Vector2(0, -48)
+position = Vector2(0, -43)
 shape = SubResource("RectangleShape2D_behind")
 
-[node name="HouseSmoke" parent="." instance=ExtResource("3_smoke")]
-position = Vector2(31.5, -75)
+[node name="WindowLight1" parent="." instance=ExtResource("5_light")]
+position = Vector2(-20, -32)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.4
+full_energy = 0.65
+
+[node name="WindowLight2" parent="." instance=ExtResource("5_light")]
+position = Vector2(18, -32)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.4
+full_energy = 0.65
+
+[node name="LanternLight" parent="." instance=ExtResource("5_light")]
+position = Vector2(-39.5, -34)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.3
+full_energy = 0.7
+flicker = 0.05
+
+[node name="HouseSmoke" parent="." instance=ExtResource("6_steam")]
+position = Vector2(-21, -75)

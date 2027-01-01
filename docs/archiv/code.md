@@ -1079,7 +1079,7 @@ Eine neue Fähigkeit ist ein Ordner mit Szene, Skript und Werte-Datei; das Skrip
 | `ui/menus/workbench_window/workbench_window.tscn` | `workbench_window.gd` | Werkbankfenster (Z2): Ebene 107; links `Things`, rechts Name mit Sternen, Karten „Jetzt“ und „Danach“, `Cost`, „Verbessern“ |
 | `ui/menus/shop_window/shop_window.tscn` | `shop_window.gd` | Ladenfenster (Z2): Ebene 107; links `Goods`, rechts die gewählte Ware mit Werten und was angelegt ist, unten `Talk` – der Händler spricht |
 | `levels/industrial_age/industrial_age.tscn` | `level.gd` | die Industriestadt (L4a), Raum `City` „Industriestadt“ 1280 × 928; Bodenebenen `Ground`, `Slabs`, `Paving`, `Details`; unter `City` die Gruppen `Factory`, `MainStreet`, `Scrapyard`, `SparkYard`, `Plaza`, `Garden`, `Homes`, `Station`, `Fences`, `People`, `Extras`, `Chests`, `Nature`, dazu `Smog`. Am Tor `BothStill` – ein `StillCue`, der die Schranke öffnet –, im Hof `AllStill`. Seit L4b dazu die vier Räume der Fabrik, die Tore `PackingDoor` und `BoilerDoor` und neun Durchgänge |
-| `world/city/` | – | 48 Szenen für die Stadt (L4a): Halle, Uhrturm, Schornstein, Tor, Reihenhäuser `terrace_…`, Bäckerei, Bahnhof, Zug, Gleise, Straßenbahn, Denkmal, Kiosk, Laterne, Uhren, Zäune, Schrott, Kleinkram, Rauch und Dampf; `paper_stack` erscheint erst am offenen Tor |
+| `world/city/` | – | 48 Szenen für die Stadt (L4a), seit dem 31.12.2026 dazu `house_bay` und `house_plain`: Halle, Uhrturm, Schornstein, Tor, Reihenhäuser `terrace_…`, Bäckerei, Bahnhof, Zug, Gleise, Straßenbahn, Denkmal, Kiosk, Laterne, Uhren, Zäune, Schrott, Kleinkram, Rauch und Dampf; `paper_stack` erscheint erst am offenen Tor |
 | `world/machine/machine_fan.tscn`, `machine_hammer.tscn`, `machine_gears.tscn` | `machine.gd` | Lüfter, Hammer, Zahnräder (L4a): `Picture`, `Stunnable`, Körper |
 | `world/crane/magnet_crane.tscn` | `magnet_crane.gd` | der Magnetkran (L4a): Beine, `Upper` mit Balken, Laufkatze, Seil und Magnet, `Lump`, `Floor` für Schienen, Schatten und Kreis, `Hitbox`, `Stunnable` |
 | `world/charge_post/charge_post.tscn` | `charge_post.gd` | die Ladesäule (L4a) |
@@ -1685,3 +1685,15 @@ Eine neue Fähigkeit ist ein Ordner mit Szene, Skript und Werte-Datei; das Skrip
 - `entities/npcs/barrel_man/barrel_man.tscn` zeigt jetzt einen liegenden Tonkrug; Name und Verhalten bleiben. `world/temple/owl_idol.tscn` und `world/bell/bell.tscn`: neue Bilder, Fuß und Trefferfläche wie vorher.
 - `docs/pruefung/play_temple.gd`: Das Ziel „vor das Tor“ liegt bei (1056, 295), siehe `regeln.md`, Orte der Hafenstadt.
 - `docs/pruefung/check_base.gd`: Weicht der Prüf-Spieler Gegnern aus (`avoid_enemies`) und kommt nicht voran, läuft er bis zu 64 Pixel ins Freie (`_free_spot`) und geht dann weiter. `play_harbor.gd … warte=30` lässt ihn 30 Bilder später zum Strand gehen; wer dort etwas ändert, probiert mehrere Werte.
+
+**Nachträge zu den Bildern vom 31.12.2026**
+
+- `tools/fit_images.py`: sucht auch in Unterordnern von `assets/art_new/` und `assets/assets_new/` und übergeht Leerzeichen am Anfang und Ende eines Dateinamens. `edges` `x` wirkt auch ohne `canvas`: links und rechts keine Linie. Neu `half` für Bilder, die doppelt so groß gemalt sind wie der Rest.
+- `tools/cozy_paint.py`: kleines Malwerkzeug, nur zum Einbinden: Bild laden, füllen, stempeln, Ellipse, Vieleck, Muster aus Zeichen, dazu zwei Schriften, `BIG` 5 × 7 und `SMALL` 4 × 5 Bildpunkte, mit `write()`.
+- `tools/cozy_city.py`: alle abgeleiteten Bilder von Stadt und Zeitkapsel, Tabelle `DERIVED`; `make_cozy_things.py` ruft sie mit auf. Türen, die aufgehen, rechnet `swung()` aus dem geschlossenen Blatt.
+- `tools/make_cozy_things.py`: neu `STRIPS` für alles, was sich wiederholt – Mauer, Eisenzaun, Wellblech –, unter `SCENES` neu `glow` und `made`.
+- `tools/make_cozy_house.py`: neue Schlüssel `ground` (so viele Bildpunkte liegen unter dem Ort des Hauses), `clock` (Zeiger aus `world/town_clock/`), `steam`; `behind` darf eine Liste sein oder fehlen. 14 Szenen aus `world/city/` stehen jetzt in `HOUSES`.
+- `world/city/factory_hall.tscn` und `clock_tower.tscn`, beide auch als `_gate`, `world/factory/hall_door.tscn`, `world/clock_tower/tower_door.tscn`: Der Ort liegt 6 Pixel hinter der Front, `z_index` 1 am `StepView` ist weg. Halle und Tor haben im Level denselben Ort in y, ebenso Turm und Tür; das Tor steht im Baum weiter unten und wird darum darüber gemalt.
+- `world/city/factory_wall_side.tscn`: ein Stück von 116 Pixeln mit einem Pfeiler an jedem Ende statt zweier zu 64. `ScrapFence` hat `length` 451,5 und 67,5.
+- `world/capsule/ceiling_lamp.tscn`: neu `WindowGlow` mit `day_strength` 1, die Birne leuchtet immer. `world/capsule/capsule_console.tscn`: Der Kristall kommt aus `assets/cozy/capsule/` und schwebt 30 Pixel über dem Boden. `world/storage_chest/storage_chest.tscn`: Fuß 28 × 12.
+- `world/door/gate_barrier.tscn` steht im Level bei (816, 344), damit seine Pfosten hinter den Flügeln des Tors liegen.

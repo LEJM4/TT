@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" path="res://components/strip_view/strip_body.gd" id="1_body"]
 [ext_resource type="Script" path="res://components/strip_view/strip_view.gd" id="2_strip"]
-[ext_resource type="Texture2D" path="res://assets/test_art/industry/iron_fence.png" id="3_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/iron_fence_strip.png" id="3_image"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
 size = Vector2(128, 5)
 
 [node name="IronFence" type="StaticBody2D"]
-editor_description = "Eisenzaun (L4a): length sagt, wie lang; ein Stück ist 32 Pixel breit. Zwischenbild von Claude. Ort: linkes Ende der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Eisenzaun (L4a): length sagt, wie lang; ein Stück ist 32 Pixel breit. Bild des Nutzers vom 31.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Ort: linkes Ende der Unterkante. Abschalten: Knoten löschen."
 collision_mask = 0
 script = ExtResource("1_body")
 
@@ -21,7 +21,7 @@ texture_repeat = 2
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_image")
 centered = false
-offset = Vector2(0, -48)
+offset = Vector2(0, -52)
 region_enabled = true
-region_rect = Rect2(0, 0, 256, 48)
+region_rect = Rect2(0, 0, 256, 52)
 script = ExtResource("2_strip")

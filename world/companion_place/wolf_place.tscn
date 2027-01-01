@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://world/companion_place/companion_place.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/test_art/capsule/wolf_basket.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cozy/capsule/wolf_basket.png" id="2"]
 [ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://components/talk_action/talk_action.tscn" id="4"]
 [ext_resource type="Resource" path="res://data/dialogs/companion_place_wolf.tres" id="5"]
@@ -10,7 +10,7 @@
 radius = 16.0
 
 [node name="WolfPlace" type="Node2D"]
-editor_description = "Der Korb des Wolfs (Z): Hier ruht er, wenn er nicht mitkommt. Leer, solange sein Fluch nicht gebrochen ist. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte des Bildes. Abschalten: Knoten löschen - er ist in der Zeitkapsel dann nicht zu sehen."
+editor_description = "Der Korb des Wolfs (Z): Hier ruht er, wenn er nicht mitkommt. Leer, solange sein Fluch nicht gebrochen ist. Bild des Nutzers vom 31.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Ort: Mitte des Bildes. Abschalten: Knoten löschen - er ist in der Zeitkapsel dann nicht zu sehen."
 script = ExtResource("1")
 companion_id = &"wolf"
 empty_dialog = ExtResource("5")

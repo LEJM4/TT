@@ -2900,6 +2900,62 @@ Der Vorschlag steht mit Karte, Skizzen, Quellen und der Bedarfsliste im Plan-Dok
 
 **Prüfliste:** R9 bis R13 in der Prüfliste für alles, unten.
 
+## 21 Bilder vom Nutzer: Zeitkapsel und Industriestadt (31.12.2026)
+
+**Auftrag,** wörtlich: „so ich habe neue Assets hochgeladen bitte schau ob sie da sind und aktualisiere alles“
+
+**Angesehen:** 21 neue Bilder, Commit `92076b5`, sechs in `assets/art_new/timecapsula/`, fünfzehn in `assets/art_new/industrial/`. Alle sind da, alle passen in Stil und Blick. `cozy_stil.zip` vom 30.12.2026 liegt vollständig im Repo, 443 von 443 Dateien gleich. Die Zeitkapsel hat damit alle sechs Karten, die Industriestadt 13 von 21. Zwei Bilder standen auf keiner Karte: `house_different`, ein breites Haus mit Erker, und `house_without_door`, dasselbe ohne Tür. Beide sind eingebaut, denn fünfmal dasselbe Haus nebeneinander war eintönig.
+
+**Es fehlen noch:** Denkmal, Dampflok, Personenwagen, Kohle- und Güterwagen, Schrott und Signal, Rund um die Kohle, Packhalle, Büro, dazu die Mühle im Dorf.
+
+**Gebaut**
+
+- **Zeitkapsel:** Podest, Pult mit schwebendem Kristall, Schaltwand, Wassertank, Regal, zwei Sessel, Lagerkiste zu und offen, Kissen, Korb, Lampen mit leuchtender Birne, Bodenluke, Fensterrahmen, Werkbank mit und ohne Tuch, Luke des Händlers zu und offen als Laden.
+- **Häuser:** Reihenhaus, Haus mit Erker, Haus ohne Tür, Bäckerei, Kiosk, Bahnhof, Frau Funkes Straßenbahn, jedes mit Fuß, Durchsicht, leuchtenden Scheiben und Lichtern.
+- **Fabrik:** drei Hallen, Uhrturm, vier Schornsteine, Tor mit zwei Lampen, Mauer, im Kesselhaus der Dampfkessel.
+- **Straße:** Bank, Briefkasten, Ölfass, Kiste, Kohle, Beet, Kanaldeckel, Koffer, Prellbock, Eisenzaun und Wellblech.
+
+**Von Claude aus seinen Bildern abgeleitet,** alles in `tools/cozy_city.py`
+
+- Vier weitere Türfarben. Schrift auf den leeren Schildern: BÄCKEREI, ZEITUNG, FUNKE, TAKT & CO, BAHNHOF, TAKT auf der Kiste.
+- Gaslaterne und Straßenuhr aus Laterne und Uhr des Bahnhofs, denn dafür gab es keine Karte.
+- Hallentor und Turmtür, die aufgehen, in drei Bildern; das Messingschloss am Turm.
+- Fabrikmauer, Eisenzaun und Wellblech, die nach hinten laufen; Wellblech und Mauer so geschnitten, dass sie mit einem Pfosten beginnen und enden.
+- Feuer im Kessel, das fallende Tuch in den Farben seines Tuchs, die Mäuse auf drei freie Fenster der Straßenbahn verteilt.
+- Das Kreuz auf dem Dach des Uhrturms ist gekürzt, sonst ragt er oben aus der Karte.
+
+**Verschoben,** weil die neuen Dinge eine andere Größe haben
+
+- Die Hallen sind breiter und haben zwei Tore. Benutzt wird je Halle das rechte: Kesselhaus (740, 236), Packhalle (980, 236), Uhrturm (816, 232). Schilder, Laternen, Kisten, Fässer, Schornsteine und die Wege zum Feierabend sind mitgezogen.
+- Oben stehen rot, gelb, das Haus mit Erker, blau und violett, unten Bäckerei, das Haus ohne Tür, grün und rot; zwei Häuser fielen dafür weg. Die sechs Matten der Zeitungsrunde liegen vor den neuen Türen.
+- Der Hof ist jetzt ganz geschlossen: Zwei kurze Stücke Mauer verbinden die Seiten mit den Hallen, wo vorher nur eine unsichtbare Wand war.
+- Schranke, Plakate, Bank und Koffer am Bahnhof, das Fass neben der Straßenbahn, das Ziel der Mäuse an ihrer rechten Tür (168, 533).
+
+**Fehler unterwegs, vor der Lieferung behoben**
+
+- Die Tore der Hallen und die Turmtür lagen über der Figur: Wer davor stand, dem fehlte der Kopf. Das war seit L4b so und fiel mit den helleren Bildern auf. Jetzt liegt der Ort von Halle, Turm und Tür 6 Pixel hinter der Front, und wer im Tor steht, steht davor.
+- Das Schloss am Uhrturm lag hinter der Tür und war nicht zu sehen.
+- Dateinamen mit Leerzeichen und Unterordner fand das Werkzeug nicht, jetzt schon.
+- Bei Reihenhaus und Straßenbahn hielt das Nachtblatt Dachglanz für Scheiben; der Auftrag nennt jetzt Felder.
+- Vor dem linken Tor und neben der Straßenbahn blieben Lücken von 12 bis 16 Pixeln, in denen man klemmen konnte. Sie sind zu oder breit genug.
+
+**Grenze:** Noch alt und Sache von Claude sind in der Stadt die Böden, Gleise, Magnetkran, die drei Maschinen, Ladesäule, Plakat, Matten, Schranke und Gleisschild, in Fabrik und Turm die Räume mit allem, was sich bewegt, in der Zeitkapsel der Raum selbst, der Zeitstrudel und der Zettel.
+
+**Prüfungen** mit Godot für Linux, nicht beim Nutzer
+
+- Alle Läufe mit dem fertigen ZIP auf frischen Kopien des Repos, 44 Stück: `import`, `laden` mit 1983 Dateien, `speichern`, `level` mit den vier bekannten gelben Warnungen; durchgespielt Dorf, Burg, Schatzkammer, Steinzeit, Eiche, Rückreise, Hafenstadt, Tempel, Zyklop und die ganze Industriezeit; dazu die Einzelprüfungen aller Orte, der Testkammer, der Zeitkapsel und des Admin-Modus. Alle ohne Fehler.
+- Davor mit demselben Stand Stadt, Fabrik und Uhrturm auch einzeln durchgespielt: `play_city`, `play_factory`, `play_clock_tower`, ohne Fehler.
+- `lights.gd`: In der Stadt liegen nachts höchstens 14 Lichter auf einem Bildelement, in der Zeitkapsel 6, im Presswerk wie bisher 16; mehr als 16 dürfen es nicht sein.
+- Häuser, Mauern, Tore, Möbel, Nachtblätter, Lichter und Durchsichten in Stadt und Zeitkapsel mitten im Spiel gelöscht: Nichts stürzt ab.
+- Lücken zwischen festen Dingen vorher und nachher gemessen: keine neue zum Festklemmen.
+- `fit_images.py`, `make_cozy_things.py`, `make_cozy_house.py` und `refine_sprites.py` machen aus allen Originalen wieder genau dieselben Bilder und Szenen.
+- Bilder angesehen: die ganze Stadt bei Tag und Nacht, alle Türen zu, halb und offen, die Figur im Tor und hinter jedem Gebäude, die Mäuse in der Straßenbahn, der Feierabend vom ersten Schlag bis zum Abend, das Kesselhaus, die Zeitkapsel vor und nach der Antike, Kiste und Laden offen, die Testkammer.
+- Prompt-Seite im Browser in drei Breiten geprüft.
+
+**Mehrspieler:** nur Bilder, Lichter, Fußflächen und Orte, nichts entscheidet hier etwas.
+
+**Prüfliste:** R14 bis R18 in der Prüfliste für alles, unten.
+
 ## Admin-Modus und Prüfliste für alles (27.12.2026)
 
 **Auftrag,** wörtlich: „vorher mehrere DInge: 1. ich kann jetzt alles prüfen: 1. sag mir nochmal was ich alles wo und wie prüfen soll 2. Dann wäre es gut wenn es aktuell noch so eine Art "Admin-Modus" gibt indem man die Level spielen kann sodass man schneller ist, durch die Objekte gleiten kann und kein Schchaden nimmt usw." Beides kommt vor dem Vorschlag für Level 5.
@@ -3164,7 +3220,7 @@ Am schnellsten mit Admin-Modus: P an, mit O in die Räume springen.
 - Q7 Inventar: Erkennst du Honigwabe, Sense, Suppe, Beeren, Gewürz und Lederrüstung?
 - Q8 Industriezeit, nach M4: die uralte Eiche mit der Schaukel.
 
-**R – Cozy-Stil vom 28. bis 30.12.2026**
+**R – Cozy-Stil vom 28. bis 31.12.2026**
 
 Hin: O, „Mittelalter“, du landest im Dorf. N schaltet die Tageszeit weiter, in die Burg und ihre Räume springst du mit O.
 
@@ -3181,6 +3237,11 @@ Hin: O, „Mittelalter“, du landest im Dorf. N schaltet die Tageszeit weiter, 
 - R11 Hinter Tempel, Kuppelhäusern, Werkstatt und Leuchtturm durchgehen: Werden sie blass, damit du dich siehst?
 - R12 O, „Mission erfüllen“, bis „Der Reif aus Bronze“ dran ist: Geht das Tor am Stadion auf? Am Tempel die Stufen hoch, zwischen den Säulen durch und hinein: Glocken, Kerzen, die Eule mit ihrem Auge.
 - R13 Am Kran mit einem Kunai das Seil durchschneiden, dann hinüberfahren: Fällt das Boot richtig, liegt es gut im Wasser, passen Ruder und Schaum? Auf der Insel die Höhle.
+- R14 In die Zeitkapsel gehen: Passen Podest, Pult mit Kristall, Sessel, Regal, Tank, Kissen und Korb in Größe und Farbe zusammen? Lagerkiste öffnen, am Kristall die Zeitkarte. Ist die Antike geschafft: das Tuch von der Werkbank ziehen, im Laden einkaufen.
+- R15 O, „Industriezeit“: einmal durch die ganze Stadt, dann mit N dasselbe bei Nacht. Passen Häuser, Bahnhof, Straßenbahn, Zäune und Laternen in der Größe zusammen und zu den Figuren? Bleibst du irgendwo hängen, wo nichts steht?
+- R16 Durch das Fabriktor auf den Hof, dann in Packhalle, Kesselhaus und Uhrturm: Gehen Tore und Turmtür richtig auf, stehst du davor und nicht dahinter? Sitzen die Zeiger an Turm, Bahnhof und Straßenuhr mittig?
+- R17 Hinter Reihenhäusern, Bahnhof, Straßenbahn, Fabrikmauer und Blechzaun durchgehen: Werden sie blass, damit du dich siehst?
+- R18 Zeitungen austragen: Liegen die Matten vor den richtigen Türen, triffst du sie gut? Ganz am Ende: Schauen die Mäuse aus den Fenstern der Straßenbahn?
 
 **P – Wenn alles passt**
 

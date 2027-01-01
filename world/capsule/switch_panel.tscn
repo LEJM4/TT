@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/capsule/switch_panel.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/cozy/capsule/switch_panel.png" id="1"]
 
 [node name="SwitchPanel" type="Node2D"]
-editor_description = "Schaltwand mit Bildschirm (Z). Flach: hängt hinter allem. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Schaltwand mit Bildschirm (Z). Flach: hängt hinter allem. Bild des Nutzers vom 31.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
 
 [node name="Image" type="Sprite2D" parent="."]
 z_index = -5

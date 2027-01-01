@@ -1,33 +1,46 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/industry/factory_hall.png" id="1_image"]
-[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="g_glow"]
-[ext_resource type="Texture2D" path="res://assets/test_art/industry/factory_hall_glow.png" id="g_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/factory_hall.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/factory_hall_glow.png" id="3_glow"]
+[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="4_window_glow"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="5_light"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(177, 64)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
 light_mode = 1
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot_1"]
-size = Vector2(176, 60)
-
 [node name="FactoryHall" type="StaticBody2D"]
-editor_description = "Fabrikhalle mit Sägezahndach (L4a), 176 x 120 Pixel. Das Tor liegt 22 Pixel rechts der Mitte. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Fabrikhalle mit vier Giebeln, 178 x 160 Pixel, zwei Tore je 44 Pixel links und rechts der Mitte. Ort: 6 Pixel hinter der Unterkante - wer im offenen Tor steht, steht so vor der Halle. Bild des Nutzers vom 31.12.2026 im Cozy-Stil. Fest (Ebene world). Gemalt ist nur der Tag: Nachts leuchten die Scheiben (WindowGlow, NightLight): Die Schicht hört nie auf. Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -30)
-shape = SubResource("RectangleShape2D_foot_1")
+position = Vector2(0, -26)
+shape = SubResource("RectangleShape2D_foot")
 
 [node name="Image" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-176, -240)
+offset = Vector2(-178, -307)
 
 [node name="WindowGlow" type="Sprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_unshaded")
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("g_image")
+texture = ExtResource("3_glow")
 centered = false
-offset = Vector2(-176, -240)
-script = ExtResource("g_glow")
+offset = Vector2(-178, -307)
+script = ExtResource("4_window_glow")
+
+[node name="WindowLight1" parent="." instance=ExtResource("5_light")]
+position = Vector2(-44, -46.5)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.75
+full_energy = 0.55
+
+[node name="WindowLight2" parent="." instance=ExtResource("5_light")]
+position = Vector2(44, -46.5)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.75
+full_energy = 0.55

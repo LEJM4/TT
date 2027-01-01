@@ -16,8 +16,8 @@
 #      warm leuchtend nach NAME_glow.png - das Blatt für components/window_glow ("panes" im Auftrag).
 #      Glut in Ofen und Esse kommt auf ein eigenes Blatt, NAME_embers.png ("embers": die Felder mit dem dunklen Loch).
 #
-# Die Bilder liegen in assets/art_new/ oder assets/assets_new/ und heißen wie ihr Auftrag. Welcher Auftrag was enthält und
-# wohin es gehört, steht in ai_art/jobs.json. Prompts und Ablauf: ai_art/LIESMICH.md.
+# Die Bilder liegen in assets/art_new/ oder assets/assets_new/, auch in Unterordnern, und heißen wie ihr Auftrag.
+# Welcher Auftrag was enthält und wohin es gehört, steht in ai_art/jobs.json. Prompts und Ablauf: ai_art/LIESMICH.md.
 #
 # Aufruf im Projektordner:
 #   python3 tools/fit_images.py                  alle Bilder, zu denen es einen Auftrag gibt
@@ -709,13 +709,17 @@ def run(name, job, source, probe, base=None):
         if part.get("peel"):
             piece = peeled(piece)
         if "canvas" not in part:      # neues Bild: so groß wie das Ding selbst
-            if part.get("wide"):      # im Spiel erprobte Breite; ein neu gemaltes Bild wird wieder so groß
+            if part.get("half"):      # genau zwei gemalte Pixel je Bildpunkt
+                w, h = piece.shape[1] // 2, piece.shape[0] // 2
+            elif part.get("wide"):      # im Spiel erprobte Breite; ein neu gemaltes Bild wird wieder so groß
                 w, h = part["wide"], max(2, round(piece.shape[0] * part["wide"] / piece.shape[1]))
             else:
                 w, h = scale_for(piece.shape[:2], part["box"], 1, part["box"][2:] if raster else None, cozy=cozy, free=True)
             sprite = fit(piece, w, h, outline=part.get("outline", "auto"), raster=raster, cozy=cozy)
             if part.get("no_pink"):
                 sprite = without_pink(sprite)
+            if part.get("edges") == "x":
+                open_sides(sprite)
             save(sprite, path, probe)
             save_glow(sprite, part, path, probe)
             continue
@@ -739,8 +743,8 @@ def run(name, job, source, probe, base=None):
         alone = sum(other.get("file") == path for other in parts) == 1
         middle = part.get("icon", False)
         sprite = fit(piece, w, h, outline=part.get("outline", "auto"), nature=path.startswith("assets/nature/"), raster=raster, cozy=cozy)
-        if part.get("edges") == "x":      # links und rechts geht es im nächsten Stück weiter: kein Rand
-            sprite[:, :2], sprite[:, -2:] = sprite[:, 2:3], sprite[:, -3:-2]
+        if part.get("edges") == "x":
+            open_sides(sprite)
         place(sheet, part, sprite, frame, middle, alone)
         for spot in [part["mirror"]] if part.get("mirror") else part.get("mirrors", []):
             place(sheet, part, sprite[:, ::-1], frame[:2] + spot, middle, alone)
@@ -755,6 +759,11 @@ def run(name, job, source, probe, base=None):
     for path, sheet in sheets.items():
         save(sheet, path, probe)
         save_glow(sheet, next(part for part in parts if part.get("file") == path), path, probe)
+
+
+def open_sides(sprite):
+    """Links und rechts geht es im nächsten Stück weiter ("edges"): Dort ist kein Rand."""
+    sprite[:, :2], sprite[:, -2:] = sprite[:, 2:3], sprite[:, -3:-2]
 
 
 def save_glow(sheet, part, path, probe):
@@ -822,23 +831,34 @@ SOURCES = (FOLDER, "assets/art_new", "assets/assets_new")      # hier liegen die
 PICTURES = (".png", ".jpg", ".jpeg", ".webp")
 
 
+def every_file():
+    """Ordner und Name aller Dateien; unter assets/ zählen auch Unterordner, etwa assets/art_new/industrial/."""
+    for source in SOURCES:
+        for folder, inside, files in os.walk(source):
+            inside.sort()
+            if source == FOLDER:
+                inside.clear()
+            for file in sorted(files):
+                yield folder, file
+
+
 def pictures(jobs):
     """Findet zu jedem Auftrag sein Bild; also_named nennt andere Namen, unter denen es auch kommt."""
     names = {other.lower(): name for name, job in jobs.items() for other in [name] + job.get("also_named", [])}
     found = {}
-    for folder in SOURCES:
-        for file in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-            name, ending = os.path.splitext(file)
-            if ending.lower() not in PICTURES or name.lower().startswith(("style", "stil")):
-                continue
-            if name.lower() in names:
-                job, path = names[name.lower()], os.path.join(folder, file)
-                if job in found:  # etwa inn.png und inn.jpeg: Das jüngere Bild gilt.
-                    path = max(found[job], path, key=os.path.getmtime)
-                    print("%s: zwei Bilder da, genommen wird das neuere, %s." % (job, os.path.basename(path)))
-                found[job] = path
-            else:
-                print("%s: zu diesem Namen gibt es keinen Auftrag. Er muss heißen wie auf der Karte, zum Beispiel cave_mouth.png." % file)
+    for folder, file in every_file():
+        name, ending = os.path.splitext(file)
+        name = name.strip()      # ein Leerzeichen vor dem Namen stört nicht
+        if ending.lower() not in PICTURES or name.lower().startswith(("style", "stil")):
+            continue
+        if name.lower() in names:
+            job, path = names[name.lower()], os.path.join(folder, file)
+            if job in found:  # etwa inn.png und inn.jpeg: Das jüngere Bild gilt.
+                path = max(found[job], path, key=os.path.getmtime)
+                print("%s: zwei Bilder da, genommen wird das neuere, %s." % (job, os.path.basename(path)))
+            found[job] = path
+        else:
+            print("%s: zu diesem Namen gibt es keinen Auftrag. Er muss heißen wie auf der Karte, zum Beispiel cave_mouth.png." % file)
     return found
 
 

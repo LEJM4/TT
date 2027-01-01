@@ -1,43 +1,70 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/industry/bakery.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/bakery_sign.png" id="1_image"]
 [ext_resource type="PackedScene" path="res://components/see_through/see_through.tscn" id="2_see_through"]
-[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="g_glow"]
-[ext_resource type="Texture2D" path="res://assets/test_art/industry/bakery_glow.png" id="g_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/bakery_sign_glow.png" id="3_glow"]
+[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="4_window_glow"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="5_light"]
+[ext_resource type="PackedScene" path="res://world/city/chimney_smoke.tscn" id="6_smoke"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot_1"]
+size = Vector2(81, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot_2"]
+size = Vector2(16, 2)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
 light_mode = 1
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot_1"]
-size = Vector2(80, 48)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_behind"]
-size = Vector2(76, 42)
+size = Vector2(78, 38)
 
 [node name="Bakery" type="StaticBody2D"]
-editor_description = "Bäckerei an der Ecke (L4a), die Tür liegt 25 Pixel rechts der Mitte. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Bäckerei an der Ecke, die Tür liegt 26 Pixel rechts der Mitte. Bild des Nutzers vom 31.12.2026 im Cozy-Stil; die Schrift setzt tools/cozy_city.py. Fest (Ebene world); wer hinter dem Dach steht, bleibt zu sehen (Kind SeeThrough). Gemalt ist nur der Tag: Nachts leuchten die Scheiben (WindowGlow) und werfen warmes Licht (NightLight). ChimneySmoke ist der Rauch. Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -24)
+position = Vector2(0, -25.5)
 shape = SubResource("RectangleShape2D_foot_1")
+
+[node name="Steps" type="CollisionShape2D" parent="."]
+position = Vector2(26, -1)
+shape = SubResource("RectangleShape2D_foot_2")
 
 [node name="Image" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-80, -192)
+offset = Vector2(-82, -194)
 
 [node name="WindowGlow" type="Sprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_unshaded")
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("g_image")
+texture = ExtResource("3_glow")
 centered = false
-offset = Vector2(-80, -192)
-script = ExtResource("g_glow")
+offset = Vector2(-82, -194)
+script = ExtResource("4_window_glow")
 
 [node name="SeeThrough" parent="." instance=ExtResource("2_see_through")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SeeThrough"]
-position = Vector2(0, -72)
+position = Vector2(0, -68.5)
 shape = SubResource("RectangleShape2D_behind")
+
+[node name="WindowLight1" parent="." instance=ExtResource("5_light")]
+position = Vector2(-11, -15)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.6
+full_energy = 0.8
+
+[node name="WindowLight2" parent="." instance=ExtResource("5_light")]
+position = Vector2(26, -17)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.28
+full_energy = 0.6
+
+[node name="ChimneySmoke" parent="." instance=ExtResource("6_smoke")]
+modulate = Color(1.3, 1.3, 1.3, 0.55)
+position = Vector2(-26.5, -95)
+scale = Vector2(0.38, 0.38)
+amount = 9

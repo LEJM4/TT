@@ -1,43 +1,56 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/industry/clock_tower.png" id="1_image"]
-[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="g_glow"]
-[ext_resource type="Texture2D" path="res://assets/test_art/industry/clock_tower_glow.png" id="g_image"]
-[ext_resource type="PackedScene" path="res://world/town_clock/town_clock.tscn" id="l4c_clock"]
-[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="l4c_condition"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/tower.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/tower_glow.png" id="3_glow"]
+[ext_resource type="Script" path="res://components/window_glow/window_glow.gd" id="4_window_glow"]
+[ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="5_light"]
+[ext_resource type="PackedScene" path="res://world/town_clock/town_clock.tscn" id="8_clock"]
+[ext_resource type="PackedScene" path="res://components/mission_condition/mission_condition.tscn" id="9_condition"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(60, 30)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
 light_mode = 1
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot_1"]
-size = Vector2(60, 30)
-
 [node name="ClockTower" type="StaticBody2D"]
-editor_description = "Der Uhrturm der Fabrik (L4a), 72 x 200 Pixel. Die Zeiger sind ein eigenes Kind (TownClock). Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante. Abschalten: Knoten löschen."
+editor_description = "Der Uhrturm der Fabrik, 63 x 233 Pixel. Ort: 6 Pixel hinter der Schwelle seiner Tür - wer auf den Stufen oder in der Tür steht, steht so vor dem Turm. Die Zeiger sind ein eigenes Kind (TownClock). Bild des Nutzers vom 31.12.2026 im Cozy-Stil; das Kreuz auf dem Dach ist gekürzt. Fest (Ebene world). Gemalt ist nur der Tag: Nachts leuchten Zifferblatt und Scheiben (WindowGlow, NightLight). Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -15)
-shape = SubResource("RectangleShape2D_foot_1")
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_foot")
 
 [node name="Image" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-72, -400)
+offset = Vector2(-63, -435)
 
 [node name="WindowGlow" type="Sprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_unshaded")
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("g_image")
+texture = ExtResource("3_glow")
 centered = false
-offset = Vector2(-72, -400)
-script = ExtResource("g_glow")
+offset = Vector2(-63, -435)
+script = ExtResource("4_window_glow")
 
-[node name="TownClock" parent="." instance=ExtResource("l4c_clock")]
+[node name="DialLight" parent="." instance=ExtResource("5_light")]
+position = Vector2(0, -132.5)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.8
+full_energy = 0.7
+
+[node name="WindowLight" parent="." instance=ExtResource("5_light")]
+position = Vector2(0, -52.5)
+color = Color(1, 0.72, 0.42, 1)
+texture_scale = 0.36
+full_energy = 0.5
+
+[node name="TownClock" parent="." instance=ExtResource("8_clock")]
 editor_description = "Die Zeiger (L4c): fünf vor sechs, bis alle Feierabend haben. Abschalten: Knoten löschen."
-position = Vector2(0, -130)
-radius = 17.3
+position = Vector2(-0.25, -132.5)
+radius = 13.2
 
-[node name="Condition" parent="TownClock" instance=ExtResource("l4c_condition")]
+[node name="Condition" parent="TownClock" instance=ExtResource("9_condition")]
 mission_id = &"mice"

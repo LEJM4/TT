@@ -21,10 +21,9 @@ import sys
 import numpy as np
 from PIL import Image
 
+import cozy_city
+from cozy_paint import ART, INK, ellipse, empty, load, paint, polygon, rgb, stamp
 from fit_images import fit, halve
-
-ART = "assets/cozy/"
-INK = (8, 7, 14)        # der fast schwarze Rand aller Bilder im Cozy-Stil
 
 # Szene: Bild in assets/cozy/, Fuß in Pixeln der Welt (Breite, Tiefe) oder None, wenn er bleibt, dazu auf Wunsch
 # der Knoten mit dem Bild (sonst Image) und die Mitte des Bilds in Bildpunkten vom linken Rand (sonst die halbe Breite).
@@ -130,6 +129,51 @@ SCENES.update({path: dict(entry, day=TODAY) for path, entry in {
     "world/throw_target/throw_target": dict(art="harbor/target", foot=None, node="Disc"),
 }.items()})
 
+# Zeitkapsel und Industriestadt, 31.12.2026. glow: Das Nachtblatt NAME_glow.png kommt an den Knoten WindowGlow.
+# Von einer Mauer, die nach hinten läuft, sieht man die Krone von oben und vorn den letzten Pfeiler.
+TODAY = "31.12.2026"
+FROM_CITY = dict(day=TODAY, made="Aus Bildern des Nutzers vom %s abgeleitet, siehe tools/cozy_city.py." % TODAY)
+SCENES.update({path: dict(entry, day=TODAY) for path, entry in {
+    "world/capsule/shelf": dict(art="capsule/shelf", foot=None),
+    "world/capsule/seat": dict(art="capsule/seat", foot=(16, 8)),
+    "world/capsule/switch_panel": dict(art="capsule/switch_panel", foot=None),
+    "world/capsule/trader_hatch": dict(art="capsule/trader_hatch", foot=(46, 6)),
+    "world/capsule/water_tank": dict(art="capsule/water_tank", foot=(20, 9)),
+    "world/capsule/workbench_covered": dict(art="capsule/workbench_covered", foot=(48, 14)),
+    "world/capsule/dais": dict(art="capsule/dais", foot=None),
+    "world/capsule/floor_hatch": dict(art="capsule/floor_hatch", foot=None),
+    "world/capsule/ceiling_lamp": dict(art="capsule/lamp", foot=None, glow=True),
+    "world/capsule/capsule_console": dict(art="capsule/console_base", foot=None, node="Base"),
+    "world/capsule/time_window": dict(art="capsule/window_frame", foot=None, node="Frame"),
+    "world/companion_place/bear_place": dict(art="capsule/bear_cushion", foot=None),
+    "world/companion_place/wolf_place": dict(art="capsule/wolf_basket", foot=None),
+    "world/workbench/workbench": dict(art="capsule/workbench", foot=(48, 14)),
+    "world/city/chimney": dict(art="city/chimney", foot=(26, 14)),
+    "world/city/buffer_stop": dict(art="city/buffer_stop", foot=(22, 8)),
+    "world/city/bench": dict(art="city/bench", foot=(31, 6)),
+    "world/city/mailbox": dict(art="city/mailbox", foot=(12, 7)),
+    "world/city/oil_barrel": dict(art="city/oil_barrel", foot=(14, 8)),
+    "world/city/coal_heap": dict(art="city/coal_heap", foot=(42, 14, 0, 3)),
+    "world/city/empty_bed": dict(art="city/empty_bed", foot=(38, 16, 0, 3)),
+    "world/city/manhole": dict(art="city/manhole", foot=None),
+    "world/city/luggage": dict(art="city/luggage", foot=(26, 8)),
+}.items()})
+SCENES.update({path: dict(FROM_CITY, **entry) for path, entry in {
+    "world/city/city_crate": dict(art="city/crate_takt", foot=(20, 10)),
+    "world/city/gas_lamp": dict(art="city/gas_lamp", foot=(7, 5), glow=True),
+    "world/city/street_clock": dict(art="city/street_clock", foot=(9, 6), glow=True),
+    "world/city/factory_wall_side": dict(art="city/factory_wall_side", foot=(13, 124)),
+    "world/city/iron_fence_side": dict(art="city/iron_fence_side", foot=(5, 64)),
+    "world/city/scrap_fence_side": dict(art="city/scrap_fence_side", foot=(5, 64)),
+}.items()})
+
+# Zäune und Mauern zum Aneinandersetzen (components/strip_view): Bild und Tiefe des Fußes; wie lang, sagt weiter length.
+STRIPS = {
+    "world/city/factory_wall": dict(art="city/factory_wall_strip", deep=9),
+    "world/city/scrap_fence": dict(art="city/scrap_fence_strip", deep=6),
+    "world/city/iron_fence": dict(art="city/iron_fence_strip", deep=5),
+}
+
 # Skin in data/skins/: Bild für aus und für an - None: dann ist nichts zu sehen -, dazu, wie viele Pixel der Welt
 # die Unterkante unter dem Ort liegt. Beide Bilder bekommen denselben Rahmen, unten und in der Mitte bündig.
 SKINS = {
@@ -148,51 +192,10 @@ SKINS = {
     "rock": ("props/rock", None, 8),
     "barrel": ("village/barrel_closed", None, 0),
     "pen_gate": ("village/pen_gate_closed", "village/pen_gate_open", None),
+    "storage_chest": ("capsule/chest_closed", "capsule/chest_open", 0),
+    "time_console": ("capsule/crystal", "capsule/crystal", 6),
 }
 GATE_FRAME = (76, 126, 28, -13)     # Gatter am Pferch: Rahmen und Lage in Bildpunkten, siehe pen_gate()
-
-
-# --- Werkzeug ----------------------------------------------------------------------------------
-def load(name):
-    return np.array(Image.open(ART + name + ".png").convert("RGBA"))
-
-
-def rgb(text):
-    return tuple(int(text[i:i + 2], 16) for i in (0, 2, 4))
-
-
-def empty(high, wide):
-    return np.zeros((high, wide, 4), np.uint8)
-
-
-def stamp(target, sprite, x, y):
-    """Legt sprite mit der linken oberen Ecke auf (x, y); was hinausragt, fällt weg."""
-    high, wide = target.shape[:2]
-    x0, y0 = max(0, x), max(0, y)
-    x1, y1 = min(wide, x + sprite.shape[1]), min(high, y + sprite.shape[0])
-    piece = sprite[y0 - y:y1 - y, x0 - x:x1 - x]
-    there = piece[..., 3] > 0
-    target[y0:y1, x0:x1][there] = piece[there]
-
-
-def paint(image, mask, color):
-    image[mask, :3] = color
-    image[mask, 3] = 255
-
-
-def ellipse(image, x, y, wide, high):
-    ys, xs = np.mgrid[:image.shape[0], :image.shape[1]]
-    return ((xs - x) / wide) ** 2 + ((ys - y) / high) ** 2 <= 1
-
-
-def polygon(image, points):
-    """Alle Bildpunkte, deren Mitte im Vieleck liegt."""
-    ys, xs = np.mgrid[:image.shape[0], :image.shape[1]] + 0.5
-    inside = np.zeros(image.shape[:2], bool)
-    for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
-        if y0 != y1:
-            inside ^= ((y0 > ys) != (y1 > ys)) & (xs < (x1 - x0) * (ys - y0) / (y1 - y0) + x0)
-    return inside
 
 
 # --- Abgeleitete Bilder --------------------------------------------------------------------------
@@ -625,6 +628,7 @@ DERIVED = {
     "harbor/stadium_open": stadium_open,
     "harbor/crate_hanging": crate_hanging,
 }
+DERIVED.update(cozy_city.DERIVED)      # Zeitkapsel und Industriestadt
 
 
 # --- Szenen --------------------------------------------------------------------------------------
@@ -682,13 +686,33 @@ def write_scene(path, entry):
     with open(path + ".tscn", encoding="utf-8") as file:
         text = file.read()
     text = swap_picture(text, entry.get("node", "Image"), entry["art"], entry.get("middle"), entry.get("lift", 0))
+    if entry.get("glow"):
+        text = swap_picture(text, "WindowGlow", entry["art"] + "_glow", entry.get("middle"), entry.get("lift", 0))
     if entry["foot"]:
         text = swap_foot(text, entry["foot"])
     if entry.get("behind"):
         text = swap_behind(text, entry["behind"], entry["foot"])
-    made = "Bild des Nutzers vom %s im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py." % entry.get("day", "29.12.2026")
+    made = entry.get("made", "Bild des Nutzers vom %s im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py." % entry.get("day", "29.12.2026"))
     text = re.sub(r"(?:, aus Kacheln des Pakets mit tools/make_\w+\.py\.)", ". " + made, text)
     text = re.sub(r"Zwischenbild von Claude(?:, 2 Bildpunkte = 1 Pixel der Welt| aus dem Kran des Pakets)?\.", made, text)
+    with open(path + ".tscn", "w", encoding="utf-8", newline="\n") as file:
+        file.write(text)
+    print("  %s.tscn" % path)
+
+
+def write_strip(path, entry):
+    """Ein Zaun oder eine Mauer: Nur Bild, Höhe und Tiefe wechseln, die Länge sagt weiter das Level."""
+    with open(path + ".tscn", encoding="utf-8") as file:
+        text = file.read()
+    text = swap_picture(text, "Image", entry["art"], 0)
+    wide, high = Image.open(ART + entry["art"] + ".png").size
+    text = re.sub(r"^region_rect = Rect2\(0, 0, ([^,]+), [^)]+\)$", r"region_rect = Rect2(0, 0, \g<1>, %d)" % high, text, flags=re.M)
+    text = re.sub(r'(id="RectangleShape2D_foot"\]\nsize = Vector2\([^,]+), [^)]+\)', r"\g<1>, %s)" % number(entry["deep"]), text)
+    start, end = node_block(text, "CollisionShape2D")
+    block = re.sub(r"position = Vector2\(([^,]+), [^)]*\)", "position = Vector2(\\g<1>, %s)" % number(-entry["deep"] / 2), text[start:end])
+    text = text[:start] + block + text[end:]
+    text = re.sub(r"ein Stück ist \d+ Pixel breit", "ein Stück ist %d Pixel breit" % (wide // 2), text)
+    text = re.sub(r"Zwischenbild von Claude\.", "Bild des Nutzers vom 31.12.2026 im Cozy-Stil, eingesetzt mit tools/make_cozy_things.py.", text)
     with open(path + ".tscn", "w", encoding="utf-8", newline="\n") as file:
         file.write(text)
     print("  %s.tscn" % path)
@@ -733,7 +757,7 @@ def main():
     if not os.path.isdir(ART):
         sys.exit("Bitte im Projektordner starten - dort, wo assets/ und world/ liegen.")
     wanted = sys.argv[1:]
-    names = [path.split("/")[-1] for path in list(SCENES) + list(DERIVED)] + list(SKINS)
+    names = [path.split("/")[-1] for path in list(SCENES) + list(STRIPS) + list(DERIVED)] + list(SKINS)
     unknown = [w for w in wanted if w not in names]
     if unknown:
         sys.exit("Kein Eintrag für: " + ", ".join(unknown))
@@ -744,6 +768,9 @@ def main():
     for path, entry in SCENES.items():
         if not wanted or path.split("/")[-1] in wanted:
             write_scene(path, entry)
+    for path, entry in STRIPS.items():
+        if not wanted or path.split("/")[-1] in wanted:
+            write_strip(path, entry)
     for name, skin in SKINS.items():
         if not wanted or name in wanted:
             write_skin(name, *skin)

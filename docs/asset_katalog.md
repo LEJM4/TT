@@ -1,6 +1,6 @@
 # Grafik-Katalog – Ninja Adventure Asset Pack
 
-Stand: 30.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 26.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende · eigene Grafik des Nutzers unter „Eigene Testgrafik“ und „Eigene Grafik – Natur der Steinzeit“, seit C4 dort auch zwei Symbole von Claude, seit A4c drei Höhlenmalereien und der umgefärbte Bär, seit L3a Burg, Brunnen, Steg, Getreide und Drachenflügel, seit Z die Zeitkapsel innen und die Zeitkarte, seit L2a die Antike, seit L4a die Industriestadt; seit dem 28.12.2026 Bilder des Nutzers aus der Bild-KI, siehe dort, zuletzt seine drei Häuser im Cozy-Stil. Am selben Tag für die Samuraizeit durchgesehen, was das Paket schon hat
+Stand: 31.12.2026 · erstellt aus der Dateiliste (Namen und Pixelgrößen) · **vom 16.11. bis 26.12.2026 teilweise am Bild geprüft** – siehe „Prüfstand am Bild“ am Ende · eigene Grafik des Nutzers unter „Eigene Testgrafik“ und „Eigene Grafik – Natur der Steinzeit“, seit C4 dort auch zwei Symbole von Claude, seit A4c drei Höhlenmalereien und der umgefärbte Bär, seit L3a Burg, Brunnen, Steg, Getreide und Drachenflügel, seit Z die Zeitkapsel innen und die Zeitkarte, seit L2a die Antike, seit L4a die Industriestadt; seit dem 28.12.2026 Bilder des Nutzers aus der Bild-KI, siehe dort, zuletzt seine drei Häuser im Cozy-Stil. Am selben Tag für die Samuraizeit durchgesehen, was das Paket schon hat
 
 - Quelle: https://pixel-boy.itch.io/ninja-adventure-asset-pack – Lizenz CC0
 - Ablage im Projekt: `assets/ninja_adventure/` (alle Pfade unten sind relativ dazu)
@@ -284,7 +284,7 @@ Geprüft am 16.11.2026: `Attack/SlashCurved`, `Attack/Cut`, `Smoke/Smoke` und `M
 
 Der Nutzer macht sie mit den Prompts unter https://claude.ai/artifact/Ascd7nszEpcS43KS96ofkz und schickt sie im Chat oder legt sie nach `assets/art_new/` oder `assets/assets_new/`; Godot übergeht beide Ordner. **Seit dem 30.12.2026 nur Gebäude und Umgebung:** Alle Figuren bleiben im Stil des Pakets. `tools/fit_images.py` rechnet daraus die Bilder im Spiel. 2 Bildpunkte sind 1 Pixel der Welt. **Seit dem 28.12.2026 im Cozy-Stil:** Die Farben des Bilds bleiben, Rand fast schwarz, `#08070e`, 20 bis 64 Töne, gemalt ist nur der Tag, gesehen wird alles etwa 40 Grad von oben. Was hier steht, ist kein Zwischenbild mehr, auch wenn weiter unten noch „von Claude gezeichnet“ dabeisteht; Maße und Einbau dort gelten weiter, außer wo hier andere stehen. Quelle und Lizenz trägt der Nutzer in der Asset-Liste ein.
 
-Eingebaut vom 28. bis 30.12.2026, angesehen in Godot unter Xvfb. Die ersten 16 Bögen sind am 28.12.2026 noch einmal mit ihren eigenen Farben gerechnet; Dateien und Maße blieben gleich.
+Eingebaut vom 28. bis 31.12.2026, angesehen in Godot unter Xvfb. Die ersten 16 Bögen sind am 28.12.2026 noch einmal mit ihren eigenen Farben gerechnet; Dateien und Maße blieben gleich.
 
 | Bogen | Nr. | Bilder im Spiel | Bemerkung |
 | --- | --- | --- | --- |
@@ -357,7 +357,39 @@ Eingebaut vom 28. bis 30.12.2026, angesehen in Godot unter Xvfb. Die ersten 16 B
 | `owl_idol.png` | 150, 226, 228 | `owl_idol`, `owl_idol_empty` je 70 × 115, `column` 34 × 114, `bell_frame` 68 × 64 | `world/temple/`, `world/bell/`, Skin `owl_idol` |
 | `temple_small.png` | 150, 215, 228, 251 | `bell` 28 × 31, `candle` 18 × 23, `gull_nest` 64 × 51, `oar` 58 × 10 | daraus `oar_long` 102 × 10 |
 
-Was „daraus“ entstand, rechnet `tools/make_cozy_things.py`. Die Bilder des Pakets für dieselben Dinge in `ninja_adventure_fine/village/`, `interior/`, `props/` und `town/` liegen noch da, das Spiel benutzt sie nicht mehr, außer dem Mühlrad. Von den Bildern in `test_art/harbor/` und `test_art/temple/` sind noch im Spiel: Boden und Felskante, Felsbrocken, Seil, Schiene, Spritzer, Aufblitzen, Kerzenflamme, Schilde, Gitter, Mauern und Boden des Tempels.
+**Vom 31.12.2026,** 21 Bilder, im Repo seit `92076b5`. Maße in Bildpunkten; die Szene heißt wie das Bild, wenn nichts anderes dabeisteht. `_glow` ist das Nachtblatt.
+
+Zeitkapsel, Originale in `assets/art_new/timecapsula/`:
+
+| Bogen | Nr. | Bilder in `assets/cozy/capsule/` | Bemerkung |
+| --- | --- | --- | --- |
+| `capsule_window.png` | 100 | `window_frame` 252 × 88 | `world/capsule/time_window.tscn`, der Strudel dahinter bleibt |
+| `capsule_parts.png` | 101, 111, 112, 114 | `dais` 132 × 86, `lamp` 28 × 31, `floor_hatch` 111 × 45, `trader_hatch` 92 × 70 | dazu `lamp_glow` für die Birne |
+| `capsule_console.png` | 102, 103, 109, 110 | `console_base` 72 × 51, `crystal` 24 × 37, `switch_panel` 60 × 68, `water_tank` 44 × 84 | Kristall in `data/skins/time_console.tres` |
+| `capsule_rest.png` | 104, 105, 106 | `chest_closed`, `chest_open` je 56 × 57, `bear_cushion` 62 × 43, `wolf_basket` 58 × 39 | `data/skins/storage_chest.tres`, `world/companion_place/` |
+| `capsule_furniture.png` | 107, 108, 113, 116 | `shelf` 82 × 50, `seat` 46 × 61, `workbench_covered` 102 × 68, `workbench` 100 × 74 | daraus `workbench_cloth` 1408 × 128 – 8 à 176: das liegende Tuch gemalt, das Fallen von Claude |
+| `trader_shop.png` | 117 | `shop_back` 100 × 69, `shop_front` 98 × 84 | `entities/npcs/capsule_trader/capsule_trader.tscn` |
+
+Industriestadt, Originale in `assets/art_new/industrial/`; Szenen in `world/city/`:
+
+| Bogen | Nr. | Bilder in `assets/cozy/city/` | Bemerkung |
+| --- | --- | --- | --- |
+| `terrace_house.png` | 280 | `terrace_red` 96 × 182 | daraus `terrace_yellow`, `_green`, `_blue`, `_plum`, je mit `_home_glow` |
+| `house_different.png`, `house_without_door.png` | 280 | `house_bay` 176 × 196, `house_plain` 176 × 191, je `_glow` | ohne Karte von ihm dazugelegt |
+| `city_bakery.png`, `kiosk.png`, `station.png`, `tram_home.png` | 281, 277, 283, 288 | `bakery` 164 × 194, `kiosk` 84 × 134, `station` 256 × 217, `tram_home` 248 × 152 | im Spiel mit Schrift: `bakery_sign`, `kiosk_sign`, `station_sign`, `tram_sign`, je `_glow`; `tram_mice` 240 × 24 – 2 à 120 |
+| `factory_hall.png` | 271, 316 | `factory_hall` 356 × 319, `_glow` | daraus `hall_door` 216 × 68 – 3 à 72, `world/factory/hall_door.tscn` |
+| `clock_tower.png` | 272, 337 | `clock_tower` 126 × 490 | im Spiel `tower` 126 × 467 ohne das Kreuz, `tower_glow`; daraus `tower_door` 99 × 60 – 3 à 33, dazu `tower_lock` 10 × 13 |
+| `chimney.png` | 273 | `chimney` 52 × 236 | |
+| `gate_arch.png` | 274 | `gate_arch` 200 × 180 | im Spiel mit Schrift: `gate_sign`, `_glow` |
+| `factory_walls.png` | 275, 285 | `factory_wall` 128 × 94, `iron_fence` 79 × 52, `scrap_fence` 128 × 69, `buffer_stop` 52 × 48 | daraus je `_strip`, nahtlos und mit Pfosten am Anfang, und `_side`, nach hinten: 28 × 317, 12 × 174, 10 × 191 |
+| `street_things.png` | 279 | `bench` 67 × 42, `mailbox` 27 × 52, `oil_barrel` 30 × 48, `crate` 40 × 43 | im Spiel `crate_takt` mit Aufkleber |
+| `street_ground.png` | 279, 285 | `coal_heap` 92 × 60, `empty_bed` 86 × 64, `manhole` 37 × 21, `luggage` 55 × 36 | |
+| `boiler.png` | 312 | `boiler` 294 × 246 | `world/factory/boiler.tscn`; `boiler_fire` 224 × 52 – 4 à 56 – von Claude |
+| aus `station.png` | 278 | `gas_lamp` 19 × 102, `street_clock` 41 × 124, je `_glow` | von Claude aus Laterne und Uhr gebaut |
+
+Alte Bilder für dieselben Dinge in `test_art/capsule/`, `test_art/industry/`, `factory/` und `tower/` liegen noch da, benutzt werden sie nicht mehr. Aus `test_art/capsule/` braucht das Spiel nur noch `room`, `time_space`, `time_window_vortex` und `workbench_note`.
+
+Was „daraus“ entstand, rechnet `tools/make_cozy_things.py`, für Zeitkapsel und Stadt mit `tools/cozy_city.py`. Die Bilder des Pakets für dieselben Dinge in `ninja_adventure_fine/village/`, `interior/`, `props/` und `town/` liegen noch da, das Spiel benutzt sie nicht mehr, außer dem Mühlrad. Von den Bildern in `test_art/harbor/` und `test_art/temple/` sind noch im Spiel: Boden und Felskante, Felsbrocken, Seil, Schiene, Spritzer, Aufblitzen, Kerzenflamme, Schilde, Gitter, Mauern und Boden des Tempels.
 
 **Boden im Dorf und im Burghof:** `cozy/ground/village_floor.png`, 704 × 834, ist das Blatt `ninja_adventure_fine/Backgrounds/Tilesets/TilesetFloor.png` mit vier anderen Farben, gemacht von `tools/make_cozy_ground.py`: Gras `#8aa84a` und `#6d8b3c` statt `#adbc3a` und `#a8a129`, Weg `#bd9264` und `#a87d54` statt `#d3865f` und `#bd7959`. Kacheln und Zellen sind dieselben.
 

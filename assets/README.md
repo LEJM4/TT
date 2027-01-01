@@ -40,8 +40,8 @@ Oberfläche – Symbole, Tasten, Herzen, Sprechblasen – nimmt weiter die aus d
 
 ## Neue Bilder aus der Bild-KI – `assets/art_new/` und `assets/assets_new/`
 
-Hierhin kommen Bilder aus der Bild-KI, so wie sie sind, benannt wie auf der Prompt-Seite; welcher der beiden Ordner,
-ist gleich. Gemalt werden nur Gebäude und Umgebung, alle Figuren bleiben im Stil des Pakets. Godot übergeht beide
+Hierhin kommen Bilder aus der Bild-KI, so wie sie sind, benannt wie auf der Prompt-Seite; welcher der beiden Ordner
+oder Unterordner, ist gleich. Gemalt werden nur Gebäude und Umgebung, alle Figuren bleiben im Stil des Pakets. Godot übergeht beide
 Ordner. `tools/fit_images.py` macht daraus die Bilder in `cozy/`, `test_art/` und `nature/`; wie, steht in
 `ai_art/LIESMICH.md`.
 
@@ -49,10 +49,10 @@ Ordner. `tools/fit_images.py` macht daraus die Bilder in `cozy/`, `test_art/` un
 
 Neue Dinge im Stil der drei Häuser des Nutzers, seit dem 28.12.2026. 2 Bildpunkte sind 1 Pixel der Welt, der Rand ist
 fast schwarz, gemalt ist nur der Tag, gesehen wird alles von oben. `village/` Häuser und Dinge des Dorfs: `inn` Wirtshaus, `small_hut` kleine Hütte,
-`cottage` Haus mit Giebel, die anderen heißen wie ihre Szene. `interior/` Möbel, `harbor/` die Hafenstadt, `props/`
-Dinge aus allen Leveln: Truhen, Zeitanker, Schalter, Türen. Ein Bild mit `_glow` zeigt nur die Scheiben und Laternen,
+`cottage` Haus mit Giebel, die anderen heißen wie ihre Szene. `interior/` Möbel, `harbor/` die Hafenstadt, `capsule/` die Zeitkapsel
+innen, `city/` die Industriestadt, `props/` Dinge aus allen Leveln: Truhen, Zeitanker, Schalter, Türen. Ein Bild mit `_glow` zeigt nur die Scheiben und Laternen,
 die nachts leuchten, eins mit `_embers` die Glut in Ofen und Esse. Zweite Zustände und Zaunstücke rechnet
-`tools/make_cozy_things.py` aus den gemalten, ebenso Schiffe im Wasser. `ground/` Böden, umgefärbt aus dem Paket von `tools/make_cozy_ground.py`.
+`tools/make_cozy_things.py` aus den gemalten, ebenso Schiffe im Wasser, Schrift auf Schildern und Tore, die aufgehen. `ground/` Böden, umgefärbt aus dem Paket von `tools/make_cozy_ground.py`.
 
 ## Natur – `assets/nature/`
 
@@ -98,7 +98,7 @@ Bilder, die nicht aus dem Paket stammen und vorerst für spätere Pixelgrafik st
 - `items/cyclops_glasses.png`, `pebble.png`, `shears.png`, `golden_fleece.png`, je mit `…_fine.png` – Brille, Kiesel-Anhänger, Schere und Goldenes Vlies (L2c).
 - `items/amber.png`, `throwing_glove.png`, je mit `…_fine.png` – Bernstein und Wurfhandschuh (Z2).
 - `ui/upgrade_star.png`, `upgrade_arrow.png`, `effects/heal.png` – Sterne und Pfeil im Fenster der Werkbank, aufsteigende Herzen beim Heiltrank (Z2), gezeichnet von Claude.
-- `industry/` – die Industriestadt (L4a), gezeichnet von Claude, 2 Bildpunkte sind 1 Pixel der Welt: Böden, Fabrik mit Uhrturm und Tor, Reihenhäuser, Bäckerei, Bahnhof, Zug, Straßenbahn, Denkmal, Zäune, Schrott, Magnetkran in Teilen, drei Maschinen, Ladesäule, Kehrer, Zeitungen, Dunst und Sprecherbilder. Zu jedem Bild mit hellen Fenstern gehört eins mit `_glow` für die Nacht.
+- `industry/` – die Industriestadt (L4a), gezeichnet von Claude, 2 Bildpunkte sind 1 Pixel der Welt: Böden, Fabrik mit Uhrturm und Tor, Reihenhäuser, Bäckerei, Bahnhof, Zug, Straßenbahn, Denkmal, Zäune, Schrott, Magnetkran in Teilen, drei Maschinen, Ladesäule, Kehrer, Zeitungen, Dunst und Sprecherbilder. Zu jedem Bild mit hellen Fenstern gehört eins mit `_glow` für die Nacht. Seit dem 31.12.2026 kommen Häuser, Fabrik, Zäune und der Kleinkram der Straße aus `cozy/city/`; von hier zeigt das Spiel noch Böden, Zug, Denkmal, Schrott, Kran, Maschinen, Zeitungen und alles, was sich bewegt.
 - `characters/fritzi_idle.png`, `fritzi_walk.png`, `porter_idle.png`, `porter_walk.png` – Fritzi und die Pförtner (L4a), aus dem Paket umgefärbt.
 - `effects/stun_burst.png`, `stun_sparks.png`, `scrap_crash.png` – Ring aus Blitzen, Funken, aufschlagender Schrott (L4a).
 - `items/copper_coil.png`, `newspaper.png`, `roller_skates.png`, je mit `…_fine.png` – Kupferspule, Zeitung und Rollschuhe (L4a).

@@ -1,27 +1,27 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/test_art/factory/boiler.png" id="1_image"]
-[ext_resource type="Texture2D" path="res://assets/test_art/factory/boiler_fire.png" id="2_fire"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/boiler.png" id="1_image"]
+[ext_resource type="Texture2D" path="res://assets/cozy/city/boiler_fire.png" id="2_fire"]
 [ext_resource type="PackedScene" path="res://components/night_light/night_light.tscn" id="l_light"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
-size = Vector2(144, 56)
+size = Vector2(146, 56)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
 atlas = ExtResource("2_fire")
-region = Rect2(0, 0, 72, 56)
+region = Rect2(0, 0, 56, 52)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("2_fire")
-region = Rect2(72, 0, 72, 56)
+region = Rect2(56, 0, 56, 52)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2"]
 atlas = ExtResource("2_fire")
-region = Rect2(144, 0, 72, 56)
+region = Rect2(112, 0, 56, 52)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3"]
 atlas = ExtResource("2_fire")
-region = Rect2(216, 0, 72, 56)
+region = Rect2(168, 0, 56, 52)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_picture"]
 animations = [{
@@ -47,7 +47,7 @@ animations = [{
 light_mode = 1
 
 [node name="Boiler" type="StaticBody2D"]
-editor_description = "Der grosse Dampfkessel (L4b), 152 x 120 Pixel. In seinem Ofen brennt immer Feuer. Zwischenbild von Claude, 2 Bildpunkte = 1 Pixel der Welt. Ort: Mitte der Unterkante, das Ofenloch. Abschalten: Knoten löschen."
+editor_description = "Der grosse Dampfkessel (L4b), 147 x 123 Pixel. In seinem Ofen brennt immer Feuer. Bild des Nutzers vom 31.12.2026 im Cozy-Stil; das Feuer macht tools/cozy_city.py. Ort: Mitte der Unterkante, das Ofenloch. Abschalten: Knoten löschen."
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -58,16 +58,16 @@ shape = SubResource("RectangleShape2D_foot")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_image")
 centered = false
-offset = Vector2(-152, -240)
+offset = Vector2(-147, -246)
 
 [node name="Fire" type="AnimatedSprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_unshaded")
-position = Vector2(0, -3)
-scale = Vector2(0.47, 0.72)
+position = Vector2(0, 0)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_picture")
 autoplay = "default"
 centered = false
-offset = Vector2(-36, -56)
+offset = Vector2(-28, -56)
 
 [node name="NightLight" parent="." instance=ExtResource("l_light")]
 position = Vector2(0, -8)

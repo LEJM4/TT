@@ -81,6 +81,11 @@ Ein neuer Chat hat keine Kopie früherer Lieferungen. Er kennt nur diese Datei, 
 - Ein Gebäude, in das man von außen hineingeht, braucht Ebenen: Stufen und Boden unter der Figur, das Vorderteil mit einem Loch darüber. So der offene Tempel mit `Steps`, `Porch` und `House`. Jede Ebene über der Figur braucht ihre eigene Durchsicht, sonst bleibt der Bereich an der Tür deckend.
 - Trifft `fit_images.py` das Raster eines Bilds nicht, steht es als `raster` im Auftrag, gemessen am Bild. Bei zu grob gemaltem Rand nimmt `peel` ihn weg, das Spiel zieht seinen eigenen.
 - Hing das alte Bild mit am Prompt, malt die Bild-KI es fast unverändert nach, mit seinen Fehlern. So vermutlich das Stadion vom 30.12.2026. Darum nur anhängen, was auf der Karte steht.
+- Größen der Industriestadt in Bildpunkten: Reihenhaus 96 × 182, Haus mit Erker und Haus ohne Tür 176 breit, Bäckerei 164 × 194, Kiosk 84 × 134, Bahnhof 256 × 217, Straßenbahn 248 × 152, Halle 356 × 319 mit zwei Toren zu 64, Uhrturm 126 × 467, Schornstein 52 × 236, Tor 200 × 180, Mauer 128 × 94, Laterne 19 × 102. In der Zeitkapsel: Podest 132, Werkbank 100, Sessel 46 × 61, Lagerkiste 56, Kissen 62, Korb 58.
+- Schilder malt der Nutzer leer, die Schrift setzt `tools/cozy_city.py` mit den zwei Schriften aus `tools/cozy_paint.py`. Bild-KIs schreiben Buchstaben falsch.
+- Wo ein Haus offene Tore hat, liegt sein Ort 6 Pixel hinter der Front (`ground` in `HOUSES`), der des Tors genauso; der Durchgang beginnt noch weiter hinten. So steht eine Figur in der Tür vor dem Haus. `z_index` 1 am Tor, wie bis zum 31.12.2026, legt es über jeden, der davorsteht.
+- Zäune beginnen im Bild mit einem Pfosten. Ist `length` ganze Stücke plus ein Pfosten, beim Wellblech 3,5 Pixel, enden sie auch mit einem.
+- Bilder ohne Karte sind willkommen: `house_different` und `house_without_door` kamen am 31.12.2026 einfach dazu. Claude baut sie ein, wo sie Abwechslung bringen, und gibt ihnen einen Auftrag in `jobs.json`.
 - Ins Level kommen sie als fertige Szenen aus `world/nature/`, nie als Bild aus `assets/nature/` – das wäre zehnmal zu groß. Ein neues Bild: Datei nach `assets/nature/`, eine Zeile in `tools/make_nature_scenes.py`, Skript aufrufen.
 - Figuren und Geschosse aus dem Paket zeigt das Spiel doppelt so fein: Nach dem Anlegen eines neuen Skins ruft Claude `tools/refine_sprites.py` auf; die feinen Blätter liegen in `assets/ninja_adventure_fine/`, das Paket bleibt unverändert.
 
@@ -455,6 +460,7 @@ Ein neuer Chat hat keine Kopie früherer Lieferungen. Er kennt nur diese Datei, 
 | Bilder vom 29.12.2026 | 26 Bilder des Nutzers sind eingebaut; Häuser und Dinge stehen dort, wo die alten standen, nur so weit verschoben, wie die neue Größe es verlangt. Zweite Zustände leitet Claude ab, statt noch ein Bild zu verlangen | Auftrag des Nutzers: „yo, ich habe jetzt ein Teil der Art neu hinzugefügt bitte schau dir das mal an“; Verschieben und Ableiten von Claude, im Test |
 | Figuren bleiben (30.12.2026) | Der Cozy-Stil gilt für Gebäude und Umgebung. Alle Menschen, Tiere, Gegner und Bosse behalten den Stil des Pakets, auch die der Samuraizeit und der Zukunft | Wunsch des Nutzers: „zum allgemeinen würde ich die SPielfiguren in dem Style lassen nur die Gebäude und Umgebung ändern“; „Spielfiguren“ versteht Claude als alle Figuren im Spiel |
 | Bilder vom 30.12.2026 | 22 Bilder des Nutzers für die Antike sind eingebaut, an den alten Orten, nur so weit verschoben, wie die neue Größe es verlangt | Auftrag des Nutzers: „Okay ich habe einige assets der antike angepasst“; Verschieben und Ableiten von Claude, im Test |
+| Bilder vom 31.12.2026 | 21 Bilder des Nutzers für Zeitkapsel und Industriestadt sind eingebaut. Je Halle ist nur das rechte Tor eins, durch das man geht | Auftrag des Nutzers: „so ich habe neue Assets hochgeladen bitte schau ob sie da sind und aktualisiere alles“; Verschieben und Ableiten von Claude, im Test |
 | Durchsichtige Bäume (A4b) | Steht eine Spielfigur, ein Gegner oder ein Begleiter hinter einer Baumkrone, wird der Baum in 0,2 s blass (45 %) und danach wieder voll. Statisten zählen nicht. Werte in `data/world/see_through.tres` | von Claude vorgeschlagen und gebaut am 23.12.2026, bestätigt mit dem Test am 24.12.2026 |
 | Natur und Kollision (A4b) | Fest sind Baumstämme, Büsche, Stumpf, großer Stein und der größere kleine Stein, jeweils nur am Fuß. Durch Gras, Farn, Blumen, Pilze, Kiesel und den kleinen Busch läuft man hindurch | Vorschlag vom 10.12.2026; Kiesel ohne Kollision von Claude am 23.12.2026, weil sie nur 5 Pixel groß sind, bestätigt mit dem Test am 24.12.2026 |
 | Anordnung der Steinzeit (A4c) | Wald und Wiese liegen unter `Clearing/Nature`, nach Gegend in Gruppen. Frei bleiben Landeplatz, Lager, die Wiese des Wildschweins, die Wege der Statisten, die Ameisenstraße, die Furt und der Platz vor Eiche und Höhle. Rote Pilze stehen nur um die Eiche, damit das Rätsel eindeutig ist. Lücken zwischen festen Dingen sind zu oder mindestens 26 Pixel breit | von Claude gewählt am 24.12.2026 auf den Wunsch des Nutzers, schon etwas einzufügen; im Test. Umstellen kann er alles |
@@ -729,6 +735,8 @@ Orte im Raum, in Pixeln der Welt. Bis zum 26.12.2026 stand das in der Stand-Date
 **Industriestadt** (L4a)
 
 - **Orte:** Kapsel am Bahnsteig (752, 866), Schaffner (600, 862), Fritzi (728, 384), Fabriktor (816, 352), Frau Funke (210, 546) mit Maschinen um (297, 588) und Ladesäule (372, 584), Schrottplatz oben links, Kalle (646, 384), Kommissar (806, 560), Gärtner am Beet (520, 568), Bäcker (966, 712), Fabrikhof (816, 300).
+- **Häuser:** Oben (y 540) rot 972, gelb 1020, Haus mit Erker 1088, blau 1156, violett 1204; unten (y 692) Bäckerei 985, Haus ohne Tür 1070, grün 1138, rot 1186. Die Matten der Zeitungsrunde liegen 6 Pixel vor den Türen: 961, 1055, 1145 und 1011, 1127, 1175. Wer ein Haus schiebt, schiebt Matte und Heimweg in `City/Extras` mit.
+- **Türen:** Reihenhaus 11 Pixel links der Mitte, Haus mit Erker 33 links, Bäckerei 26 rechts. Frau Funke wohnt links, die Mäuse laufen zur rechten Tür der Straßenbahn (168, 533).
 
 **Fabrik** (L4b), Orte ab der Ecke des Raums
 
@@ -736,13 +744,13 @@ Orte im Raum, in Pixeln der Welt. Bis zum 26.12.2026 stand das in der Stand-Date
 - **Kesselhaus:** Ankunft (344, 82), Düsen bei x 264, 212 und 160 im Takt, 108 ohne Pause, Ladesäule (134, 60), Kessel (236, 226), Fritzis Mama (236, 240), Hebel (188, 330), Gitter (148, 352), Zeitanker (58, 204), Truhe in der Nische (374, 306).
 - **Presswerk:** Pressen im Gang bei x 160, 232 und 304, über Band 5 (520, 110) bei x 400, 300 und 200, Truhe (430, 68), Zeitschloss (38, 26), Bürotür (96, 48), Ladesäule (130, 62), Hebel (74, 118) für das Gitter (36, 176), Zeitanker (28, 102).
 - **Büro:** Direktor (80, 128), Schreibtisch (136, 122), Zeitschloss (208, 32), Tresor (258, 84), Ladesäule (30, 180).
-- **Fabrikhof:** Tor der Packhalle (962, 236), Tor des Kesselhauses (714, 236), Fritzi nach dem Fabriktor (906, 304).
+- **Fabrikhof:** Tor der Packhalle (980, 236), Tor des Kesselhauses (740, 236), Turmtür (816, 232) über drei Stufen, Fritzi nach dem Fabriktor (906, 304). Das linke Tor jeder Halle ist gemalt und bleibt zu.
 
 **Uhrturm** (L4c), Orte ab der Ecke des Raums
 
 - **`clock_tower`:** Eingang unten (168, 712), Schild (118, 676), großes Rad (168, 546), Pendel A (253, 446), Ladesäule (304, 354), drei Räder (192, 372), (142, 352), (92, 372), Insel mit Truhe (142, 287), Pendel B (65, 268) und C (65, 216), Zeitanker (226, 112), winziges Schild (200, 71), Taube (70, 82), Hebel (262, 98), Aufzug oben (294, 104) und unten (294, 640), Treppe (168, 42).
 - **`master_clock`:** Zifferblatt um (168, 186), halbe Breite 116, halbe Höhe 83; Taktgeber (168, 190), Gitter (168, 275), größtes Zahnrad (238, 84), Milchglas-Uhr (92, 42), Ladesäule (108, 318).
-- **In der Stadt danach:** Taktgeber auf der Bank (648, 645), Mama (888, 307), Direktor am Bahnhof (930, 872), neues Titelblatt (814, 880), Tür der Mäuse (158, 531), Eiche (520, 568) mit dem Gärtner (484, 580).
+- **In der Stadt danach:** Taktgeber auf der Bank (648, 645), Mama (888, 307), Direktor am Bahnhof (930, 872), neues Titelblatt (814, 880), Tür der Mäuse (168, 533), Eiche (520, 568) mit dem Gärtner (484, 580).
 - **Für die Eiche:** Eichel in der Steinzeit (207, 209), Beet im Mittelalter (236, 640) mit Schild (264, 636).
 
 ## Stellen im Plan-Dokument
@@ -755,17 +763,18 @@ Im Tab „Level 4 – Industriezeit“: der Stand `.259`, die Karte `.7595`, die
 
 Im Tab „Level 5 – Zukunft“, Datei `81808b0c-f37a`, Inhalt `a320deea-dd19`: Status `.291`, Skizzen `.9831`, Karte `.9875`, Zählen und Suchen `.1315`, Ablauf `.1877`, Museum `.3597`, Figuren `.4143`, der Kampf `.5057`, Gegner `.6674`, Nebenmissionen `.7321`, „Das entscheidest du“ `.8652`, Bauschritte `.8848`.
 
-Im Tab „Samuraizeit“, Datei `0cc34e30-8e09`, Inhalt `ee0e464f-5c2e`: Status `.313`, Auf einen Blick `.481`, Ablauf `.1574`, Waffen `.4069`, Duell `.5069`, Figuren `.6141`, Gegner `.6972`, Nebenmissionen `.7782`, „Was damals wirklich so war“ mit den Quellen `.8906`, „Was wir alles brauchen“ `.11890`, Bauschritte `.15002`, „Das entscheidest du“ `.15465`. Im Tab „Level 5 – Zukunft“ ist der Status seit dem 28.12.2026 `.10093`, im Tab „Konzept“ steht die Samuraizeit in der Epochen-Tabelle in Zeile `.32406`. Zum Cozy-Stil vom 28.12.2026: Entscheidungen `.463717`, die Kamera `.465185`, Verlauf `.465430`; zu den Bildern vom 29.12.2026: Entscheidungen `.466844`, Verlauf `.467132`; zu denen vom 30.12.2026: Entscheidungen `.468619`, Verlauf `.468889`; im Tab „Grafik & Assets“ `.22831`, im Tab „Prüfen“ Teil R `.14117`.
+Im Tab „Samuraizeit“, Datei `0cc34e30-8e09`, Inhalt `ee0e464f-5c2e`: Status `.313`, Auf einen Blick `.481`, Ablauf `.1574`, Waffen `.4069`, Duell `.5069`, Figuren `.6141`, Gegner `.6972`, Nebenmissionen `.7782`, „Was damals wirklich so war“ mit den Quellen `.8906`, „Was wir alles brauchen“ `.11890`, Bauschritte `.15002`, „Das entscheidest du“ `.15465`. Im Tab „Level 5 – Zukunft“ ist der Status seit dem 28.12.2026 `.10093`, im Tab „Konzept“ steht die Samuraizeit in der Epochen-Tabelle in Zeile `.32406`. Zum Cozy-Stil vom 28.12.2026: Entscheidungen `.463717`, die Kamera `.465185`, Verlauf `.465430`; zu den Bildern vom 29.12.2026: Entscheidungen `.466844`, Verlauf `.467132`; zu denen vom 30.12.2026: Entscheidungen `.468619`, Verlauf `.468889`; zu denen vom 31.12.2026: Außer der Reihe `.469317`, Verlauf `.470288`; im Tab „Grafik & Assets“ `.22831`, im Tab „Prüfen“ Teil R `.14117`.
 
 ## Von Claude ergänzt, noch nicht bestätigt
 
-Stand 30.12.2026, bis zum 27.12.2026 in der Stand-Datei unter „Offene Punkte“. Was der Nutzer bestätigt oder ändert, hier streichen.
+Stand 31.12.2026, bis zum 27.12.2026 in der Stand-Datei unter „Offene Punkte“. Was der Nutzer bestätigt oder ändert, hier streichen.
 
 - **Mittelalter:** Wachstube mit Burgplan, Wachen, die einen ans Tor zurückbringen, der leichte Schlaf des Königs, Weinkeller, Hauptmann, Heimflug.
 - **Antike:** die goldene Scheibe, das Nachlassen des Herkules, kein Abzug für eine Scheibe, die er wegschnappt, das Erstarren der Wächter, die Stampfwelle, Kiesel-Anhänger und 30 Münzen als Lohn, Werte von Schere und Vlies.
 - **Zeitkapsel:** Bronze und Wolle im Laden, drei Einzelstücke, die Lagerkiste zahlt mit, eigene Werte fürs Katana, alle Preise.
 - **Industriezeit:** Kalle, Ladesäulen, Rollschuhe als Lohn, Retouren und Fundsachen, Stechkarte, das Zeitschloss an der Bürotür, das Brot, Abgrund und Pendel, der Kuckuck, die Taschenuhr, der Bogen als Lohn der Eiche.
 - **Zukunft:** Das Grundgerüst ist angenommen, die Einzelheiten kommen später dran.
+- **Bilder vom 31.12.2026:** Schrift auf den Schildern, vier weitere Türfarben, Laterne und Straßenuhr aus dem Bahnhof, Tore und Turmtür, die aufgehen, der Uhrturm ohne Kreuz, die Mauern von der Seite, das Feuer im Kessel, die Reihenfolge der Häuser, alle Größen und Verschiebungen.
 - **Bilder vom 30.12.2026:** das offene Stadiontor mit glattem Sand, Treppe und zugenagelte Höhle aus Teilen seiner Bilder, Wasserlinie und Schaum an den Schiffen, junge Palmen, lange Ruder, Feuer und Licht im Leuchtturm, alle Größen und Verschiebungen.
 - **Bilder vom 29.12.2026:** Knauf des Hebels rot und blau, offenes Fass, leerer Heuwagen, Zaunstücke und Gatter, offene Türen an Narrenhütte und Burgküche, der Kessel auf ihrem Schild, der Handkarren am Hof, Glut auch am Tag, alle Größen.
 - **Cozy-Stil:** die drei Häuser des Nutzers aus seinen Bildern umgebaut, dabei ohne die kleinen Kisten am Wirtshaus und mit kleinerem Giebelfenster am normalen Haus; hellblaue Scheiben, die Laterne am Wirtshaus auch am Tag, Rauch aus zwei Schornsteinen, der ruhigere Boden im Dorf und im Burghof.

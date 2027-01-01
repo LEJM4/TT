@@ -2640,23 +2640,14 @@
      0.5,
      0.5
     ],
-    "file": "assets/test_art/capsule/storage_chest.png",
-    "canvas": [
-     160,
-     72
-    ],
+    "file": "assets/cozy/capsule/chest_closed.png",
     "box": [
-     2,
-     24,
-     76,
-     48
-    ],
-    "frame": [
-     80,
-     72,
      0,
-     0
-    ]
+     0,
+     56,
+     40
+    ],
+    "wide": 56
    },
    {
     "field": [
@@ -2665,23 +2656,14 @@
      1,
      0.5
     ],
-    "file": "assets/test_art/capsule/storage_chest.png",
-    "canvas": [
-     160,
-     72
-    ],
+    "file": "assets/cozy/capsule/chest_open.png",
     "box": [
-     2,
-     8,
-     76,
-     64
+     0,
+     0,
+     56,
+     57
     ],
-    "frame": [
-     80,
-     72,
-     1,
-     0
-    ]
+    "wide": 56
    },
    {
     "field": [
@@ -2690,17 +2672,14 @@
      0.5,
      1
     ],
-    "file": "assets/test_art/capsule/bear_cushion.png",
-    "canvas": [
-     100,
-     72
-    ],
+    "file": "assets/cozy/capsule/bear_cushion.png",
     "box": [
-     4,
-     4,
-     92,
-     63
-    ]
+     0,
+     0,
+     62,
+     43
+    ],
+    "wide": 62
    },
    {
     "field": [
@@ -2709,17 +2688,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/capsule/wolf_basket.png",
-    "canvas": [
-     80,
-     56
-    ],
+    "file": "assets/cozy/capsule/wolf_basket.png",
     "box": [
      0,
      0,
-     80,
-     56
-    ]
+     58,
+     39
+    ],
+    "wide": 58
    }
   ]
  },
@@ -2734,17 +2710,14 @@
      0.5,
      0.5
     ],
-    "file": "assets/test_art/capsule/shelf.png",
-    "canvas": [
-     84,
-     60
-    ],
+    "file": "assets/cozy/capsule/shelf.png",
     "box": [
      0,
-     6,
-     84,
-     54
-    ]
+     0,
+     82,
+     50
+    ],
+    "wide": 82
    },
    {
     "field": [
@@ -2753,17 +2726,14 @@
      1,
      0.5
     ],
-    "file": "assets/test_art/capsule/seat.png",
-    "canvas": [
-     44,
-     56
-    ],
+    "file": "assets/cozy/capsule/seat.png",
     "box": [
      0,
      0,
-     44,
-     55
-    ]
+     46,
+     61
+    ],
+    "wide": 46
    },
    {
     "field": [
@@ -2772,17 +2742,14 @@
      0.5,
      1
     ],
-    "file": "assets/test_art/capsule/workbench.png",
-    "canvas": [
-     112,
-     92
-    ],
+    "file": "assets/cozy/capsule/workbench.png",
     "box": [
-     2,
-     12,
-     108,
-     80
-    ]
+     0,
+     0,
+     100,
+     74
+    ],
+    "wide": 100
    },
    {
     "field": [
@@ -2791,17 +2758,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/capsule/workbench_covered.png",
-    "canvas": [
-     112,
-     78
-    ],
+    "file": "assets/cozy/capsule/workbench_covered.png",
     "box": [
      0,
-     4,
-     112,
-     74
-    ]
+     0,
+     102,
+     68
+    ],
+    "wide": 102
    }
   ]
  },
@@ -2816,17 +2780,14 @@
      0.5,
      0.5
     ],
-    "file": "assets/test_art/capsule/console_base.png",
-    "canvas": [
-     72,
-     52
-    ],
+    "file": "assets/cozy/capsule/console_base.png",
     "box": [
      0,
-     2,
+     0,
      72,
-     50
-    ]
+     51
+    ],
+    "wide": 72
    },
    {
     "field": [
@@ -2835,17 +2796,14 @@
      1,
      0.5
     ],
-    "file": "assets/ninja_adventure_fine/props/time_console.png",
-    "canvas": [
-     32,
-     32
-    ],
+    "file": "assets/cozy/capsule/crystal.png",
     "box": [
-     2,
-     2,
-     28,
-     28
-    ]
+     0,
+     0,
+     24,
+     37
+    ],
+    "wide": 24
    },
    {
     "field": [
@@ -2854,17 +2812,14 @@
      0.5,
      1
     ],
-    "file": "assets/test_art/capsule/switch_panel.png",
-    "canvas": [
-     60,
-     68
-    ],
+    "file": "assets/cozy/capsule/switch_panel.png",
     "box": [
      0,
      0,
      60,
      68
-    ]
+    ],
+    "wide": 60
    },
    {
     "field": [
@@ -2873,17 +2828,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/capsule/water_tank.png",
-    "canvas": [
-     48,
-     80
-    ],
+    "file": "assets/cozy/capsule/water_tank.png",
     "box": [
      0,
      0,
-     48,
-     80
-    ]
+     44,
+     84
+    ],
+    "wide": 44
    }
   ]
  },
@@ -2898,17 +2850,14 @@
      0.5,
      0.5
     ],
-    "file": "assets/test_art/capsule/dais.png",
-    "canvas": [
-     136,
-     92
-    ],
+    "file": "assets/cozy/capsule/dais.png",
     "box": [
      0,
-     2,
-     136,
-     90
-    ]
+     0,
+     132,
+     86
+    ],
+    "wide": 132
    },
    {
     "field": [
@@ -2917,17 +2866,14 @@
      1,
      0.5
     ],
-    "file": "assets/test_art/capsule/lamp.png",
-    "canvas": [
-     28,
-     30
-    ],
+    "file": "assets/cozy/capsule/lamp.png",
     "box": [
      0,
      0,
      28,
-     25
+     31
     ],
+    "wide": 28,
     "panes": true
    },
    {
@@ -2937,17 +2883,14 @@
      0.5,
      1
     ],
-    "file": "assets/test_art/capsule/floor_hatch.png",
-    "canvas": [
-     112,
-     36
-    ],
+    "file": "assets/cozy/capsule/floor_hatch.png",
     "box": [
      0,
      0,
-     112,
-     36
-    ]
+     111,
+     45
+    ],
+    "wide": 111
    },
    {
     "field": [
@@ -2956,17 +2899,15 @@
      1,
      1
     ],
-    "file": "assets/test_art/capsule/trader_hatch.png",
-    "canvas": [
-     96,
-     76
-    ],
+    "file": "assets/cozy/capsule/trader_hatch.png",
     "box": [
      0,
      0,
-     96,
-     76
-    ]
+     92,
+     70
+    ],
+    "wide": 92,
+    "raster": 8.0
    }
   ]
  },
@@ -2981,17 +2922,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/capsule/time_window_frame.png",
-    "canvas": [
-     252,
-     88
-    ],
+    "file": "assets/cozy/capsule/window_frame.png",
     "box": [
      0,
      0,
      252,
      88
-    ]
+    ],
+    "wide": 252
    }
   ]
  },
@@ -3006,17 +2944,14 @@
      0.5,
      1
     ],
-    "file": "assets/test_art/capsule/trader_shop_back.png",
-    "canvas": [
-     96,
-     84
-    ],
+    "file": "assets/cozy/capsule/shop_back.png",
     "box": [
      0,
-     8,
-     96,
-     68
-    ]
+     0,
+     100,
+     69
+    ],
+    "wide": 100
    },
    {
     "field": [
@@ -3025,17 +2960,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/capsule/trader_shop_front.png",
-    "canvas": [
-     96,
-     84
-    ],
+    "file": "assets/cozy/capsule/shop_front.png",
     "box": [
      0,
      0,
-     96,
+     98,
      84
-    ]
+    ],
+    "wide": 98
    }
   ]
  },
@@ -5653,19 +5585,15 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/terrace_red.png",
-    "canvas": [
-     96,
-     176
-    ],
+    "file": "assets/cozy/city/terrace_red.png",
     "box": [
      0,
      0,
      96,
-     176
+     182
     ],
-    "edges": "x",
-    "panes": true
+    "wide": 96,
+    "edges": "x"
    }
   ]
  },
@@ -5680,18 +5608,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/bakery.png",
-    "canvas": [
-     160,
-     192
-    ],
+    "file": "assets/cozy/city/bakery.png",
     "box": [
      0,
      0,
-     160,
-     192
+     164,
+     194
     ],
-    "panes": true
+    "wide": 164
    }
   ]
  },
@@ -5706,17 +5630,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/kiosk.png",
-    "canvas": [
-     80,
-     112
-    ],
+    "file": "assets/cozy/city/kiosk.png",
     "box": [
-     2,
      0,
-     76,
-     112
-    ]
+     0,
+     84,
+     134
+    ],
+    "wide": 84
    }
   ]
  },
@@ -5731,20 +5652,17 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/station.png",
-    "canvas": [
-     256,
-     200
-    ],
+    "file": "assets/cozy/city/station.png",
     "box": [
-     2,
-     4,
-     252,
-     196
+     0,
+     0,
+     256,
+     217
     ],
-    "panes": true
+    "wide": 256
    }
-  ]
+  ],
+  "raster": 4.783
  },
  "tram_home": {
   "title": "Straßenbahn als Wohnung",
@@ -5757,18 +5675,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/tram_home.png",
-    "canvas": [
+    "file": "assets/cozy/city/tram_home.png",
+    "box": [
+     0,
+     0,
      248,
      152
     ],
-    "box": [
-     4,
-     0,
-     240,
-     152
-    ],
-    "panes": true
+    "wide": 248
    }
   ]
  },
@@ -5783,18 +5697,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/factory_hall.png",
-    "canvas": [
-     352,
-     240
-    ],
+    "file": "assets/cozy/city/factory_hall.png",
     "box": [
      0,
-     10,
-     352,
-     230
+     0,
+     356,
+     319
     ],
-    "edges": "x",
+    "wide": 356,
     "panes": true
    }
   ]
@@ -5810,20 +5720,17 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/clock_tower.png",
-    "canvas": [
-     144,
-     400
-    ],
+    "file": "assets/cozy/city/clock_tower.png",
     "box": [
-     4,
      0,
-     136,
-     400
+     0,
+     126,
+     492
     ],
-    "panes": true
+    "wide": 126
    }
-  ]
+  ],
+  "raster": 4.0
  },
  "chimney": {
   "title": "Schornstein",
@@ -5836,17 +5743,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/chimney.png",
-    "canvas": [
-     64,
-     360
-    ],
+    "file": "assets/cozy/city/chimney.png",
     "box": [
-     2,
      0,
-     60,
-     360
-    ]
+     0,
+     52,
+     236
+    ],
+    "wide": 52
    }
   ]
  },
@@ -5861,18 +5765,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/gate_arch.png",
-    "canvas": [
-     208,
-     156
-    ],
+    "file": "assets/cozy/city/gate_arch.png",
     "box": [
      0,
-     7,
-     208,
-     149
+     0,
+     200,
+     180
     ],
-    "panes": true
+    "wide": 200
    }
   ]
  },
@@ -6007,17 +5907,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/factory/boiler.png",
-    "canvas": [
-     304,
-     240
-    ],
+    "file": "assets/cozy/city/boiler.png",
     "box": [
-     6,
      0,
-     292,
-     240
-    ]
+     0,
+     294,
+     246
+    ],
+    "wide": 294
    }
   ]
  },
@@ -6032,17 +5929,14 @@
      0.5,
      0.5
     ],
-    "file": "assets/test_art/industry/factory_wall.png",
-    "canvas": [
-     128,
-     88
-    ],
+    "file": "assets/cozy/city/factory_wall.png",
     "box": [
      0,
      0,
      128,
-     88
+     94
     ],
+    "wide": 128,
     "edges": "x"
    },
    {
@@ -6052,17 +5946,14 @@
      1,
      0.5
     ],
-    "file": "assets/test_art/industry/scrap_fence.png",
-    "canvas": [
-     128,
-     72
-    ],
+    "file": "assets/cozy/city/scrap_fence.png",
     "box": [
      0,
-     4,
+     0,
      128,
-     68
+     69
     ],
+    "wide": 128,
     "edges": "x"
    },
    {
@@ -6072,18 +5963,14 @@
      0.5,
      1
     ],
-    "file": "assets/test_art/industry/iron_fence.png",
-    "canvas": [
-     64,
-     48
-    ],
+    "file": "assets/cozy/city/iron_fence.png",
     "box": [
      0,
-     3,
-     64,
-     45
+     0,
+     79,
+     52
     ],
-    "edges": "x"
+    "wide": 79
    },
    {
     "field": [
@@ -6092,17 +5979,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/buffer_stop.png",
-    "canvas": [
-     52,
-     60
-    ],
+    "file": "assets/cozy/city/buffer_stop.png",
     "box": [
      0,
      0,
      52,
-     58
-    ]
+     48
+    ],
+    "wide": 52
    }
   ]
  },
@@ -6117,17 +6001,14 @@
      0.5,
      0.5
     ],
-    "file": "assets/test_art/industry/bench.png",
-    "canvas": [
-     72,
-     44
-    ],
+    "file": "assets/cozy/city/bench.png",
     "box": [
      0,
      0,
-     72,
-     44
-    ]
+     67,
+     42
+    ],
+    "wide": 67
    },
    {
     "field": [
@@ -6136,17 +6017,14 @@
      1,
      0.5
     ],
-    "file": "assets/test_art/industry/mailbox.png",
-    "canvas": [
-     28,
-     52
-    ],
+    "file": "assets/cozy/city/mailbox.png",
     "box": [
      0,
      0,
-     28,
+     27,
      52
-    ]
+    ],
+    "wide": 27
    },
    {
     "field": [
@@ -6155,17 +6033,14 @@
      0.5,
      1
     ],
-    "file": "assets/test_art/industry/oil_barrel.png",
-    "canvas": [
-     36,
+    "file": "assets/cozy/city/oil_barrel.png",
+    "box": [
+     0,
+     0,
+     30,
      48
     ],
-    "box": [
-     2,
-     1,
-     32,
-     45
-    ]
+    "wide": 30
    },
    {
     "field": [
@@ -6174,17 +6049,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/crate.png",
-    "canvas": [
-     44,
-     44
-    ],
+    "file": "assets/cozy/city/crate.png",
     "box": [
      0,
-     2,
-     44,
-     42
-    ]
+     0,
+     40,
+     43
+    ],
+    "half": true
    }
   ]
  },
@@ -6199,17 +6071,14 @@
      0.5,
      0.5
     ],
-    "file": "assets/test_art/industry/coal_heap.png",
-    "canvas": [
-     104,
+    "file": "assets/cozy/city/coal_heap.png",
+    "box": [
+     0,
+     0,
+     92,
      60
     ],
-    "box": [
-     6,
-     3,
-     92,
-     56
-    ]
+    "wide": 92
    },
    {
     "field": [
@@ -6218,17 +6087,14 @@
      1,
      0.5
     ],
-    "file": "assets/test_art/industry/empty_bed.png",
-    "canvas": [
-     88,
+    "file": "assets/cozy/city/empty_bed.png",
+    "box": [
+     0,
+     0,
+     86,
      64
     ],
-    "box": [
-     1,
-     2,
-     86,
-     60
-    ]
+    "wide": 86
    },
    {
     "field": [
@@ -6237,17 +6103,14 @@
      0.5,
      1
     ],
-    "file": "assets/test_art/industry/manhole.png",
-    "canvas": [
-     36,
-     20
-    ],
+    "file": "assets/cozy/city/manhole.png",
     "box": [
-     1,
-     1,
-     34,
-     18
-    ]
+     0,
+     0,
+     37,
+     21
+    ],
+    "half": true
    },
    {
     "field": [
@@ -6256,17 +6119,14 @@
      1,
      1
     ],
-    "file": "assets/test_art/industry/luggage.png",
-    "canvas": [
-     80,
-     48
-    ],
+    "file": "assets/cozy/city/luggage.png",
     "box": [
-     2,
      0,
-     76,
-     46
-    ]
+     0,
+     55,
+     36
+    ],
+    "wide": 55
    }
   ]
  },
@@ -11594,5 +11454,99 @@
    }
   ],
   "scene": true
+ },
+ "house_different": {
+  "title": "Reihenhaus mit Erker",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/city/house_bay.png",
+    "box": [
+     0,
+     0,
+     176,
+     196
+    ],
+    "wide": 176,
+    "edges": "x",
+    "panes": [
+     [
+      0.3864,
+      0.2653,
+      0.4886,
+      0.3469
+     ],
+     [
+      0.0682,
+      0.4592,
+      0.1875,
+      0.6224
+     ],
+     [
+      0.3068,
+      0.7347,
+      0.5568,
+      0.9082
+     ],
+     [
+      0.0682,
+      0.7347,
+      0.1875,
+      0.7602
+     ]
+    ],
+    "darkest_pane": 0.42
+   }
+  ]
+ },
+ "house_without_door": {
+  "title": "Reihenhaus ohne Tür",
+  "cozy": true,
+  "parts": [
+   {
+    "field": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "file": "assets/cozy/city/house_plain.png",
+    "box": [
+     0,
+     0,
+     176,
+     191
+    ],
+    "wide": 176,
+    "edges": "x",
+    "panes": [
+     [
+      0.767,
+      0.4764,
+      0.892,
+      0.6387
+     ],
+     [
+      0.0966,
+      0.7539,
+      0.2216,
+      0.911
+     ],
+     [
+      0.4375,
+      0.7539,
+      0.5625,
+      0.911
+     ]
+    ],
+    "darkest_pane": 0.42
+   }
+  ]
  }
 }

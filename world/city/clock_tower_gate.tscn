@@ -3,22 +3,33 @@
 [ext_resource type="PackedScene" path="res://world/city/clock_tower.tscn" id="1_base"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
-size = Vector2(16, 30)
+size = Vector2(19, 30)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
-size = Vector2(28, 14)
+size = Vector2(24, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cheek"]
+size = Vector2(3.5, 4)
 
 [node name="ClockTowerGate" instance=ExtResource("1_base")]
-editor_description = "Der Uhrturm, durch dessen Tür man hineinkann (L4c): sonst wie clock_tower.tscn, nur am Fuss hohl. Die Tür selbst ist world/clock_tower/tower_door.tscn. Abschalten: Knoten löschen."
+editor_description = "Der Uhrturm, durch dessen Tür man hineinkann (L4c): sonst wie clock_tower.tscn, nur am Fuss hohl. Ort: 6 Pixel hinter der Schwelle, davor liegen die Stufen zwischen zwei Wangen (CheekLeft, CheekRight). Die Tür selbst ist world/clock_tower/tower_door.tscn. Abschalten: Knoten löschen."
 
 [node name="CollisionShape2D" parent="."]
-position = Vector2(-22, -15)
+position = Vector2(-20, -3)
 shape = SubResource("RectangleShape2D_left")
 
 [node name="FootRight" type="CollisionShape2D" parent="."]
-position = Vector2(22, -15)
+position = Vector2(20.5, -3)
 shape = SubResource("RectangleShape2D_left")
 
 [node name="FootBack" type="CollisionShape2D" parent="."]
-position = Vector2(0, -23)
+position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_back")
+
+[node name="CheekLeft" type="CollisionShape2D" parent="."]
+position = Vector2(-11.75, 14)
+shape = SubResource("RectangleShape2D_cheek")
+
+[node name="CheekRight" type="CollisionShape2D" parent="."]
+position = Vector2(12, 14)
+shape = SubResource("RectangleShape2D_cheek")

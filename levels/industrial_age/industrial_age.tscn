@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Resource" path="res://data/tiles/industrial_age.tres" id="1_industrial_age"]
+[ext_resource type="PackedScene" path="res://world/city/house_plain.tscn" id="s35_house_plain"]
+[ext_resource type="PackedScene" path="res://world/city/house_bay.tscn" id="s35_house_bay"]
 [ext_resource type="PackedScene" path="res://world/room/room.tscn" id="2_room"]
 [ext_resource type="PackedScene" path="res://world/city/factory_hall.tscn" id="3_factory_hall"]
 [ext_resource type="PackedScene" path="res://world/city/clock_tower.tscn" id="4_clock_tower"]
@@ -169,8 +171,8 @@ size = Vector2(30, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_26x8"]
 size = Vector2(26, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_24x8"]
-size = Vector2(24, 8)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18x8"]
+size = Vector2(18, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_30x10"]
 size = Vector2(30, 10)
@@ -296,70 +298,70 @@ editor_description = "Der Güterbahnhof mit dem Zug, der um sechs fährt. Abscha
 y_sort_enabled = true
 
 [node name="HallA" parent="City/Factory" instance=ExtResource("b1_factory_hall_gate")]
-position = Vector2(692, 236)
+position = Vector2(696, 230)
 
 [node name="ClockTower" parent="City/Factory" instance=ExtResource("c1_clock_tower_gate")]
-position = Vector2(816, 236)
+position = Vector2(816, 226)
 
 [node name="HallB" parent="City/Factory" instance=ExtResource("b1_factory_hall_gate")]
-position = Vector2(940, 236)
+position = Vector2(936, 230)
 
 [node name="HallC" parent="City/Factory" instance=ExtResource("3_factory_hall")]
-position = Vector2(1148, 236)
+position = Vector2(1149, 230)
 
 [node name="ChimneyA" parent="City/Factory" instance=ExtResource("5_chimney")]
-position = Vector2(648, 172)
+position = Vector2(652, 142)
 
 [node name="ChimneyB" parent="City/Factory" instance=ExtResource("5_chimney")]
-position = Vector2(744, 172)
+position = Vector2(742, 130)
 
 [node name="ChimneyC" parent="City/Factory" instance=ExtResource("5_chimney")]
-position = Vector2(888, 172)
+position = Vector2(890, 130)
 
 [node name="ChimneyD" parent="City/Factory" instance=ExtResource("5_chimney")]
-position = Vector2(1012, 172)
+position = Vector2(980, 142)
 
 [node name="GateArch" parent="City/Factory" instance=ExtResource("6_gate_arch")]
 position = Vector2(816, 352)
 
 [node name="CrateA" parent="City/Factory" instance=ExtResource("7_city_crate")]
-position = Vector2(640, 262)
+position = Vector2(640, 250)
 
 [node name="CrateB" parent="City/Factory" instance=ExtResource("7_city_crate")]
-position = Vector2(662, 258)
+position = Vector2(662, 246)
 
 [node name="CrateC" parent="City/Factory" instance=ExtResource("7_city_crate")]
-position = Vector2(650, 276)
+position = Vector2(650, 264)
 
 [node name="CrateD" parent="City/Factory" instance=ExtResource("7_city_crate")]
-position = Vector2(1036, 266)
+position = Vector2(1040, 267)
 
 [node name="BarrelA" parent="City/Factory" instance=ExtResource("8_oil_barrel")]
-position = Vector2(1012, 258)
+position = Vector2(1027, 252)
 
 [node name="BarrelB" parent="City/Factory" instance=ExtResource("8_oil_barrel")]
-position = Vector2(1040, 284)
+position = Vector2(1034, 284)
 
 [node name="CoalCourt" parent="City/Factory" instance=ExtResource("9_coal_heap")]
 position = Vector2(604, 322)
 
 [node name="LampCourtA" parent="City/Factory" instance=ExtResource("10_gas_lamp")]
-position = Vector2(760, 262)
+position = Vector2(792, 257)
 
 [node name="LampCourtB" parent="City/Factory" instance=ExtResource("10_gas_lamp")]
-position = Vector2(872, 262)
+position = Vector2(840, 257)
 
 [node name="Kiosk" parent="City/MainStreet" instance=ExtResource("11_kiosk")]
 position = Vector2(676, 372)
 
 [node name="PosterA" parent="City/MainStreet" instance=ExtResource("12_poster")]
-position = Vector2(936, 353)
+position = Vector2(961, 353)
 
 [node name="PosterB" parent="City/MainStreet" instance=ExtResource("12_poster")]
-position = Vector2(612, 353)
+position = Vector2(607, 353)
 
 [node name="PosterC" parent="City/MainStreet" instance=ExtResource("12_poster")]
-position = Vector2(1010, 353)
+position = Vector2(1025, 353)
 
 [node name="LampGateA" parent="City/MainStreet" instance=ExtResource("10_gas_lamp")]
 position = Vector2(738, 362)
@@ -452,7 +454,7 @@ position = Vector2(256, 310)
 position = Vector2(124, 530)
 
 [node name="BarrelTram" parent="City/SparkYard" instance=ExtResource("8_oil_barrel")]
-position = Vector2(202, 512)
+position = Vector2(214, 511)
 
 [node name="LampYard" parent="City/SparkYard" instance=ExtResource("10_gas_lamp")]
 position = Vector2(392, 528)
@@ -500,43 +502,37 @@ position = Vector2(520, 568)
 position = Vector2(516, 652)
 
 [node name="HomeA1" parent="City/Homes" instance=ExtResource("22_terrace_red")]
-position = Vector2(968, 540)
+position = Vector2(972, 540)
 
 [node name="HomeA2" parent="City/Homes" instance=ExtResource("23_terrace_yellow")]
-position = Vector2(1016, 540)
+position = Vector2(1020, 540)
 
-[node name="HomeA3" parent="City/Homes" instance=ExtResource("24_terrace_green")]
-position = Vector2(1064, 540)
+[node name="HomeA3" parent="City/Homes" instance=ExtResource("s35_house_bay")]
+position = Vector2(1088, 540)
 
 [node name="HomeA4" parent="City/Homes" instance=ExtResource("25_terrace_blue")]
-position = Vector2(1112, 540)
+position = Vector2(1156, 540)
 
 [node name="HomeA5" parent="City/Homes" instance=ExtResource("26_terrace_plum")]
-position = Vector2(1160, 540)
-
-[node name="HomeA6" parent="City/Homes" instance=ExtResource("23_terrace_yellow")]
-position = Vector2(1208, 540)
+position = Vector2(1204, 540)
 
 [node name="Bakery" parent="City/Homes" instance=ExtResource("27_bakery")]
-position = Vector2(984, 692)
+position = Vector2(985, 692)
 
-[node name="HomeB1" parent="City/Homes" instance=ExtResource("25_terrace_blue")]
-position = Vector2(1048, 692)
+[node name="HomeB1" parent="City/Homes" instance=ExtResource("s35_house_plain")]
+position = Vector2(1070, 692)
 
-[node name="HomeB2" parent="City/Homes" instance=ExtResource("26_terrace_plum")]
-position = Vector2(1096, 692)
+[node name="HomeB2" parent="City/Homes" instance=ExtResource("24_terrace_green")]
+position = Vector2(1138, 692)
 
 [node name="HomeB3" parent="City/Homes" instance=ExtResource("22_terrace_red")]
-position = Vector2(1144, 692)
-
-[node name="HomeB4" parent="City/Homes" instance=ExtResource("24_terrace_green")]
-position = Vector2(1192, 692)
+position = Vector2(1186, 692)
 
 [node name="LampLaneA" parent="City/Homes" instance=ExtResource("10_gas_lamp")]
 position = Vector2(936, 560)
 
 [node name="LampLaneB" parent="City/Homes" instance=ExtResource("10_gas_lamp")]
-position = Vector2(1088, 612)
+position = Vector2(1088, 604)
 
 [node name="LampLaneC" parent="City/Homes" instance=ExtResource("10_gas_lamp")]
 position = Vector2(1240, 560)
@@ -575,10 +571,10 @@ position = Vector2(724, 820)
 position = Vector2(796, 862)
 
 [node name="BenchStation" parent="City/Station" instance=ExtResource("20_bench")]
-position = Vector2(888, 862)
+position = Vector2(898, 862)
 
 [node name="Luggage" parent="City/Station" instance=ExtResource("36_luggage")]
-position = Vector2(1052, 858)
+position = Vector2(1058, 858)
 
 [node name="LampStationA" parent="City/Station" instance=ExtResource("10_gas_lamp")]
 position = Vector2(876, 848)
@@ -639,50 +635,52 @@ position = Vector2(-128, 912)
 length = 1536.0
 
 [node name="FactoryWall" parent="City/Fences" instance=ExtResource("38_factory_wall")]
-position = Vector2(572, 352)
+position = Vector2(575, 352)
 length = 192.0
 
 [node name="FactoryWall2" parent="City/Fences" instance=ExtResource("38_factory_wall")]
-position = Vector2(868, 352)
+position = Vector2(865, 352)
 length = 192.0
+
+[node name="FactoryWall4" parent="City/Fences" instance=ExtResource("38_factory_wall")]
+position = Vector2(1025, 236)
+length = 32.0
+
+[node name="FactoryWall3" parent="City/Fences" instance=ExtResource("38_factory_wall")]
+position = Vector2(575, 236)
+length = 32.0
 
 [node name="ScrapFence" parent="City/Fences" instance=ExtResource("39_scrap_fence")]
 position = Vector2(-120, 344)
-length = 448.0
+length = 451.5
 
 [node name="ScrapFence2" parent="City/Fences" instance=ExtResource("39_scrap_fence")]
-position = Vector2(408, 344)
-length = 64.0
+position = Vector2(404.5, 344)
+length = 67.5
 
 [node name="ScrapFenceSide" parent="City/Fences" instance=ExtResource("40_scrap_fence_side")]
-position = Vector2(470, 104)
+position = Vector2(470.25, 88)
 
 [node name="ScrapFenceSide2" parent="City/Fences" instance=ExtResource("40_scrap_fence_side")]
-position = Vector2(470, 168)
+position = Vector2(470.25, 152)
 
 [node name="ScrapFenceSide3" parent="City/Fences" instance=ExtResource("40_scrap_fence_side")]
-position = Vector2(470, 232)
+position = Vector2(470.25, 216)
 
 [node name="ScrapFenceSide4" parent="City/Fences" instance=ExtResource("40_scrap_fence_side")]
-position = Vector2(470, 296)
+position = Vector2(470.25, 280)
 
 [node name="ScrapFenceSide5" parent="City/Fences" instance=ExtResource("40_scrap_fence_side")]
-position = Vector2(470, 360)
+position = Vector2(470.25, 343.5)
 
 [node name="IronFenceSide" parent="City/Fences" instance=ExtResource("41_iron_fence_side")]
 position = Vector2(394, 664)
 
 [node name="FactoryWallSide" parent="City/Fences" instance=ExtResource("42_factory_wall_side")]
-position = Vector2(574, 300)
-
-[node name="FactoryWallSide2" parent="City/Fences" instance=ExtResource("42_factory_wall_side")]
-position = Vector2(574, 364)
+position = Vector2(575, 351.5)
 
 [node name="FactoryWallSide3" parent="City/Fences" instance=ExtResource("42_factory_wall_side")]
-position = Vector2(1058, 300)
-
-[node name="FactoryWallSide4" parent="City/Fences" instance=ExtResource("42_factory_wall_side")]
-position = Vector2(1058, 364)
+position = Vector2(1057, 351.5)
 
 [node name="IronFenceSide2" parent="City/Fences" instance=ExtResource("41_iron_fence_side")]
 position = Vector2(792, 816)
@@ -726,7 +724,7 @@ position = Vector2(620, 726)
 position = Vector2(230, 398)
 
 [node name="GateBarrier" parent="City/Factory" instance=ExtResource("46_gate_barrier")]
-position = Vector2(816, 349)
+position = Vector2(816, 344)
 
 [node name="PaperStack" parent="City/Factory" instance=ExtResource("47_paper_stack")]
 position = Vector2(843, 357)
@@ -775,7 +773,7 @@ shape = SubResource("RectangleShape2D_200x40")
 
 [node name="ClockSpot" type="Marker2D" parent="City/Factory"]
 editor_description = "Hierhin blickt die Kamera, wenn Fritzi von der Uhr spricht."
-position = Vector2(786, 128)
+position = Vector2(786, 116)
 
 [node name="GateSpot" type="Marker2D" parent="City/Factory"]
 editor_description = "Hierhin läuft Fritzi, sobald die Schranke aufgeht."
@@ -902,22 +900,22 @@ position = Vector2(456, 810)
 giver = NodePath("../../People/PaperBoy")
 
 [node name="Mat1" parent="City/Homes/PaperRound/Mats" instance=ExtResource("70_doormat")]
-position = Vector2(957, 546)
+position = Vector2(961, 546)
 
 [node name="Mat2" parent="City/Homes/PaperRound/Mats" instance=ExtResource("70_doormat")]
-position = Vector2(1053, 546)
+position = Vector2(1055, 546)
 
 [node name="Mat3" parent="City/Homes/PaperRound/Mats" instance=ExtResource("70_doormat")]
-position = Vector2(1149, 546)
+position = Vector2(1145, 546)
 
 [node name="Mat4" parent="City/Homes/PaperRound/Mats" instance=ExtResource("70_doormat")]
-position = Vector2(1010, 698)
+position = Vector2(1011, 698)
 
 [node name="Mat5" parent="City/Homes/PaperRound/Mats" instance=ExtResource("70_doormat")]
-position = Vector2(1085, 698)
+position = Vector2(1127, 698)
 
 [node name="Mat6" parent="City/Homes/PaperRound/Mats" instance=ExtResource("70_doormat")]
-position = Vector2(1181, 698)
+position = Vector2(1175, 698)
 
 [node name="TimeCapsule" parent="City" instance=ExtResource("71_time_capsule")]
 position = Vector2(752, 866)
@@ -934,7 +932,7 @@ position = Vector2(318, 362)
 dialog = ExtResource("75_sign_scrapyard")
 
 [node name="SignFactory" parent="City" instance=ExtResource("73_sign_post")]
-position = Vector2(994, 250)
+position = Vector2(1010, 252)
 dialog = ExtResource("76_sign_factory")
 
 [node name="AnchorPlaza" parent="City" instance=ExtResource("77_time_anchor")]
@@ -993,7 +991,7 @@ position = Vector2(440, 728)
 position = Vector2(440, 420)
 
 [node name="WorkerAHome" type="Marker2D" parent="City/Extras"]
-position = Vector2(1005, 552)
+position = Vector2(1009, 552)
 
 [node name="WorkerA" parent="City/Extras" node_paths=PackedStringArray("route", "sleep_spot") instance=ExtResource("80_wanderer")]
 position = Vector2(904, 420)
@@ -1017,7 +1015,7 @@ position = Vector2(840, 728)
 position = Vector2(840, 860)
 
 [node name="WorkerBHome" type="Marker2D" parent="City/Extras"]
-position = Vector2(1101, 552)
+position = Vector2(961, 552)
 
 [node name="WorkerB" parent="City/Extras" node_paths=PackedStringArray("route", "sleep_spot") instance=ExtResource("80_wanderer")]
 position = Vector2(440, 460)
@@ -1044,7 +1042,7 @@ position = Vector2(904, 728)
 position = Vector2(904, 560)
 
 [node name="WorkerCHome" type="Marker2D" parent="City/Extras"]
-position = Vector2(1197, 552)
+position = Vector2(1193, 552)
 
 [node name="WorkerC" parent="City/Extras" node_paths=PackedStringArray("route", "sleep_spot") instance=ExtResource("80_wanderer")]
 position = Vector2(1240, 560)
@@ -1074,7 +1072,7 @@ position = Vector2(690, 470)
 position = Vector2(620, 520)
 
 [node name="LadyHome" type="Marker2D" parent="City/Extras"]
-position = Vector2(1053, 556)
+position = Vector2(1055, 556)
 
 [node name="Lady" parent="City/Extras" node_paths=PackedStringArray("route", "sleep_spot") instance=ExtResource("80_wanderer")]
 position = Vector2(620, 600)
@@ -1104,7 +1102,7 @@ position = Vector2(796, 520)
 position = Vector2(728, 486)
 
 [node name="ChildAHome" type="Marker2D" parent="City/Extras"]
-position = Vector2(1149, 556)
+position = Vector2(1145, 556)
 
 [node name="ChildA" parent="City/Extras" node_paths=PackedStringArray("route", "sleep_spot") instance=ExtResource("80_wanderer")]
 position = Vector2(660, 540)
@@ -1135,7 +1133,7 @@ position = Vector2(796, 520)
 position = Vector2(728, 486)
 
 [node name="ChildBHome" type="Marker2D" parent="City/Extras"]
-position = Vector2(1160, 560)
+position = Vector2(1156, 560)
 
 [node name="ChildB" parent="City/Extras" node_paths=PackedStringArray("route", "sleep_spot") instance=ExtResource("80_wanderer")]
 position = Vector2(788, 606)
@@ -1228,15 +1226,15 @@ position = Vector2(1100, 300)
 
 [node name="PackingDoor" parent="City/Factory" instance=ExtResource("b2_hall_door")]
 editor_description = "Das Tor der Packhalle: Es geht mit der Schranke auf. Abschalten: Knoten löschen."
-position = Vector2(962, 236)
+position = Vector2(980, 230)
 
 [node name="BoilerDoor" parent="City/Factory" instance=ExtResource("b3_hall_door_boiler")]
 editor_description = "Das Tor des Kesselhauses: Es geht mit dem Hebel im Kesselhaus auf. Abschalten: Knoten löschen."
-position = Vector2(714, 236)
+position = Vector2(740, 230)
 
 [node name="PackingEntrance" parent="City/Factory" instance=ExtResource("b4_passage")]
 editor_description = "Hinein in die Packhalle. Abschalten: Knoten löschen."
-position = Vector2(962, 224)
+position = Vector2(980, 224)
 target = NodePath("../../../PackingHall/Exit")
 arrival_offset = Vector2(0, 28)
 show_placeholder = false
@@ -1246,7 +1244,7 @@ shape = SubResource("RectangleShape2D_30x8")
 
 [node name="BoilerEntrance" parent="City/Factory" instance=ExtResource("b4_passage")]
 editor_description = "Hinein ins Kesselhaus. Abschalten: Knoten löschen."
-position = Vector2(714, 224)
+position = Vector2(740, 224)
 target = NodePath("../../../BoilerHouse/Exit")
 arrival_offset = Vector2(0, 28)
 show_placeholder = false
@@ -1255,7 +1253,7 @@ show_placeholder = false
 shape = SubResource("RectangleShape2D_30x8")
 
 [node name="SignBoiler" parent="City" instance=ExtResource("73_sign_post")]
-position = Vector2(746, 250)
+position = Vector2(711, 252)
 dialog = ExtResource("b5_sign_boiler")
 
 [node name="PackingHall" parent="." instance=ExtResource("b6_packing_hall")]
@@ -1342,17 +1340,17 @@ shape = SubResource("RectangleShape2D_30x8")
 
 [node name="TowerDoor" parent="City/Factory" instance=ExtResource("c2_tower_door")]
 editor_description = "Die Tür des Uhrturms: Sie nimmt den Turmschlüssel und bleibt danach offen. Abschalten: Knoten löschen."
-position = Vector2(816, 236)
+position = Vector2(816, 226)
 
 [node name="TowerEntrance" parent="City/Factory" instance=ExtResource("b4_passage")]
 editor_description = "Hinein in den Uhrturm. Abschalten: Knoten löschen."
-position = Vector2(816, 224)
+position = Vector2(816, 220)
 target = NodePath("../../../ClockTower/Exit")
-arrival_offset = Vector2(0, 28)
+arrival_offset = Vector2(0, 31)
 show_placeholder = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="City/Factory/TowerEntrance"]
-shape = SubResource("RectangleShape2D_24x8")
+shape = SubResource("RectangleShape2D_18x8")
 
 [node name="ClockTower" parent="." instance=ExtResource("c3_clock_tower")]
 position = Vector2(3220, 0)
@@ -1457,10 +1455,10 @@ mission_id = &"mice"
 objective = 0
 
 [node name="TramDoor" type="Marker2D" parent="City/SparkYard"]
-position = Vector2(157.5, 531)
+position = Vector2(168, 533)
 
 [node name="TramMice" parent="City/SparkYard/TramHome" instance=ExtResource("c8_tram_mice")]
-position = Vector2(-23, -34)
+position = Vector2(0, -27)
 
 [node name="MissionGate" parent="City/SparkYard/TramHome/TramMice" instance=ExtResource("c9_mission_gate")]
 delay = 4.5
@@ -1481,7 +1479,7 @@ objective = 0
 mission_id = &"mice"
 
 [node name="LookClock" type="Marker2D" parent="City/ClosingTime/Spots"]
-position = Vector2(816, 108)
+position = Vector2(816, 98)
 
 [node name="LookYard" type="Marker2D" parent="City/ClosingTime/Spots"]
 position = Vector2(838, 298)
@@ -1493,16 +1491,16 @@ position = Vector2(728, 574)
 position = Vector2(906, 304)
 
 [node name="Worker1" parent="City/ClosingTime/Cast" instance=ExtResource("c11_puppet")]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 skin = ExtResource("81_worker_cap")
 
 [node name="Worker1" type="Node2D" parent="City/ClosingTime/Walks"]
 
 [node name="P1" type="Marker2D" parent="City/ClosingTime/Walks/Worker1"]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 
 [node name="P2" type="Marker2D" parent="City/ClosingTime/Walks/Worker1"]
-position = Vector2(940, 262)
+position = Vector2(954, 264)
 
 [node name="P3" type="Marker2D" parent="City/ClosingTime/Walks/Worker1"]
 position = Vector2(858, 296)
@@ -1514,16 +1512,16 @@ position = Vector2(822, 338)
 position = Vector2(816, 398)
 
 [node name="Worker2" parent="City/ClosingTime/Cast" instance=ExtResource("c11_puppet")]
-position = Vector2(714, 242)
+position = Vector2(740, 242)
 skin = ExtResource("82_worker_blond")
 
 [node name="Worker2" type="Node2D" parent="City/ClosingTime/Walks"]
 
 [node name="P1" type="Marker2D" parent="City/ClosingTime/Walks/Worker2"]
-position = Vector2(714, 242)
+position = Vector2(740, 242)
 
 [node name="P2" type="Marker2D" parent="City/ClosingTime/Walks/Worker2"]
-position = Vector2(730, 272)
+position = Vector2(750, 276)
 
 [node name="P3" type="Marker2D" parent="City/ClosingTime/Walks/Worker2"]
 position = Vector2(780, 326)
@@ -1535,16 +1533,16 @@ position = Vector2(816, 352)
 position = Vector2(816, 398)
 
 [node name="Worker3" parent="City/ClosingTime/Cast" instance=ExtResource("c11_puppet")]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 skin = ExtResource("c12_villager_dark")
 
 [node name="Worker3" type="Node2D" parent="City/ClosingTime/Walks"]
 
 [node name="P1" type="Marker2D" parent="City/ClosingTime/Walks/Worker3"]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 
 [node name="P2" type="Marker2D" parent="City/ClosingTime/Walks/Worker3"]
-position = Vector2(940, 262)
+position = Vector2(954, 264)
 
 [node name="P3" type="Marker2D" parent="City/ClosingTime/Walks/Worker3"]
 position = Vector2(858, 296)
@@ -1556,16 +1554,16 @@ position = Vector2(822, 338)
 position = Vector2(816, 398)
 
 [node name="Worker4" parent="City/ClosingTime/Cast" instance=ExtResource("c11_puppet")]
-position = Vector2(714, 242)
+position = Vector2(740, 242)
 skin = ExtResource("81_worker_cap")
 
 [node name="Worker4" type="Node2D" parent="City/ClosingTime/Walks"]
 
 [node name="P1" type="Marker2D" parent="City/ClosingTime/Walks/Worker4"]
-position = Vector2(714, 242)
+position = Vector2(740, 242)
 
 [node name="P2" type="Marker2D" parent="City/ClosingTime/Walks/Worker4"]
-position = Vector2(730, 272)
+position = Vector2(750, 276)
 
 [node name="P3" type="Marker2D" parent="City/ClosingTime/Walks/Worker4"]
 position = Vector2(780, 326)
@@ -1577,16 +1575,16 @@ position = Vector2(816, 352)
 position = Vector2(816, 398)
 
 [node name="Worker5" parent="City/ClosingTime/Cast" instance=ExtResource("c11_puppet")]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 skin = ExtResource("c13_villager_bald")
 
 [node name="Worker5" type="Node2D" parent="City/ClosingTime/Walks"]
 
 [node name="P1" type="Marker2D" parent="City/ClosingTime/Walks/Worker5"]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 
 [node name="P2" type="Marker2D" parent="City/ClosingTime/Walks/Worker5"]
-position = Vector2(940, 262)
+position = Vector2(954, 264)
 
 [node name="P3" type="Marker2D" parent="City/ClosingTime/Walks/Worker5"]
 position = Vector2(858, 296)
@@ -1598,16 +1596,16 @@ position = Vector2(822, 338)
 position = Vector2(816, 398)
 
 [node name="Worker6" parent="City/ClosingTime/Cast" instance=ExtResource("c11_puppet")]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 skin = ExtResource("82_worker_blond")
 
 [node name="Worker6" type="Node2D" parent="City/ClosingTime/Walks"]
 
 [node name="P1" type="Marker2D" parent="City/ClosingTime/Walks/Worker6"]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 
 [node name="P2" type="Marker2D" parent="City/ClosingTime/Walks/Worker6"]
-position = Vector2(940, 262)
+position = Vector2(954, 264)
 
 [node name="P3" type="Marker2D" parent="City/ClosingTime/Walks/Worker6"]
 position = Vector2(858, 296)
@@ -1619,16 +1617,16 @@ position = Vector2(822, 338)
 position = Vector2(816, 398)
 
 [node name="Worker7" parent="City/ClosingTime/Cast" instance=ExtResource("c11_puppet")]
-position = Vector2(714, 242)
+position = Vector2(740, 242)
 skin = ExtResource("c14_citizen_curly")
 
 [node name="Worker7" type="Node2D" parent="City/ClosingTime/Walks"]
 
 [node name="P1" type="Marker2D" parent="City/ClosingTime/Walks/Worker7"]
-position = Vector2(714, 242)
+position = Vector2(740, 242)
 
 [node name="P2" type="Marker2D" parent="City/ClosingTime/Walks/Worker7"]
-position = Vector2(730, 272)
+position = Vector2(750, 276)
 
 [node name="P3" type="Marker2D" parent="City/ClosingTime/Walks/Worker7"]
 position = Vector2(780, 326)
@@ -1640,16 +1638,16 @@ position = Vector2(816, 352)
 position = Vector2(816, 398)
 
 [node name="Worker8" parent="City/ClosingTime/Cast" instance=ExtResource("c11_puppet")]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 skin = ExtResource("81_worker_cap")
 
 [node name="Worker8" type="Node2D" parent="City/ClosingTime/Walks"]
 
 [node name="P1" type="Marker2D" parent="City/ClosingTime/Walks/Worker8"]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 
 [node name="P2" type="Marker2D" parent="City/ClosingTime/Walks/Worker8"]
-position = Vector2(940, 262)
+position = Vector2(954, 264)
 
 [node name="P3" type="Marker2D" parent="City/ClosingTime/Walks/Worker8"]
 position = Vector2(858, 296)
@@ -1661,31 +1659,31 @@ position = Vector2(822, 338)
 position = Vector2(816, 398)
 
 [node name="MotherPuppet" parent="City/ClosingTime/Cast" instance=ExtResource("c11_puppet")]
-position = Vector2(714, 242)
+position = Vector2(740, 242)
 skin = ExtResource("c15_mother_walk")
 
 [node name="MotherPuppet" type="Node2D" parent="City/ClosingTime/Walks"]
 
 [node name="P1" type="Marker2D" parent="City/ClosingTime/Walks/MotherPuppet"]
-position = Vector2(714, 242)
+position = Vector2(740, 242)
 
 [node name="P2" type="Marker2D" parent="City/ClosingTime/Walks/MotherPuppet"]
-position = Vector2(744, 284)
+position = Vector2(756, 286)
 
 [node name="P3" type="Marker2D" parent="City/ClosingTime/Walks/MotherPuppet"]
 position = Vector2(888, 307)
 
 [node name="DirectorPuppet" parent="City/ClosingTime/Cast" instance=ExtResource("c11_puppet")]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 skin = ExtResource("c16_director")
 
 [node name="DirectorPuppet" type="Node2D" parent="City/ClosingTime/Walks"]
 
 [node name="P1" type="Marker2D" parent="City/ClosingTime/Walks/DirectorPuppet"]
-position = Vector2(962, 242)
+position = Vector2(980, 242)
 
 [node name="P2" type="Marker2D" parent="City/ClosingTime/Walks/DirectorPuppet"]
-position = Vector2(938, 266)
+position = Vector2(950, 268)
 
 [node name="P3" type="Marker2D" parent="City/ClosingTime/Walks/DirectorPuppet"]
 position = Vector2(854, 302)
